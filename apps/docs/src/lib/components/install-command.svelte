@@ -60,9 +60,10 @@
 </script>
 
 <Tooltip.Root placement="top" delay={500} closeDelay={80}>
-    <Tooltip.Trigger class={cn(className, 'flex w-full')} {style}>
+    <Tooltip.Trigger class={cn(className, 'flex w-full')}>
         <div
             role="presentation"
+            {style}
             onclick={copyCommand}
             class={cn(
                 'group flex h-[var(--size-control-md)] w-full cursor-pointer select-none items-center gap-2.5 rounded-[var(--radius-lg)] ps-3.5 pe-1 text-start font-mono [font-size:var(--font-size-label)] transition-[background-color,box-shadow] [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] hover:bg-card hover:shadow-[inset_0_0_0_var(--border-size)_var(--color-border)] motion-reduce:transition-none'

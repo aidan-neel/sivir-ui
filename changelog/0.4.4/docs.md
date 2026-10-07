@@ -27,3 +27,4 @@
 - Gauge: the percentage text is slightly faded, and the docs preview now defaults to the medium size.
 - Docs: the Variant and other preview selects now size to their current label and animate smoothly when the width changes.
 - The install command copy tooltip now centers over the whole bar instead of the copy icon.
+- Docs: the Props button count badge now has a smaller, vertically centered number.
