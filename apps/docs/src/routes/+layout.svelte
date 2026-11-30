@@ -23,9 +23,8 @@
 
     const { children, data }: { children: Snippet; data: LayoutData } = $props();
 
-    const isShellPage = $derived(
-        page.url.pathname === '/' || page.url.pathname.startsWith('/themes')
-    );
+    const isHome = $derived(page.url.pathname === '/');
+    const isShellPage = $derived(isHome || page.url.pathname.startsWith('/themes'));
     const isDocs = $derived(page.url.pathname.startsWith('/docs'));
     const isThemeStudio = $derived(page.url.pathname.startsWith('/studio'));
 
@@ -95,7 +94,7 @@
 <Toaster />
 
 <main
-    class={`w-screen bg-background ${isDocs ? 'h-[100svh] overflow-hidden p-0 sm:p-3' : isThemeStudio ? 'h-[100svh] overflow-hidden' : isShellPage ? 'min-h-[100svh]' : 'min-h-screen p-3'}`}
+    class={`w-screen bg-background ${isDocs ? 'h-[100svh] overflow-hidden p-0 sm:p-3' : isThemeStudio ? 'h-[100svh] overflow-hidden' : isHome ? 'flex min-h-dvh flex-col [@media(min-height:35rem)]:h-dvh [@media(min-height:35rem)]:overflow-hidden' : isShellPage ? 'min-h-[100svh]' : 'min-h-screen p-3'}`}
 >
     {#if isShellPage}
         {@render children?.()}
