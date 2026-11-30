@@ -7,3 +7,4 @@
 - Popovers, menus, selects, comboboxes, color pickers, hover cards, navigation menus, modals, alert dialogs, and command palettes now enforce default max-height bounds and vertical scrolling instead of overflowing or clipping past the viewport.
 - `Modal.Content` keeps its close button fixed outside the scrolling body and accounts for its desktop upward offset so tall modals no longer clip at the top edge.
 - `Command.Search` no longer compresses vertically when results overflow inside a capped command palette.
+- Opening a combobox, popover, modal, sheet, or a select inside one no longer moves sticky elements, such as a pinned `Sidebar.Panel`, back to the top of a scrolled page.

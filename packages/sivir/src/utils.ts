@@ -233,8 +233,11 @@ function hasScrollableOverflow(element: HTMLElement) {
 
 function retainOverflowLock(
     element: HTMLElement,
-    extra?: {
+    styles: {
+        overflow?: 'hidden';
         paddingRight?: string;
+    } = {
+        overflow: 'hidden'
     }
 ) {
     const record = overflowLocks.get(element);
@@ -248,10 +251,7 @@ function retainOverflowLock(
         overflow: element.style.overflow,
         paddingRight: element.style.paddingRight
     });
-    if (extra?.paddingRight) {
-        element.style.paddingRight = extra.paddingRight;
-    }
-    element.style.overflow = 'hidden';
+    Object.assign(element.style, styles);
 }
 
 function releaseOverflowLock(element: HTMLElement) {
@@ -364,8 +364,18 @@ export function inertOutside(activeRoots: HTMLElement[]) {
     };
 }
 
+function controlsViewportOverflow(html: HTMLElement) {
+    const { overflow } = getComputedStyle(html);
+    return overflow !== '' && overflow !== 'visible';
+}
+
 /**
  * Locks document scrolling and returns a disposer.
+ *
+ * Browsers scroll the viewport with the overflow of `html`, or of `body` while
+ * `html` is visible. Only the element in charge is hidden: hiding both turns
+ * `body` into a scroll container, which detaches every sticky descendant from
+ * the viewport.
  *
  * The lock is refcounted and shared by modal, sheet, and popover so nested
  * overlays cannot clear each other's lock on teardown -- only the last active
@@ -382,16 +392,21 @@ export function lockBodyScroll() {
     const body = document.body;
     const scrollbarWidth = window.innerWidth - html.clientWidth;
 
-    retainOverflowLock(html);
-    locked.push(html);
-    retainOverflowLock(
-        body,
-        scrollbarWidth > 0
-            ? {
-                  paddingRight: `${scrollbarWidth}px`
-              }
-            : undefined
-    );
+    const htmlControlsViewport = controlsViewportOverflow(html);
+
+    if (htmlControlsViewport) {
+        retainOverflowLock(html);
+        locked.push(html);
+    }
+
+    retainOverflowLock(body, {
+        ...((!htmlControlsViewport || hasScrollableOverflow(body)) && {
+            overflow: 'hidden'
+        }),
+        ...(scrollbarWidth > 0 && {
+            paddingRight: `${scrollbarWidth}px`
+        })
+    });
     locked.push(body);
 
     const walk = (parent: Element) => {
