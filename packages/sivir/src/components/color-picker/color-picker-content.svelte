@@ -314,7 +314,7 @@
 
 <svelte:window onpointerup={(e) => finishDrag(e)} onpointercancel={(e) => finishDrag(e, false)} />
 
-<Popover.Content class="w-[244px] select-none" surfaceClass="overflow-hidden !p-0">
+<Popover.Content class="w-[244px] select-none" surfaceClass="overflow-x-hidden !p-0">
     <!-- SB picker (large) -->
     <div
         bind:this={sbEl}

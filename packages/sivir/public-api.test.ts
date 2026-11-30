@@ -370,6 +370,8 @@ describe('public API contract (v1 freeze)', () => {
             'context-menu/context-menu-checkbox-item.svelte',
             'context-menu/context-menu-sub-trigger.svelte',
             'dropdown-menu/dropdown-menu-item.svelte',
+            'dropdown-menu/dropdown-menu-checkbox-item.svelte',
+            'dropdown-menu/dropdown-menu-radio-item.svelte',
             'dropdown-menu/dropdown-menu-sub-trigger.svelte'
         ];
         for (const file of menuRows) {

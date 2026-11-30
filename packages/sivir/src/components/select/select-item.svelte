@@ -82,14 +82,15 @@
         popoverState.buttonRef?.focus();
     }}
     onclick={userOnclick}
-    class={cn(className, 'sivir-menu-item')}
+    class={cn(className, 'sivir-menu-item whitespace-nowrap')}
     unstyled
 >
-    {@render children?.()}
-
-    {#if selectState.value === value}
-        <div aria-hidden="true">
+    <span class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-x-clip">
+        {@render children?.()}
+    </span>
+    <span class="grid size-4 shrink-0 place-items-center" aria-hidden="true">
+        {#if selectState.value === value}
             <Check />
-        </div>
-    {/if}
+        {/if}
+    </span>
 </DropdownMenu.Item>

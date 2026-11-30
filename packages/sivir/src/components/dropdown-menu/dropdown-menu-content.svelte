@@ -23,7 +23,7 @@
     focusTrap={false}
     lockScroll={false}
     data-ui="dropdown-menu-content"
-    class={cn(className, 'sivir-menu-panel min-w-[var(--popover-trigger-width)] w-max')}
+    class={cn(className, 'sivir-menu-panel [--sivir-popover-max-height:calc(var(--spacing)*84)] min-w-[var(--popover-trigger-width)] w-max')}
     surfaceClass="flex min-h-0 flex-col overflow-hidden p-0"
 >
     <div

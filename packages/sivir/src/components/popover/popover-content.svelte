@@ -324,7 +324,7 @@
     role="presentation"
     data-floating-content
     class={cn(
-        'fixed left-0 top-0 z-[130] flex max-w-[calc(100vw-2*var(--popover-viewport-margin))] max-h-[calc(100vh-2*var(--popover-viewport-margin))] items-center justify-center'
+        'fixed left-0 top-0 z-[130] flex max-w-[calc(100vw-var(--overlay-gutter))] max-h-[calc(var(--sivir-viewport-height,100dvh)-var(--overlay-gutter))] items-stretch justify-center'
     )}
     bind:this={popover as HTMLElement}
     onmouseenter={cancelClose}
@@ -350,9 +350,9 @@
             data-ui="popover-content"
             class={cn(
                 classProp,
-                'm-auto flex origin-(--motion-menu-origin) flex-col overflow-hidden text-sm text-[var(--color-foreground)]',
+                'mx-auto flex origin-(--motion-menu-origin) flex-col overflow-hidden text-sm text-[var(--color-foreground)]',
                 'sivir-modal-frame shadow-[var(--elevation-float)] [--sivir-modal-inset:calc(var(--spacing)*0.5)]',
-                'max-w-[min(var(--popover-available-width,calc(100vw-2*var(--popover-viewport-margin))),calc(100vw-2*var(--popover-viewport-margin)))] max-h-[min(var(--popover-available-height,calc(100vh-2*var(--popover-viewport-margin))),calc(100vh-2*var(--popover-viewport-margin)))]'
+                'max-w-[min(var(--popover-available-width,100vw),calc(100vw-var(--overlay-gutter)))] max-h-[min(var(--popover-available-height,100dvh),calc(var(--sivir-viewport-height,100dvh)-var(--overlay-gutter)),var(--sivir-popover-max-height,100dvh))]'
             )}
         >
             <!-- The inset surface: children live here, on the card fill. -->

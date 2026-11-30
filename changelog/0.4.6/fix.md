@@ -1,3 +1,9 @@
 - The live theme helpers in `@sivir-ui/svelte/themes/live` no longer import SvelteKit's `$app/environment`, so they also load in apps that do not run SvelteKit.
 - The registry's Prisma dependency now resolves `effect` 3.22.1 instead of 3.20.0, closing the high ReDoS advisory GHSA-7589-6fvf-x4pw that was failing `bun audit`.
 - `@sivir-ui/svelte` now accepts SvelteKit 3 as a peer dependency, so apps on Kit 3 no longer need a package-manager override to install it.
+- `DropdownMenu.CheckboxItem`, `DropdownMenu.RadioItem`, and `ContextMenu.CheckboxItem` now place their checkmark indicator on the trailing right edge with spacing between the label and check, matching `Select.Item` and `Combobox.Item`.
+- `Select.Item` and `Combobox.Item` now reserve their checkmark slot, so a row's width stays stable when its selection changes.
+- Checkbox, radio, select, and combobox menu rows now keep a long label on one line instead of wrapping over the next row.
+- Popovers, menus, selects, comboboxes, color pickers, hover cards, navigation menus, modals, alert dialogs, and command palettes now enforce default max-height bounds and vertical scrolling instead of overflowing or clipping past the viewport.
+- `Modal.Content` keeps its close button fixed outside the scrolling body and accounts for its desktop upward offset so tall modals no longer clip at the top edge.
+- `Command.Search` no longer compresses vertically when results overflow inside a capped command palette.

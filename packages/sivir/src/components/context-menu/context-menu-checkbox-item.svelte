@@ -51,13 +51,15 @@
     aria-checked={internalChecked}
     data-collection-item
     onclick={toggle}
-    class={cn(className, 'sivir-menu-item relative', inset && 'pl-8')}
+    class={cn(className, 'sivir-menu-item flex-row gap-3 whitespace-nowrap', inset && 'pl-8')}
     unstyled
 >
-    <div class="absolute left-2 h-4 w-4">
+    <span class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-x-clip">
+        {@render children?.()}
+    </span>
+    <span class="grid size-4 shrink-0 place-items-center" aria-hidden="true">
         {#if internalChecked}
-            <Check class="text-foreground" />
+            <Check />
         {/if}
-    </div>
-    {@render children?.()}
+    </span>
 </Button>

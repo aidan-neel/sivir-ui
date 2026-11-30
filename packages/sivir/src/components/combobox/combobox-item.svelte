@@ -70,10 +70,10 @@
     )}
     unstyled
 >
-    {label}
-    {#if comboboxState.selected?.value === item.value}
-        <div aria-hidden="true">
+    <span class="min-w-0 flex-1 truncate">{label}</span>
+    <span class="grid size-4 shrink-0 place-items-center" aria-hidden="true">
+        {#if comboboxState.selected?.value === item.value}
             <Check />
-        </div>
-    {/if}
+        {/if}
+    </span>
 </Button>
