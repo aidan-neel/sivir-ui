@@ -34,7 +34,7 @@
 
 <div
     class={cn(
-        'flex flex-col overflow-hidden rounded-t-[var(--radius-xl)] bg-[var(--stage-surface)] text-foreground [--elevation-button-outline:inset_0_0_0_1px_var(--color-border)] [--size-touch:0px] shadow-[0_0_0_1px_var(--color-border),0_12px_40px_-16px_rgb(0_0_0/0.1)] dark:shadow-[0_0_0_1px_var(--color-border)] motion-reduce:transition-none! [&_[data-ui=badge]]:transition-none! [&_button]:transition-none! [&_button_*]:transition-none!',
+        'flex flex-col overflow-hidden rounded-[var(--radius-xl)] bg-[var(--stage-surface)] text-foreground [--elevation-button-outline:inset_0_0_0_1px_var(--color-border)] [--size-touch:0px] shadow-[0_0_0_1px_var(--color-border),0_12px_40px_-16px_rgb(0_0_0/0.1)] dark:shadow-[0_0_0_1px_var(--color-border)] motion-reduce:transition-none! [&_[data-ui=badge]]:transition-none! [&_button]:transition-none! [&_button_*]:transition-none!',
         className
     )}
     style={preset?.style}

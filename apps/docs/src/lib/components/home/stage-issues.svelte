@@ -110,16 +110,19 @@
         </div>
     </div>
 
-    {#each activeCycle.issues as issue (issue.id)}
-        {@render row(issue, false)}
-    {/each}
-    <div
-        class="flex h-[2.5rem] shrink-0 items-center gap-2.5 border-b border-border/60 bg-[var(--stage-rail)] px-4 text-label md:px-5"
-    >
-        <span class="[font-weight:600] text-foreground">{nextCycle.name}</span>
-        <span class="text-foreground-muted tabular-nums">{nextCycle.issues.length} issues</span>
+    <!-- Rows that don't fit wrap into a clipped second column, so the frame only shows whole rows. -->
+    <div class="flex min-h-0 flex-1 flex-col flex-wrap content-start overflow-hidden *:w-full">
+        {#each activeCycle.issues as issue (issue.id)}
+            {@render row(issue, false)}
+        {/each}
+        <div
+            class="flex h-[2.5rem] shrink-0 items-center gap-2.5 border-b border-border/60 bg-[var(--stage-rail)] px-4 text-label md:px-5"
+        >
+            <span class="[font-weight:600] text-foreground">{nextCycle.name}</span>
+            <span class="text-foreground-muted tabular-nums">{nextCycle.issues.length} issues</span>
+        </div>
+        {#each nextCycle.issues as issue (issue.id)}
+            {@render row(issue, true)}
+        {/each}
     </div>
-    {#each nextCycle.issues as issue (issue.id)}
-        {@render row(issue, true)}
-    {/each}
 </div>
