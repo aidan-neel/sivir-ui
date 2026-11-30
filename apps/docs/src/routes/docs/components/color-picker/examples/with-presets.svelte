@@ -13,14 +13,12 @@
     ];
 </script>
 
-<div class="flex items-center justify-center">
-    <ColorPicker.Root
-        value={valueWithOptions}
-        onValueChange={(v) => (valueWithOptions = v)}
-        options={presetSwatches}
-        label="Label color"
-    >
-        <ColorPicker.Trigger />
-        <ColorPicker.Content />
-    </ColorPicker.Root>
-</div>
+<ColorPicker.Root
+    value={valueWithOptions}
+    onValueChange={(v) => (valueWithOptions = v)}
+    options={presetSwatches}
+    label="Label color"
+>
+    <ColorPicker.Trigger />
+    <ColorPicker.Content />
+</ColorPicker.Root>

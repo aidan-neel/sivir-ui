@@ -2,7 +2,7 @@
     import { Badge } from '@sivir-ui/svelte/components/badge';
 </script>
 
-<div class="w-full max-w-md flex flex-col gap-3">
+<div class="flex flex-col gap-3">
     <div class="flex items-center gap-2">
         <span class="text-sm">Tags:</span>
         <Badge href="#" variant="secondary">Svelte</Badge>

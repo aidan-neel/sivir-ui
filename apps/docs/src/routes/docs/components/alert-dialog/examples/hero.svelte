@@ -2,7 +2,7 @@
     import Trash from '@lucide/svelte/icons/trash-2';
     import * as AlertDialog from '@sivir-ui/svelte/components/alert-dialog';
     import type { ModalOrientation, ModalSize } from '@sivir-ui/svelte/components/modal';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
 
     let {
         error = true,

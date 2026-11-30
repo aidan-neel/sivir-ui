@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -23,9 +24,7 @@
         switchDefaults
     } from './playground/playground';
 
-    const TITLE = 'Switch';
-
-    const installCommand = 'bunx @sivir-ui/svelte add switch';
+    const meta = getComponentDocMeta('switch');
 
     let settings = $state<SwitchSettings>({
         ...switchDefaults
@@ -34,6 +33,16 @@
     const heroCode = $derived(switchCode(settings));
     const changed = $derived(changedSwitchProps(settings));
     const morphKey = $derived(`${settings.label}-${settings.description}`);
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { Switch } from '@sivir-ui/svelte/components/switch';
+
+    let enabled = $state(false);
+<\/script>
+
+<Switch bind:checked={enabled} label="Email notifications" />`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroProps()}
@@ -47,18 +56,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · {TITLE}</title>
-    <meta
-        name="description"
-        content="An on/off switch with a bindable checked state and an optional label and description."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>{TITLE}</Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 A button with the switch role, for settings that apply as soon as they change. Use a
                 Checkbox when the choice is saved with a form.
@@ -83,7 +89,7 @@
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
@@ -93,11 +99,7 @@
             Bind <Typography.InlineCode>checked</Typography.InlineCode> to read and set the state.
             The older <Typography.InlineCode>switched</Typography.InlineCode> prop still works.
         </Typography.Text>
-        <CodeBlock
-            code={`import { Switch } from '@sivir-ui/svelte/components/switch';\n\nlet enabled = $state(false);\n\n<Switch bind:checked={enabled} label="Email notifications" />`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
             Click, tap, or press Space or Enter to toggle, or drag the thumb across the track and
             release it on either side. The thumb follows a spring, stretches while pressed or
@@ -121,27 +123,43 @@
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
         <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
         </div>
 
         <div id="basic" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Basic </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Basic</Typography.H3>
+            <Typography.Text variant="supporting">
+                Bind each switch to its own state.
+            </Typography.Text>
             <ComponentPreview code={BasicSrc}>
-                <Basic />
+                <div class="w-full max-w-xs">
+                    <Basic />
+                </div>
             </ComponentPreview>
         </div>
 
         <div id="description" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> With description </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">With description</Typography.H3>
+            <Typography.Text variant="supporting">
+                Pass <Typography.InlineCode>description</Typography.InlineCode> to add help text
+                under the label.
+            </Typography.Text>
             <ComponentPreview code={DescriptionSrc}>
-                <Description />
+                <div class="w-full max-w-sm">
+                    <Description />
+                </div>
             </ComponentPreview>
         </div>
 
         <div id="disabled" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Disabled </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Disabled</Typography.H3>
+            <Typography.Text variant="supporting">
+                A disabled switch keeps its state and ignores input.
+            </Typography.Text>
             <ComponentPreview code={DisabledSrc}>
-                <Disabled />
+                <div class="w-full max-w-sm">
+                    <Disabled />
+                </div>
             </ComponentPreview>
         </div>
     </section>

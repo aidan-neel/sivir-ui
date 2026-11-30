@@ -1,9 +1,6 @@
 import Anatomy from './anatomy.svelte';
 import APIReference from './api-reference.svelte';
-import BreadcrumbNav from './breadcrumb-nav.svelte';
-import CodeSnippet from './code-snippet.svelte';
 import ComponentPreview from './component-preview.svelte';
-import ExportItem from './export-item.svelte';
 import InstallCommand from './install-command.svelte';
 import PreviewExamples from './preview-examples.svelte';
 import PreviewMorph from './preview-morph.svelte';
@@ -18,10 +15,7 @@ import VariantPreview from './variant-preview.svelte';
 export {
     Anatomy,
     APIReference,
-    BreadcrumbNav,
-    CodeSnippet,
     ComponentPreview,
-    ExportItem,
     InstallCommand,
     PreviewExamples,
     PreviewMorph,

@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -8,7 +9,8 @@
         PropGroup,
         PropSwitch
     } from '#lib/components/docs/index.js';
-
+    import CodingAgent from './examples/coding-agent.svelte';
+    import CodingAgentSrc from './examples/coding-agent.svelte?raw';
     import Failed from './examples/failed.svelte';
     import FailedSrc from './examples/failed.svelte?raw';
     import Hero from './examples/hero.svelte';
@@ -21,9 +23,7 @@
         toolDefaults
     } from './playground/playground';
 
-    const TITLE = 'Tool';
-    const SLUG = 'tool';
-    const installCommand = `bunx @sivir-ui/svelte add ${SLUG}`;
+    const meta = getComponentDocMeta('tool');
 
     let settings = $state<ToolSettings>({
         ...toolDefaults
@@ -31,7 +31,62 @@
 
     const heroCode = $derived(toolCode(settings));
     const changed = $derived(changedToolProps(settings));
-    const codingAgentCode = toolCode(toolDefaults);
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as Tool from '@sivir-ui/svelte/components/tool';
+
+    let running = $state(true);
+<\/script>
+
+<Tool.Root {running}>
+    <Tool.Trigger status="Running tests" summary="Edited 2 files, ran tests" />
+    <Tool.Content>
+        <Tool.Call action="Read" target="src/lib/rate-limit.ts" />
+        <Tool.Call action="Running" target="bun test" state="running" />
+    </Tool.Content>
+</Tool.Root>`;
+
+    const usageCode2 = `<script lang="ts">
+    import Terminal from '@lucide/svelte/icons/terminal';
+    import * as Tool from '@sivir-ui/svelte/components/tool';
+
+    const input = JSON.stringify({ command: 'bun test' }, null, 2);
+<\/script>
+
+<Tool.Root duration={3} open>
+    <Tool.Trigger summary="Ran tests" />
+    <Tool.Content>
+        <Tool.Call action="Ran" target="bun test" state="error">
+            {#snippet icon()}
+                <Terminal />
+            {/snippet}
+            <Tool.Output label="Error">
+                <pre>2 tests failed</pre>
+            </Tool.Output>
+            <Tool.Input>{input}</Tool.Input>
+        </Tool.Call>
+    </Tool.Content>
+</Tool.Root>`;
+
+    const usageCode3 = `<script lang="ts">
+    import Wrench from '@lucide/svelte/icons/wrench';
+    import * as Tool from '@sivir-ui/svelte/components/tool';
+
+    let running = $state(true);
+<\/script>
+
+<Tool.Root {running}>
+    <Tool.Trigger status="Running tests">
+        {#snippet icon({ running: active })}
+            <Wrench class={active ? 'animate-pulse' : ''} />
+        {/snippet}
+    </Tool.Trigger>
+    <Tool.Content>
+        <Tool.Call action="Running" target="bun test" state="running" />
+    </Tool.Content>
+</Tool.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroProps()}
@@ -45,17 +100,14 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · {TITLE}</title>
-    <meta
-        name="description"
-        content="A collapsible group of an assistant's tool calls, summarized on one line in a chat transcript."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>{TITLE}</Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Summarize a run of tool calls in one line, and let users open it to see each search,
                 read, and command the assistant ran.
@@ -72,7 +124,7 @@
 
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
@@ -93,19 +145,7 @@
             in seconds to restore a saved transcript. Content mounts on its first open and stays
             mounted, so calls can keep arriving while it is closed.
         </Typography.Text>
-        <CodeBlock
-            code={`import * as Tool from '@sivir-ui/svelte/components/tool';
-
-<Tool.Root running={busy}>
-  <Tool.Trigger status="Running tests" summary="Edited 2 files, ran tests" />
-  <Tool.Content>
-    <Tool.Call action="Read" target="src/lib/rate-limit.ts" />
-    <Tool.Call action="Running" target="bun test" state="running" />
-  </Tool.Content>
-</Tool.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
             Each <Typography.InlineCode>Call</Typography.InlineCode> sits on the rail with an
             <Typography.InlineCode>action</Typography.InlineCode>
@@ -122,20 +162,7 @@
             <Typography.InlineCode>Input</Typography.InlineCode>, and the row becomes a button that
             expands them.
         </Typography.Text>
-        <CodeBlock
-            code={`import Terminal from '@lucide/svelte/icons/terminal';
-import * as Tool from '@sivir-ui/svelte/components/tool';
-
-<Tool.Call action="Ran" target="bun test" state="error">
-  {#snippet icon()}<Terminal />{/snippet}
-  <Tool.Output label="Error">
-    <pre>2 tests failed</pre>
-  </Tool.Output>
-  <Tool.Input>{JSON.stringify({ command: 'bun test' }, null, 2)}</Tool.Input>
-</Tool.Call>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode2} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
             <Typography.InlineCode>Trigger</Typography.InlineCode>
             shows no icon by default. Pass an
@@ -147,58 +174,46 @@ import * as Tool from '@sivir-ui/svelte/components/tool';
             <Typography.InlineCode>running</Typography.InlineCode>, and
             <Typography.InlineCode>seconds</Typography.InlineCode>.
         </Typography.Text>
-        <CodeBlock
-            code={`import Wrench from '@lucide/svelte/icons/wrench';
-import * as Tool from '@sivir-ui/svelte/components/tool';
-
-<Tool.Trigger status="Running tests">
-  {#snippet icon({ running })}
-    <Wrench class={running ? 'animate-pulse' : ''} />
-  {/snippet}
-</Tool.Trigger>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode3} lang="svelte" copy="overlay" />
     </section>
-
-    <!-- ─── Example Descriptions ──────────────────────────────────── -->
-    {#snippet liveCallsDescription()}
-        <Typography.Text variant="supporting">
-            Root times the group while
-            <Typography.InlineCode>running</Typography.InlineCode>
-            is on. Give a running call a present-tense
-            <Typography.InlineCode>action</Typography.InlineCode>, such as “Reading”, and change it
-            to “Read” when the call finishes; the label crossfades. Set the trigger
-            <Typography.InlineCode>status</Typography.InlineCode>
-            to the current step. This example swaps each call's icon for a spinner while it runs.
-        </Typography.Text>
-    {/snippet}
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
         <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
         </div>
 
         <div id="coding-agent" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Coding agent </Typography.H3>
-            <ComponentPreview code={codingAgentCode}>
-                <Hero />
+            <Typography.H3 class="docs-subsection-heading">Coding agent</Typography.H3>
+            <Typography.Text variant="supporting">
+                A finished run with an icon on each call and the test output expanded.
+            </Typography.Text>
+            <ComponentPreview code={CodingAgentSrc}>
+                <CodingAgent />
             </ComponentPreview>
         </div>
 
         <div id="live-calls" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Live calls </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Live calls</Typography.H3>
+            <Typography.Text variant="supporting">
+                Root times the run while <Typography.InlineCode>running</Typography.InlineCode> is
+                on, and each call crossfades from “Reading” to “Read” as it finishes.
+            </Typography.Text>
             <ComponentPreview code={LiveSrc}>
-                <Live />
+                <div class="w-full max-w-xl">
+                    <Live />
+                </div>
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render liveCallsDescription()}
-            </div>
         </div>
 
         <div id="failed-call" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Failed call </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Failed call</Typography.H3>
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>state="error"</Typography.InlineCode>
+                marks a call as failed, and its
+                <Typography.InlineCode>Output</Typography.InlineCode>
+                shows the error.
+            </Typography.Text>
             <ComponentPreview code={FailedSrc}>
                 <Failed />
             </ComponentPreview>

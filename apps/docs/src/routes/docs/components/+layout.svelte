@@ -1,16 +1,17 @@
 <script lang="ts">
     import type { Snippet } from 'svelte';
-    import { type ComponentSlug, componentAnatomy } from '#lib/component-anatomy.js';
-    import { Anatomy } from '#lib/components/docs/index.js';
+    import { getComponentDocMeta, isComponentSlug } from '#lib/component-docs.js';
+    import { Anatomy, APIReference } from '#lib/components/docs/index.js';
     import { page } from '$app/state';
 
     let { children }: { children: Snippet } = $props();
-    const slug = $derived(page.url.pathname.split('/').at(-1) as ComponentSlug);
-    const anatomy = $derived(componentAnatomy[slug]);
+    const slug = $derived(page.url.pathname.split('/').at(-1) ?? '');
+    const meta = $derived(isComponentSlug(slug) ? getComponentDocMeta(slug) : undefined);
 </script>
 
 {@render children?.()}
 
-{#if anatomy}
-    <Anatomy items={anatomy} />
+{#if meta}
+    <Anatomy items={meta.anatomy} />
+    <APIReference parts={meta.api} />
 {/if}

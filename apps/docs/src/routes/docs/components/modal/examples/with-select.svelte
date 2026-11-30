@@ -1,7 +1,7 @@
 <script lang="ts">
     import * as Modal from '@sivir-ui/svelte/components/modal';
     import * as Select from '@sivir-ui/svelte/components/select';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
 
     let open = $state(false);
     let role = $state('editor');

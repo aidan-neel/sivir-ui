@@ -6,7 +6,7 @@
     const tooLong = $derived(value.length > 500);
 </script>
 
-<div class="w-full max-w-sm flex flex-col gap-2">
+<div class="flex flex-col gap-2">
     <Textarea
         bind:value
         aria-invalid={tooLong || undefined}

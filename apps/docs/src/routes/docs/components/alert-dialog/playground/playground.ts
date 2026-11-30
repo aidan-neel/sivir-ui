@@ -54,9 +54,9 @@ function exitShortcut(settings: AlertDialogSettings) {
 
 export function alertDialogCode(settings: AlertDialogSettings) {
     return `<script lang="ts">
-    import Trash from '@lucide/svelte/icons/trash-2';
     import * as AlertDialog from '@sivir-ui/svelte/components/alert-dialog';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
+    import Trash from '@lucide/svelte/icons/trash-2';
 </script>
 
 <AlertDialog.Root${rootProps(settings)}>

@@ -1,6 +1,6 @@
 <script lang="ts">
     import * as Modal from '@sivir-ui/svelte/components/modal';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
 
     let open = $state(false);
 </script>

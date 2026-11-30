@@ -14,7 +14,7 @@
     import { Label } from '@sivir-ui/svelte/components/label';
     import * as Select from '@sivir-ui/svelte/components/select';
     import * as Sheet from '@sivir-ui/svelte/components/sheet';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
     import { Textarea } from '@sivir-ui/svelte/components/textarea';
 
     let {

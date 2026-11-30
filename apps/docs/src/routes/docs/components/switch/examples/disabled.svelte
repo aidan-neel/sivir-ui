@@ -4,7 +4,7 @@
     let syncWifi = $state(true);
 </script>
 
-<div class="w-full max-w-sm space-y-3 rounded-lg border border-border bg-surface p-4">
+<div class="space-y-3 rounded-lg border border-border bg-surface p-4">
     <p class="text-sm font-medium text-foreground">Sync</p>
     <div class="space-y-3">
         <Switch bind:checked={syncWifi} label="Sync over Wi-Fi" />

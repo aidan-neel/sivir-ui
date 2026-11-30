@@ -23,7 +23,7 @@ export function progressCode(settings: ProgressSettings) {
     import { Progress } from '@sivir-ui/svelte/components/progress';
 </script>
 
-<Progress ${props.join(' ')} class="w-full max-w-md" />
+<Progress ${props.join(' ')} />
 `;
 }
 

@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -11,7 +12,6 @@
         PropSwitch
     } from '#lib/components/docs/index.js';
     import Hero from './examples/hero.svelte';
-    import HeroSrc from './examples/hero.svelte?raw';
     import Placements from './examples/placements.svelte';
     import PlacementsSrc from './examples/placements.svelte?raw';
     import {
@@ -24,9 +24,7 @@
         popoverPlacement
     } from './playground/playground';
 
-    const _TITLE = 'Popover';
-
-    const installCommand = 'bunx @sivir-ui/svelte add popover';
+    const meta = getComponentDocMeta('popover');
 
     const sideOptions: {
         value: PopoverSide;
@@ -72,8 +70,23 @@
         ...popoverDefaults
     });
 
-    const heroCode = $derived(popoverCode(HeroSrc, settings));
+    const heroCode = $derived(popoverCode(settings));
     const changed = $derived(changedPopoverProps(settings));
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as Popover from '@sivir-ui/svelte/components/popover';
+    import { Textarea } from '@sivir-ui/svelte/components/textarea';
+<\/script>
+
+<Popover.Root>
+    <Popover.Trigger>Feedback</Popover.Trigger>
+    <Popover.Content class="w-80">
+        <Popover.Title>Send feedback</Popover.Title>
+        <Textarea placeholder="What’s working, and what isn’t?" />
+    </Popover.Content>
+</Popover.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroProps()}
@@ -101,15 +114,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Popover</title>
-    <meta name="description" content="A floating surface anchored to a trigger element." />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Popover </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Opens a panel next to its trigger. Set
                 <Typography.InlineCode>placement</Typography.InlineCode>
@@ -130,7 +143,7 @@
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
@@ -142,31 +155,27 @@
             <Typography.InlineCode>role="dialog"</Typography.InlineCode>
             and takes its accessible name from
             <Typography.InlineCode>Popover.Title</Typography.InlineCode>, so include one or pass
-            <Typography.InlineCode>aria-label</Typography.InlineCode>.
+            <Typography.InlineCode>aria-label</Typography.InlineCode>. Content caps its height to
+            the space left in the viewport and scrolls when it overflows. While it is open the rest
+            of the page is inert unless <Typography.InlineCode>hoverable</Typography.InlineCode> is
+            set; pass <Typography.InlineCode>{'inert={false}'}</Typography.InlineCode> only when the
+            page must stay interactive.
         </Typography.Text>
-        <Typography.Text variant="supporting">
-            While a popover is open, the rest of the page is inert unless
-            <Typography.InlineCode>hoverable</Typography.InlineCode>
-            is set. Set
-            <Typography.InlineCode>{'inert={false}'}</Typography.InlineCode>
-            on <Typography.InlineCode>Popover.Root</Typography.InlineCode> only when the surrounding
-            page must remain interactive.
-        </Typography.Text>
-        <CodeBlock
-            code={`import * as Popover from '@sivir-ui/svelte/components/popover';\nimport { Textarea } from '@sivir-ui/svelte/components/textarea';\n\n<Popover.Root>\n  <Popover.Trigger>Feedback</Popover.Trigger>\n  <Popover.Content class="w-80">\n    <Popover.Title>Send feedback</Popover.Title>\n    <Textarea placeholder="What’s working, and what isn’t?" />\n  </Popover.Content>\n</Popover.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
         <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
         </div>
 
         <div id="placements" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Placement variants </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Placement variants</Typography.H3>
+            <Typography.Text variant="supporting">
+                Anchor the content to any side of its trigger with
+                <Typography.InlineCode>placement</Typography.InlineCode>.
+            </Typography.Text>
             <ComponentPreview code={PlacementsSrc}>
                 <Placements />
             </ComponentPreview>

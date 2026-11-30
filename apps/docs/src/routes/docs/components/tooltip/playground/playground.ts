@@ -47,16 +47,16 @@ function content(settings: TooltipSettings) {
         return '<Tooltip.Content>{tool.label}</Tooltip.Content>';
     }
     return `<Tooltip.Content>
-                    <div class="flex items-center gap-2">
-                        <span>{tool.label}</span>
-                        <Shortcut shortcut={tool.shortcut} />
-                    </div>
-                </Tooltip.Content>`;
+                <div class="flex items-center gap-2">
+                    <span>{tool.label}</span>
+                    <Shortcut shortcut={tool.shortcut} />
+                </div>
+            </Tooltip.Content>`;
 }
 
 export function tooltipCode(settings: TooltipSettings) {
     const shortcutImport = settings.shortcut
-        ? "\n    import Shortcut from '@sivir-ui/svelte/components/shortcut';"
+        ? "\n    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';"
         : '';
 
     return `<script lang="ts">
@@ -80,32 +80,30 @@ export function tooltipCode(settings: TooltipSettings) {
     ];
 </script>
 
-<div class="flex items-center justify-center p-10">
-    <div class="flex gap-1 rounded-[var(--radius-lg)] border border-border bg-card p-1">
-        {#each tools as tool (tool.id)}
-            {@const Icon = tool.icon}
-            <Tooltip.Root${rootProps(settings)}>
-                <Tooltip.Trigger${triggerProps(settings)}>
-                    <button
-                        type="button"
-                        class="inline-flex size-8 items-center justify-center rounded-[var(--radius-md)] transition-colors"
-                        class:bg-secondary={activeTool === tool.id}
-                        class:text-foreground={activeTool === tool.id}
-                        class:text-foreground-muted={activeTool !== tool.id}
-                        class:hover:bg-secondary={activeTool !== tool.id}
-                        class:hover:text-foreground={activeTool !== tool.id}
-                        onclick={() => {
-                            activeTool = tool.id;
-                        }}
-                        aria-label={tool.label}
-                    >
-                        <Icon size={16} />
-                    </button>
-                </Tooltip.Trigger>
-                ${content(settings)}
-            </Tooltip.Root>
-        {/each}
-    </div>
+<div class="flex gap-1 rounded-[var(--radius-lg)] border border-border bg-card p-1">
+    {#each tools as tool (tool.id)}
+        {@const Icon = tool.icon}
+        <Tooltip.Root${rootProps(settings)}>
+            <Tooltip.Trigger${triggerProps(settings)}>
+                <button
+                    type="button"
+                    class="inline-flex size-8 items-center justify-center rounded-[var(--radius-md)] transition-colors"
+                    class:bg-secondary={activeTool === tool.id}
+                    class:text-foreground={activeTool === tool.id}
+                    class:text-foreground-muted={activeTool !== tool.id}
+                    class:hover:bg-secondary={activeTool !== tool.id}
+                    class:hover:text-foreground={activeTool !== tool.id}
+                    onclick={() => {
+                        activeTool = tool.id;
+                    }}
+                    aria-label={tool.label}
+                >
+                    <Icon size={16} />
+                </button>
+            </Tooltip.Trigger>
+            ${content(settings)}
+        </Tooltip.Root>
+    {/each}
 </div>
 `;
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -22,10 +23,20 @@
         collapsibleDefaults
     } from './playground/playground';
 
-    const TITLE = 'Collapsible';
-    const SLUG = 'collapsible';
+    const meta = getComponentDocMeta('collapsible');
 
-    const installCommand = `bunx @sivir-ui/svelte add ${SLUG}`;
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as Collapsible from '@sivir-ui/svelte/components/collapsible';
+
+    let open = $state(false);
+<\/script>
+
+<Collapsible.Root bind:open>
+    <Collapsible.Trigger>Order details</Collapsible.Trigger>
+    <Collapsible.Content>3 items, shipped March 4.</Collapsible.Content>
+</Collapsible.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 
     let settings = $state<CollapsibleSettings>({
         ...collapsibleDefaults
@@ -43,20 +54,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · {TITLE}</title>
-    <meta
-        name="description"
-        content="A trigger button that shows and hides a single panel of content."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>
-                {TITLE}
-            </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 A single panel that expands and collapses. The trigger shows a chevron that turns
                 when the panel opens, and the content lines up with the trigger's label.
@@ -74,57 +80,66 @@
 
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Installation </Typography.H2>
-        <InstallCommand command={installCommand} />
+        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Usage </Typography.H2>
+        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
-            Bind <Typography.InlineCode>open</Typography.InlineCode> to read or set the state. It
-            starts as <Typography.InlineCode>false</Typography.InlineCode>. Set
+            Bind <Typography.InlineCode>open</Typography.InlineCode> to read or set the state; it
+            starts as
+            <Typography.InlineCode>false</Typography.InlineCode>, and
             <Typography.InlineCode>disabled</Typography.InlineCode>
-            on Root to disable the trigger.
-        </Typography.Text>
-        <Typography.Text variant="supporting">
-            Trigger renders its own chevron and fills the width of its container. Content is
-            indented to the trigger label and styled as supporting text, so pass plain text or your
-            own markup without adding padding. Root renders no element, so wrap it in a
+            on Root disables the trigger. Trigger draws its own chevron and Content lines up with
+            its label, so pass plain text without extra padding. Root renders no element; wrap it in
+            a
             <Typography.InlineCode>div</Typography.InlineCode>
-            when a list needs dividers or spacing between items.
+            when a list needs dividers.
         </Typography.Text>
-        <CodeBlock
-            code={`import * as Collapsible from '@sivir-ui/svelte/components/collapsible';\n\nlet open = $state(false);\n\n<Collapsible.Root bind:open>\n  <Collapsible.Trigger>Order details</Collapsible.Trigger>\n  <Collapsible.Content>3 items, shipped March 4.</Collapsible.Content>\n</Collapsible.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
-        </div>
+        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
 
         <div id="default" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Settings </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Settings</Typography.H3>
+            <Typography.Text variant="supporting">
+                Bind <Typography.InlineCode>open</Typography.InlineCode> to change the trigger label
+                with the state.
+            </Typography.Text>
             <ComponentPreview code={DefaultSrc}>
-                <Default />
+                <div class="w-full max-w-md">
+                    <Default />
+                </div>
             </ComponentPreview>
         </div>
 
         <div id="faq" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> FAQ list </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">FAQ list</Typography.H3>
+            <Typography.Text variant="supporting">
+                Root renders no element, so wrap each one in a div to add dividers.
+            </Typography.Text>
             <ComponentPreview code={NestedSrc}>
-                <Nested />
+                <div class="w-full max-w-md">
+                    <Nested />
+                </div>
             </ComponentPreview>
         </div>
 
         <div id="disabled" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Disabled </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Disabled</Typography.H3>
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>disabled</Typography.InlineCode> on Root to keep a
+                section closed.
+            </Typography.Text>
             <ComponentPreview code={DisabledSrc}>
-                <Disabled />
+                <div class="w-full max-w-md">
+                    <Disabled />
+                </div>
             </ComponentPreview>
         </div>
     </section>

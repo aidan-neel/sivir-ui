@@ -29,7 +29,7 @@
     ];
 </script>
 
-<div class="flex w-full max-w-2xl flex-col gap-3">
+<div class="flex flex-col gap-3">
     <Question.Root
         variant="inset"
         type="multiple"

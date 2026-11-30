@@ -10,7 +10,7 @@
     } = $props();
 
     const code = `const greet = (name: string) => {
-  return \`Hello, \${name}!\`;
+    return \`Hello, \${name}!\`;
 };`;
 </script>
 

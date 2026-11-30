@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -18,9 +19,7 @@
         scrollAreaDefaults
     } from './playground/playground';
 
-    const TITLE = 'Scroll Area';
-
-    const installCommand = 'bunx @sivir-ui/svelte add scroll-area';
+    const meta = getComponentDocMeta('scroll-area');
 
     let settings = $state<ScrollAreaSettings>({
         ...scrollAreaDefaults
@@ -28,6 +27,20 @@
 
     const heroCode = $derived(scrollAreaCode(settings));
     const changed = $derived(changedScrollAreaProps(settings));
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { ScrollArea } from '@sivir-ui/svelte/components/scroll-area';
+
+    const files = ['README.md', 'package.json', 'src/app.css', 'src/routes/+page.svelte'];
+<\/script>
+
+<ScrollArea class="h-48 w-64 rounded-lg border" aria-label="Changed files">
+    {#each files as file (file)}
+        <p class="px-3 py-2 text-sm">{file}</p>
+    {/each}
+</ScrollArea>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroProps()}
@@ -38,18 +51,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Scroll Area</title>
-    <meta
-        name="description"
-        content="A scroll container with a thin theme-colored scrollbar and fade cues at edges with more content."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>{TITLE}</Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Wraps content in a scroll viewport with a theme-colored scrollbar. Set
                 <Typography.InlineCode>orientation</Typography.InlineCode>
@@ -69,7 +79,7 @@
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
@@ -80,31 +90,28 @@
             <Typography.InlineCode>class</Typography.InlineCode>
             styles the outer frame. Other attributes, such as
             <Typography.InlineCode>aria-label</Typography.InlineCode>, go on the scrolling viewport,
-            which you can bind with <Typography.InlineCode>bind:element</Typography.InlineCode>.
-        </Typography.Text>
-        <CodeBlock
-            code={`import { ScrollArea } from '@sivir-ui/svelte/components/scroll-area';\n\nconst files = ['README.md', 'package.json', 'src/app.css', 'src/routes/+page.svelte'];\n\n<ScrollArea class="h-48 w-64 rounded-lg border" aria-label="Changed files">\n  {#each files as file (file)}\n    <p class="px-3 py-2 text-sm">{file}</p>\n  {/each}\n</ScrollArea>`}
-            lang="svelte"
-            copy="overlay"
-        />
-
-        <Typography.Text variant="supporting">
-            In vertical orientation, a fade with a chevron appears at each edge that has more
-            content to scroll. Pass
+            which you can bind with <Typography.InlineCode>bind:element</Typography.InlineCode>. In
+            vertical orientation, a fading chevron marks each edge with more to scroll; pass
             <Typography.InlineCode>{'showCues={false}'}</Typography.InlineCode>
-            to hide the cues, or <Typography.InlineCode>blur</Typography.InlineCode> to blur the
-            content that scrolls under them.
+            to hide it or
+            <Typography.InlineCode>blur</Typography.InlineCode>
+            to blur content beneath it.
         </Typography.Text>
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
         <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
         </div>
 
         <div id="horizontal" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Horizontal </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Horizontal</Typography.H3>
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>orientation="horizontal"</Typography.InlineCode> to
+                scroll a row of items that overflows its width.
+            </Typography.Text>
             <ComponentPreview code={HorizontalSrc}>
                 <Horizontal />
             </ComponentPreview>

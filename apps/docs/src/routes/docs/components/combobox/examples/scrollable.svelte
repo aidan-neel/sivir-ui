@@ -47,21 +47,13 @@
     ];
 </script>
 
-<div class="flex justify-center">
-    <div class="w-[260px]">
-        <Combobox.Root>
-            <Combobox.Trigger placeholder="Select a country" class="w-full" />
-            <Combobox.Content class="max-h-56">
-                <Combobox.Results>
-                    {#each countries as country (country.value)}
-                        <Combobox.Item
-                            value={country.value}
-                            label={country.label}
-                            callback={() => {}}
-                        />
-                    {/each}
-                </Combobox.Results>
-            </Combobox.Content>
-        </Combobox.Root>
-    </div>
-</div>
+<Combobox.Root>
+    <Combobox.Trigger placeholder="Select a country" class="w-65" />
+    <Combobox.Content class="max-h-56">
+        <Combobox.Results>
+            {#each countries as country (country.value)}
+                <Combobox.Item value={country.value} label={country.label} callback={() => {}} />
+            {/each}
+        </Combobox.Results>
+    </Combobox.Content>
+</Combobox.Root>

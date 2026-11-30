@@ -18,7 +18,7 @@
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Modal from '@sivir-ui/svelte/components/modal';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
     import * as Sidebar from '@sivir-ui/svelte/components/sidebar';
     import { Switch } from '@sivir-ui/svelte/components/switch';
     import { cn } from '@sivir-ui/svelte/utils';

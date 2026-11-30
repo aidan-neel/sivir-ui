@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -11,7 +12,6 @@
         PropSegmented,
         PropSwitch
     } from '#lib/components/docs/index.js';
-
     import Hero from './examples/hero.svelte';
     import Pace from './examples/pace.svelte';
     import PaceSrc from './examples/pace.svelte?raw';
@@ -26,7 +26,7 @@
         spinnerDefaults
     } from './playground/playground';
 
-    const installCommand = 'bunx @sivir-ui/svelte add spinner';
+    const meta = getComponentDocMeta('spinner');
 
     const sizeOptions: {
         value: SpinnerSize;
@@ -74,6 +74,17 @@
 
     const heroCode = $derived(spinnerCode(settings));
     const changed = $derived(changedSpinnerProps(settings));
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { Spinner } from '@sivir-ui/svelte/components/spinner';
+
+    let saved = $state(false);
+<\/script>
+
+<Spinner ready={saved} aria-hidden="true" />
+<span>{saved ? 'Saved' : 'Saving'}</span>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroProps()}
@@ -104,17 +115,14 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Spinner</title>
-    <meta
-        name="description"
-        content="A spinning loader for work of unknown length that can resolve to a checkmark."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Spinner </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 A rotating loader icon, 16px by default. Set size in pixels to match the text next
                 to it.
@@ -138,7 +146,7 @@
 
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
@@ -148,34 +156,40 @@
             <Typography.InlineCode>aria-hidden</Typography.InlineCode>
             so screen readers skip the icon. Set
             <Typography.InlineCode>ready</Typography.InlineCode>
-            when the work finishes.
+            when the work finishes. Set it back to false to show the spinner again.
         </Typography.Text>
-        <CodeBlock
-            code={`import { Spinner } from '@sivir-ui/svelte/components/spinner';\n\n<Spinner ready={saved} aria-hidden="true" />\n<span>{saved ? 'Saved' : 'Saving'}</span>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
-    <section id="pace" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Speed and curved rotation</Typography.H2>
-        <Typography.Text variant="supporting">
-            One turn takes 850ms; <Typography.InlineCode>speed</Typography.InlineCode> multiplies
-            the rate, so a speed of 2 takes 425ms.
-            <Typography.InlineCode>curved</Typography.InlineCode>
-            speeds up and slows down within each turn instead of spinning at a constant rate.
-        </Typography.Text>
-        <ComponentPreview code={PaceSrc}><Pace /></ComponentPreview>
-    </section>
+    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
+        <div>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
+        </div>
 
-    <section id="ready-state" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Completion state</Typography.H2>
-        <Typography.Text variant="supporting">
-            Set <Typography.InlineCode>ready</Typography.InlineCode> to true when the work succeeds.
-            The spinner swaps to a checkmark, holds it for two seconds, then collapses and removes
-            itself. Set <Typography.InlineCode>ready</Typography.InlineCode> back to false to show
-            it again.
-        </Typography.Text>
-        <ComponentPreview code={ReadyStateSrc}><ReadyState /></ComponentPreview>
+        <div id="pace" class="scroll-mt-20 flex flex-col gap-3">
+            <Typography.H3 class="docs-subsection-heading">Speed and curved rotation</Typography.H3>
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>speed</Typography.InlineCode>
+                multiplies the 850ms turn rate, and
+                <Typography.InlineCode>curved</Typography.InlineCode>
+                eases each turn instead of spinning at a constant rate.
+            </Typography.Text>
+            <ComponentPreview code={PaceSrc}>
+                <Pace />
+            </ComponentPreview>
+        </div>
+
+        <div id="ready-state" class="scroll-mt-20 flex flex-col gap-3">
+            <Typography.H3 class="docs-subsection-heading">Completion state</Typography.H3>
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>ready</Typography.InlineCode> to swap in a checkmark that
+                holds for two seconds, then collapses.
+            </Typography.Text>
+            <ComponentPreview code={ReadyStateSrc}>
+                <div class="w-full max-w-sm">
+                    <ReadyState />
+                </div>
+            </ComponentPreview>
+        </div>
     </section>
 </div>

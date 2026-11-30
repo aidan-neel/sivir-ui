@@ -23,7 +23,6 @@ export function reasoningCode(settings: ReasoningSettings) {
         rootProps.push('duration={6}');
     }
     rootProps.push('open');
-    rootProps.push('class="w-full max-w-xl"');
 
     if (settings.summary) {
         triggerProps.push(`summary="${reasoningSummary}"`);

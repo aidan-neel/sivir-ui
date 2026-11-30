@@ -22,12 +22,10 @@
     });
 </script>
 
-<div class="w-full max-w-sm">
-    <SkeletonSwap {ready} {lines} lineHeight={21} {barHeight} {delay} label="Profile">
-        {#if ready}
-            <p class="text-sm leading-[21px] text-foreground-muted">
-                {profileBio}
-            </p>
-        {/if}
-    </SkeletonSwap>
-</div>
+<SkeletonSwap {ready} {lines} lineHeight={21} {barHeight} {delay} label="Profile">
+    {#if ready}
+        <p class="text-sm leading-[21px] text-foreground-muted">
+            {profileBio}
+        </p>
+    {/if}
+</SkeletonSwap>

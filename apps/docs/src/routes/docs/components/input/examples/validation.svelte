@@ -66,7 +66,7 @@
     let isValid = $derived(submitted && !emailError && !workspaceSlugError);
 </script>
 
-<form class="w-full max-w-md space-y-4" novalidate onsubmit={validate}>
+<form class="space-y-4" novalidate onsubmit={validate}>
     <div class="space-y-1.5">
         <Input
             label="Email"

@@ -2,7 +2,7 @@
     import * as Typography from '@sivir-ui/svelte/components/typography';
 </script>
 
-<div class="flex w-full max-w-xl flex-col gap-5">
+<div class="flex flex-col gap-5">
     <Typography.Text variant="lead">
         Preview deployments build every pull request and post a link in the review.
     </Typography.Text>

@@ -23,7 +23,7 @@
     ];
 </script>
 
-<Reasoning.Root duration={8} open class="w-full max-w-xl">
+<Reasoning.Root duration={8} open>
     <Reasoning.Trigger />
     <Reasoning.Content>
         <Reasoning.Steps>

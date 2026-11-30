@@ -20,7 +20,7 @@
     ];
 </script>
 
-<div class="flex max-w-xl flex-wrap gap-1.5">
+<div class="flex flex-wrap gap-1.5">
     {#each sources as source (source.href)}
         <Source.Root href={source.href}>
             <Source.Icon src={source.icon} fallback={source.domain} />

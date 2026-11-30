@@ -8,6 +8,4 @@
     }
 </script>
 
-<div class="w-full max-w-xs">
-    <Slider bind:value={reminder} min={1} max={14} step={1} label="Reminder" format={formatDays} />
-</div>
+<Slider bind:value={reminder} min={1} max={14} step={1} label="Reminder" format={formatDays} />

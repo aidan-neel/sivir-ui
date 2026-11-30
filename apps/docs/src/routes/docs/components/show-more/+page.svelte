@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -23,8 +24,7 @@
         showMoreDefaults
     } from './playground/playground';
 
-    const TITLE = 'Show More';
-    const installCommand = 'bunx @sivir-ui/svelte add show-more';
+    const meta = getComponentDocMeta('show-more');
 
     const lineOptions: {
         value: ShowMoreLines;
@@ -75,6 +75,21 @@
     const morphKey = $derived(
         `${settings.lines}-${settings.maxHeight}-${settings.defaultExpanded}`
     );
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { ShowMore } from '@sivir-ui/svelte/components/show-more';
+
+    let expanded = $state(false);
+<\/script>
+
+<ShowMore bind:expanded lines={3} label="Release notes">
+    <p>
+        Version 2.4 adds offline drafts, faster search across archived threads, and a fix for
+        attachments failing to upload on slow connections.
+    </p>
+</ShowMore>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroProps()}
@@ -102,14 +117,14 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · {TITLE}</title>
-    <meta name="description" content="Clamp long content and reveal the rest on demand." />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>{TITLE}</Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Clamps content to a set number of lines and expands it in place. The toggle renders
                 only when the content is taller than the clamp.
@@ -121,18 +136,20 @@
     <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
         <ComponentPreview code={heroCode} props={heroProps} {changed}>
             <PreviewMorph key={morphKey}>
-                <Hero
-                    lines={Number(settings.lines)}
-                    maxHeight={Number(settings.maxHeight)}
-                    defaultExpanded={settings.defaultExpanded}
-                />
+                <div class="w-full max-w-md">
+                    <Hero
+                        lines={Number(settings.lines)}
+                        maxHeight={Number(settings.maxHeight)}
+                        defaultExpanded={settings.defaultExpanded}
+                    />
+                </div>
             </PreviewMorph>
         </ComponentPreview>
     </section>
 
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
@@ -147,17 +164,7 @@
             <Typography.InlineCode>expanded</Typography.InlineCode>
             when another control needs to coordinate the state.
         </Typography.Text>
-        <CodeBlock
-            code={`import { ShowMore } from '@sivir-ui/svelte/components/show-more';
-
-let expanded = $state(false);
-
-<ShowMore bind:expanded lines={3} label="Release notes">
-  <p>Version 2.4 adds offline drafts, faster search across archived threads, and a fix for attachments failing to upload on slow connections.</p>
-</ShowMore>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">

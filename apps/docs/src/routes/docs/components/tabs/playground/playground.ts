@@ -45,17 +45,13 @@ export function tabsCode(settings: TabsSettings) {
     let activeTab = $state('overview');
 </script>
 
-<div class="flex justify-center p-3 sm:p-6">
-    <div class="w-full max-w-sm">
-        <Tabs.Root ${rootProps(settings).join(' ')}>
-            <Tabs.List class="${tabsListClass[settings.orientation]}">
-                <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
-                <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
-                ${filesTrigger(settings)}
-            </Tabs.List>
-        </Tabs.Root>
-    </div>
-</div>
+<Tabs.Root ${rootProps(settings).join(' ')}>
+    <Tabs.List class="${tabsListClass[settings.orientation]}">
+        <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+        <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
+        ${filesTrigger(settings)}
+    </Tabs.List>
+</Tabs.Root>
 `;
 }
 

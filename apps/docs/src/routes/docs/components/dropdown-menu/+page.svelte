@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -19,7 +20,6 @@
     import DynamicWidth from './examples/dynamic-width.svelte';
     import DynamicWidthSrc from './examples/dynamic-width.svelte?raw';
     import Hero from './examples/hero.svelte';
-    import HeroSrc from './examples/hero.svelte?raw';
     import RowActions from './examples/row-actions.svelte';
     import RowActionsSrc from './examples/row-actions.svelte?raw';
     import ShareMenu from './examples/share-menu.svelte';
@@ -42,9 +42,29 @@
         label: string;
     };
 
-    const _TITLE = 'Dropdown Menu';
+    const meta = getComponentDocMeta('dropdown-menu');
 
-    const installCommand = 'bunx @sivir-ui/svelte add dropdown-menu';
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
+
+    let showArchived = $state(false);
+<\/script>
+
+<DropdownMenu.Root>
+    <DropdownMenu.Trigger>View</DropdownMenu.Trigger>
+    <DropdownMenu.Content>
+        <DropdownMenu.Item callback={() => navigator.clipboard.writeText(location.href)}>
+            Copy link
+            <Shortcut shortcut="shift+cmd+C" />
+        </DropdownMenu.Item>
+        <DropdownMenu.CheckboxItem bind:checked={showArchived}>
+            Show archived
+        </DropdownMenu.CheckboxItem>
+    </DropdownMenu.Content>
+</DropdownMenu.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 
     const variantOptions: Option<DropdownMenuTriggerVariant>[] = [
         {
@@ -80,7 +100,7 @@
         ...dropdownMenuDefaults
     });
 
-    const heroCode = $derived(dropdownMenuCode(HeroSrc, settings));
+    const heroCode = $derived(dropdownMenuCode(settings));
     const changed = $derived(changedDropdownMenuProps(settings));
     const morphKey = $derived(`${settings.variant}-${settings.size}`);
 </script>
@@ -99,18 +119,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Dropdown Menu</title>
-    <meta
-        name="description"
-        content="A menu of actions, checkboxes, and radio options that opens from a button."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Dropdown Menu </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Opens below the trigger, aligned to its start edge, and closes when you pick an
                 item. Escape closes the deepest open submenu first.
@@ -134,13 +151,13 @@
 
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Installation </Typography.H2>
-        <InstallCommand command={installCommand} />
+        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Usage </Typography.H2>
+        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             Run an action with <Typography.InlineCode>callback</Typography.InlineCode> or
             <Typography.InlineCode>onclick</Typography.InlineCode>
@@ -153,93 +170,87 @@
             <Typography.InlineCode>value</Typography.InlineCode>
             on
             <Typography.InlineCode>RadioGroup</Typography.InlineCode>
-            to read the selection.
+            to read the selection; both item types draw their checkmark at the trailing edge.
+            Content caps its height and scrolls longer menus; add a
+            <Typography.InlineCode>max-h-*</Typography.InlineCode>
+            class to change the cap.
         </Typography.Text>
-        <CodeBlock
-            code={`import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';\nimport Shortcut from '@sivir-ui/svelte/components/shortcut';\n\nlet showArchived = $state(false);\n\n<DropdownMenu.Root>\n  <DropdownMenu.Trigger>View</DropdownMenu.Trigger>\n  <DropdownMenu.Content>\n    <DropdownMenu.Item callback={() => navigator.clipboard.writeText(location.href)}>\n      Copy link\n      <Shortcut shortcut="shift+cmd+C" />\n    </DropdownMenu.Item>\n    <DropdownMenu.CheckboxItem bind:checked={showArchived}>\n      Show archived\n    </DropdownMenu.CheckboxItem>\n  </DropdownMenu.Content>\n</DropdownMenu.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
-
-    <!-- ─── Example Descriptions ──────────────────────────────────── -->
-    {#snippet configurationMenuDescription()}
-        <Typography.Text variant="supporting">
-            Each <Typography.InlineCode>SubTrigger</Typography.InlineCode> opens its
-            <Typography.InlineCode>SubContent</Typography.InlineCode>
-            on hover.
-        </Typography.Text>
-    {/snippet}
-
-    {#snippet dynamicWidthDescription()}
-        <Typography.Text variant="supporting">
-            Set <Typography.InlineCode>dynamic</Typography.InlineCode> on
-            <Typography.InlineCode>Content</Typography.InlineCode>
-            or
-            <Typography.InlineCode>SubContent</Typography.InlineCode>
-            to size the panel to its widest item plus 16px.
-        </Typography.Text>
-    {/snippet}
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
-        </div>
+        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
 
         <div id="basic-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Basic menu </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Basic menu</Typography.H3>
+            <Typography.Text variant="supporting">
+                A trigger and a list of items is all a menu needs.
+            </Typography.Text>
             <ComponentPreview code={BasicMenuSrc}>
                 <BasicMenu />
             </ComponentPreview>
         </div>
 
         <div id="user-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Grouped items </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Grouped items</Typography.H3>
+            <Typography.Text variant="supporting"> Start each group with a Label. </Typography.Text>
             <ComponentPreview code={UserMenuSrc}>
                 <UserMenu />
             </ComponentPreview>
         </div>
 
         <div id="row-actions" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Row actions </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Row actions</Typography.H3>
+            <Typography.Text variant="supporting">
+                An icon trigger with <Typography.InlineCode>aria-label</Typography.InlineCode> fits
+                table rows; Shortcut hints sit at the item's end.
+            </Typography.Text>
             <ComponentPreview code={RowActionsSrc}>
                 <RowActions />
             </ComponentPreview>
         </div>
 
         <div id="share-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Share menu </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Share menu</Typography.H3>
+            <Typography.Text variant="supporting">
+                Labels split workspace and public actions in one menu.
+            </Typography.Text>
             <ComponentPreview code={ShareMenuSrc}>
                 <ShareMenu />
             </ComponentPreview>
         </div>
 
         <div id="sort-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Sort menu </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Sort menu</Typography.H3>
+            <Typography.Text variant="supporting">
+                Bind <Typography.InlineCode>value</Typography.InlineCode> on RadioGroup; the
+                selected RadioItem shows a trailing checkmark.
+            </Typography.Text>
             <ComponentPreview code={SortMenuSrc}>
                 <SortMenu />
             </ComponentPreview>
         </div>
 
         <div id="configuration-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Configuration submenu </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Configuration submenu</Typography.H3>
+            <Typography.Text variant="supporting">
+                Each SubTrigger opens its SubContent on hover.
+            </Typography.Text>
             <ComponentPreview code={ConfigurationSrc}>
                 <Configuration />
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render configurationMenuDescription()}
-            </div>
         </div>
 
         <div id="dynamic-width" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Dynamic width </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Dynamic width</Typography.H3>
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>dynamic</Typography.InlineCode> on Content or SubContent
+                to size the panel to its widest item plus 16px.
+            </Typography.Text>
             <ComponentPreview code={DynamicWidthSrc}>
                 <DynamicWidth />
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render dynamicWidthDescription()}
-            </div>
         </div>
     </section>
 </div>

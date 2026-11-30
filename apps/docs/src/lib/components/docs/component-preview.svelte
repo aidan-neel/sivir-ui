@@ -19,6 +19,7 @@
         props,
         changed = 0,
         code,
+        lang = 'svelte',
         class: classProp,
         refreshable = false,
         fill = false,
@@ -30,6 +31,7 @@
         props?: Snippet;
         changed?: number;
         code: string;
+        lang?: string;
         class?: string;
         refreshable?: boolean;
         fill?: boolean;
@@ -510,7 +512,7 @@
                         collapsible && 'pb-12'
                     )}
                 >
-                    <CodeBlock.Content {code} lang="svelte" class="rounded-none bg-transparent" />
+                    <CodeBlock.Content {code} {lang} class="rounded-none bg-transparent" />
                     {#if collapsible}
                         <div
                             aria-hidden="true"

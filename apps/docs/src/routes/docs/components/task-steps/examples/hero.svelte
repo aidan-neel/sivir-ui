@@ -11,6 +11,4 @@
     } = $props();
 </script>
 
-<div class="w-full max-w-sm">
-    <TaskSteps steps={deploySteps} {current} {failed} label="Deploy progress" />
-</div>
+<TaskSteps steps={deploySteps} {current} {failed} label="Deploy progress" />

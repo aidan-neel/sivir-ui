@@ -6,7 +6,7 @@
     let hsvValue = $state('#5e6ad2');
 </script>
 
-<div class="flex flex-wrap items-center justify-center gap-4">
+<div class="flex flex-wrap items-center gap-4">
     <ColorPicker.Root
         value={hslValue}
         onValueChange={(v) => (hslValue = v)}

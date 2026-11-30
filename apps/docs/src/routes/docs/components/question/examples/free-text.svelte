@@ -7,7 +7,7 @@
     let showFeedback = $state(false);
 </script>
 
-<div class="flex w-full max-w-2xl flex-col gap-3">
+<div class="flex flex-col gap-3">
     {#if !showFeedback}
         <Question.Root
             variant="inset"

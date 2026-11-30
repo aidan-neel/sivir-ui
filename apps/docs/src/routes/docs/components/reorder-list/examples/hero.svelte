@@ -12,26 +12,22 @@
     let items = $state([...initial]);
 </script>
 
-<div class="w-full max-w-md">
-    <div class="mb-3 flex justify-end">
-        <Button size="md" variant="ghost" onclick={() => (items = [...initial])}>Reset</Button>
-    </div>
-    <ReorderList
-        bind:items
-        getId={(item) => item.id}
-        getLabel={(item) => item.name}
-        label="Meeting agenda"
-    >
-        {#snippet children(item)}
-            <span class="flex min-w-0 items-center justify-between gap-4">
-                <span class="truncate text-sm font-medium">{item.name}</span>
-                <span class="shrink-0 text-xs tabular-nums text-foreground-muted"
-                    >{item.duration}</span
-                >
-            </span>
-        {/snippet}
-    </ReorderList>
-    <p class="mt-3 text-xs leading-relaxed text-foreground-muted">
-        Drag a row, or focus it and press Space to grab it. Arrow keys move; Escape cancels.
-    </p>
+<div class="mb-3 flex justify-end">
+    <Button size="md" variant="ghost" onclick={() => (items = [...initial])}>Reset</Button>
 </div>
+<ReorderList
+    bind:items
+    getId={(item) => item.id}
+    getLabel={(item) => item.name}
+    label="Meeting agenda"
+>
+    {#snippet children(item)}
+        <span class="flex min-w-0 items-center justify-between gap-4">
+            <span class="truncate text-sm font-medium">{item.name}</span>
+            <span class="shrink-0 text-xs tabular-nums text-foreground-muted">{item.duration}</span>
+        </span>
+    {/snippet}
+</ReorderList>
+<p class="mt-3 text-xs leading-relaxed text-foreground-muted">
+    Drag a row, or focus it and press Space to grab it. Arrow keys move; Escape cancels.
+</p>
