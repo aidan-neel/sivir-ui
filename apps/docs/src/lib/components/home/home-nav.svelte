@@ -13,9 +13,11 @@
     import { page } from '$app/state';
 
     let {
-        starCount
+        starCount,
+        class: className
     }: {
         starCount: number | null;
+        class?: string;
     } = $props();
 
     type Highlight = {
@@ -111,7 +113,10 @@
 
 <FullscreenNav.Root bind:open={menuOpen}>
     <header
-        class="relative flex h-16 w-full shrink-0 items-center justify-between gap-4 px-4 sm:px-6"
+        class={cn(
+            className,
+            'relative flex h-16 w-full shrink-0 items-center justify-between gap-4 px-4 sm:px-6'
+        )}
     >
         <div class="flex min-w-0 items-center gap-2">
             <FullscreenNav.Trigger class="size-9 rounded-[var(--radius-md)] md:hidden" />

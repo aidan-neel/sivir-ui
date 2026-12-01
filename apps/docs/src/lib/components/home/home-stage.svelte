@@ -157,13 +157,11 @@
 <div
     role="img"
     aria-label="An issue tracker built with Sivir. Choosing a theme updates its buttons, badges, menus, and corners together, then an issue is marked done."
-    class={cn('relative min-h-0 overflow-hidden', className)}
+    class={cn('relative max-h-[37.5rem] min-h-0', className)}
 >
     <div bind:this={stage} aria-hidden="true" inert class="absolute inset-0 select-none">
-        <div
-            class="isolate mx-auto flex h-full w-full max-w-[70rem] flex-col px-6 pt-2.5 pb-6 sm:px-8 sm:pb-8"
-        >
-            <StageWindow {scene} class="my-auto h-full max-h-[37.5rem]" />
+        <div class="isolate mx-auto h-full w-full max-w-[70rem] px-6 sm:px-8">
+            <StageWindow {scene} class="h-full" />
         </div>
         <span
             class={cn(
