@@ -24,12 +24,12 @@
     <div class="flex min-h-0 flex-1 flex-col justify-center gap-5 py-6 sm:py-8">
         <section
             aria-labelledby="home-title"
-            class="mx-auto flex w-full max-w-[70rem] shrink-0 flex-col gap-4 px-6 sm:px-8 min-[56rem]:flex-row min-[56rem]:items-end min-[56rem]:justify-between min-[56rem]:gap-6"
+            class="mx-auto flex w-full max-w-[70rem] shrink-0 flex-col gap-4 px-6 sm:px-8 min-[52rem]:flex-row min-[52rem]:items-end min-[52rem]:justify-between min-[52rem]:gap-6"
         >
             <div class="min-w-0">
                 <h1
                     id="home-title"
-                    class="m-0 [font-size:clamp(0.9375rem,4.7vw,1.6875rem)] [font-weight:600] leading-[1.2] tracking-[-0.025em] text-foreground"
+                    class="m-0 [font-size:clamp(0.9375rem,4.7vw,1.5rem)] [font-weight:600] leading-[1.2] tracking-[-0.025em] text-foreground"
                 >
                     Theme it once. Every component follows.
                 </h1>
