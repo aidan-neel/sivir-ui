@@ -1,2 +1,3 @@
 - Redesigned the docs homepage into a minimal, single-screen, no-scroll layout with smaller headings and an interactive themed stage preview.
 - Standardized all 59 component docs pages with valid Svelte 5 `<script lang="ts">` usage snippets, consistent named imports, canonical section structure, CLI and Package installation tabs, generated API reference tables, and clean Markdown exports.
+- The install command on the Agent skill page now has a single rounded border, and its "Copy command" tooltip sits above the copy button.

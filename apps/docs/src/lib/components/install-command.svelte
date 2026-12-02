@@ -59,51 +59,55 @@
     }
 </script>
 
-<div class={cn(className, 'flex w-full')} {style}>
+<div
+    role="presentation"
+    {style}
+    onclick={copyCommand}
+    class={cn(
+        'group flex h-[var(--size-control-md)] w-full cursor-pointer select-none items-center gap-2.5 rounded-[var(--radius-lg)] ps-3.5 pe-1 text-start font-mono [font-size:var(--font-size-label)] transition-[background-color,box-shadow] [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] hover:bg-card hover:shadow-[inset_0_0_0_var(--border-size)_var(--color-border)] motion-reduce:transition-none',
+        className
+    )}
+>
+    <span
+        aria-hidden="true"
+        class="select-none text-foreground-muted/60 transition-colors [transition-duration:var(--motion-duration-hover)] group-hover:text-primary"
+        >$</span
+    >
+    <code
+        class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground-muted transition-colors [transition-duration:var(--motion-duration-hover)] [scrollbar-width:none] group-hover:text-foreground"
+        >{command}</code
+    >
     <Tooltip.Root placement="top" delay={500} closeDelay={80}>
-        <Tooltip.Trigger class="flex w-full">
-            <div
-                role="presentation"
-                onclick={copyCommand}
-                class={cn(
-                'group flex h-[var(--size-control-md)] w-full cursor-pointer select-none items-center gap-2.5 rounded-[var(--radius-lg)] ps-3.5 pe-1 text-start font-mono [font-size:var(--font-size-label)] transition-[background-color,box-shadow] [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] hover:bg-card hover:shadow-[inset_0_0_0_var(--border-size)_var(--color-border)] motion-reduce:transition-none'
-        )}
+        <Tooltip.Trigger>
+            <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label={copied ? 'Copied' : 'Copy command'}
+                onclick={copy}
             >
-                <span
-                    aria-hidden="true"
-                    class="select-none text-foreground-muted/60 transition-colors [transition-duration:var(--motion-duration-hover)] group-hover:text-primary"
-                    >$</span
-                >
-                <code
-                    class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-foreground-muted transition-colors [transition-duration:var(--motion-duration-hover)] [scrollbar-width:none] group-hover:text-foreground"
-                    >{command}</code
-                >
-                <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    aria-label={copied ? 'Copied' : 'Copy command'}
-                    onclick={copy}
-                >
-                    <span class="relative grid size-4 place-items-center">
-                        <Copy
-                            size={15}
-                            class={cn(
-                        iconClass,
-                        copied ? [hiddenIconClass, '-rotate-[var(--motion-swap-rotate)]'] : shownIconClass
-                    )}
-                        />
-                        <Check
-                            size={15}
-                            class={cn(
-                        iconClass,
-                        'text-[var(--color-success)]',
-                        copied ? shownIconClass : [hiddenIconClass, 'rotate-[var(--motion-swap-rotate)]']
-                    )}
-                        />
-                    </span>
-                </Button>
-            </div>
+                <span class="relative grid size-4 place-items-center">
+                    <Copy
+                        size={15}
+                        class={cn(
+                            iconClass,
+                            copied
+                                ? [hiddenIconClass, '-rotate-[var(--motion-swap-rotate)]']
+                                : shownIconClass
+                        )}
+                    />
+                    <Check
+                        size={15}
+                        class={cn(
+                            iconClass,
+                            'text-[var(--color-success)]',
+                            copied
+                                ? shownIconClass
+                                : [hiddenIconClass, 'rotate-[var(--motion-swap-rotate)]']
+                        )}
+                    />
+                </span>
+            </Button>
         </Tooltip.Trigger>
         <Tooltip.Content>{copied ? 'Copied' : 'Copy command'}</Tooltip.Content>
     </Tooltip.Root>
