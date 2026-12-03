@@ -86,44 +86,56 @@
         onclick={onNavigate}
         aria-current={active ? 'page' : undefined}
         data-collection-item
-        data-collection-active={active ? 'true' : undefined}
-        class="h-9 w-fit justify-start rounded-[var(--radius-lg)] px-3 text-left text-sm text-foreground [font-weight:var(--font-weight-label,500)]"
+        class={`h-8 w-full justify-start rounded-[var(--radius-lg)] px-2 text-left [font-size:var(--font-size-label)] [font-weight:var(--font-weight-body,400)] transition-colors hover:text-foreground ${active ? 'bg-secondary text-foreground' : 'text-[color-mix(in_oklab,var(--color-foreground)_86%,var(--color-foreground-muted))]'}`}
     >
         {item.label}
     </Button>
 {/snippet}
 
+{#snippet groupTitle(id: string, title: string, note?: string | number)}
+    <h3
+        {id}
+        class="flex h-8 items-center gap-2 px-2 [font-size:var(--font-size-body)] text-foreground [font-weight:var(--font-weight-body,400)]"
+    >
+        {title}
+        {#if note !== undefined}
+            <span
+                class="ml-auto tabular-nums [font-size:var(--font-size-meta)] text-foreground-muted"
+            >
+                {note}
+            </span>
+        {/if}
+    </h3>
+{/snippet}
+
 <aside
     bind:this={asideEl}
-    class={`${classProp} hide-scrollbar flex flex-col overflow-y-auto overscroll-contain pb-6`}
+    class={`${classProp} hide-scrollbar flex flex-col overflow-y-auto overscroll-contain px-2 pb-6`}
 >
-    <div class="flex items-center justify-between gap-2 pl-2">
+    <div
+        class="sticky top-0 z-10 flex h-[2.75rem] shrink-0 items-center justify-between gap-2 bg-[var(--color-sidebar,var(--color-background))] pl-2"
+    >
         <Logo />
 
-        <div class="-my-1 flex items-center">
+        <div class="flex items-center gap-0.5">
             <GitHubLink
                 {starCount}
-                variant="quiet"
+                variant="ghost"
                 iconClass="size-3.5 opacity-60 transition-opacity group-hover:opacity-100"
-                class="h-7 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs text-foreground-muted hover:text-foreground"
+                class="h-7 gap-1.5 rounded-[var(--radius-md)] px-2 [font-size:var(--font-size-meta)] text-foreground-muted hover:text-foreground"
             />
             <ThemeToggle
-                variant="quiet"
-                iconSize={14}
+                variant="ghost"
+                iconSize={15}
                 class="size-7 rounded-[var(--radius-md)] text-foreground-muted hover:text-foreground"
             />
         </div>
     </div>
 
-    <nav aria-label="Documentation" class="mt-8 flex flex-col gap-8">
-        <section aria-labelledby="nav-getting-started" class="flex flex-col gap-1">
-            <h3
-                id="nav-getting-started"
-                class="px-3 pb-1 text-[13px] text-foreground-muted [font-weight:var(--font-weight-body,400)]"
-            >
-                Getting started
-            </h3>
-            <div use:travelingHighlight class="flex flex-col">
+    <nav aria-label="Documentation" class="mt-2 flex flex-col gap-5">
+        <section aria-labelledby="nav-getting-started" class="flex flex-col gap-0.5">
+            {@render groupTitle('nav-getting-started', 'Getting started')}
+            <div use:travelingHighlight class="flex flex-col gap-0.5">
                 {#each gettingStartedItems as item (item.href)}
                     {@render navLink(item)}
                 {/each}
@@ -131,15 +143,9 @@
         </section>
 
         {#if dev}
-            <section aria-labelledby="nav-blocks" class="flex flex-col gap-1">
-                <h3
-                    id="nav-blocks"
-                    class="flex items-baseline gap-2 px-3 pb-1 text-[13px] text-foreground-muted [font-weight:var(--font-weight-body,400)]"
-                >
-                    Blocks
-                    <span class="text-foreground-muted/70">Dev only</span>
-                </h3>
-                <div use:travelingHighlight class="flex flex-col">
+            <section aria-labelledby="nav-blocks" class="flex flex-col gap-0.5">
+                {@render groupTitle('nav-blocks', 'Blocks', 'Dev only')}
+                <div use:travelingHighlight class="flex flex-col gap-0.5">
                     {#each blockItems as item (item.href)}
                         {@render navLink(item)}
                     {/each}
@@ -147,17 +153,9 @@
             </section>
         {/if}
 
-        <section aria-labelledby="nav-components" class="flex flex-col gap-1">
-            <h3
-                id="nav-components"
-                class="flex items-baseline gap-2 px-3 pb-1 text-[13px] text-foreground-muted [font-weight:var(--font-weight-body,400)]"
-            >
-                Components
-                <span class="tabular-nums text-foreground-muted/70">
-                    {components.length}
-                </span>
-            </h3>
-            <div use:travelingHighlight class="flex flex-col">
+        <section aria-labelledby="nav-components" class="flex flex-col gap-0.5">
+            {@render groupTitle('nav-components', 'Components', components.length)}
+            <div use:travelingHighlight class="flex flex-col gap-0.5">
                 {#each componentItems as item (item.href)}
                     {@render navLink(item)}
                 {/each}

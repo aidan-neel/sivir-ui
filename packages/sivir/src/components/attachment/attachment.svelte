@@ -1,6 +1,7 @@
 <script lang="ts">
-    import CircleAlert from '@lucide/svelte/icons/circle-alert';
-    import Paperclip from '@lucide/svelte/icons/paperclip';
+    import AlertCircleIcon from '@hugeicons/core-free-icons/AlertCircleIcon';
+    import PaperclipIcon from '@hugeicons/core-free-icons/PaperclipIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { overlayIn, overlayOut, panelIn } from '@sivir-ui/svelte/transition';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { AttachmentProps, AttachmentRejection } from '.';
@@ -304,10 +305,10 @@
                 class="flex min-w-0 max-w-full items-center gap-2 text-sm font-label text-balance"
             >
                 {#if dragRejection}
-                    <CircleAlert size={16} strokeWidth={2} class="shrink-0" />
+                    <Icon icon={AlertCircleIcon} size={16} class="shrink-0" />
                     {dragRejection}
                 {:else}
-                    <Paperclip size={16} strokeWidth={2} class="shrink-0" />
+                    <Icon icon={PaperclipIcon} size={16} class="shrink-0" />
                     Drop to attach
                 {/if}
             </span>

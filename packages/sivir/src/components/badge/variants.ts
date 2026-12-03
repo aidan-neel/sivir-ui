@@ -6,7 +6,7 @@ export const badge = tv({
     variants: {
         variant: {
             primary: 'bg-primary text-[var(--color-on-primary)]',
-            secondary: 'bg-secondary text-foreground',
+            secondary: 'bg-[var(--fill-badge-secondary,var(--color-secondary))] text-foreground',
             ghost: 'bg-transparent text-foreground hover:bg-[color-mix(in_srgb,var(--color-foreground)_6%,transparent)]',
             outline:
                 'border-[length:var(--border-size)] border-border bg-transparent text-foreground',

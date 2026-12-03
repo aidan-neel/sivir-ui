@@ -1,8 +1,9 @@
 <script lang="ts">
-    import ArrowRight from '@lucide/svelte/icons/arrow-right';
-    import Search from '@lucide/svelte/icons/search';
+    import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
     import { Button } from '@sivir-ui/svelte/components/button';
     import { CopyButton } from '@sivir-ui/svelte/components/copy-button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import { Pagination } from '@sivir-ui/svelte/components/pagination';
     import { toast } from '@sivir-ui/svelte/components/toast';
@@ -279,7 +280,8 @@
                 </h1>
                 <Button href={resolve('/studio')} variant="outline" class="group self-start">
                     Make your own
-                    <ArrowRight
+                    <Icon
+                        icon={ArrowRight02Icon}
                         size={14}
                         aria-hidden="true"
                         class="transition-[translate] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] group-hover:translate-x-0.5 motion-reduce:transition-none"
@@ -290,7 +292,8 @@
             <div class="grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
                 <section aria-label="Theme catalog" class="flex min-w-0 flex-col gap-4">
                     <div class="relative">
-                        <Search
+                        <Icon
+                            icon={Search01Icon}
                             size={14}
                             aria-hidden="true"
                             class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2 text-foreground-muted"

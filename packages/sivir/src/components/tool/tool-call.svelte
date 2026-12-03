@@ -1,5 +1,6 @@
 <script lang="ts">
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { getCssDuration, themedSlide } from '@sivir-ui/svelte/transition';
     import { cn } from '@sivir-ui/svelte/utils';
     import { cubicOut } from 'svelte/easing';
@@ -93,7 +94,8 @@
             class="group/call-row flex max-w-full min-w-0 cursor-pointer items-center gap-2 justify-self-start rounded-sm text-left text-foreground-muted transition-colors [transition-duration:var(--motion-duration-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ring)]"
         >
             {@render row()}
-            <ChevronDown
+            <Icon
+                icon={ChevronDownIcon}
                 aria-hidden="true"
                 class={cn(
                     '-ml-0.5 size-3.5 shrink-0 opacity-70 transition-transform [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)]',

@@ -1,5 +1,6 @@
 <script lang="ts">
-    import Search from '@lucide/svelte/icons/search';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import Fuse from 'fuse.js';
     import { tick } from 'svelte';
     import type { ComboboxItem } from '.';
@@ -82,12 +83,7 @@
 </script>
 
 <div data-ui="combobox-search" data-variant="secondary" class={searchClass}>
-    <Search
-        size={15}
-        strokeWidth={1.75}
-        class="shrink-0 text-foreground-muted"
-        aria-hidden="true"
-    />
+    <Icon icon={Search01Icon} size={15} class="shrink-0 text-foreground-muted" aria-hidden="true" />
     <input
         bind:this={inputElement}
         type="text"

@@ -1,6 +1,7 @@
 <script lang="ts">
-    import CircleAlert from '@lucide/svelte/icons/circle-alert';
+    import AlertCircleIcon from '@hugeicons/core-free-icons/AlertCircleIcon';
     import * as Card from '@sivir-ui/svelte/components/card';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import { untrack } from 'svelte';
     import type { QuestionAnswer, QuestionProps, QuestionStatus, QuestionType } from '.';
@@ -282,7 +283,7 @@
             class={errorNoticeClass}
             data-state={displayStatus}
         >
-            <CircleAlert size={14} strokeWidth={2} aria-hidden="true" />
+            <Icon icon={AlertCircleIcon} size={14} aria-hidden="true" />
             <span>{displayErrorMessage}</span>
         </div>
     </div>

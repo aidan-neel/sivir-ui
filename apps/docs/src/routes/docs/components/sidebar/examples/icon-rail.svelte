@@ -1,22 +1,23 @@
 <script lang="ts">
-    import ChartLine from '@lucide/svelte/icons/chart-line';
-    import FolderKanban from '@lucide/svelte/icons/folder-kanban';
-    import House from '@lucide/svelte/icons/house';
-    import Inbox from '@lucide/svelte/icons/inbox';
-    import Settings from '@lucide/svelte/icons/settings';
+    import ChartLineIcon from '@hugeicons/core-free-icons/ChartLineIcon';
+    import FolderKanbanIcon from '@hugeicons/core-free-icons/FolderKanbanIcon';
+    import Home01Icon from '@hugeicons/core-free-icons/Home01Icon';
+    import InboxIcon from '@hugeicons/core-free-icons/InboxIcon';
+    import Settings01Icon from '@hugeicons/core-free-icons/Settings01Icon';
+    import { Icon, type IconData } from '@sivir-ui/svelte/components/icon';
     import * as Sidebar from '@sivir-ui/svelte/components/sidebar';
 
     type RailItem = {
         label: string;
-        icon: typeof House;
+        icon: IconData;
         count?: number;
     };
 
     const items: RailItem[] = [
-        { label: 'Home', icon: House },
-        { label: 'Inbox', icon: Inbox, count: 12 },
-        { label: 'Projects', icon: FolderKanban },
-        { label: 'Analytics', icon: ChartLine }
+        { label: 'Home', icon: Home01Icon },
+        { label: 'Inbox', icon: InboxIcon, count: 12 },
+        { label: 'Projects', icon: FolderKanbanIcon },
+        { label: 'Analytics', icon: ChartLineIcon }
     ];
     let open = $state(false);
     let active = $state('Home');
@@ -41,7 +42,7 @@
                                     tooltip={item.label}
                                     onclick={() => (active = item.label)}
                                 >
-                                    <item.icon aria-hidden="true" />
+                                    <Icon icon={item.icon} aria-hidden="true" />
                                     <Sidebar.ItemLabel>{item.label}</Sidebar.ItemLabel>
                                 </Sidebar.ItemButton>
                                 {#if item.count}
@@ -57,7 +58,7 @@
             <Sidebar.Menu>
                 <Sidebar.Item>
                     <Sidebar.ItemButton tooltip="Settings">
-                        <Settings aria-hidden="true" />
+                        <Icon icon={Settings01Icon} aria-hidden="true" />
                         <Sidebar.ItemLabel>Settings</Sidebar.ItemLabel>
                     </Sidebar.ItemButton>
                 </Sidebar.Item>

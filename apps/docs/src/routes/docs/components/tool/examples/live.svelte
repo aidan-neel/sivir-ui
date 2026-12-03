@@ -1,9 +1,10 @@
 <script lang="ts">
-    import FileText from '@lucide/svelte/icons/file-text';
-    import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
-    import Search from '@lucide/svelte/icons/search';
-    import Terminal from '@lucide/svelte/icons/terminal';
+    import FileTextIcon from '@hugeicons/core-free-icons/FileTextIcon';
+    import RotateCcwIcon from '@hugeicons/core-free-icons/RotateCcwIcon';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+    import TerminalIcon from '@hugeicons/core-free-icons/TerminalIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Spinner } from '@sivir-ui/svelte/components/spinner';
     import * as Tool from '@sivir-ui/svelte/components/tool';
     import { onDestroy, onMount } from 'svelte';
@@ -98,11 +99,11 @@
                         {#if live}
                             <Spinner size={14} aria-hidden="true" />
                         {:else if step.kind === 'search'}
-                            <Search />
+                            <Icon icon={Search01Icon} />
                         {:else if step.kind === 'read'}
-                            <FileText />
+                            <Icon icon={FileTextIcon} />
                         {:else}
-                            <Terminal />
+                            <Icon icon={TerminalIcon} />
                         {/if}
                     {/snippet}
                 </Tool.Call>
@@ -110,7 +111,7 @@
         </Tool.Content>
     </Tool.Root>
     <Button variant="outline" size="sm" disabled={running} onclick={replay}>
-        <RotateCcw aria-hidden="true" />
+        <Icon icon={RotateCcwIcon} aria-hidden="true" />
         Replay
     </Button>
 </div>

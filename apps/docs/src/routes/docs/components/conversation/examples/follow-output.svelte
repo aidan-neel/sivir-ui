@@ -1,7 +1,8 @@
 <script lang="ts">
-    import Plus from '@lucide/svelte/icons/plus';
+    import PlusIcon from '@hugeicons/core-free-icons/PlusIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Conversation from '@sivir-ui/svelte/components/conversation';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Message from '@sivir-ui/svelte/components/message';
 
     let follow = $state(true);
@@ -39,7 +40,7 @@
             {followLabel}
         </p>
         <Button variant="ghost" size="md" onclick={appendOutput}>
-            <Plus size={14} aria-hidden="true" />
+            <Icon icon={PlusIcon} size={14} aria-hidden="true" />
             Append output
         </Button>
     </div>

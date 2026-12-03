@@ -1,5 +1,6 @@
 <script lang="ts">
-    import Globe from '@lucide/svelte/icons/globe';
+    import GlobeIcon from '@hugeicons/core-free-icons/GlobeIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { SourceIconProps } from '.';
 
@@ -37,6 +38,6 @@
             {initial}
         </span>
     {:else}
-        <Globe class="size-full" />
+        <Icon icon={GlobeIcon} class="size-full" />
     {/if}
 </span>

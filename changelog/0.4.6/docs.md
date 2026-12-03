@@ -1,0 +1,3 @@
+- New Icon page covering sizes, stroke width, and labelled icons.
+- The docs use the new Sivir look: the navigation sits on the chrome sidebar, each page is an inset panel beside it, and a page bar shows the breadcrumbs.
+- Every docs example and copyable snippet uses Hugeicons through the Icon component.

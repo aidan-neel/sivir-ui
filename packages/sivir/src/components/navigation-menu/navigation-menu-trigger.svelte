@@ -1,5 +1,6 @@
 <script lang="ts">
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import { tick } from 'svelte';
     import type { NavigationMenuTriggerProps } from '.';
@@ -110,7 +111,8 @@
     {...rest}
 >
     {@render children?.()}
-    <ChevronDown
+    <Icon
+        icon={ChevronDownIcon}
         aria-hidden="true"
         class={cn(
             open && 'rotate-180',

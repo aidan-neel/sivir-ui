@@ -1,11 +1,12 @@
 <script lang="ts">
-    import Plus from '@lucide/svelte/icons/plus';
-    import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+    import PlusIcon from '@hugeicons/core-free-icons/PlusIcon';
+    import RotateCcwIcon from '@hugeicons/core-free-icons/RotateCcwIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Composer from '@sivir-ui/svelte/components/composer';
     import * as Conversation from '@sivir-ui/svelte/components/conversation';
     import { CopyButton } from '@sivir-ui/svelte/components/copy-button';
     import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Markdown } from '@sivir-ui/svelte/components/markdown';
     import * as Message from '@sivir-ui/svelte/components/message';
     import type { QuestionAnswer } from '@sivir-ui/svelte/components/question';
@@ -371,7 +372,7 @@
                             aria-label="Add files"
                             class="rounded-full text-foreground-muted hover:text-foreground"
                         >
-                            <Plus size={16} aria-hidden="true" />
+                            <Icon icon={PlusIcon} size={16} aria-hidden="true" />
                         </Button>
                         <Button
                             variant="ghost"
@@ -380,7 +381,7 @@
                             class="rounded-full text-foreground-muted hover:text-foreground"
                             onclick={restart}
                         >
-                            <RotateCcw size={15} aria-hidden="true" />
+                            <Icon icon={RotateCcwIcon} size={15} aria-hidden="true" />
                         </Button>
                     </Composer.Actions>
                     <div class="ml-auto flex min-w-0 items-center gap-1">

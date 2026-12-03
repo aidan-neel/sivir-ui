@@ -1,8 +1,9 @@
 <script lang="ts">
-    import RotateCw from '@lucide/svelte/icons/rotate-cw';
+    import RotateCwIcon from '@hugeicons/core-free-icons/RotateCwIcon';
     import type { AttachmentStatus } from '@sivir-ui/svelte/components/attachment';
     import * as Attachment from '@sivir-ui/svelte/components/attachment';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { onDestroy } from 'svelte';
     import { SvelteMap } from 'svelte/reactivity';
 
@@ -112,7 +113,7 @@
                         onclick={() => upload(file)}
                         class="size-7 min-w-7 rounded-full text-foreground-muted hover:text-foreground"
                     >
-                        <RotateCw size={14} strokeWidth={2} aria-hidden="true" />
+                        <Icon icon={RotateCwIcon} size={14} aria-hidden="true" />
                     </Button>
                 {/if}
                 <Attachment.Remove />

@@ -1,7 +1,8 @@
 <!-- token-lint-disable-file -->
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
-    import Pipette from '@lucide/svelte/icons/pipette';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
+    import PipetteIcon from '@hugeicons/core-free-icons/PipetteIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Popover from '@sivir-ui/svelte/components/popover';
     import { cn } from '@sivir-ui/svelte/utils';
     import { getColorPickerContext } from './context';
@@ -393,7 +394,7 @@
                         class="-mr-1 grid size-5 shrink-0 place-items-center rounded-[var(--radius-sm)] text-foreground-muted outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:shadow-[0_0_0_2px_var(--color-ring)]"
                         onclick={pickFromScreen}
                     >
-                        <Pipette size={12} />
+                        <Icon icon={PipetteIcon} size={12} />
                     </button>
                 {/if}
             </div>
@@ -527,7 +528,8 @@
                     style:background={opt.value}
                 >
                     {#if isActive}
-                        <Check
+                        <Icon
+                            icon={CheckIcon}
                             size={12}
                             class="text-white drop-shadow-[0_1px_1px_rgb(0_0_0_/_0.6)]"
                         />

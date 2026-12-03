@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
 
     const densities = ['Compact', 'Comfortable', 'Spacious'];
     let density = $state(densities[1]);
@@ -18,7 +19,7 @@
                     <DropdownMenu.Item callback={() => (density = option)}>
                         <span class="flex-1">{option}</span>
                         {#if density === option}
-                            <Check size={13} aria-hidden="true" />
+                            <Icon icon={CheckIcon} size={13} aria-hidden="true" />
                         {/if}
                     </DropdownMenu.Item>
                 {/each}

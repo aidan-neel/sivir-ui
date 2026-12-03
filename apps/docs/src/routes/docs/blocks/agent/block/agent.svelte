@@ -1,9 +1,10 @@
 <script lang="ts">
-    import FilePenLine from '@lucide/svelte/icons/file-pen-line';
-    import FileText from '@lucide/svelte/icons/file-text';
-    import Search from '@lucide/svelte/icons/search';
-    import Terminal from '@lucide/svelte/icons/terminal';
+    import FilePenLineIcon from '@hugeicons/core-free-icons/FilePenLineIcon';
+    import FileTextIcon from '@hugeicons/core-free-icons/FileTextIcon';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+    import TerminalIcon from '@hugeicons/core-free-icons/TerminalIcon';
     import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Message from '@sivir-ui/svelte/components/message';
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
     import { ResponseStream } from '@sivir-ui/svelte/components/response-stream';
@@ -139,13 +140,13 @@
     {#if live}
         <Spinner size={14} aria-hidden="true" />
     {:else if call.kind === 'search'}
-        <Search />
+        <Icon icon={Search01Icon} />
     {:else if call.kind === 'read'}
-        <FileText />
+        <Icon icon={FileTextIcon} />
     {:else if call.kind === 'edit'}
-        <FilePenLine />
+        <Icon icon={FilePenLineIcon} />
     {:else}
-        <Terminal />
+        <Icon icon={TerminalIcon} />
     {/if}
 {/snippet}
 

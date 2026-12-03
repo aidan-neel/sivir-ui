@@ -100,8 +100,9 @@
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading"> Usage </Typography.H2>
         <Typography.Text variant="supporting">
-            variant defaults to secondary. icon takes a component such as a Lucide icon, sized by
-            iconSize (13 by default).
+            variant defaults to secondary. icon takes Hugeicons data, such as the default export of
+            <Typography.InlineCode>@hugeicons/core-free-icons/Tag01Icon</Typography.InlineCode>,
+            drawn at iconSize (13 by default).
         </Typography.Text>
         <CodeBlock
             code={`import { Badge } from '@sivir-ui/svelte/components/badge';\n\n<Badge>New</Badge>\n<Badge variant="outline" dot>Draft</Badge>\n<Badge variant="success">Active</Badge>\n<Badge variant="error">Failed</Badge>`}

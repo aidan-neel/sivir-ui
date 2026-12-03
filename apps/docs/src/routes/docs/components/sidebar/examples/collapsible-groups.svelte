@@ -1,5 +1,6 @@
 <script lang="ts">
-    import FileText from '@lucide/svelte/icons/file-text';
+    import FileTextIcon from '@hugeicons/core-free-icons/FileTextIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Sidebar from '@sivir-ui/svelte/components/sidebar';
 
     let sharedOpen = $state(false);
@@ -32,7 +33,7 @@
         {#each pages as page (page)}
             <Sidebar.Item>
                 <Sidebar.ItemButton>
-                    <FileText aria-hidden="true" />
+                    <Icon icon={FileTextIcon} aria-hidden="true" />
                     <Sidebar.ItemLabel>{page}</Sidebar.ItemLabel>
                 </Sidebar.ItemButton>
             </Sidebar.Item>

@@ -14,7 +14,7 @@
         className,
         'relative flex min-w-0 flex-1 flex-col overflow-y-auto bg-background',
         sidebar.variant === 'inset' &&
-            'md:m-2 md:rounded-[var(--radius-xl)] md:border md:border-border md:bg-card md:shadow-[var(--elevation-1)]'
+            'md:m-[var(--sidebar-inset-gap,calc(var(--spacing)*2))] md:rounded-[var(--sidebar-inset-radius,var(--radius-xl))] md:border md:border-border md:bg-[var(--color-sidebar-inset,var(--color-card))] md:shadow-[var(--elevation-1)]'
     )}
     {...rest}
 >

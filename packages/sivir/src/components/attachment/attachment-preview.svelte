@@ -1,12 +1,13 @@
 <script lang="ts">
-    import FileIcon from '@lucide/svelte/icons/file';
-    import FileArchive from '@lucide/svelte/icons/file-archive';
-    import FileCode from '@lucide/svelte/icons/file-code';
-    import FileImage from '@lucide/svelte/icons/file-image';
-    import FileMusic from '@lucide/svelte/icons/file-music';
-    import FilePlay from '@lucide/svelte/icons/file-play';
-    import FileSpreadsheet from '@lucide/svelte/icons/file-spreadsheet';
-    import FileText from '@lucide/svelte/icons/file-text';
+    import FileArchiveIcon from '@hugeicons/core-free-icons/FileArchiveIcon';
+    import FileCodeIcon from '@hugeicons/core-free-icons/FileCodeIcon';
+    import FileEmpty02Icon from '@hugeicons/core-free-icons/FileEmpty02Icon';
+    import FileImageIcon from '@hugeicons/core-free-icons/FileImageIcon';
+    import FileMusicIcon from '@hugeicons/core-free-icons/FileMusicIcon';
+    import FilePlayIcon from '@hugeicons/core-free-icons/FilePlayIcon';
+    import FileSpreadsheetIcon from '@hugeicons/core-free-icons/FileSpreadsheetIcon';
+    import FileTextIcon from '@hugeicons/core-free-icons/FileTextIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { AttachmentPreviewProps } from '.';
     import { getAttachmentItemContext } from './context.svelte';
@@ -16,20 +17,20 @@
 
     const item = getAttachmentItemContext();
     const icons = {
-        image: FileImage,
-        video: FilePlay,
-        audio: FileMusic,
-        archive: FileArchive,
-        code: FileCode,
-        sheet: FileSpreadsheet,
-        text: FileText,
-        other: FileIcon
+        image: FileImageIcon,
+        video: FilePlayIcon,
+        audio: FileMusicIcon,
+        archive: FileArchiveIcon,
+        code: FileCodeIcon,
+        sheet: FileSpreadsheetIcon,
+        text: FileTextIcon,
+        other: FileEmpty02Icon
     };
 
     let loaded = $state(false);
 
     const kind = $derived(fileKind(item.file));
-    const Icon = $derived(icons[kind]);
+    const glyph = $derived(icons[kind]);
     const preview = $derived.by(() => {
         const previewFile = item.file;
 
@@ -73,8 +74,8 @@
     )}
 >
     <Icon
+        icon={glyph}
         size={17}
-        strokeWidth={1.75}
         aria-hidden="true"
         class={cn(
             'transition-opacity [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] motion-reduce:transition-none',

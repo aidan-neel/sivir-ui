@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Plus from '@lucide/svelte/icons/plus';
-    import Settings from '@lucide/svelte/icons/settings';
-    import SquarePen from '@lucide/svelte/icons/square-pen';
+    import PlusIcon from '@hugeicons/core-free-icons/PlusIcon';
+    import Settings01Icon from '@hugeicons/core-free-icons/Settings01Icon';
+    import SquarePenIcon from '@hugeicons/core-free-icons/SquarePenIcon';
     import * as Avatar from '@sivir-ui/svelte/components/avatar';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Composer from '@sivir-ui/svelte/components/composer';
@@ -9,6 +9,7 @@
     import { CopyButton } from '@sivir-ui/svelte/components/copy-button';
     import type { FileDiffLine } from '@sivir-ui/svelte/components/file-diff';
     import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Markdown } from '@sivir-ui/svelte/components/markdown';
     import * as Message from '@sivir-ui/svelte/components/message';
     import * as Select from '@sivir-ui/svelte/components/select';
@@ -348,7 +349,7 @@
                     <Tooltip.Root delay={500}>
                         <Tooltip.Trigger>
                             <Button variant="ghost" size="icon" aria-label="New thread">
-                                <SquarePen size={15} aria-hidden="true" />
+                                <Icon icon={SquarePenIcon} size={15} aria-hidden="true" />
                             </Button>
                         </Tooltip.Trigger>
                         <Tooltip.Content>New thread</Tooltip.Content>
@@ -408,7 +409,7 @@
                     <Tooltip.Root delay={500}>
                         <Tooltip.Trigger>
                             <Button variant="ghost" size="icon" aria-label="Settings">
-                                <Settings size={15} aria-hidden="true" />
+                                <Icon icon={Settings01Icon} size={15} aria-hidden="true" />
                             </Button>
                         </Tooltip.Trigger>
                         <Tooltip.Content>Settings</Tooltip.Content>
@@ -555,7 +556,7 @@
                                     aria-label="Add files"
                                     class="rounded-full text-foreground-muted hover:text-foreground"
                                 >
-                                    <Plus size={16} aria-hidden="true" />
+                                    <Icon icon={PlusIcon} size={16} aria-hidden="true" />
                                 </Button>
                             </Composer.Actions>
                             <div class="ml-auto flex min-w-0 items-center gap-1">

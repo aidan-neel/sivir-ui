@@ -1,15 +1,16 @@
 <script lang="ts">
-    import ChartLine from '@lucide/svelte/icons/chart-line';
-    import FolderKanban from '@lucide/svelte/icons/folder-kanban';
-    import House from '@lucide/svelte/icons/house';
-    import Settings from '@lucide/svelte/icons/settings';
+    import ChartLineIcon from '@hugeicons/core-free-icons/ChartLineIcon';
+    import FolderKanbanIcon from '@hugeicons/core-free-icons/FolderKanbanIcon';
+    import Home01Icon from '@hugeicons/core-free-icons/Home01Icon';
+    import Settings01Icon from '@hugeicons/core-free-icons/Settings01Icon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Sidebar from '@sivir-ui/svelte/components/sidebar';
 
     const items = [
-        { label: 'Overview', icon: House },
-        { label: 'Projects', icon: FolderKanban },
-        { label: 'Analytics', icon: ChartLine },
-        { label: 'Settings', icon: Settings }
+        { label: 'Overview', icon: Home01Icon },
+        { label: 'Projects', icon: FolderKanbanIcon },
+        { label: 'Analytics', icon: ChartLineIcon },
+        { label: 'Settings', icon: Settings01Icon }
     ];
     let active = $state('Overview');
 </script>
@@ -29,7 +30,7 @@
                                     active={active === item.label}
                                     onclick={() => (active = item.label)}
                                 >
-                                    <item.icon aria-hidden="true" />
+                                    <Icon icon={item.icon} aria-hidden="true" />
                                     <Sidebar.ItemLabel>{item.label}</Sidebar.ItemLabel>
                                 </Sidebar.ItemButton>
                             </Sidebar.Item>

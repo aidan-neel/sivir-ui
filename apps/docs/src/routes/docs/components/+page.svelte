@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Search from '@lucide/svelte/icons/search';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import type { ComponentSlug } from '#lib/component-anatomy.js';
@@ -109,7 +110,15 @@
         {
             id: 'content',
             heading: 'Content',
-            items: ['code-block', 'copy-button', 'file-diff', 'markdown', 'shortcut', 'typography']
+            items: [
+                'code-block',
+                'copy-button',
+                'file-diff',
+                'icon',
+                'markdown',
+                'shortcut',
+                'typography'
+            ]
         }
     ];
 
@@ -203,7 +212,7 @@
                 onkeydown={handleSearchKeydown}
             >
                 {#snippet leading()}
-                    <Search size={15} aria-hidden="true" />
+                    <Icon icon={Search01Icon} size={15} aria-hidden="true" />
                 {/snippet}
             </Input>
         </div>

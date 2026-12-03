@@ -1,6 +1,7 @@
 <script lang="ts">
-    import PanelLeft from '@lucide/svelte/icons/panel-left';
+    import PanelLeftIcon from '@hugeicons/core-free-icons/PanelLeftIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { SidebarTriggerProps } from '.';
     import { getSidebarContext } from './context.svelte';
@@ -42,6 +43,6 @@
     {#if children}
         {@render children()}
     {:else}
-        <PanelLeft aria-hidden="true" />
+        <Icon icon={PanelLeftIcon} aria-hidden="true" />
     {/if}
 </Button>

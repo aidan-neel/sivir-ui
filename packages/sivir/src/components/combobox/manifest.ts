@@ -33,10 +33,10 @@ export const manifest: Manifest = {
         'components/combobox/index.ts',
         'components/combobox/manifest.ts'
     ],
-    components: ['popover', 'button', 'input', 'scroll-area'],
+    components: ['popover', 'button', 'input', 'scroll-area', 'icon'],
     shared: ['utils.cn', 'utils.createContext'],
     peerDependencies: {
-        '@lucide/svelte': '^1.0.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         'fuse.js': '^7.0.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0'

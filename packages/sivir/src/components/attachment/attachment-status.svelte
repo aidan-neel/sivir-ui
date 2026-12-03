@@ -1,6 +1,7 @@
 <script lang="ts">
-    import CircleAlert from '@lucide/svelte/icons/circle-alert';
-    import CircleCheck from '@lucide/svelte/icons/circle-check';
+    import AlertCircleIcon from '@hugeicons/core-free-icons/AlertCircleIcon';
+    import CircleCheckIcon from '@hugeicons/core-free-icons/CircleCheckIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Spinner } from '@sivir-ui/svelte/components/spinner';
     import { getCssDuration } from '@sivir-ui/svelte/transition';
     import { cn } from '@sivir-ui/svelte/utils';
@@ -75,9 +76,9 @@
                 </div>
             {:else if item.status === 'complete'}
                 <span role="status" class="flex min-w-0 items-center gap-1.5">
-                    <CircleCheck
+                    <Icon
+                        icon={CircleCheckIcon}
                         size={12}
-                        strokeWidth={2}
                         aria-hidden="true"
                         class="shrink-0 text-success"
                     />
@@ -87,7 +88,7 @@
                 </span>
             {:else if item.status === 'error'}
                 <span role="alert" class="flex min-w-0 items-center gap-1.5 text-error">
-                    <CircleAlert size={12} strokeWidth={2} aria-hidden="true" class="shrink-0" />
+                    <Icon icon={AlertCircleIcon} size={12} aria-hidden="true" class="shrink-0" />
                     <span class="truncate" title={message}>{message}</span>
                 </span>
             {:else}

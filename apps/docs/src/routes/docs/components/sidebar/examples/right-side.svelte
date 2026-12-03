@@ -1,13 +1,14 @@
 <script lang="ts">
-    import History from '@lucide/svelte/icons/history';
-    import Info from '@lucide/svelte/icons/info';
-    import MessageSquare from '@lucide/svelte/icons/message-square';
+    import HistoryIcon from '@hugeicons/core-free-icons/HistoryIcon';
+    import InfoIcon from '@hugeicons/core-free-icons/InfoIcon';
+    import MessageSquareIcon from '@hugeicons/core-free-icons/MessageSquareIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Sidebar from '@sivir-ui/svelte/components/sidebar';
 
     const panels = [
-        { label: 'Details', icon: Info },
-        { label: 'Comments', icon: MessageSquare },
-        { label: 'History', icon: History }
+        { label: 'Details', icon: InfoIcon },
+        { label: 'Comments', icon: MessageSquareIcon },
+        { label: 'History', icon: HistoryIcon }
     ];
     let active = $state('Details');
 </script>
@@ -30,7 +31,7 @@
                             active={active === panel.label}
                             onclick={() => (active = panel.label)}
                         >
-                            <panel.icon aria-hidden="true" />
+                            <Icon icon={panel.icon} aria-hidden="true" />
                             <Sidebar.ItemLabel>{panel.label}</Sidebar.ItemLabel>
                         </Sidebar.ItemButton>
                     </Sidebar.Item>

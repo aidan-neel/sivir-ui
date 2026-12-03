@@ -1,6 +1,7 @@
 <script lang="ts">
-    import X from '@lucide/svelte/icons/x';
+    import XIcon from '@hugeicons/core-free-icons/XIcon';
     import { parentOverlayDepth, useOverlay } from '@sivir-ui/svelte/components/_internal/overlay';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { dialogIn, dialogOut, overlayIn, overlayOut } from '@sivir-ui/svelte/transition';
     import { cn, visualViewportBounds } from '@sivir-ui/svelte/utils';
     import type { ModalContentProps } from '.';
@@ -144,7 +145,7 @@
                             aria-label="Close"
                             class="absolute top-3 right-3 z-[2] inline-flex size-8 items-center justify-center rounded-[var(--radius-md)] text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
                         >
-                            <X size={16} />
+                            <Icon icon={XIcon} size={16} />
                         </button>
                     {/if}
                     {@render children?.()}

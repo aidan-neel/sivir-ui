@@ -1,17 +1,17 @@
 <script lang="ts">
-    import Archive from '@lucide/svelte/icons/archive';
-    import Copy from '@lucide/svelte/icons/copy';
-    import Download from '@lucide/svelte/icons/download';
-    import PenLine from '@lucide/svelte/icons/pen-line';
-    import Search from '@lucide/svelte/icons/search';
-    import Share2 from '@lucide/svelte/icons/share-2';
+    import ArchiveIcon from '@hugeicons/core-free-icons/ArchiveIcon';
+    import CopyIcon from '@hugeicons/core-free-icons/CopyIcon';
+    import Download01Icon from '@hugeicons/core-free-icons/Download01Icon';
+    import PenLineIcon from '@hugeicons/core-free-icons/PenLineIcon';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+    import Share08Icon from '@hugeicons/core-free-icons/Share08Icon';
     import * as Command from '@sivir-ui/svelte/components/command';
+    import { Icon, type IconData } from '@sivir-ui/svelte/components/icon';
     import Shortcut from '@sivir-ui/svelte/components/shortcut';
-    import type { Component } from 'svelte';
 
     type Action = {
         name: string;
-        icon: Component;
+        icon: IconData;
         shortcut: string;
     };
 
@@ -26,12 +26,12 @@
             actions: [
                 {
                     name: 'Rename project',
-                    icon: PenLine,
+                    icon: PenLineIcon,
                     shortcut: 'R'
                 },
                 {
                     name: 'Duplicate project',
-                    icon: Copy,
+                    icon: CopyIcon,
                     shortcut: 'D'
                 }
             ]
@@ -41,17 +41,17 @@
             actions: [
                 {
                     name: 'Share with the team',
-                    icon: Share2,
+                    icon: Share08Icon,
                     shortcut: 'S'
                 },
                 {
                     name: 'Download brief',
-                    icon: Download,
+                    icon: Download01Icon,
                     shortcut: 'E'
                 },
                 {
                     name: 'Archive project',
-                    icon: Archive,
+                    icon: ArchiveIcon,
                     shortcut: 'A'
                 }
             ]
@@ -68,7 +68,7 @@
             class="w-full justify-between gap-2 px-3 text-foreground-muted"
         >
             <span class="flex min-w-0 items-center gap-2">
-                <Search size={15} aria-hidden="true" />
+                <Icon icon={Search01Icon} size={15} aria-hidden="true" />
                 <span class="truncate">Search Q3 launch plan</span>
             </span>
             <Shortcut shortcut="cmd+K" class="shrink-0" />
@@ -81,14 +81,13 @@
                     {/if}
                     <Command.Group heading={group.heading}>
                         {#each group.actions as action (action.name)}
-                            {@const Icon = action.icon}
                             <Command.Item
                                 name={action.name}
                                 callback={() => {
                                     lastAction = action.name;
                                 }}
                             >
-                                <Icon size={16} aria-hidden="true" />
+                                <Icon icon={action.icon} size={16} aria-hidden="true" />
                                 <span class="flex-1">{action.name}</span>
                                 <Shortcut shortcut={action.shortcut} />
                             </Command.Item>

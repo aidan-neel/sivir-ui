@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { closeMenuLayers, cn } from '@sivir-ui/svelte/utils';
     import { getPopoverContext } from '../popover/context.svelte';
     import type { DropdownMenuRadioItemProps } from '.';
@@ -46,7 +47,7 @@
 >
     <span class="grid size-4 shrink-0 place-items-center" aria-hidden="true">
         {#if checked}
-            <Check size={13} strokeWidth={2.25} />
+            <Icon icon={CheckIcon} size={13} strokeWidth={2} />
         {/if}
     </span>
     {@render children?.()}

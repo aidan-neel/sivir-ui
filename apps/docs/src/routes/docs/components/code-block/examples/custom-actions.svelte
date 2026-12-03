@@ -1,8 +1,9 @@
 <script lang="ts">
-    import ExternalLink from '@lucide/svelte/icons/external-link';
-    import RefreshCw from '@lucide/svelte/icons/refresh-cw';
+    import ExternalLinkIcon from '@hugeicons/core-free-icons/ExternalLinkIcon';
+    import RefreshCwIcon from '@hugeicons/core-free-icons/RefreshCwIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as CodeBlock from '@sivir-ui/svelte/components/code-block';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Tooltip from '@sivir-ui/svelte/components/tooltip';
 
     const code = `SELECT id, email, created_at
@@ -18,7 +19,7 @@ LIMIT 50;`;
             <Tooltip.Root>
                 <Tooltip.Trigger>
                     <Button variant="ghost" size="icon" aria-label="Run query">
-                        <RefreshCw size={15} />
+                        <Icon icon={RefreshCwIcon} size={15} />
                     </Button>
                 </Tooltip.Trigger>
                 <Tooltip.Content>Run query</Tooltip.Content>
@@ -26,7 +27,7 @@ LIMIT 50;`;
             <Tooltip.Root>
                 <Tooltip.Trigger>
                     <Button variant="ghost" size="icon" aria-label="Open in editor">
-                        <ExternalLink size={15} />
+                        <Icon icon={ExternalLinkIcon} size={15} />
                     </Button>
                 </Tooltip.Trigger>
                 <Tooltip.Content>Open in editor</Tooltip.Content>

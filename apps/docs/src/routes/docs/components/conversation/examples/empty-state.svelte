@@ -1,14 +1,15 @@
 <script lang="ts">
-    import FileText from '@lucide/svelte/icons/file-text';
+    import FileTextIcon from '@hugeicons/core-free-icons/FileTextIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Conversation from '@sivir-ui/svelte/components/conversation';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Message from '@sivir-ui/svelte/components/message';
 
     let started = $state(false);
 </script>
 
 {#snippet emptyIcon()}
-    <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
+    <Icon icon={FileTextIcon} size={18} aria-hidden="true" />
 {/snippet}
 
 {#snippet startAction()}

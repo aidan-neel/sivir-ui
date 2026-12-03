@@ -26,10 +26,10 @@ export const manifest: Manifest = {
         'components/tag-input/index.ts',
         'components/tag-input/manifest.ts'
     ],
-    components: ['button'],
+    components: ['button', 'icon'],
     shared: ['utils.cn', 'utils.createContext', 'transition'],
     peerDependencies: {
-        '@lucide/svelte': '^1.0.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0'
     }

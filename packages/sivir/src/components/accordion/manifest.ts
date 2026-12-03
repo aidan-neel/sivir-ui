@@ -13,10 +13,10 @@ export const manifest: Manifest = {
         'components/accordion/index.ts',
         'components/accordion/manifest.ts'
     ],
-    components: [],
+    components: ['icon'],
     shared: ['utils.cn', 'transition'],
     peerDependencies: {
-        '@lucide/svelte': '^1.0.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0'
     }

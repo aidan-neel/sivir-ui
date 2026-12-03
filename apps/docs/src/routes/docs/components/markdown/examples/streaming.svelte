@@ -1,7 +1,8 @@
 <script lang="ts">
-    import ArrowRight from '@lucide/svelte/icons/arrow-right';
-    import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+    import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';
+    import RotateCcwIcon from '@hugeicons/core-free-icons/RotateCcwIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Markdown } from '@sivir-ui/svelte/components/markdown';
 
     const chunks = [
@@ -33,9 +34,9 @@
         <Button variant="ghost" size="md" onclick={advance}>
             {#if streaming}
                 Stream next chunk
-                <ArrowRight size={14} aria-hidden="true" />
+                <Icon icon={ArrowRight02Icon} size={14} aria-hidden="true" />
             {:else}
-                <RotateCcw size={14} aria-hidden="true" />
+                <Icon icon={RotateCcwIcon} size={14} aria-hidden="true" />
                 Restart stream
             {/if}
         </Button>

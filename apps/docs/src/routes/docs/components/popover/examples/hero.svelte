@@ -1,8 +1,9 @@
 <script lang="ts">
-    import Building2 from '@lucide/svelte/icons/building-2';
+    import Building03Icon from '@hugeicons/core-free-icons/Building03Icon';
     import * as Avatar from '@sivir-ui/svelte/components/avatar';
     import { Button } from '@sivir-ui/svelte/components/button';
     import { CopyButton } from '@sivir-ui/svelte/components/copy-button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Popover from '@sivir-ui/svelte/components/popover';
     import * as Select from '@sivir-ui/svelte/components/select';
@@ -141,7 +142,7 @@
                 </ul>
 
                 <div class="flex items-center gap-3 border-t border-border pt-4">
-                    <Building2 size={16} class="shrink-0 text-foreground-muted" />
+                    <Icon icon={Building03Icon} size={16} class="shrink-0 text-foreground-muted" />
                     <div class="flex min-w-0 flex-1 flex-col">
                         <p class="m-0 text-sm">Anyone at Sivir with the link</p>
                         <p class="m-0 text-xs text-foreground-muted">Can view</p>

@@ -1,0 +1,2 @@
+- Sivir no longer depends on `@lucide/svelte`. Components that draw icons depend on `@hugeicons/core-free-icons` instead, and `sivir add` installs it.
+- Badge's `icon` prop takes Hugeicons icon data, such as the default export of `@hugeicons/core-free-icons/Tag01Icon`, instead of a Svelte component.

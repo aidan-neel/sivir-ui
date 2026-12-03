@@ -1,0 +1,7 @@
+- The Sivir theme is redesigned as a dense near-black workspace: a chrome sidebar beside an inset page, hairline edges, 28px controls, Inter at 13.5px, and a blue primary button with a soft top sheen. Light mode follows the same structure.
+- New Icon component draws a Hugeicons icon as inline SVG during server rendering and in the browser, with `size` and `strokeWidth` props.
+- Every icon inside Sivir components is now a Hugeicons icon.
+- Sidebar reads `--color-sidebar`, `--sidebar-width`, `--color-sidebar-inset`, `--sidebar-inset-gap`, and `--sidebar-inset-radius`, so a theme can set the chrome color, panel width, and inset page frame.
+- Sidebar group labels use the body size and foreground color instead of small muted text.
+- Themes can set `--fill-button-primary`, `--elevation-button-primary`, and `--font-weight-button-primary` to give the primary button its own gradient, edge, and weight.
+- Themes can set `--fill-badge-secondary` to give the secondary Badge its own fill, such as a translucent wash that stays visible on cards.

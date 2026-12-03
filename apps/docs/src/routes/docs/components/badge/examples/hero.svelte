@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Tag from '@lucide/svelte/icons/tag';
+    import Tag01Icon from '@hugeicons/core-free-icons/Tag01Icon';
     import { Badge, type BadgeVariant } from '@sivir-ui/svelte/components/badge';
 
     let {
@@ -17,6 +17,6 @@
     } = $props();
 </script>
 
-<Badge {variant} {dot} icon={withIcon ? Tag : undefined} href={asLink ? '#' : undefined}>
+<Badge {variant} {dot} icon={withIcon ? Tag01Icon : undefined} href={asLink ? '#' : undefined}>
     {label}
 </Badge>

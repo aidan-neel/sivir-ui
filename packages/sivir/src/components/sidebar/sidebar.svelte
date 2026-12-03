@@ -105,7 +105,7 @@
     data-variant={variant}
     data-collapsible={collapsible}
     data-state={open ? 'expanded' : 'collapsed'}
-    class={cn(className, 'flex w-full min-w-0 overflow-hidden bg-background text-foreground')}
+    class={cn(className, 'flex w-full min-w-0 overflow-hidden bg-[var(--color-sidebar,var(--color-background))] text-foreground')}
     {...rest}
 >
     {@render children?.()}

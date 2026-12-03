@@ -1,5 +1,6 @@
 <script lang="ts">
-    import Bold from '@lucide/svelte/icons/bold';
+    import BoldIcon from '@hugeicons/core-free-icons/BoldIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Toggle } from '@sivir-ui/svelte/components/toggle';
     import { type ToggleSettings, toggleIconSize } from '../playground/playground';
 
@@ -7,5 +8,5 @@
 </script>
 
 <Toggle bind:pressed {variant} {size} {disabled} aria-label="Bold">
-    <Bold size={toggleIconSize(size)} />
+    <Icon icon={BoldIcon} size={toggleIconSize(size)} />
 </Toggle>

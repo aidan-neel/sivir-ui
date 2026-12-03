@@ -1,7 +1,8 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
-    import Copy from '@lucide/svelte/icons/copy';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
+    import CopyIcon from '@hugeicons/core-free-icons/CopyIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Tooltip from '@sivir-ui/svelte/components/tooltip';
     import { cn } from '@sivir-ui/svelte/utils';
     import { onDestroy } from 'svelte';
@@ -86,14 +87,16 @@
                     onclick={copy}
                 >
                     <span class="relative grid size-4 place-items-center">
-                        <Copy
+                        <Icon
+                            icon={CopyIcon}
                             size={15}
                             class={cn(
                         iconClass,
                         copied ? [hiddenIconClass, '-rotate-[var(--motion-swap-rotate)]'] : shownIconClass
                     )}
                         />
-                        <Check
+                        <Icon
+                            icon={CheckIcon}
                             size={15}
                             class={cn(
                         iconClass,

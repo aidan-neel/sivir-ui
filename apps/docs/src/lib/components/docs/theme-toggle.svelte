@@ -1,7 +1,8 @@
 <script lang="ts">
-    import Moon from '@lucide/svelte/icons/moon';
-    import Sun from '@lucide/svelte/icons/sun';
+    import MoonIcon from '@hugeicons/core-free-icons/MoonIcon';
+    import Sun03Icon from '@hugeicons/core-free-icons/Sun03Icon';
     import { Button, type ButtonVariant } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { mode, toggleMode } from 'mode-watcher';
 
     let {
@@ -35,7 +36,15 @@
         style:height="{iconSize}px"
         aria-hidden="true"
     >
-        <Sun size={iconSize} class={dark ? `${iconBase} ${iconHidden}` : iconBase} />
-        <Moon size={iconSize} class={dark ? iconBase : `${iconBase} ${iconHidden}`} />
+        <Icon
+            icon={Sun03Icon}
+            size={iconSize}
+            class={dark ? `${iconBase} ${iconHidden}` : iconBase}
+        />
+        <Icon
+            icon={MoonIcon}
+            size={iconSize}
+            class={dark ? iconBase : `${iconBase} ${iconHidden}`}
+        />
     </span>
 </Button>

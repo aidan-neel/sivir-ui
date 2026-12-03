@@ -1,5 +1,6 @@
 <script lang="ts">
-    import Mail from '@lucide/svelte/icons/mail';
+    import Mail01Icon from '@hugeicons/core-free-icons/Mail01Icon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import {
         INPUT_DESCRIPTION,
@@ -18,7 +19,7 @@
 </script>
 
 {#snippet leadingIcon()}
-    <Mail />
+    <Icon icon={Mail01Icon} />
 {/snippet}
 
 <div class="w-[min(20rem,calc(100vw-5rem))]">

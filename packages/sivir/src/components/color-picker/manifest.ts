@@ -26,10 +26,10 @@ export const manifest: Manifest = {
         'components/color-picker/index.ts',
         'components/color-picker/manifest.ts'
     ],
-    components: ['popover', 'button'],
+    components: ['popover', 'button', 'icon'],
     shared: ['utils.cn'],
     peerDependencies: {
-        '@lucide/svelte': '^1.0.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0'
     }

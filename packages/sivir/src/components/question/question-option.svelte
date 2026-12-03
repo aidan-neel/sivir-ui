@@ -1,5 +1,6 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { QuestionOptionProps } from '.';
     import { getQuestionContext } from './context.svelte';
@@ -68,9 +69,10 @@
                             : 'border-border-strong bg-[var(--color-field)]'
                     )}
                 >
-                    <Check
+                    <Icon
+                        icon={CheckIcon}
                         size={11}
-                        strokeWidth={2.5}
+                        strokeWidth={2}
                         class={cn(
                             'text-[var(--color-on-primary)] transition-[opacity,scale,filter] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none',
                             selected

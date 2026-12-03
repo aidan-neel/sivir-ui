@@ -58,9 +58,9 @@ describe('installCommand', () => {
     });
 
     test('formats ranges so they paste safely into any shell', () => {
-        expect(formatCommand(installCommand('pnpm', { '@lucide/svelte': '^1.7.0' }))).toBe(
-            "pnpm add '@lucide/svelte@^1.7.0'"
-        );
+        expect(
+            formatCommand(installCommand('pnpm', { '@hugeicons/core-free-icons': '^4.4.0' }))
+        ).toBe("pnpm add '@hugeicons/core-free-icons@^4.4.0'");
     });
 });
 

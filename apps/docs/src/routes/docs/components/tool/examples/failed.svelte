@@ -1,5 +1,6 @@
 <script lang="ts">
-    import Terminal from '@lucide/svelte/icons/terminal';
+    import TerminalIcon from '@hugeicons/core-free-icons/TerminalIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Tool from '@sivir-ui/svelte/components/tool';
 
     const error = [
@@ -13,12 +14,12 @@
     <Tool.Content>
         <Tool.Call action="Ran" target="bun run lint">
             {#snippet icon()}
-                <Terminal />
+                <Icon icon={TerminalIcon} />
             {/snippet}
         </Tool.Call>
         <Tool.Call action="Ran" target="bun run build" state="error" open>
             {#snippet icon()}
-                <Terminal />
+                <Icon icon={TerminalIcon} />
             {/snippet}
             <Tool.Output label="Error">
                 <pre class="font-mono text-xs leading-5 whitespace-pre-wrap">{error}</pre>

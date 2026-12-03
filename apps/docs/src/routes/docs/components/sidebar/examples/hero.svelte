@@ -1,21 +1,22 @@
 <script lang="ts">
-    import Bell from '@lucide/svelte/icons/bell';
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
-    import CreditCard from '@lucide/svelte/icons/credit-card';
-    import FileText from '@lucide/svelte/icons/file-text';
-    import House from '@lucide/svelte/icons/house';
-    import Inbox from '@lucide/svelte/icons/inbox';
-    import LogOut from '@lucide/svelte/icons/log-out';
-    import Plus from '@lucide/svelte/icons/plus';
-    import Search from '@lucide/svelte/icons/search';
-    import Settings from '@lucide/svelte/icons/settings';
-    import SquarePen from '@lucide/svelte/icons/square-pen';
-    import Trash from '@lucide/svelte/icons/trash-2';
-    import UserPlus from '@lucide/svelte/icons/user-plus';
-    import UserRound from '@lucide/svelte/icons/user-round';
+    import BellIcon from '@hugeicons/core-free-icons/BellIcon';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
+    import CreditCardIcon from '@hugeicons/core-free-icons/CreditCardIcon';
+    import Delete02Icon from '@hugeicons/core-free-icons/Delete02Icon';
+    import FileTextIcon from '@hugeicons/core-free-icons/FileTextIcon';
+    import Home01Icon from '@hugeicons/core-free-icons/Home01Icon';
+    import InboxIcon from '@hugeicons/core-free-icons/InboxIcon';
+    import LogOutIcon from '@hugeicons/core-free-icons/LogOutIcon';
+    import PlusIcon from '@hugeicons/core-free-icons/PlusIcon';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+    import Settings01Icon from '@hugeicons/core-free-icons/Settings01Icon';
+    import SquarePenIcon from '@hugeicons/core-free-icons/SquarePenIcon';
+    import UserPlusIcon from '@hugeicons/core-free-icons/UserPlusIcon';
+    import UserRoundIcon from '@hugeicons/core-free-icons/UserRoundIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Command from '@sivir-ui/svelte/components/command';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Modal from '@sivir-ui/svelte/components/modal';
     import Shortcut from '@sivir-ui/svelte/components/shortcut';
@@ -145,14 +146,14 @@
             tooltip={page.title}
             onclick={() => (active = page.title)}
         >
-            <FileText aria-hidden="true" />
+            <Icon icon={FileTextIcon} aria-hidden="true" />
             <Sidebar.ItemLabel>{page.title}</Sidebar.ItemLabel>
         </Sidebar.ItemButton>
         <Sidebar.ItemAction
             aria-label={`Add a page inside ${page.title}`}
             onclick={() => openCreate(page.id)}
         >
-            <Plus aria-hidden="true" />
+            <Icon icon={PlusIcon} aria-hidden="true" />
         </Sidebar.ItemAction>
         {#if page.children.length > 0}
             <Sidebar.Menu>
@@ -182,7 +183,8 @@
                         >{workspace.charAt(0)}</span
                     >
                     <Sidebar.ItemLabel>{workspace}</Sidebar.ItemLabel>
-                    <ChevronDown
+                    <Icon
+                        icon={ChevronDownIcon}
                         aria-hidden="true"
                         class={cn(!open && 'w-0 opacity-0', 'size-3.5 shrink-0 text-foreground-muted transition-[width,opacity] [transition-duration:var(--motion-duration-sheet)] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none')}
                     />
@@ -204,24 +206,27 @@
                     <DropdownMenu.Label>Account</DropdownMenu.Label>
                     <DropdownMenu.Item callback={() => (inviteOpen = true)}>
                         <span class="flex items-center gap-2"
-                            ><UserPlus size={13} />
+                            ><Icon icon={UserPlusIcon} size={13} />
                             Invite teammates</span
                         >
                     </DropdownMenu.Item>
                     <DropdownMenu.Item callback={() => (settingsOpen = true)}>
                         <span class="flex items-center gap-2"
-                            ><Settings size={13} />
+                            ><Icon icon={Settings01Icon} size={13} />
                             Preferences</span
                         >
                     </DropdownMenu.Item>
                     <DropdownMenu.Item>
                         <span class="flex items-center gap-2"
-                            ><CreditCard size={13} />
+                            ><Icon icon={CreditCardIcon} size={13} />
                             Billing</span
                         >
                     </DropdownMenu.Item>
                     <DropdownMenu.Item>
-                        <span class="flex items-center gap-2"><LogOut size={13} /> Log out</span>
+                        <span class="flex items-center gap-2"
+                            ><Icon icon={LogOutIcon} size={13} />
+                            Log out</span
+                        >
                     </DropdownMenu.Item>
                 </DropdownMenu.Content>
             </DropdownMenu.Root>
@@ -232,7 +237,7 @@
                 class={cn(!open && 'pointer-events-none w-0 min-w-0 overflow-hidden px-0 opacity-0', 'shrink-0 transition-[width,opacity,padding] [transition-duration:var(--motion-duration-sheet)] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none')}
                 onclick={() => openCreate(null)}
             >
-                <SquarePen aria-hidden="true" />
+                <Icon icon={SquarePenIcon} aria-hidden="true" />
             </Button>
         </Sidebar.Header>
         <Sidebar.Content>
@@ -244,7 +249,7 @@
                                 tooltip="Search"
                                 onclick={() => (commandOpen = true)}
                             >
-                                <Search aria-hidden="true" />
+                                <Icon icon={Search01Icon} aria-hidden="true" />
                                 <Sidebar.ItemLabel>Search</Sidebar.ItemLabel>
                             </Sidebar.ItemButton>
                         </Sidebar.Item>
@@ -254,7 +259,7 @@
                                 tooltip="Home"
                                 onclick={() => (active = 'Home')}
                             >
-                                <House aria-hidden="true" />
+                                <Icon icon={Home01Icon} aria-hidden="true" />
                                 <Sidebar.ItemLabel>Home</Sidebar.ItemLabel>
                             </Sidebar.ItemButton>
                         </Sidebar.Item>
@@ -264,7 +269,7 @@
                                 tooltip="Inbox"
                                 onclick={() => (active = 'Inbox')}
                             >
-                                <Inbox aria-hidden="true" />
+                                <Icon icon={InboxIcon} aria-hidden="true" />
                                 <Sidebar.ItemLabel>Inbox</Sidebar.ItemLabel>
                             </Sidebar.ItemButton>
                             <Sidebar.ItemBadge>3</Sidebar.ItemBadge>
@@ -275,7 +280,7 @@
                                         tooltip="Assigned"
                                         onclick={() => (active = 'Assigned')}
                                     >
-                                        <UserRound aria-hidden="true" />
+                                        <Icon icon={UserRoundIcon} aria-hidden="true" />
                                         <Sidebar.ItemLabel>Assigned to me</Sidebar.ItemLabel>
                                     </Sidebar.ItemButton>
                                     <Sidebar.ItemBadge>1</Sidebar.ItemBadge>
@@ -286,7 +291,7 @@
                                         tooltip="Subscribed"
                                         onclick={() => (active = 'Subscribed')}
                                     >
-                                        <Bell aria-hidden="true" />
+                                        <Icon icon={BellIcon} aria-hidden="true" />
                                         <Sidebar.ItemLabel>Subscribed</Sidebar.ItemLabel>
                                     </Sidebar.ItemButton>
                                     <Sidebar.ItemBadge>2</Sidebar.ItemBadge>
@@ -311,7 +316,7 @@
             <Sidebar.Menu>
                 <Sidebar.Item>
                     <Sidebar.ItemButton tooltip="Settings" onclick={() => (settingsOpen = true)}>
-                        <Settings aria-hidden="true" />
+                        <Icon icon={Settings01Icon} aria-hidden="true" />
                         <Sidebar.ItemLabel>Settings</Sidebar.ItemLabel>
                     </Sidebar.ItemButton>
                 </Sidebar.Item>
@@ -321,7 +326,7 @@
                         tooltip="Trash"
                         onclick={() => (active = 'Trash')}
                     >
-                        <Trash aria-hidden="true" />
+                        <Icon icon={Delete02Icon} aria-hidden="true" />
                         <Sidebar.ItemLabel>Trash</Sidebar.ItemLabel>
                     </Sidebar.ItemButton>
                     {#if trashed.length > 0}
@@ -360,36 +365,36 @@
         <Command.Results>
             <Command.Group heading="Jump to">
                 <Command.Item name="Home" callback={() => (active = 'Home')}>
-                    <House size={16} />
+                    <Icon icon={Home01Icon} size={16} />
                     Home
                 </Command.Item>
                 <Command.Item name="Inbox" callback={() => (active = 'Inbox')}>
-                    <Inbox size={16} />
+                    <Icon icon={InboxIcon} size={16} />
                     Inbox
                 </Command.Item>
                 {#each flatten(pages) as page (page.id)}
                     <Command.Item name={page.title} callback={() => (active = page.title)}>
-                        <FileText size={16} />
+                        <Icon icon={FileTextIcon} size={16} />
                         {page.title}
                     </Command.Item>
                 {/each}
             </Command.Group>
             <Command.Group heading="Actions">
                 <Command.Item name="New page" callback={() => openCreate(null)}>
-                    <SquarePen size={16} />
+                    <Icon icon={SquarePenIcon} size={16} />
                     <span class="flex-1">New page</span>
                     <Shortcut shortcut="N" />
                 </Command.Item>
                 <Command.Item name="Move page to trash" callback={trashActivePage}>
-                    <Trash size={16} />
+                    <Icon icon={Delete02Icon} size={16} />
                     Move page to trash
                 </Command.Item>
                 <Command.Item name="Invite teammates" callback={() => (inviteOpen = true)}>
-                    <UserPlus size={16} />
+                    <Icon icon={UserPlusIcon} size={16} />
                     Invite teammates
                 </Command.Item>
                 <Command.Item name="Settings" callback={() => (settingsOpen = true)}>
-                    <Settings size={16} />
+                    <Icon icon={Settings01Icon} size={16} />
                     Settings
                 </Command.Item>
             </Command.Group>

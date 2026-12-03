@@ -19,10 +19,10 @@ export const manifest: Manifest = {
         'components/file-diff/index.ts',
         'components/file-diff/manifest.ts'
     ],
-    components: ['_internal/highlight'],
+    components: ['_internal/highlight', 'icon'],
     shared: ['utils.cn'],
     peerDependencies: {
-        '@lucide/svelte': '^1.7.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         'highlight.js': '^11.0.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0'

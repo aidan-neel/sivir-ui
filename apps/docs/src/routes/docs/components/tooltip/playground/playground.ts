@@ -60,30 +60,30 @@ export function tooltipCode(settings: TooltipSettings) {
         : '';
 
     return `<script lang="ts">
-    import Frame from '@lucide/svelte/icons/frame';
-    import MessageCircle from '@lucide/svelte/icons/message-circle';
-    import MousePointer2 from '@lucide/svelte/icons/mouse-pointer-2';
-    import PenTool from '@lucide/svelte/icons/pen-tool';
-    import Square from '@lucide/svelte/icons/square';
-    import Type from '@lucide/svelte/icons/type';${shortcutImport}
+    import FrameIcon from '@hugeicons/core-free-icons/FrameIcon';
+    import MessageCircleIcon from '@hugeicons/core-free-icons/MessageCircleIcon';
+    import Cursor01Icon from '@hugeicons/core-free-icons/Cursor01Icon';
+    import PenTool03Icon from '@hugeicons/core-free-icons/PenTool03Icon';
+    import SquareIcon from '@hugeicons/core-free-icons/SquareIcon';
+    import TypeIcon from '@hugeicons/core-free-icons/TypeIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';${shortcutImport}
     import * as Tooltip from '@sivir-ui/svelte/components/tooltip';
 
     let activeTool = $state<string>('move');
 
     const tools = [
-        { id: 'move', label: 'Move', shortcut: 'V', icon: MousePointer2 },
-        { id: 'frame', label: 'Frame', shortcut: 'F', icon: Frame },
-        { id: 'rectangle', label: 'Rectangle', shortcut: 'R', icon: Square },
-        { id: 'pen', label: 'Pen', shortcut: 'P', icon: PenTool },
-        { id: 'text', label: 'Text', shortcut: 'T', icon: Type },
-        { id: 'comment', label: 'Comment', shortcut: 'C', icon: MessageCircle }
+        { id: 'move', label: 'Move', shortcut: 'V', icon: Cursor01Icon },
+        { id: 'frame', label: 'Frame', shortcut: 'F', icon: FrameIcon },
+        { id: 'rectangle', label: 'Rectangle', shortcut: 'R', icon: SquareIcon },
+        { id: 'pen', label: 'Pen', shortcut: 'P', icon: PenTool03Icon },
+        { id: 'text', label: 'Text', shortcut: 'T', icon: TypeIcon },
+        { id: 'comment', label: 'Comment', shortcut: 'C', icon: MessageCircleIcon }
     ];
 </script>
 
 <div class="flex items-center justify-center p-10">
     <div class="flex gap-1 rounded-[var(--radius-lg)] border border-border bg-card p-1">
         {#each tools as tool (tool.id)}
-            {@const Icon = tool.icon}
             <Tooltip.Root${rootProps(settings)}>
                 <Tooltip.Trigger${triggerProps(settings)}>
                     <button
@@ -99,7 +99,7 @@ export function tooltipCode(settings: TooltipSettings) {
                         }}
                         aria-label={tool.label}
                     >
-                        <Icon size={16} />
+                        <Icon icon={tool.icon} size={16} />
                     </button>
                 </Tooltip.Trigger>
                 ${content(settings)}

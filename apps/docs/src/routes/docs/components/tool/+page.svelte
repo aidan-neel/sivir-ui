@@ -123,11 +123,12 @@
             expands them.
         </Typography.Text>
         <CodeBlock
-            code={`import Terminal from '@lucide/svelte/icons/terminal';
+            code={`import TerminalIcon from '@hugeicons/core-free-icons/TerminalIcon';
+import { Icon } from '@sivir-ui/svelte/components/icon';
 import * as Tool from '@sivir-ui/svelte/components/tool';
 
 <Tool.Call action="Ran" target="bun test" state="error">
-  {#snippet icon()}<Terminal />{/snippet}
+  {#snippet icon()}<Icon icon={TerminalIcon} />{/snippet}
   <Tool.Output label="Error">
     <pre>2 tests failed</pre>
   </Tool.Output>
@@ -148,12 +149,13 @@ import * as Tool from '@sivir-ui/svelte/components/tool';
             <Typography.InlineCode>seconds</Typography.InlineCode>.
         </Typography.Text>
         <CodeBlock
-            code={`import Wrench from '@lucide/svelte/icons/wrench';
+            code={`import Wrench01Icon from '@hugeicons/core-free-icons/Wrench01Icon';
+import { Icon } from '@sivir-ui/svelte/components/icon';
 import * as Tool from '@sivir-ui/svelte/components/tool';
 
 <Tool.Trigger status="Running tests">
   {#snippet icon({ running })}
-    <Wrench class={running ? 'animate-pulse' : ''} />
+    <Icon icon={Wrench01Icon} class={running ? 'animate-pulse' : ''} />
   {/snippet}
 </Tool.Trigger>`}
             lang="svelte"

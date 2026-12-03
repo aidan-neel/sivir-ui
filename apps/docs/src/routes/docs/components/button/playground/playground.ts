@@ -55,21 +55,23 @@ export function playgroundCode(settings: PlaygroundSettings) {
     switch (settings.example) {
         case 'leading': {
             const imports = script([
-                "import Plus from '@lucide/svelte/icons/plus';",
+                "import PlusIcon from '@hugeicons/core-free-icons/PlusIcon';",
+                "import { Icon } from '@sivir-ui/svelte/components/icon';",
                 BUTTON_IMPORT
             ]);
 
             return `${imports}
 
 <Button${inlineProps(props)}>
-    <Plus size={14} />
+    <Icon icon={PlusIcon} size={14} />
     New project
 </Button>
 `;
         }
         case 'trailing': {
             const imports = script([
-                "import ArrowRight from '@lucide/svelte/icons/arrow-right';",
+                "import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';",
+                "import { Icon } from '@sivir-ui/svelte/components/icon';",
                 BUTTON_IMPORT
             ]);
 
@@ -77,7 +79,7 @@ export function playgroundCode(settings: PlaygroundSettings) {
 
 <Button${inlineProps(props)}>
     Continue
-    <ArrowRight size={14} />
+    <Icon icon={ArrowRight02Icon} size={14} />
 </Button>
 `;
         }
@@ -112,14 +114,15 @@ ${statusProps}
         }
         case 'link': {
             const imports = script([
-                "import ExternalLink from '@lucide/svelte/icons/external-link';",
+                "import ExternalLinkIcon from '@hugeicons/core-free-icons/ExternalLinkIcon';",
+                "import { Icon } from '@sivir-ui/svelte/components/icon';",
                 BUTTON_IMPORT
             ]);
 
             return `${imports}
 
 <Button${inlineProps(['href="/docs"', ...props])}>
-    <ExternalLink size={13} />
+    <Icon icon={ExternalLinkIcon} size={13} />
     Open docs
 </Button>
 `;

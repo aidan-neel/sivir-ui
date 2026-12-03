@@ -1,5 +1,6 @@
 <script lang="ts">
-    import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+    import SlidersHorizontalIcon from '@hugeicons/core-free-icons/SlidersHorizontalIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Popover from '@sivir-ui/svelte/components/popover';
     import type { Snippet } from 'svelte';
     import CountBadge from './count-badge.svelte';
@@ -36,7 +37,7 @@
                     size="sm"
                     class="h-7 shrink-0 gap-1.5 px-2.5 text-[0.8125rem]"
                 >
-                    <SlidersHorizontal size={14} aria-hidden="true" />
+                    <Icon icon={SlidersHorizontalIcon} size={14} aria-hidden="true" />
                     Props
                     <CountBadge count={changed} />
                 </Popover.Trigger>

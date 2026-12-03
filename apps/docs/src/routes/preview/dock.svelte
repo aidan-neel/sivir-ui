@@ -1,7 +1,8 @@
 <script lang="ts">
-    import Code from '@lucide/svelte/icons/code';
-    import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+    import CodeIcon from '@hugeicons/core-free-icons/CodeIcon';
+    import SlidersHorizontalIcon from '@hugeicons/core-free-icons/SlidersHorizontalIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Popover from '@sivir-ui/svelte/components/popover';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { Snippet } from 'svelte';
@@ -94,7 +95,7 @@
                         size="sm"
                         class="shrink-0 gap-1.5"
                     >
-                        <SlidersHorizontal size={14} aria-hidden="true" />
+                        <Icon icon={SlidersHorizontalIcon} size={14} aria-hidden="true" />
                         Props
                         <CountBadge count={changed} />
                     </Popover.Trigger>
@@ -117,7 +118,7 @@
                     codeOpen = !codeOpen;
                 }}
             >
-                <Code size={14} aria-hidden="true" />
+                <Icon icon={CodeIcon} size={14} aria-hidden="true" />
             </Button>
         </div>
     </div>

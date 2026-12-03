@@ -1,7 +1,8 @@
 <script lang="ts">
-    import Expand from '@lucide/svelte/icons/expand';
+    import FullScreenIcon from '@hugeicons/core-free-icons/FullScreenIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
 </script>
 
 <FileDiff.Root file="src/auth.ts" lang="ts" additions={3} deletions={1} class="max-w-2xl">
@@ -9,7 +10,7 @@
         <FileDiff.Filename />
         <FileDiff.PlusMinus />
         <Button variant="ghost" size="icon" class="size-7" aria-label="Expand diff">
-            <Expand size={14} />
+            <Icon icon={FullScreenIcon} size={14} />
         </Button>
     </FileDiff.TopBar>
     <FileDiff.Content>

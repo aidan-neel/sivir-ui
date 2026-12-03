@@ -1,7 +1,8 @@
 <script lang="ts">
-    import AlignCenter from '@lucide/svelte/icons/align-center';
-    import AlignLeft from '@lucide/svelte/icons/align-left';
-    import AlignRight from '@lucide/svelte/icons/align-right';
+    import TextAlignCenterIcon from '@hugeicons/core-free-icons/TextAlignCenterIcon';
+    import TextAlignLeftIcon from '@hugeicons/core-free-icons/TextAlignLeftIcon';
+    import TextAlignRightIcon from '@hugeicons/core-free-icons/TextAlignRightIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as ToggleGroup from '@sivir-ui/svelte/components/toggle-group';
     import type { ToggleGroupSettings } from '../playground/playground';
 
@@ -16,12 +17,12 @@
 
 <ToggleGroup.Root {type} {disabled} bind:value>
     <ToggleGroup.Item value="left" aria-label="Align left">
-        <AlignLeft size={14} />
+        <Icon icon={TextAlignLeftIcon} size={14} />
     </ToggleGroup.Item>
     <ToggleGroup.Item value="center" aria-label="Align center">
-        <AlignCenter size={14} />
+        <Icon icon={TextAlignCenterIcon} size={14} />
     </ToggleGroup.Item>
     <ToggleGroup.Item value="right" aria-label="Align right">
-        <AlignRight size={14} />
+        <Icon icon={TextAlignRightIcon} size={14} />
     </ToggleGroup.Item>
 </ToggleGroup.Root>

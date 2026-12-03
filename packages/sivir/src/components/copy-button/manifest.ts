@@ -19,10 +19,10 @@ export const manifest: Manifest = {
         'components/copy-button/index.ts',
         'components/copy-button/manifest.ts'
     ],
-    components: ['button', 'tooltip'],
+    components: ['button', 'tooltip', 'icon'],
     shared: ['utils.cn'],
     peerDependencies: {
-        '@lucide/svelte': '^1.0.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0'
     }

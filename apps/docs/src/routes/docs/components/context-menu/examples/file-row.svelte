@@ -1,8 +1,9 @@
 <script lang="ts">
-    import FolderOpen from '@lucide/svelte/icons/folder-open';
-    import Pencil from '@lucide/svelte/icons/pencil';
-    import Trash from '@lucide/svelte/icons/trash-2';
+    import Delete02Icon from '@hugeicons/core-free-icons/Delete02Icon';
+    import FolderOpenIcon from '@hugeicons/core-free-icons/FolderOpenIcon';
+    import PencilIcon from '@hugeicons/core-free-icons/PencilIcon';
     import * as ContextMenu from '@sivir-ui/svelte/components/context-menu';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
 </script>
 
 <div class="flex items-center justify-center">
@@ -16,14 +17,20 @@
         </ContextMenu.Trigger>
         <ContextMenu.Content>
             <ContextMenu.Item callback={() => {}}>
-                <span class="flex items-center gap-2"><FolderOpen size={14} /> Open</span>
+                <span class="flex items-center gap-2"
+                    ><Icon icon={FolderOpenIcon} size={14} />
+                    Open</span
+                >
             </ContextMenu.Item>
             <ContextMenu.Item callback={() => {}}>
-                <span class="flex items-center gap-2"><Pencil size={14} /> Rename</span>
+                <span class="flex items-center gap-2"
+                    ><Icon icon={PencilIcon} size={14} />
+                    Rename</span
+                >
             </ContextMenu.Item>
             <ContextMenu.Item callback={() => {}}>
                 <span class="flex items-center gap-2 text-[var(--color-error)]">
-                    <Trash size={14} />
+                    <Icon icon={Delete02Icon} size={14} />
                     Delete
                 </span>
             </ContextMenu.Item>

@@ -27,10 +27,10 @@ export const manifest: Manifest = {
         'components/toast/index.ts',
         'components/toast/manifest.ts'
     ],
-    components: ['button'],
+    components: ['button', 'icon'],
     shared: ['utils.cn', 'transition'],
     peerDependencies: {
-        '@lucide/svelte': '^1.0.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         cnfast: '^0.0.8',
         'tailwind-merge': '^3.0.0',
         'tailwind-variants': '^3.0.0',

@@ -1,7 +1,7 @@
 :root,
 .dark {
-    --font-sans: 'Geist', sans-serif;
-    --font-mono: 'Roboto Mono', monospace;
+    --font-sans: 'Inter', sans-serif;
+    --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
     --font-header: var(--font-sans);
     --radius-sm: 6px;
     --radius-md: 8px;
@@ -23,116 +23,201 @@
     --motion-swap-y: 2px;
 }
 :root {
-    --color-primary: #1c68ff;
-    --color-primary-hover: color-mix(in srgb, #1c68ff 78%, black);
-    --color-ring: color-mix(in srgb, #1c68ff 30%, transparent);
+    --color-primary: #2f6bf0;
+    --color-primary-hover: color-mix(in srgb, #2f6bf0 78%, black);
+    --color-ring: color-mix(in srgb, #2f6bf0 30%, transparent);
     --sivir-blue-500: var(--color-primary);
     --sivir-blue-50: color-mix(in srgb, var(--color-primary) 12%, white);
     --sivir-neutral-0: hsl(0 0% 100%);
-    --sivir-neutral-10: hsl(60 11.1% 99.2%);
-    --sivir-neutral-50: hsl(60 11.1% 96.5%);
-    --sivir-neutral-100: hsl(60 6.2% 93.7%);
-    --sivir-neutral-150: hsl(60 4.2% 90.6%);
-    --sivir-neutral-300: hsl(60 4.4% 82.4%);
-    --sivir-neutral-500: hsl(60 3% 41.5%);
-    --sivir-neutral-900: hsl(60 5.7% 10.4%);
+    --sivir-neutral-10: hsl(0 0% 99%);
+    --sivir-neutral-50: hsl(0 0% 96%);
+    --sivir-neutral-100: hsl(0 0% 93%);
+    --sivir-neutral-150: hsl(0 0% 90%);
+    --sivir-neutral-300: hsl(0 0% 82%);
+    --sivir-neutral-500: hsl(0 0% 42%);
+    --sivir-neutral-900: hsl(0 0% 10%);
 }
 .dark {
-    --color-primary: #1c68ff;
-    --color-primary-hover: color-mix(in srgb, #1c68ff 78%, black);
-    --color-ring: color-mix(in srgb, #1c68ff 30%, transparent);
+    --color-primary: #2f6bf0;
+    --color-primary-hover: color-mix(in srgb, #2f6bf0 78%, black);
+    --color-ring: color-mix(in srgb, #2f6bf0 30%, transparent);
     --sivir-blue-500: var(--color-primary);
     --sivir-blue-50: color-mix(in srgb, var(--color-primary) 12%, black);
     --sivir-neutral-0: hsl(0 0% 5%);
-    --sivir-neutral-10: hsl(60 11.1% 7%);
+    --sivir-neutral-10: hsl(0 0% 7%);
     --sivir-neutral-50: hsl(0 0% 10%);
     --sivir-neutral-100: hsl(0 0% 13%);
-    --sivir-neutral-150: hsl(0 0% 15.7%);
-    --sivir-neutral-300: hsl(0 0% 22.7%);
+    --sivir-neutral-150: hsl(0 0% 16%);
+    --sivir-neutral-300: hsl(0 0% 23%);
     --sivir-neutral-500: hsl(0 0% 65%);
     --sivir-neutral-900: hsl(0 0% 93%);
 }
 :root,
 .dark {
-    --font-size-header: 16px;
+    --font-size-header: 15px;
     --font-weight-header: 600;
-    --font-weight-body: 500;
-    --font-weight-label: 500;
-    --font-weight-button: 600;
+    --font-weight-body: 400;
+    --font-weight-label: 400;
+    --font-weight-button: 400;
     --font-weight-badge: 500;
-    --font-weight-description: 500;
+    --font-weight-description: 400;
 }
 :root:not(.dark) {
-    --color-background: #faf9f5;
-    --color-card: #fffefb;
-    --color-panel: #fffefb;
-    --color-border: #d9d5c4;
-    --color-input: #d9d5c4;
-    --color-button-foreground: #141413;
-    --color-foreground: #141413;
-    --color-foreground-muted: #73726c;
+    --color-background: #fafafb;
+    --color-card: #ffffff;
+    --color-panel: #ffffff;
+    --color-border: #e6e6e7;
+    --color-input: #e6e6e7;
+    --color-button-foreground: #1e1e20;
+    --color-foreground: #1e1e20;
+    --color-foreground-muted: #5c5c5e;
     --color-on-primary: #ffffff;
-    --color-secondary: #f0eee6;
+    --color-secondary: #ececee;
 }
 .dark {
-    --color-background: #111112;
-    --color-card: #222220;
-    --color-panel: #222220;
-    --color-border: #3c3c39;
-    --color-input: #3c3c39;
-    --color-button-foreground: #faf9f5;
-    --color-foreground: #faf9f5;
-    --color-foreground-muted: #a1a09a;
+    --color-background: #121213;
+    --color-card: #1a1a1b;
+    --color-panel: #1a1a1b;
+    --color-border: #252526;
+    --color-input: #252526;
+    --color-button-foreground: #ebebec;
+    --color-foreground: #ebebec;
+    --color-foreground-muted: #99999a;
     --color-on-primary: #ffffff;
-    --color-secondary: #30302e;
+    --color-secondary: #1e1e1f;
 }
 :root,
 .dark {
-    --motion-duration-hover: 100ms;
+    --color-primary-hover: color-mix(in oklab, var(--color-primary) 90%, black);
+    --color-sidebar-inset: var(--color-background);
+    --fill-button-primary: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0));
+    --focus-ring: 0 0 0 2px var(--color-ring);
+    --font-size-badge: 11.5px;
+    --font-size-body: 13.5px;
+    --font-size-button: 13px;
+    --font-size-label: 13px;
+    --font-size-meta: 12px;
+    --font-weight-button-primary: 500;
+    --motion-duration-hover: 120ms;
     --motion-duration-item: 0ms;
-    --motion-duration-modal-in: 200ms;
-    --motion-duration-modal-out: 110ms;
-    --motion-duration-panel-in: 160ms;
+    --motion-duration-modal-in: 180ms;
+    --motion-duration-modal-out: 130ms;
+    --motion-duration-panel-in: 150ms;
     --motion-duration-panel-out: 110ms;
-    --motion-duration-press: 40ms;
+    --motion-duration-press: 60ms;
     --motion-duration-step-in: 30ms;
     --motion-duration-step-out: 60ms;
-    --motion-duration-swap: 100ms;
-    --motion-duration-switch: 150ms;
+    --motion-duration-swap: 140ms;
+    --motion-duration-switch: 180ms;
     --motion-menu-blur: 0px;
     --motion-menu-origin: top left;
     --motion-menu-scale-start: 0.97;
-    --motion-menu-x: 2px;
-    --motion-menu-y: 3px;
-    --motion-modal-blur: 1px;
-    --motion-modal-scale-start: 0.96;
-    --motion-modal-x: 2px;
-    --motion-modal-y: 2px;
-    --motion-panel-scale-start: 0.98;
-    --motion-panel-y: 2px;
+    --motion-menu-x: 0px;
+    --motion-menu-y: 0px;
+    --motion-modal-blur: 0px;
+    --motion-modal-scale-start: 0.97;
+    --motion-modal-x: 0px;
+    --motion-modal-y: 0px;
+    --motion-panel-scale-start: 0.97;
+    --motion-panel-y: 0px;
     --motion-press-px: 0px;
     --motion-slider-stretch: 0;
     --motion-step-blur: 0px;
     --motion-step-x: 0px;
     --motion-switch-stretch: 0.5;
+    --overlay-blur: 0px;
+    --overlay-brightness: 1;
     --padding-button-x: 9px;
-    --radius-lg: 9px;
+    --radius-lg: 8px;
     --radius-md: 7px;
-    --radius-sm: 5px;
-    --radius-xl: 13px;
-    --sivir-space-unit: 3.4px;
-    --size-button-sm: 28px;
-    --size-button-md: 32px;
-    --size-button-lg: 40px;
+    --radius-sm: 6px;
+    --radius-xl: 12px;
+    --sidebar-inset-gap: 8px;
+    --sidebar-inset-radius: 12px;
+    --sidebar-width: 248px;
+    --sivir-space-unit: 3.5px;
+    --size-button-lg: 34px;
+    --size-button-md: 30px;
+    --size-button-sm: 26px;
+    --size-control-lg: 32px;
+    --size-control-md: 28px;
+    --size-control-sm: 24px;
+    --size-icon-md: 28px;
 }
 :root:not(.dark) {
-    --color-input: #dcd9cc;
+    --color-border-strong: #d4d4d5;
+    --color-code-builtin: #0f766e;
+    --color-code-comment: #646466;
+    --color-code-entity: #7a3fb0;
+    --color-code-function: #7a3fb0;
+    --color-code-keyword: #1d4ed8;
+    --color-code-meta: #646466;
+    --color-code-number: #0f766e;
+    --color-code-property: #1d4ed8;
+    --color-code-string: #8a5a00;
+    --color-error: #ac2723;
+    --color-field: #ffffff;
+    --color-info: #1d4ed8;
+    --color-input: #dededf;
+    --color-overlay: rgb(0 0 0 / 0.4);
+    --color-ring: rgb(30 30 32 / 0.52);
+    --color-sidebar: #f2f2f4;
+    --color-success: #136a2d;
+    --color-tooltip: #ffffff;
+    --color-tooltip-foreground: #1e1e20;
+    --color-warning: #805300;
+    --elevation-1: inset 0 0 0 1px rgb(0 0 0 / 0.03);
+    --elevation-button-outline: inset 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.04);
+    --elevation-button-primary:
+        inset 0 1px 0 rgb(255 255 255 / 0.14),
+        0 0 0 1px color-mix(in oklab, var(--color-primary) 86%, black), 0 1px 2px rgb(0 0 0 / 0.1);
+    --elevation-control: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+    --elevation-float:
+        0 0 0 1px rgb(0 0 0 / 0.06), 0 3px 9px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.08);
+    --elevation-modal:
+        0 0 0 1px rgb(0 0 0 / 0.06), 0 6px 24px rgb(0 0 0 / 0.08), 0 24px 64px rgb(0 0 0 / 0.12);
+    --fill-badge-secondary: rgb(0 0 0 / 0.06);
 }
 .dark {
-    --color-input: #3d3d3a;
+    --color-border-strong: #383839;
+    --color-code-builtin: #86d0c1;
+    --color-code-comment: #939394;
+    --color-code-entity: #cdb4f2;
+    --color-code-function: #cdb4f2;
+    --color-code-keyword: #8fb4f0;
+    --color-code-meta: #939394;
+    --color-code-number: #86d0c1;
+    --color-code-property: #8fb4f0;
+    --color-code-string: #d9c59a;
+    --color-error: #ff8a8f;
+    --color-field: #1a1a1b;
+    --color-info: #8dbbff;
+    --color-input: #2e2e2f;
+    --color-overlay: rgb(0 0 0 / 0.55);
+    --color-ring: rgb(235 235 236 / 0.42);
+    --color-sidebar: #09090a;
+    --color-success: #62e0a6;
+    --color-tooltip: #222223;
+    --color-tooltip-foreground: #ebebec;
+    --color-warning: #f8c46b;
+    --elevation-1: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 0 0 1px rgb(0 0 0 / 0.42);
+    --elevation-button-outline:
+        inset 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.05),
+        0 0 0 1px rgb(0 0 0 / 0.42), 0 1px 2px rgb(0 0 0 / 0.3);
+    --elevation-button-primary:
+        inset 0 1px 0 rgb(255 255 255 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.5),
+        0 2px 4px rgb(0 0 0 / 0.32);
+    --elevation-control: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 0 0 1px rgb(0 0 0 / 0.42);
+    --elevation-float:
+        inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.42),
+        0 3px 8px rgb(0 0 0 / 0.22), 0 12px 32px rgb(0 0 0 / 0.3);
+    --elevation-modal:
+        inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.42),
+        0 6px 18px rgb(0 0 0 / 0.3), 0 24px 64px rgb(0 0 0 / 0.42);
+    --fill-badge-secondary: rgb(255 255 255 / 0.07);
 }
 :root:not(.dark) {
-    --color-primary-stroke: color-mix(in srgb, black 14%, transparent);
+    --color-primary-stroke: transparent;
     --ui-cursor-interactive: default;
     --motion-swap-blur: 0px;
     --motion-swap-scale: 1;
@@ -140,7 +225,7 @@
     --motion-swap-y: 0px;
 }
 .dark {
-    --color-primary-stroke: color-mix(in srgb, white 24%, transparent);
+    --color-primary-stroke: transparent;
     --ui-cursor-interactive: default;
     --motion-swap-blur: 0px;
     --motion-swap-scale: 1;

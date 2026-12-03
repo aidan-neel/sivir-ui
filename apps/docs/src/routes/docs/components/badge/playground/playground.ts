@@ -84,7 +84,7 @@ function badgeProps(settings: BadgeSettings) {
         props.push(`variant="${settings.variant}"`);
     }
     if (settings.withIcon) {
-        props.push('icon={Tag}');
+        props.push('icon={Tag01Icon}');
     }
     if (settings.dot) {
         props.push('dot');
@@ -99,7 +99,7 @@ export function badgeCode(settings: BadgeSettings) {
     const imports = ["    import { Badge } from '@sivir-ui/svelte/components/badge';"];
 
     if (settings.withIcon) {
-        imports.unshift("    import Tag from '@lucide/svelte/icons/tag';");
+        imports.unshift("    import Tag01Icon from '@hugeicons/core-free-icons/Tag01Icon';");
     }
 
     return `<script lang="ts">

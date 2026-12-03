@@ -1,6 +1,7 @@
 <script lang="ts">
-    import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+    import ArrowLeft02Icon from '@hugeicons/core-free-icons/ArrowLeft02Icon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import type { QuestionAnswer } from '@sivir-ui/svelte/components/question';
     import * as Question from '@sivir-ui/svelte/components/question';
 
@@ -142,7 +143,7 @@
                     step -= 1;
                 }}
             >
-                <ArrowLeft size={14} aria-hidden="true" />
+                <Icon icon={ArrowLeft02Icon} size={14} aria-hidden="true" />
                 Back
             </Question.Cancel>
             {#if complete}

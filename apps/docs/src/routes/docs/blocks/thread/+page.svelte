@@ -1,6 +1,7 @@
 <script lang="ts">
-    import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+    import RotateCcwIcon from '@hugeicons/core-free-icons/RotateCcwIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { resolve } from '$app/paths';
     import Thread from './block/thread.svelte';
@@ -56,7 +57,7 @@
                 run += 1;
             }}
         >
-            <RotateCcw aria-hidden="true" />
+            <Icon icon={RotateCcwIcon} aria-hidden="true" />
             Replay
         </Button>
     </header>

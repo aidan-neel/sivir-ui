@@ -1,5 +1,6 @@
 <script lang="ts">
-    import ChevronRight from '@lucide/svelte/icons/chevron-right';
+    import ChevronRightIcon from '@hugeicons/core-free-icons/ChevronRightIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Popover from '@sivir-ui/svelte/components/popover';
     import { cn } from '@sivir-ui/svelte/utils';
     import { onDestroy, type Snippet } from 'svelte';
@@ -47,5 +48,5 @@
     onopen={closeSiblings}
 >
     <span class="min-w-0 flex-1 text-left"> {@render children?.()} </span>
-    <ChevronRight class="ml-2 shrink-0 text-foreground-muted" size={18} />
+    <Icon icon={ChevronRightIcon} class="ml-2 shrink-0 text-foreground-muted" size={18} />
 </Popover.Trigger>

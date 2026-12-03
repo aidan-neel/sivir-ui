@@ -28,7 +28,12 @@ export default defineConfig({
             ? {
                   // Keep the adapter-node image self-contained. These are the only
                   // production dependencies left external by the default server build.
-                  noExternal: ['@floating-ui/dom', 'clsx', 'tailwind-variants']
+                  noExternal: [
+                      '@floating-ui/dom',
+                      '@hugeicons/core-free-icons',
+                      'clsx',
+                      'tailwind-variants'
+                  ]
               }
             : undefined,
     server: {

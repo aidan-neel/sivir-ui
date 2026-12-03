@@ -1,6 +1,7 @@
 <script lang="ts">
-    import X from '@lucide/svelte/icons/x';
+    import XIcon from '@hugeicons/core-free-icons/XIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { HTMLAttributes } from 'svelte/elements';
     import type { TagInputTagProps } from '.';
@@ -61,7 +62,7 @@
             aria-hidden="true"
             class="grid size-4.5 shrink-0 place-items-center rounded-[calc(var(--radius-md)-var(--spacing)*0.75)] text-foreground-muted transition-[background-color,color] [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] group-hover:bg-[color-mix(in_oklab,var(--color-foreground)_9%,transparent)] group-hover:text-foreground group-focus-visible:text-foreground motion-reduce:transition-none"
         >
-            <X size={12} strokeWidth={2.25} aria-hidden="true" class="size-3" />
+            <Icon icon={XIcon} size={12} strokeWidth={2} aria-hidden="true" class="size-3" />
         </span>
     {/if}
 {/snippet}

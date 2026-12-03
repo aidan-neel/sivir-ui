@@ -1,5 +1,6 @@
 <script lang="ts">
-    import ChevronRight from '@lucide/svelte/icons/chevron-right';
+    import ChevronRightIcon from '@hugeicons/core-free-icons/ChevronRightIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { BreadcrumbSeparatorProps } from '.';
 
@@ -9,5 +10,10 @@
 {#if children}
     {@render children?.()}
 {:else}
-    <ChevronRight {...rest} size={14} class={cn(className, `text-foreground-muted`)} />
+    <Icon
+        icon={ChevronRightIcon}
+        {...rest}
+        size={14}
+        class={cn(className, `text-foreground-muted`)}
+    />
 {/if}

@@ -1,10 +1,11 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
     import * as Attachment from '@sivir-ui/svelte/components/attachment';
     import type { ComposerStatus } from '@sivir-ui/svelte/components/composer';
     import * as Composer from '@sivir-ui/svelte/components/composer';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Select from '@sivir-ui/svelte/components/select';
     import { onDestroy } from 'svelte';
 
@@ -124,7 +125,8 @@
                             <span class="truncate">{model}</span>
                             <span class="text-foreground-muted @max-md:hidden">{effort}</span>
                         </span>
-                        <ChevronDown
+                        <Icon
+                            icon={ChevronDownIcon}
                             size={12}
                             class="ml-auto shrink-0 text-foreground-muted"
                             aria-hidden="true"
@@ -139,7 +141,7 @@
                                     <DropdownMenu.Item callback={() => (model = option)}>
                                         <span class="flex-1">{option}</span>
                                         {#if model === option}
-                                            <Check size={13} aria-hidden="true" />
+                                            <Icon icon={CheckIcon} size={13} aria-hidden="true" />
                                         {/if}
                                     </DropdownMenu.Item>
                                 {/each}
@@ -152,7 +154,7 @@
                                     <DropdownMenu.Item callback={() => (effort = option)}>
                                         <span class="flex-1">{option}</span>
                                         {#if effort === option}
-                                            <Check size={13} aria-hidden="true" />
+                                            <Icon icon={CheckIcon} size={13} aria-hidden="true" />
                                         {/if}
                                     </DropdownMenu.Item>
                                 {/each}

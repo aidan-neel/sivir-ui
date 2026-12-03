@@ -1,7 +1,8 @@
 <script lang="ts">
-    import FileText from '@lucide/svelte/icons/file-text';
-    import Search from '@lucide/svelte/icons/search';
-    import Terminal from '@lucide/svelte/icons/terminal';
+    import FileTextIcon from '@hugeicons/core-free-icons/FileTextIcon';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+    import TerminalIcon from '@hugeicons/core-free-icons/TerminalIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Tool from '@sivir-ui/svelte/components/tool';
     import {
         type ToolSettings,
@@ -28,15 +29,15 @@
 </script>
 
 {#snippet searchIcon()}
-    <Search />
+    <Icon icon={Search01Icon} />
 {/snippet}
 
 {#snippet fileIcon()}
-    <FileText />
+    <Icon icon={FileTextIcon} />
 {/snippet}
 
 {#snippet terminalIcon()}
-    <Terminal />
+    <Icon icon={TerminalIcon} />
 {/snippet}
 
 <Tool.Root {running} duration={running ? undefined : 4} open class="w-full max-w-xl">

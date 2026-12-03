@@ -1,7 +1,8 @@
 <script lang="ts">
-    import ChevronRight from '@lucide/svelte/icons/chevron-right';
+    import ChevronRightIcon from '@hugeicons/core-free-icons/ChevronRightIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as FullscreenNav from '@sivir-ui/svelte/components/fullscreen-nav';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { components, sanitizeComponent } from '#lib/components.js';
     import { resolve } from '$app/paths';
     import { page } from '$app/state';
@@ -73,6 +74,39 @@
     }
 </script>
 
+{#snippet breadcrumbNav(navClass: string)}
+    <nav aria-label="Breadcrumb" class={navClass}>
+        <ol
+            class="flex min-w-0 items-center gap-1 overflow-hidden text-sm text-foreground-muted [font-weight:var(--font-weight-label,500)]"
+        >
+            {#each breadcrumbs as breadcrumb, index (breadcrumb.href)}
+                <li class="flex min-w-0 items-center gap-1">
+                    {#if index < breadcrumbs.length - 1}
+                        <a
+                            href={breadcrumb.href}
+                            class="truncate transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
+                        >
+                            {breadcrumb.label}
+                        </a>
+                    {:else}
+                        <span class="truncate text-foreground" aria-current="page"
+                            >{breadcrumb.label}</span
+                        >
+                    {/if}
+                    {#if index < breadcrumbs.length - 1}
+                        <Icon
+                            icon={ChevronRightIcon}
+                            size={14}
+                            class="shrink-0"
+                            aria-hidden="true"
+                        />
+                    {/if}
+                </li>
+            {/each}
+        </ol>
+    </nav>
+{/snippet}
+
 <FullscreenNav.Root bind:open={mobileMenuOpen}>
     {#if sidebar}
         <header
@@ -97,6 +131,11 @@
                 />
             </div>
         </header>
+        <header
+            class="z-20 hidden h-[2.75rem] w-full shrink-0 items-center border-b border-border px-5 lg:flex"
+        >
+            {@render breadcrumbNav('min-w-0')}
+        </header>
     {:else}
         <header
             class="z-20 mx-auto flex h-16 w-full max-w-[960px] items-center justify-between gap-4 px-2 sm:px-5 lg:px-10"
@@ -106,31 +145,7 @@
                 <Logo />
             </div>
 
-            <nav aria-label="Breadcrumb" class="hidden min-w-0 sm:block">
-                <ol
-                    class="flex min-w-0 items-center gap-1 overflow-hidden text-sm text-foreground-muted [font-weight:var(--font-weight-label,500)]"
-                >
-                    {#each breadcrumbs as breadcrumb, index (breadcrumb.href)}
-                        <li class="flex min-w-0 items-center gap-1">
-                            {#if index < breadcrumbs.length - 1}
-                                <a
-                                    href={breadcrumb.href}
-                                    class="truncate transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
-                                >
-                                    {breadcrumb.label}
-                                </a>
-                            {:else}
-                                <span class="truncate text-foreground" aria-current="page"
-                                    >{breadcrumb.label}</span
-                                >
-                            {/if}
-                            {#if index < breadcrumbs.length - 1}
-                                <ChevronRight size={14} class="shrink-0" aria-hidden="true" />
-                            {/if}
-                        </li>
-                    {/each}
-                </ol>
-            </nav>
+            {@render breadcrumbNav('hidden min-w-0 sm:block')}
 
             <div class="flex shrink-0 items-center gap-1.5">
                 <Button

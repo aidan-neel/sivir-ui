@@ -1,7 +1,8 @@
 <script lang="ts">
-    import Plus from '@lucide/svelte/icons/plus';
-    import X from '@lucide/svelte/icons/x';
+    import PlusIcon from '@hugeicons/core-free-icons/PlusIcon';
+    import XIcon from '@hugeicons/core-free-icons/XIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Slider from '@sivir-ui/svelte/components/slider';
     import { Toggle } from '@sivir-ui/svelte/components/toggle';
@@ -185,7 +186,7 @@
                                 removeLayer(index);
                             }}
                         >
-                            <X size={13} />
+                            <Icon icon={XIcon} size={13} />
                         </Button>
                     </div>
                 </div>
@@ -244,7 +245,7 @@
     <div class="flex items-center justify-between gap-2">
         {#if layers && !editingCss}
             <Button variant="ghost" size="sm" class="h-7 gap-1.5 px-2 text-xs" onclick={addLayer}>
-                <Plus size={13} />
+                <Icon icon={PlusIcon} size={13} />
                 Add layer
             </Button>
         {:else}

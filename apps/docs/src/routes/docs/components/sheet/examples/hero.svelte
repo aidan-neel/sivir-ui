@@ -1,15 +1,16 @@
 <script lang="ts">
-    import Circle from '@lucide/svelte/icons/circle';
-    import CircleAlert from '@lucide/svelte/icons/circle-alert';
-    import CircleCheck from '@lucide/svelte/icons/circle-check';
-    import CircleDot from '@lucide/svelte/icons/circle-dot';
-    import Minus from '@lucide/svelte/icons/minus';
-    import SignalHigh from '@lucide/svelte/icons/signal-high';
-    import SignalLow from '@lucide/svelte/icons/signal-low';
-    import SignalMedium from '@lucide/svelte/icons/signal-medium';
-    import SquarePen from '@lucide/svelte/icons/square-pen';
+    import AlertCircleIcon from '@hugeicons/core-free-icons/AlertCircleIcon';
+    import CircleCheckIcon from '@hugeicons/core-free-icons/CircleCheckIcon';
+    import CircleDotIcon from '@hugeicons/core-free-icons/CircleDotIcon';
+    import CircleIcon from '@hugeicons/core-free-icons/CircleIcon';
+    import MinusIcon from '@hugeicons/core-free-icons/MinusIcon';
+    import SignalFull02Icon from '@hugeicons/core-free-icons/SignalFull02Icon';
+    import SignalLow02Icon from '@hugeicons/core-free-icons/SignalLow02Icon';
+    import SignalMedium02Icon from '@hugeicons/core-free-icons/SignalMedium02Icon';
+    import SquarePenIcon from '@hugeicons/core-free-icons/SquarePenIcon';
     import * as Avatar from '@sivir-ui/svelte/components/avatar';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import { Label } from '@sivir-ui/svelte/components/label';
     import * as Select from '@sivir-ui/svelte/components/select';
@@ -33,17 +34,17 @@
     let assignee = $state('unassigned');
 
     const statuses = [
-        { value: 'todo', label: 'Todo', icon: Circle },
-        { value: 'in-progress', label: 'In progress', icon: CircleDot },
-        { value: 'done', label: 'Done', icon: CircleCheck }
+        { value: 'todo', label: 'Todo', icon: CircleIcon },
+        { value: 'in-progress', label: 'In progress', icon: CircleDotIcon },
+        { value: 'done', label: 'Done', icon: CircleCheckIcon }
     ];
 
     const priorities = [
-        { value: 'none', label: 'No priority', icon: Minus },
-        { value: 'urgent', label: 'Urgent', icon: CircleAlert },
-        { value: 'high', label: 'High', icon: SignalHigh },
-        { value: 'medium', label: 'Medium', icon: SignalMedium },
-        { value: 'low', label: 'Low', icon: SignalLow }
+        { value: 'none', label: 'No priority', icon: MinusIcon },
+        { value: 'urgent', label: 'Urgent', icon: AlertCircleIcon },
+        { value: 'high', label: 'High', icon: SignalFull02Icon },
+        { value: 'medium', label: 'Medium', icon: SignalMedium02Icon },
+        { value: 'low', label: 'Low', icon: SignalLow02Icon }
     ];
 
     const assignees = [
@@ -79,7 +80,7 @@
 
 <Sheet.Root bind:open>
     <Sheet.Trigger>
-        <SquarePen size={14} />
+        <Icon icon={SquarePenIcon} size={14} />
         New issue
     </Sheet.Trigger>
     <Sheet.Content {side} {allowClickOutside}>
@@ -104,7 +105,8 @@
                         <Select.Trigger class="w-full" variant="outline" size="md">
                             <span class="flex min-w-0 items-center gap-2">
                                 {#if statusMeta}
-                                    <statusMeta.icon
+                                    <Icon
+                                        icon={statusMeta.icon}
                                         size={14}
                                         class="shrink-0 text-foreground-muted"
                                     />
@@ -116,7 +118,11 @@
                             {#each statuses as item (item.value)}
                                 <Select.Item value={item.value} label={item.label}>
                                     <span class="flex items-center gap-2">
-                                        <item.icon size={14} class="text-foreground-muted" />
+                                        <Icon
+                                            icon={item.icon}
+                                            size={14}
+                                            class="text-foreground-muted"
+                                        />
                                         {item.label}
                                     </span>
                                 </Select.Item>
@@ -131,7 +137,8 @@
                         <Select.Trigger class="w-full" variant="outline" size="md">
                             <span class="flex min-w-0 items-center gap-2">
                                 {#if priorityMeta}
-                                    <priorityMeta.icon
+                                    <Icon
+                                        icon={priorityMeta.icon}
                                         size={14}
                                         class="shrink-0 text-foreground-muted"
                                     />
@@ -143,7 +150,11 @@
                             {#each priorities as item (item.value)}
                                 <Select.Item value={item.value} label={item.label}>
                                     <span class="flex items-center gap-2">
-                                        <item.icon size={14} class="text-foreground-muted" />
+                                        <Icon
+                                            icon={item.icon}
+                                            size={14}
+                                            class="text-foreground-muted"
+                                        />
                                         {item.label}
                                     </span>
                                 </Select.Item>

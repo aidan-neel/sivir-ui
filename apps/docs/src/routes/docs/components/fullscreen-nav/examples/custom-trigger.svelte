@@ -1,11 +1,12 @@
 <script lang="ts">
-    import Menu from '@lucide/svelte/icons/menu';
+    import Menu01Icon from '@hugeicons/core-free-icons/Menu01Icon';
     import * as FullscreenNav from '@sivir-ui/svelte/components/fullscreen-nav';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
 </script>
 
 <FullscreenNav.Root>
     <FullscreenNav.Trigger size="md" class="gap-2 px-3">
-        <Menu size={16} />
+        <Icon icon={Menu01Icon} size={16} />
         Menu
     </FullscreenNav.Trigger>
     <FullscreenNav.Content label="Account navigation">

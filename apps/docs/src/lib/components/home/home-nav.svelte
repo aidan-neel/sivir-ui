@@ -1,9 +1,10 @@
 <script lang="ts">
-    import ArrowRight from '@lucide/svelte/icons/arrow-right';
-    import Moon from '@lucide/svelte/icons/moon';
-    import Sun from '@lucide/svelte/icons/sun';
+    import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';
+    import MoonIcon from '@hugeicons/core-free-icons/MoonIcon';
+    import Sun03Icon from '@hugeicons/core-free-icons/Sun03Icon';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as FullscreenNav from '@sivir-ui/svelte/components/fullscreen-nav';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import { mode, toggleMode } from 'mode-watcher';
     import GitHubBlack from '#lib/assets/GitHub_Invertocat_Black.svg';
@@ -164,7 +165,8 @@
                 onclick={switchTheme}
             >
                 <span class="relative size-4" aria-hidden="true">
-                    <Sun
+                    <Icon
+                        icon={Sun03Icon}
                         size={16}
                         class={cn(
                             iconMorphClass,
@@ -173,7 +175,8 @@
                                 : 'rotate-0 scale-100 opacity-100 blur-[0px]'
                         )}
                     />
-                    <Moon
+                    <Icon
+                        icon={MoonIcon}
                         size={16}
                         class={cn(
                             iconMorphClass,
@@ -198,7 +201,8 @@
             </Button>
             <Button href={resolve('/docs/introduction')} class="group ms-1 max-sm:hidden">
                 Get started
-                <ArrowRight
+                <Icon
+                    icon={ArrowRight02Icon}
                     size={14}
                     aria-hidden="true"
                     class="transition-[translate] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] group-hover:translate-x-0.5 motion-reduce:transition-none"

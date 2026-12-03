@@ -26,7 +26,7 @@
                 ? 'w-10'
                 : 'w-[calc(var(--spacing)*12+var(--border-size))]';
         }
-        return 'w-64';
+        return 'w-[var(--sidebar-width,calc(var(--spacing)*64))]';
     });
 
     const insetEdge = $derived(
@@ -83,7 +83,7 @@
                     out:sheetOut={{ side }}
                     class={cn(
                         className,
-                        'fixed top-[var(--sivir-viewport-top)] flex h-[var(--sivir-viewport-height)] w-72 max-w-[85%] flex-col border-border bg-background text-foreground shadow-[var(--elevation-float)] outline-none will-change-transform',
+                        'fixed top-[var(--sivir-viewport-top)] flex h-[var(--sivir-viewport-height)] w-72 max-w-[85%] flex-col border-border bg-[var(--color-sidebar,var(--color-background))] text-foreground shadow-[var(--elevation-float)] outline-none will-change-transform',
                         side === 'left' ? 'left-0 border-r' : 'right-0 border-l'
                     )}
                     {...rest}
@@ -112,7 +112,7 @@
         <div
             class={cn(
                 sidebar.hidden && (side === 'left' ? '-translate-x-full' : 'translate-x-full'),
-                sidebar.collapsible === 'offcanvas' ? 'w-64' : 'w-full',
+                sidebar.collapsible === 'offcanvas' ? 'w-[var(--sidebar-width,calc(var(--spacing)*64))]' : 'w-full',
                 sidebar.variant === 'sidebar' && (side === 'left' ? 'border-r' : 'border-l'),
                 sidebar.variant === 'inset' && insetEdge,
                 'flex h-full shrink-0 flex-col border-border transition-transform [transition-duration:var(--motion-duration-sheet)] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none'

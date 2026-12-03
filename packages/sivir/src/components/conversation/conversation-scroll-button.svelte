@@ -1,5 +1,6 @@
 <script lang="ts">
-    import ArrowDown from '@lucide/svelte/icons/arrow-down';
+    import ArrowDown02Icon from '@hugeicons/core-free-icons/ArrowDown02Icon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn, pressable } from '@sivir-ui/svelte/utils';
     import type { ConversationScrollButtonProps } from '.';
     import { getConversationContext } from './context.svelte';
@@ -41,6 +42,6 @@
             onclick?.(event);
         }}
     >
-        <ArrowDown size={16} strokeWidth={2} aria-hidden="true" />
+        <Icon icon={ArrowDown02Icon} size={16} aria-hidden="true" />
     </button>
 </div>

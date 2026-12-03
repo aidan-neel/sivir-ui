@@ -95,17 +95,19 @@
 <Toaster />
 
 <main
-    class={`w-screen bg-background ${isDocs ? 'h-[100svh] overflow-hidden p-0 sm:p-3' : isThemeStudio ? 'h-[100svh] overflow-hidden' : isShellPage ? 'min-h-[100svh]' : 'min-h-screen p-3'}`}
+    class={`w-screen ${isDocs ? 'h-[100svh] overflow-hidden bg-[var(--color-sidebar,var(--color-background))]' : isThemeStudio ? 'h-[100svh] overflow-hidden bg-background' : isShellPage ? 'min-h-[100svh] bg-background' : 'min-h-screen bg-background p-3'}`}
 >
     {#if isShellPage}
         {@render children?.()}
     {:else if isDocs}
-        <div class="flex h-full sm:h-[calc(100svh-1.5rem)] w-full gap-3">
+        <div class="flex h-full w-full">
             <SideNavbar
                 starCount={data?.starCount ?? null}
-                class="hidden h-full w-[17.5rem] shrink-0 px-3 pt-5 lg:flex"
+                class="hidden h-full w-[var(--sidebar-width,calc(var(--spacing)*64))] shrink-0 lg:flex"
             />
-            <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+            <div
+                class="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--color-sidebar-inset,var(--color-card))] lg:my-[var(--sidebar-inset-gap,calc(var(--spacing)*2))] lg:mr-[var(--sidebar-inset-gap,calc(var(--spacing)*2))] lg:rounded-[var(--sidebar-inset-radius,var(--radius-xl))] lg:border lg:border-border"
+            >
                 <DocsToolbar sidebar starCount={data?.starCount ?? null} />
                 <div bind:this={docsScrollEl} class="min-h-0 flex-1 overflow-y-auto">
                     {@render children?.()}

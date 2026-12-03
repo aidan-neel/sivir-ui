@@ -23,6 +23,7 @@ export const components = [
     'fullscreen-nav',
     'gauge',
     'hover-card',
+    'icon',
     'input',
     'label',
     'markdown',

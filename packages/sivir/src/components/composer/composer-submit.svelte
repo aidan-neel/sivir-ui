@@ -1,8 +1,9 @@
 <script lang="ts">
-    import ArrowUp from '@lucide/svelte/icons/arrow-up';
-    import ListPlus from '@lucide/svelte/icons/list-plus';
-    import Square from '@lucide/svelte/icons/square';
+    import ArrowUp02Icon from '@hugeicons/core-free-icons/ArrowUp02Icon';
+    import ListPlusIcon from '@hugeicons/core-free-icons/ListPlusIcon';
+    import SquareIcon from '@hugeicons/core-free-icons/SquareIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { ComposerSubmitProps } from '.';
     import { getComposerContext } from './context.svelte';
@@ -86,13 +87,14 @@
     {#if children}
         {@render children({ action, generating: context.generating ?? false, empty })}
     {:else if action === 'stop'}
-        <Square size={10} fill="currentColor" aria-hidden="true" />
+        <Icon icon={SquareIcon} size={10} fill="currentColor" aria-hidden="true" />
     {:else if action === 'queue'}
-        <ListPlus size={16} strokeWidth={2.25} aria-hidden="true" />
+        <Icon icon={ListPlusIcon} size={16} strokeWidth={2} aria-hidden="true" />
     {:else}
-        <ArrowUp
+        <Icon
+            icon={ArrowUp02Icon}
             size={16}
-            strokeWidth={2.25}
+            strokeWidth={2}
             aria-hidden="true"
             class={cn(
                 'transition-opacity [transition-duration:var(--motion-duration-press)] motion-reduce:transition-none',

@@ -54,20 +54,21 @@ function exitShortcut(settings: AlertDialogSettings) {
 
 export function alertDialogCode(settings: AlertDialogSettings) {
     return `<script lang="ts">
-    import Trash from '@lucide/svelte/icons/trash-2';
+    import Delete02Icon from '@hugeicons/core-free-icons/Delete02Icon';
     import * as AlertDialog from '@sivir-ui/svelte/components/alert-dialog';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import Shortcut from '@sivir-ui/svelte/components/shortcut';
 </script>
 
 <AlertDialog.Root${rootProps(settings)}>
     <AlertDialog.Trigger variant="destructive">
-        <Trash size={14} />
+        <Icon icon={Delete02Icon} size={14} />
         Delete workspace
     </AlertDialog.Trigger>
     <AlertDialog.Content${contentProps(settings)}>
         <AlertDialog.Header>
             <div class="flex items-center gap-2.5">
-                <Trash size={18} class="text-[var(--color-error)]" />
+                <Icon icon={Delete02Icon} size={18} class="text-[var(--color-error)]" />
                 <AlertDialog.Title>Delete this workspace?</AlertDialog.Title>
             </div>
             <AlertDialog.Description>

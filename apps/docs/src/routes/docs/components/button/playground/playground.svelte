@@ -1,8 +1,9 @@
 <script lang="ts">
-    import ArrowRight from '@lucide/svelte/icons/arrow-right';
-    import ExternalLink from '@lucide/svelte/icons/external-link';
-    import Plus from '@lucide/svelte/icons/plus';
+    import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';
+    import ExternalLinkIcon from '@hugeicons/core-free-icons/ExternalLinkIcon';
+    import PlusIcon from '@hugeicons/core-free-icons/PlusIcon';
     import { Button, type ButtonStatus } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { onDestroy } from 'svelte';
     import type { PlaygroundSettings } from './playground';
 
@@ -32,13 +33,13 @@
 
 {#if example === 'leading'}
     <Button {variant} {size}>
-        <Plus size={14} />
+        <Icon icon={PlusIcon} size={14} />
         New project
     </Button>
 {:else if example === 'trailing'}
     <Button {variant} {size}>
         Continue
-        <ArrowRight size={14} />
+        <Icon icon={ArrowRight02Icon} size={14} />
     </Button>
 {:else if example === 'status'}
     <Button
@@ -53,7 +54,7 @@
     </Button>
 {:else if example === 'link'}
     <Button href="/docs" {variant} {size}>
-        <ExternalLink size={13} />
+        <Icon icon={ExternalLinkIcon} size={13} />
         Open docs
     </Button>
 {:else if example === 'disabled'}

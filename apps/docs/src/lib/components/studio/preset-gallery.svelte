@@ -1,6 +1,7 @@
 <script lang="ts">
-    import X from '@lucide/svelte/icons/x';
+    import XIcon from '@hugeicons/core-free-icons/XIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import Shortcut from '@sivir-ui/svelte/components/shortcut';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import type { Theme } from '@sivir-ui/svelte/themes/theme';
@@ -96,7 +97,7 @@
                 onClose();
             }}
         >
-            <X size={15} />
+            <Icon icon={XIcon} size={15} />
         </Button>
     </header>
 

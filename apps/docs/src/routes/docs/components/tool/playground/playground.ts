@@ -70,7 +70,7 @@ function iconSnippet(settings: ToolSettings, icon: string, indent: string) {
     }
 
     return `
-${indent}    {#snippet icon()}<${icon} />{/snippet}`;
+${indent}    {#snippet icon()}<Icon icon={${icon}} />{/snippet}`;
 }
 
 function staticCall(settings: ToolSettings, action: string, target: string, icon: string) {
@@ -89,9 +89,10 @@ function iconImports(settings: ToolSettings) {
         return '';
     }
 
-    return `    import FileText from '@lucide/svelte/icons/file-text';
-    import Search from '@lucide/svelte/icons/search';
-    import Terminal from '@lucide/svelte/icons/terminal';
+    return `    import FileTextIcon from '@hugeicons/core-free-icons/FileTextIcon';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+    import TerminalIcon from '@hugeicons/core-free-icons/TerminalIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
 `;
 }
 
@@ -124,10 +125,10 @@ ${output}
 <Tool.Root ${rootProps} class="w-full max-w-xl">
     <Tool.Trigger status="${toolStatus}" summary="${content.summary}" />
     <Tool.Content>
-        ${staticCall(settings, 'Searched', 'usePreferences', 'Search')}
-        ${staticCall(settings, 'Read', 'src/lib/preferences.ts', 'FileText')}
-        ${staticCall(settings, 'Read', 'src/routes/settings/+page.svelte', 'FileText')}
-        <Tool.Call action="${content.action}" target="bun test preferences"${callState} open>${iconSnippet(settings, 'Terminal', '        ')}
+        ${staticCall(settings, 'Searched', 'usePreferences', 'Search01Icon')}
+        ${staticCall(settings, 'Read', 'src/lib/preferences.ts', 'FileTextIcon')}
+        ${staticCall(settings, 'Read', 'src/routes/settings/+page.svelte', 'FileTextIcon')}
+        <Tool.Call action="${content.action}" target="bun test preferences"${callState} open>${iconSnippet(settings, 'TerminalIcon', '        ')}
             <Tool.Output>
                 <pre class="font-mono text-xs leading-5">{output}</pre>
             </Tool.Output>

@@ -1,6 +1,7 @@
 <script lang="ts">
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
-    import X from '@lucide/svelte/icons/x';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
+    import XIcon from '@hugeicons/core-free-icons/XIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import type { PopoverTriggerProps } from '@sivir-ui/svelte/components/popover';
     import { cn } from '@sivir-ui/svelte/utils';
     import Fuse from 'fuse.js';
@@ -281,7 +282,7 @@
                 clearSearch();
             }}
         >
-            <X size={16} aria-hidden="true" />
+            <Icon icon={XIcon} size={16} aria-hidden="true" />
         </button>
     {:else if trailing}
         <span
@@ -295,7 +296,8 @@
             {@render trailing()}
         </span>
     {:else if !isInputAppearance}
-        <ChevronDown
+        <Icon
+            icon={ChevronDownIcon}
             size={18}
             class="pointer-events-none absolute top-1/2 right-3 shrink-0 -translate-y-1/2 text-foreground-muted"
             aria-hidden="true"

@@ -197,6 +197,7 @@ export const componentAnatomy = {
         { name: 'HoverCard.Title', description: 'Renders the hover card title.' },
         { name: 'HoverCard.Description', description: 'Renders the hover card description.' }
     ],
+    icon: [{ name: 'Icon', description: 'Draws one Hugeicons icon as inline SVG.' }],
     input: [{ name: 'Input', description: 'Accepts a single-line value.' }],
     label: [{ name: 'Label', description: 'Labels a form control.' }],
     markdown: [{ name: 'Markdown', description: 'Renders GitHub-flavored Markdown.' }],

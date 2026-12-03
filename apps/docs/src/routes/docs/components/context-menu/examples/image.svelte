@@ -1,7 +1,8 @@
 <script lang="ts">
-    import Copy from '@lucide/svelte/icons/copy';
-    import Download from '@lucide/svelte/icons/download';
+    import CopyIcon from '@hugeicons/core-free-icons/CopyIcon';
+    import Download01Icon from '@hugeicons/core-free-icons/Download01Icon';
     import * as ContextMenu from '@sivir-ui/svelte/components/context-menu';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
 </script>
 
 <div class="flex items-center justify-center">
@@ -15,10 +16,16 @@
         </ContextMenu.Trigger>
         <ContextMenu.Content>
             <ContextMenu.Item callback={() => {}}>
-                <span class="flex items-center gap-2"><Download size={14} /> Save image</span>
+                <span class="flex items-center gap-2"
+                    ><Icon icon={Download01Icon} size={14} />
+                    Save image</span
+                >
             </ContextMenu.Item>
             <ContextMenu.Item callback={() => {}}>
-                <span class="flex items-center gap-2"><Copy size={14} /> Copy image</span>
+                <span class="flex items-center gap-2"
+                    ><Icon icon={CopyIcon} size={14} />
+                    Copy image</span
+                >
             </ContextMenu.Item>
             <ContextMenu.Item callback={() => {}}>Open in new tab</ContextMenu.Item>
         </ContextMenu.Content>

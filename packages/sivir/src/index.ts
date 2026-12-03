@@ -186,6 +186,8 @@ export type {
     HoverCardTriggerProps
 } from './components/hover-card';
 export * as HoverCard from './components/hover-card';
+export type { IconData, IconProps } from './components/icon';
+export { Icon } from './components/icon';
 export type { InputProps } from './components/input';
 export { Input } from './components/input';
 export type { LabelProps } from './components/label';

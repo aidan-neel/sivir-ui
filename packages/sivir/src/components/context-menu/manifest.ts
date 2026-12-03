@@ -21,7 +21,7 @@ export const manifest: Manifest = {
         'components/context-menu/index.ts',
         'components/context-menu/manifest.ts'
     ],
-    components: ['popover', 'button'],
+    components: ['popover', 'button', 'icon'],
     shared: [
         'utils.closeMenuLayers',
         'utils.cn',
@@ -30,7 +30,7 @@ export const manifest: Manifest = {
     ],
     peerDependencies: {
         '@floating-ui/dom': '^1.0.0',
-        '@lucide/svelte': '^1.0.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0'
     }

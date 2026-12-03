@@ -1,5 +1,6 @@
 <script lang="ts">
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn, pressable } from '@sivir-ui/svelte/utils';
     import { getContext } from 'svelte';
     import type { AccordionContext, AccordionTriggerProps } from '.';
@@ -28,7 +29,8 @@
     {...rest}
 >
     {@render children?.()}
-    <ChevronDown
+    <Icon
+        icon={ChevronDownIcon}
         size={16}
         class={cn(
             'shrink-0 text-foreground-muted transition-transform [transition-duration:var(--motion-duration-panel)] ease-out',

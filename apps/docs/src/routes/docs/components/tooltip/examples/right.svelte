@@ -1,5 +1,6 @@
 <script lang="ts">
-    import ChevronRight from '@lucide/svelte/icons/chevron-right';
+    import ChevronRightIcon from '@hugeicons/core-free-icons/ChevronRightIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Tooltip from '@sivir-ui/svelte/components/tooltip';
 </script>
 
@@ -10,7 +11,7 @@
             class="inline-flex size-8 items-center justify-center rounded-[var(--radius-md)] text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground"
             aria-label="Next"
         >
-            <ChevronRight size={16} />
+            <Icon icon={ChevronRightIcon} size={16} />
         </button>
     </Tooltip.Trigger>
     <Tooltip.Content>Next item</Tooltip.Content>

@@ -22,7 +22,7 @@ bun add @sivir-ui/svelte
 # or: npm i @sivir-ui/svelte / pnpm add @sivir-ui/svelte
 ```
 
-Runtime dependencies (`@floating-ui/dom`, `@lucide/svelte`, `cnfast`,
+Runtime dependencies (`@floating-ui/dom`, `@hugeicons/core-free-icons`, `cnfast`,
 `tailwind-variants`, …) install automatically.
 
 ## Wire up the styles

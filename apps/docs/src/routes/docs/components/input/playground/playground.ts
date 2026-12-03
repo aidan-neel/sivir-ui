@@ -63,13 +63,14 @@ function inputTag(settings: InputSettings) {
     if (!settings.leading) {
         return `<Input\n${stacked}\n/>`;
     }
-    return `<Input\n${stacked}\n>\n    {#snippet leading()}\n        <Mail />\n    {/snippet}\n</Input>`;
+    return `<Input\n${stacked}\n>\n    {#snippet leading()}\n        <Icon icon={Mail01Icon} />\n    {/snippet}\n</Input>`;
 }
 
 export function inputCode(settings: InputSettings) {
     const imports = settings.leading
         ? [
-              "    import Mail from '@lucide/svelte/icons/mail';",
+              "    import Mail01Icon from '@hugeicons/core-free-icons/Mail01Icon';",
+              "    import { Icon } from '@sivir-ui/svelte/components/icon';",
               "    import { Input } from '@sivir-ui/svelte/components/input';"
           ]
         : ["    import { Input } from '@sivir-ui/svelte/components/input';"];

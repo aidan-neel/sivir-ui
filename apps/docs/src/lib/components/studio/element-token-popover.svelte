@@ -1,7 +1,8 @@
 <script lang="ts" generics="Row extends NamedTokenRow">
-    import CornerLeftUp from '@lucide/svelte/icons/corner-left-up';
-    import X from '@lucide/svelte/icons/x';
+    import CornerLeftUpIcon from '@hugeicons/core-free-icons/CornerLeftUpIcon';
+    import XIcon from '@hugeicons/core-free-icons/XIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as ToggleGroup from '@sivir-ui/svelte/components/toggle-group';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import type { Snippet } from 'svelte';
@@ -141,7 +142,7 @@
                     aria-label="Select parent"
                     onclick={onParent}
                 >
-                    <CornerLeftUp size={15} />
+                    <Icon icon={CornerLeftUpIcon} size={15} />
                 </Button>
             {/if}
             <Button
@@ -151,7 +152,7 @@
                 aria-label="Close"
                 onclick={onClose}
             >
-                <X size={15} />
+                <Icon icon={XIcon} size={15} />
             </Button>
         </header>
 

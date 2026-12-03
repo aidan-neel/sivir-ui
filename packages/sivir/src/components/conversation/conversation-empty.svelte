@@ -1,5 +1,6 @@
 <script lang="ts">
-    import MessageCircle from '@lucide/svelte/icons/message-circle';
+    import MessageCircleIcon from '@hugeicons/core-free-icons/MessageCircleIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { ConversationEmptyProps } from '.';
 
@@ -30,7 +31,7 @@
                 {#if icon}
                     {@render icon()}
                 {:else}
-                    <MessageCircle size={18} strokeWidth={1.75} aria-hidden="true" />
+                    <Icon icon={MessageCircleIcon} size={18} aria-hidden="true" />
                 {/if}
             </div>
             {#if title}

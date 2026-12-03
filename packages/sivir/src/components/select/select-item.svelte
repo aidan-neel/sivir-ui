@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import { onMount } from 'svelte';
     import { getPopoverContext } from '../popover/context.svelte';
@@ -89,7 +90,7 @@
 
     {#if selectState.value === value}
         <div aria-hidden="true">
-            <Check />
+            <Icon icon={CheckIcon} />
         </div>
     {/if}
 </DropdownMenu.Item>

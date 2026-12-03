@@ -28,7 +28,7 @@ async function tempProject() {
                 '@floating-ui/dom': '^1.0.0',
                 '@fontsource/inter': '^5.0.0',
                 '@fontsource/jetbrains-mono': '^5.0.0',
-                '@lucide/svelte': '^1.0.0',
+                '@hugeicons/core-free-icons': '^4.4.0',
                 'tailwind-variants': '^3.0.0',
                 'fuse.js': '^7.0.0'
             }

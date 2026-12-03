@@ -1,5 +1,6 @@
 <script lang="ts">
-    import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
+    import ArrowUpRight01Icon from '@hugeicons/core-free-icons/ArrowUpRight01Icon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { Snippet } from 'svelte';
 
@@ -36,7 +37,8 @@
             >
                 {description}
             </span>
-            <ArrowUpRight
+            <Icon
+                icon={ArrowUpRight01Icon}
                 size={14}
                 aria-hidden="true"
                 class="ms-auto shrink-0 self-center text-foreground-muted transition-[translate,color] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] group-hover:translate-x-px group-hover:-translate-y-px group-hover:text-foreground motion-reduce:transition-none"

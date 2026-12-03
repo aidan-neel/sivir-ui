@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
-    import LoaderCircle from '@lucide/svelte/icons/loader-circle';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
+    import LoaderCircleIcon from '@hugeicons/core-free-icons/LoaderCircleIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { getCssDuration } from '@sivir-ui/svelte/transition';
     import { cn } from '@sivir-ui/svelte/utils';
     import { untrack } from 'svelte';
@@ -89,7 +90,8 @@
                     : shownFaceClass
             )}
         >
-            <LoaderCircle
+            <Icon
+                icon={LoaderCircleIcon}
                 {size}
                 aria-hidden="true"
                 class={cn(
@@ -109,7 +111,7 @@
                       : cn(hiddenFaceClass, 'rotate-[var(--motion-swap-rotate)]')
             )}
         >
-            <Check {size} aria-hidden="true" />
+            <Icon icon={CheckIcon} {size} aria-hidden="true" />
         </span>
     </span>
 {/if}

@@ -1,6 +1,7 @@
 <script lang="ts">
-    import ArrowRight from '@lucide/svelte/icons/arrow-right';
+    import ArrowRight02Icon from '@hugeicons/core-free-icons/ArrowRight02Icon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { changelogVersions } from '#lib/changelog.js';
     import HomeNav from '#lib/components/home/home-nav.svelte';
     import HomeShowcase from '#lib/components/home/home-showcase.svelte';
@@ -46,7 +47,8 @@
                 <span class="font-mono tabular-nums">v{latestVersion}</span>
                 <span aria-hidden="true">·</span>
                 What’s new
-                <ArrowRight
+                <Icon
+                    icon={ArrowRight02Icon}
                     size={12}
                     aria-hidden="true"
                     class={`${nudgeClass} group-hover:translate-x-0.5`}
@@ -75,7 +77,8 @@
             >
                 <Button href={resolve('/docs/components')} class="group">
                     Browse components
-                    <ArrowRight
+                    <Icon
+                        icon={ArrowRight02Icon}
                         size={14}
                         aria-hidden="true"
                         class={`${nudgeClass} group-hover:translate-x-0.5`}
@@ -83,7 +86,8 @@
                 </Button>
                 <Button href={resolve('/docs/skill')} variant="outline" class="group">
                     Give Sivir to your AI
-                    <ArrowRight
+                    <Icon
+                        icon={ArrowRight02Icon}
                         size={14}
                         aria-hidden="true"
                         class={`${nudgeClass} group-hover:translate-x-0.5`}

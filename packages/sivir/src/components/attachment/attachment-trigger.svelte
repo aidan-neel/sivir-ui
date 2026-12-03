@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Paperclip from '@lucide/svelte/icons/paperclip';
+    import PaperclipIcon from '@hugeicons/core-free-icons/PaperclipIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { AttachmentTriggerProps } from '.';
     import { getAttachmentContext } from './context.svelte';
@@ -42,6 +43,6 @@
         (variant === 'ghost' || variant === 'quiet') && 'text-foreground-muted hover:text-foreground'
     )}
 >
-    <Paperclip size={17} strokeWidth={2} aria-hidden="true" />
+    <Icon icon={PaperclipIcon} size={17} aria-hidden="true" />
     {@render children?.()}
 </Button>

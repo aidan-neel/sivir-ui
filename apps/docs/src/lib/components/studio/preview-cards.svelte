@@ -1,7 +1,7 @@
 <script lang="ts">
-    import Minus from '@lucide/svelte/icons/minus';
-    import MoreHorizontal from '@lucide/svelte/icons/more-horizontal';
-    import Plus from '@lucide/svelte/icons/plus';
+    import MinusIcon from '@hugeicons/core-free-icons/MinusIcon';
+    import MoreHorizontalIcon from '@hugeicons/core-free-icons/MoreHorizontalIcon';
+    import PlusIcon from '@hugeicons/core-free-icons/PlusIcon';
     import * as Alert from '@sivir-ui/svelte/components/alert';
     import * as Avatar from '@sivir-ui/svelte/components/avatar';
     import { Badge, type BadgeVariant } from '@sivir-ui/svelte/components/badge';
@@ -10,6 +10,7 @@
     import { Checkbox } from '@sivir-ui/svelte/components/checkbox';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
     import * as Gauge from '@sivir-ui/svelte/components/gauge';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Message from '@sivir-ui/svelte/components/message';
     import { Progress } from '@sivir-ui/svelte/components/progress';
@@ -223,7 +224,7 @@
                         adjustGoal(-10);
                     }}
                 >
-                    <Minus size={14} />
+                    <Icon icon={MinusIcon} size={14} />
                 </Button>
                 <div class="flex flex-col items-center">
                     <span class="text-4xl font-semibold tracking-tight tabular-nums">
@@ -241,7 +242,7 @@
                         adjustGoal(10);
                     }}
                 >
-                    <Plus size={14} />
+                    <Icon icon={PlusIcon} size={14} />
                 </Button>
             </div>
             <div class="flex h-16 items-end gap-1" aria-hidden="true">
@@ -415,7 +416,7 @@
                             size="icon"
                             aria-label={`Actions for ${payment.email}`}
                         >
-                            <MoreHorizontal size={16} />
+                            <Icon icon={MoreHorizontalIcon} size={16} />
                         </DropdownMenu.Trigger>
                         <DropdownMenu.Content>
                             <DropdownMenu.Item>Copy payment ID</DropdownMenu.Item>

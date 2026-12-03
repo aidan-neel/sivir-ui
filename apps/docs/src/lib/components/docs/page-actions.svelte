@@ -3,12 +3,13 @@
 </script>
 
 <script lang="ts">
-    import Accessibility from '@lucide/svelte/icons/accessibility';
-    import ChevronRight from '@lucide/svelte/icons/chevron-right';
-    import FileCode from '@lucide/svelte/icons/file-code';
-    import MessageSquareWarning from '@lucide/svelte/icons/message-square-warning';
+    import AccessibilityIcon from '@hugeicons/core-free-icons/AccessibilityIcon';
+    import ChevronRightIcon from '@hugeicons/core-free-icons/ChevronRightIcon';
+    import FileCodeIcon from '@hugeicons/core-free-icons/FileCodeIcon';
+    import MessageSquareWarningIcon from '@hugeicons/core-free-icons/MessageSquareWarningIcon';
     import { Badge } from '@sivir-ui/svelte/components/badge';
     import * as Breadcrumb from '@sivir-ui/svelte/components/breadcrumb';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { resolve } from '$app/paths';
 
     let {
@@ -32,28 +33,43 @@
     <div class="flex flex-col gap-1 pb-6">
         <Breadcrumb.Root>
             <Breadcrumb.Item href={resolve('/docs/introduction')}>Docs</Breadcrumb.Item>
-            <ChevronRight size={14} class="text-foreground-muted" aria-hidden="true" />
+            <Icon
+                icon={ChevronRightIcon}
+                size={14}
+                class="text-foreground-muted"
+                aria-hidden="true"
+            />
             <Breadcrumb.Item href={resolve('/docs/components')}>Components</Breadcrumb.Item>
-            <ChevronRight size={14} class="text-foreground-muted" aria-hidden="true" />
+            <Icon
+                icon={ChevronRightIcon}
+                size={14}
+                class="text-foreground-muted"
+                aria-hidden="true"
+            />
             <Breadcrumb.Item>{title}</Breadcrumb.Item>
         </Breadcrumb.Root>
     </div>
 {:else}
     <div class="flex flex-row flex-wrap items-center gap-2 pt-1 pb-6">
         {#if source}
-            <Badge variant="outline" href={source} icon={FileCode} class="gap-1.5 text-xs"
+            <Badge variant="outline" href={source} icon={FileCodeIcon} class="gap-1.5 text-xs"
                 >Source</Badge
             >
         {/if}
         {#if ariaUrl}
-            <Badge variant="outline" href={ariaUrl} icon={Accessibility} class="gap-1.5 text-xs">
+            <Badge
+                variant="outline"
+                href={ariaUrl}
+                icon={AccessibilityIcon}
+                class="gap-1.5 text-xs"
+            >
                 WAI-ARIA
             </Badge>
         {/if}
         <Badge
             variant="outline"
             href={issueUrl}
-            icon={MessageSquareWarning}
+            icon={MessageSquareWarningIcon}
             class="gap-1.5 text-xs"
         >
             Report issue

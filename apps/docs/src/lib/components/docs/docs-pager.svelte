@@ -1,7 +1,8 @@
 <script lang="ts">
-    import ChevronLeft from '@lucide/svelte/icons/chevron-left';
-    import ChevronRight from '@lucide/svelte/icons/chevron-right';
+    import ChevronLeftIcon from '@hugeicons/core-free-icons/ChevronLeftIcon';
+    import ChevronRightIcon from '@hugeicons/core-free-icons/ChevronRightIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { components, sanitizeComponent } from '#lib/components.js';
     import { page } from '$app/state';
 
@@ -39,7 +40,7 @@
                 aria-label={`Previous: ${prevPage.label}`}
                 title={`Previous: ${prevPage.label}`}
             >
-                <ChevronLeft size={16} />
+                <Icon icon={ChevronLeftIcon} size={16} />
             </Button>
         {/if}
         {#if nextPage}
@@ -51,7 +52,7 @@
                 aria-label={`Next: ${nextPage.label}`}
                 title={`Next: ${nextPage.label}`}
             >
-                <ChevronRight size={16} />
+                <Icon icon={ChevronRightIcon} size={16} />
             </Button>
         {/if}
     </nav>

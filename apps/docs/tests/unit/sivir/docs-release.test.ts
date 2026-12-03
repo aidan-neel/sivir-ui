@@ -248,9 +248,16 @@ describe('docs release contracts', () => {
         expect(dockerfile).toContain('COPY apps/installer-lab/package.json');
         expect(dockerfile).not.toContain('/repo/node_modules ./node_modules');
         expect(viteConfig).toContain("process.env.DOCS_ADAPTER === 'node'");
-        expect(viteConfig).toContain(
-            "noExternal: ['@floating-ui/dom', 'clsx', 'tailwind-variants']"
-        );
+        const noExternal = viteConfig.match(/noExternal: \[([^\]]*)\]/)?.[1] ?? '';
+
+        for (const dependency of [
+            '@floating-ui/dom',
+            '@hugeicons/core-free-icons',
+            'clsx',
+            'tailwind-variants'
+        ]) {
+            expect(noExternal).toContain(`'${dependency}'`);
+        }
         expect(registryDockerfile).toContain('COPY packages/sivir ./packages/sivir');
         expect(registryDockerfile).toContain('FROM oven/bun:1.3.14');
         expect(registryDockerfile).toContain('ENV LEFTHOOK=0');

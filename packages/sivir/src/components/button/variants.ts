@@ -10,7 +10,7 @@ export const button = tv({
              * is open.
              */
             primary:
-                'bg-primary text-[var(--color-on-primary)] shadow-[inset_0_0_0_var(--border-size)_var(--color-primary-stroke)] hover:bg-[var(--color-primary-hover)] data-[state=open]:bg-[var(--color-primary-hover)]',
+                'bg-primary bg-[image:var(--fill-button-primary,none)] text-[var(--color-on-primary)] [font-weight:var(--font-weight-button-primary,var(--font-weight-button))] shadow-[var(--elevation-button-primary,inset_0_0_0_var(--border-size)_var(--color-primary-stroke))] hover:bg-[var(--color-primary-hover)] data-[state=open]:bg-[var(--color-primary-hover)]',
             secondary:
                 'bg-secondary text-[var(--color-button-foreground)] hover:bg-[color-mix(in_srgb,var(--color-secondary)_92%,var(--color-foreground))] data-[state=open]:bg-[color-mix(in_srgb,var(--color-secondary)_92%,var(--color-foreground))]',
             ghost: 'bg-transparent text-[var(--color-button-foreground)] hover:bg-foreground/[0.08] data-[state=open]:bg-foreground/[0.08]',

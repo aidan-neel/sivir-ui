@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { BadgeProps } from '.';
     import { badge } from './variants';
@@ -8,7 +9,7 @@
         children,
         class: classProp,
         href,
-        icon: Icon,
+        icon,
         iconSize = 13,
         dot = false,
         ...rest
@@ -16,8 +17,8 @@
 </script>
 
 {#snippet inner()}
-    {#if Icon}
-        <Icon size={iconSize} class="text-foreground-muted" />
+    {#if icon}
+        <Icon {icon} size={iconSize} class="text-foreground-muted" />
     {/if}
     {#if dot}
         <span

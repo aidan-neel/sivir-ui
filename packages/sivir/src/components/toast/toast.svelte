@@ -1,11 +1,12 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/circle-check';
-    import CircleX from '@lucide/svelte/icons/circle-x';
-    import Info from '@lucide/svelte/icons/info';
-    import Loader from '@lucide/svelte/icons/loader-circle';
-    import Warning from '@lucide/svelte/icons/triangle-alert';
-    import X from '@lucide/svelte/icons/x';
+    import CircleCheckIcon from '@hugeicons/core-free-icons/CircleCheckIcon';
+    import CircleXIcon from '@hugeicons/core-free-icons/CircleXIcon';
+    import InfoIcon from '@hugeicons/core-free-icons/InfoIcon';
+    import LoaderCircleIcon from '@hugeicons/core-free-icons/LoaderCircleIcon';
+    import TriangleAlertIcon from '@hugeicons/core-free-icons/TriangleAlertIcon';
+    import XIcon from '@hugeicons/core-free-icons/XIcon';
     import Button from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { Toast } from './lib.svelte';
     import { dismissToast, pauseToast, resumeToast } from './lib.svelte';
@@ -13,25 +14,25 @@
 
     const { toast }: { toast: Toast } = $props();
 
-    const Icon = $derived.by(() => {
+    const glyph = $derived.by(() => {
         if (toast.type === 'success') {
-            return Check;
+            return CircleCheckIcon;
         }
 
         if (toast.type === 'error') {
-            return CircleX;
+            return CircleXIcon;
         }
 
         if (toast.type === 'warning') {
-            return Warning;
+            return TriangleAlertIcon;
         }
 
         if (toast.type === 'loading') {
-            return Loader;
+            return LoaderCircleIcon;
         }
 
         if (toast.type === 'info') {
-            return Info;
+            return InfoIcon;
         }
 
         return null;
@@ -65,7 +66,7 @@
     }}
 >
     <div class="flex items-start gap-3 p-4">
-        {#if Icon}
+        {#if glyph}
             <div
                 class={cn(
                     'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md',
@@ -73,6 +74,7 @@
                 )}
             >
                 <Icon
+                    icon={glyph}
                     size="13"
                     class={toast.type === 'loading'
                         ? 'animate-spin motion-reduce:animate-none'
@@ -137,7 +139,7 @@
                 )}
                 aria-label="Dismiss notification"
             >
-                <X size="13" />
+                <Icon icon={XIcon} size="13" />
             </button>
         {/if}
     </div>

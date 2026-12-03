@@ -1,29 +1,29 @@
 <script lang="ts">
-    import Bell from '@lucide/svelte/icons/bell';
-    import Blend from '@lucide/svelte/icons/blend';
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
-    import Code from '@lucide/svelte/icons/code';
-    import CreditCard from '@lucide/svelte/icons/credit-card';
-    import FileText from '@lucide/svelte/icons/file-text';
-    import Layers from '@lucide/svelte/icons/layers';
-    import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
-    import LifeBuoy from '@lucide/svelte/icons/life-buoy';
-    import LogOut from '@lucide/svelte/icons/log-out';
-    import MoreHorizontal from '@lucide/svelte/icons/more-horizontal';
-    import Palette from '@lucide/svelte/icons/palette';
-    import Plus from '@lucide/svelte/icons/plus';
-    import Redo2 from '@lucide/svelte/icons/redo-2';
-    import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
-    import Ruler from '@lucide/svelte/icons/ruler';
-    import Search from '@lucide/svelte/icons/search';
-    import Settings from '@lucide/svelte/icons/settings';
-    import Spline from '@lucide/svelte/icons/spline';
-    import SquareDashed from '@lucide/svelte/icons/square-dashed';
-    import SquareMousePointer from '@lucide/svelte/icons/square-mouse-pointer';
-    import Timer from '@lucide/svelte/icons/timer';
-    import TypeIcon from '@lucide/svelte/icons/type';
-    import Undo2 from '@lucide/svelte/icons/undo-2';
-    import User from '@lucide/svelte/icons/user';
+    import BellIcon from '@hugeicons/core-free-icons/BellIcon';
+    import BlendIcon from '@hugeicons/core-free-icons/BlendIcon';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
+    import CodeIcon from '@hugeicons/core-free-icons/CodeIcon';
+    import CreditCardIcon from '@hugeicons/core-free-icons/CreditCardIcon';
+    import FileTextIcon from '@hugeicons/core-free-icons/FileTextIcon';
+    import Layers01Icon from '@hugeicons/core-free-icons/Layers01Icon';
+    import LayoutDashboardIcon from '@hugeicons/core-free-icons/LayoutDashboardIcon';
+    import LifebuoyIcon from '@hugeicons/core-free-icons/LifebuoyIcon';
+    import LogOutIcon from '@hugeicons/core-free-icons/LogOutIcon';
+    import MoreHorizontalIcon from '@hugeicons/core-free-icons/MoreHorizontalIcon';
+    import PaletteIcon from '@hugeicons/core-free-icons/PaletteIcon';
+    import PlusIcon from '@hugeicons/core-free-icons/PlusIcon';
+    import Redo02Icon from '@hugeicons/core-free-icons/Redo02Icon';
+    import RotateCcwIcon from '@hugeicons/core-free-icons/RotateCcwIcon';
+    import RulerIcon from '@hugeicons/core-free-icons/RulerIcon';
+    import Search01Icon from '@hugeicons/core-free-icons/Search01Icon';
+    import Settings01Icon from '@hugeicons/core-free-icons/Settings01Icon';
+    import SplineIcon from '@hugeicons/core-free-icons/SplineIcon';
+    import SquareDashedIcon from '@hugeicons/core-free-icons/SquareDashedIcon';
+    import SquareMousePointerIcon from '@hugeicons/core-free-icons/SquareMousePointerIcon';
+    import StopWatchIcon from '@hugeicons/core-free-icons/StopWatchIcon';
+    import TypeIcon from '@hugeicons/core-free-icons/TypeIcon';
+    import Undo02Icon from '@hugeicons/core-free-icons/Undo02Icon';
+    import UserIcon from '@hugeicons/core-free-icons/UserIcon';
     import * as Accordion from '@sivir-ui/svelte/components/accordion';
     import * as Alert from '@sivir-ui/svelte/components/alert';
     import * as AlertDialog from '@sivir-ui/svelte/components/alert-dialog';
@@ -38,6 +38,7 @@
     import { CopyButton } from '@sivir-ui/svelte/components/copy-button';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
     import * as Gauge from '@sivir-ui/svelte/components/gauge';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Modal from '@sivir-ui/svelte/components/modal';
     import { Pagination } from '@sivir-ui/svelte/components/pagination';
@@ -2500,22 +2501,22 @@
             return TypeIcon;
         }
         if (['Speed', 'Movement'].includes(group)) {
-            return Timer;
+            return StopWatchIcon;
         }
         if (group === 'Easing') {
-            return Spline;
+            return SplineIcon;
         }
         if (['Spacing', 'Controls'].includes(group)) {
-            return Ruler;
+            return RulerIcon;
         }
         if (group === 'Overlay') {
-            return Layers;
+            return Layers01Icon;
         }
         if (group === 'Code') {
-            return Code;
+            return CodeIcon;
         }
 
-        return SquareDashed;
+        return SquareDashedIcon;
     }
 
     function applyGalleryPreset(slug: string) {
@@ -3313,7 +3314,7 @@
                         aria-label="Filter tokens"
                     >
                         {#snippet leading()}
-                            <Search size={14} />
+                            <Icon icon={Search01Icon} size={14} />
                         {/snippet}
                     </Input>
                 </div>
@@ -3417,7 +3418,11 @@
                                 >
                                     {companyName}
                                 </Typography.Text>
-                                <ChevronDown size={14} class="text-foreground-muted" />
+                                <Icon
+                                    icon={ChevronDownIcon}
+                                    size={14}
+                                    class="text-foreground-muted"
+                                />
                             </DropdownMenu.Trigger>
                             <DropdownMenu.Content>
                                 <DropdownMenu.Label>Workspace</DropdownMenu.Label>
@@ -3442,7 +3447,7 @@
                                     class="relative"
                                     aria-label="Notifications"
                                 >
-                                    <Bell size={16} />
+                                    <Icon icon={BellIcon} size={16} />
                                     {#if unreadNotificationCount > 0}
                                         <Badge
                                             variant="error"
@@ -3518,14 +3523,14 @@
                                     </DropdownMenu.Label>
                                     <DropdownMenu.Item callback={() => (studioView = 'settings')}>
                                         <span class="flex items-center gap-2">
-                                            <User size={13} />
+                                            <Icon icon={UserIcon} size={13} />
                                             Profile
                                         </span>
                                         <Shortcut shortcut="shift+cmd+P" />
                                     </DropdownMenu.Item>
                                     <DropdownMenu.Item callback={() => (studioView = 'settings')}>
                                         <span class="flex items-center gap-2">
-                                            <Settings size={13} />
+                                            <Icon icon={Settings01Icon} size={13} />
                                             Preferences
                                         </span>
                                         <Shortcut shortcut="cmd+," />
@@ -3538,7 +3543,7 @@
                                     )}
                                     >
                                         <span class="flex items-center gap-2">
-                                            <CreditCard size={13} />
+                                            <Icon icon={CreditCardIcon} size={13} />
                                             Billing
                                         </span>
                                         <Shortcut shortcut="cmd+B" />
@@ -3551,7 +3556,7 @@
                                     )}
                                     >
                                         <span class="flex items-center gap-2">
-                                            <LifeBuoy size={13} />
+                                            <Icon icon={LifebuoyIcon} size={13} />
                                             Help & feedback
                                         </span>
                                     </DropdownMenu.Item>
@@ -3562,7 +3567,7 @@
                                         <span
                                             class="flex items-center gap-2 text-[var(--color-error)]"
                                         >
-                                            <LogOut size={13} />
+                                            <Icon icon={LogOutIcon} size={13} />
                                             Sign out
                                         </span>
                                         <Shortcut shortcut="shift+cmd+Q" />
@@ -3585,7 +3590,7 @@
                                     class="ml-auto min-w-0 w-52 shrink-0 justify-between gap-2"
                                 >
                                     <span class="flex min-w-0 items-center gap-2">
-                                        <Search size={14} />
+                                        <Icon icon={Search01Icon} size={14} />
                                         <span class="truncate">Search</span>
                                     </span>
                                     <Shortcut
@@ -3606,7 +3611,7 @@
                                             studioView = 'overview';
                                         }}
                                             >
-                                                <LayoutDashboard size={14} />
+                                                <Icon icon={LayoutDashboardIcon} size={14} />
                                                 Overview
                                             </Command.Item>
                                             <Command.Item
@@ -3615,7 +3620,7 @@
                                             studioView = 'invoices';
                                         }}
                                             >
-                                                <FileText size={14} />
+                                                <Icon icon={FileTextIcon} size={14} />
                                                 Invoices
                                             </Command.Item>
                                             <Command.Item
@@ -3624,7 +3629,7 @@
                                             studioView = 'settings';
                                         }}
                                             >
-                                                <Settings size={14} />
+                                                <Icon icon={Settings01Icon} size={14} />
                                                 Settings
                                             </Command.Item>
                                         </Command.Group>
@@ -3636,7 +3641,7 @@
                                             invoiceModalOpen = true;
                                         }}
                                             >
-                                                <Plus size={14} />
+                                                <Icon icon={PlusIcon} size={14} />
                                                 New invoice
                                             </Command.Item>
                                         </Command.Group>
@@ -3738,7 +3743,7 @@
                                 </div>
                                 <Modal.Root bind:open={invoiceModalOpen}>
                                     <Modal.Trigger>
-                                        <Plus size={15} />
+                                        <Icon icon={PlusIcon} size={15} />
                                         New invoice
                                     </Modal.Trigger>
                                     <Modal.Content>
@@ -3786,7 +3791,7 @@
                                         class="min-w-0 flex-1"
                                     >
                                         {#snippet trailing()}
-                                            <Search size={16} />
+                                            <Icon icon={Search01Icon} size={16} />
                                         {/snippet}
                                     </Combobox.Trigger>
                                     <Combobox.Content>
@@ -3861,7 +3866,7 @@
                                                     size="icon"
                                                     aria-label={`Actions for ${invoice.reference}`}
                                                 >
-                                                    <MoreHorizontal size={16} />
+                                                    <Icon icon={MoreHorizontalIcon} size={16} />
                                                 </DropdownMenu.Trigger>
                                                 <DropdownMenu.Content>
                                                     <DropdownMenu.Item
@@ -4050,7 +4055,7 @@
             presetsOpen = !presetsOpen;
         }}
     >
-        <Blend size={14} />
+        <Icon icon={BlendIcon} size={14} />
         <span class="max-sm:sr-only">Presets</span>
     </Button>
 {/snippet}
@@ -4066,7 +4071,7 @@
                     onclick={undo}
                     aria-label="Undo"
                 >
-                    <Undo2 size={15} />
+                    <Icon icon={Undo02Icon} size={15} />
                 </Button>
             </Tooltip.Trigger>
             <Tooltip.Content>
@@ -4083,7 +4088,7 @@
                     onclick={redo}
                     aria-label="Redo"
                 >
-                    <Redo2 size={15} />
+                    <Icon icon={Redo02Icon} size={15} />
                 </Button>
             </Tooltip.Trigger>
             <Tooltip.Content>
@@ -4100,7 +4105,7 @@
                     onclick={requestReset}
                     aria-label="Reset to preset"
                 >
-                    <RotateCcw size={15} />
+                    <Icon icon={RotateCcwIcon} size={15} />
                 </Button>
             </Tooltip.Trigger>
             <Tooltip.Content>Reset</Tooltip.Content>
@@ -4113,7 +4118,7 @@
                     onclick={openTokenPalette}
                     aria-label="Search tokens"
                 >
-                    <Search size={15} />
+                    <Icon icon={Search01Icon} size={15} />
                 </Button>
             </Tooltip.Trigger>
             <Tooltip.Content>
@@ -4132,7 +4137,7 @@
                         setTokenEditMode(!tokenEditMode);
                     }}
                 >
-                    <SquareMousePointer size={15} />
+                    <Icon icon={SquareMousePointerIcon} size={15} />
                 </Button>
             </Tooltip.Trigger>
             <Tooltip.Content>
@@ -4287,7 +4292,7 @@
         <Sheet.Trigger
             class="fixed bottom-5 right-5 z-30 shadow-[var(--elevation-float)] min-[1100px]:hidden"
         >
-            <Palette size={15} />
+            <Icon icon={PaletteIcon} size={15} />
             Customize
         </Sheet.Trigger>
         <Sheet.Content side="left" class="p-0 min-[1100px]:hidden">
@@ -4330,9 +4335,9 @@
                     <div
                         class="flex h-13.5 shrink-0 items-center gap-3 border-b border-border px-4.5"
                     >
-                        <Search
+                        <Icon
+                            icon={Search01Icon}
                             size={16}
-                            strokeWidth={1.75}
                             class="shrink-0 text-foreground-muted"
                         />
                         <input
@@ -4375,7 +4380,7 @@
                                     {group.heading}
                                 </span>
                                 {#each group.rows as row (row.definition.name)}
-                                    {@const Glyph = paletteGlyph(row)}
+                                    {@const glyph = paletteGlyph(row)}
                                     {@const expanded = row.definition.name === paletteRowName}
                                     <div
                                         class={[
@@ -4421,7 +4426,7 @@
                                                         style:box-shadow={`var(${row.definition.name})`}
                                                     ></span>
                                                 {:else}
-                                                    <Glyph size={16} strokeWidth={1.75} />
+                                                    <Icon icon={glyph} size={16} />
                                                 {/if}
                                             </span>
                                             <span

@@ -1,5 +1,6 @@
 <script lang="ts">
-    import ChevronRight from '@lucide/svelte/icons/chevron-right';
+    import ChevronRightIcon from '@hugeicons/core-free-icons/ChevronRightIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn, pressable } from '@sivir-ui/svelte/utils';
     import type { CollapsibleTriggerProps } from '.';
     import { getCollapsibleContext } from './context.svelte';
@@ -24,7 +25,8 @@
     )}
     {...rest}
 >
-    <ChevronRight
+    <Icon
+        icon={ChevronRightIcon}
         size={16}
         aria-hidden="true"
         class={cn(

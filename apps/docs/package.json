@@ -49,7 +49,7 @@
     },
     "dependencies": {
         "@floating-ui/dom": "^1.7.6",
-        "@lucide/svelte": "^1.7.0",
+        "@hugeicons/core-free-icons": "^4.4.0",
         "@scritto/core": "^0.1.0",
         "@scritto/svelte": "^0.1.0",
         "@sivir-ui/svelte": "workspace:*",

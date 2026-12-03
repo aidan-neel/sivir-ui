@@ -1,6 +1,7 @@
 <script lang="ts">
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { ToolTriggerProps } from '.';
     import { formatSeconds, getToolContext } from './context.svelte';
@@ -64,7 +65,8 @@
                         {formatSeconds(tool.seconds)}
                     </span>
                 </span>
-                <ChevronDown
+                <Icon
+                    icon={ChevronDownIcon}
                     aria-hidden="true"
                     class={cn(
                         'size-3.5 shrink-0 opacity-70 transition-transform [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)]',

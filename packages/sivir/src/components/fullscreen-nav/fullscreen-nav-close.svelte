@@ -1,6 +1,7 @@
 <script lang="ts">
-    import X from '@lucide/svelte/icons/x';
+    import XIcon from '@hugeicons/core-free-icons/XIcon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { FullscreenNavCloseProps } from '.';
     import { getFullscreenNavContext } from './context.svelte';
@@ -28,6 +29,6 @@
     {#if children}
         {@render children()}
     {:else}
-        <X aria-hidden="true" />
+        <Icon icon={XIcon} aria-hidden="true" />
     {/if}
 </Button>

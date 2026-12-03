@@ -51,7 +51,8 @@ function contentProps(settings: ModalSettings) {
 
 export function modalCode(settings: ModalSettings) {
     return `<script lang="ts">
-    import Globe from '@lucide/svelte/icons/globe';
+    import GlobeIcon from '@hugeicons/core-free-icons/GlobeIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Modal from '@sivir-ui/svelte/components/modal';
     import Shortcut from '@sivir-ui/svelte/components/shortcut';
@@ -65,7 +66,7 @@ export function modalCode(settings: ModalSettings) {
     <Modal.Content${attributes(contentProps(settings))}>
         <Modal.Header>
             <div class="flex items-center gap-2.5">
-                <Globe size={18} class="text-foreground-muted" />
+                <Icon icon={GlobeIcon} size={18} class="text-foreground-muted" />
                 <Modal.Title>Add a domain</Modal.Title>
             </div>
             <Modal.Description>Add an existing domain to your sivir-ui project.</Modal.Description>

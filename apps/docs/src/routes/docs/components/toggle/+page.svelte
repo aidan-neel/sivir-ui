@@ -15,7 +15,7 @@
     import Disabled from './examples/disabled.svelte';
     import DisabledSrc from './examples/disabled.svelte?raw';
     import Hero from './examples/hero.svelte';
-    import Icon from './examples/icon.svelte';
+    import IconExample from './examples/icon.svelte';
     import IconSrc from './examples/icon.svelte?raw';
     import Sizes from './examples/sizes.svelte';
     import SizesSrc from './examples/sizes.svelte?raw';
@@ -145,7 +145,7 @@
             adds a border.
         </Typography.Text>
         <CodeBlock
-            code={`import { Toggle } from '@sivir-ui/svelte/components/toggle';\nimport Bold from '@lucide/svelte/icons/bold';\n\nlet bold = $state(false);\n\n<Toggle bind:pressed={bold} aria-label="Bold">\n  <Bold size={14} />\n</Toggle>`}
+            code={`import BoldIcon from '@hugeicons/core-free-icons/BoldIcon';\nimport { Icon } from '@sivir-ui/svelte/components/icon';\nimport { Toggle } from '@sivir-ui/svelte/components/toggle';\n\nlet bold = $state(false);\n\n<Toggle bind:pressed={bold} aria-label="Bold">\n  <Icon icon={BoldIcon} size={14} />\n</Toggle>`}
             lang="svelte"
             copy="overlay"
         />
@@ -160,7 +160,7 @@
         <div id="icon" class="scroll-mt-20 flex flex-col gap-3">
             <Typography.H3 class="docs-subsection-heading"> Icon toggle </Typography.H3>
             <ComponentPreview code={IconSrc}>
-                <Icon />
+                <IconExample />
             </ComponentPreview>
         </div>
 

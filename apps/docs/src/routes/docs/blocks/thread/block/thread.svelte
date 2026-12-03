@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Globe from '@lucide/svelte/icons/globe';
-    import Lightbulb from '@lucide/svelte/icons/lightbulb';
+    import GlobeIcon from '@hugeicons/core-free-icons/GlobeIcon';
+    import LightbulbIcon from '@hugeicons/core-free-icons/LightbulbIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Message from '@sivir-ui/svelte/components/message';
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
     import { ResponseStream } from '@sivir-ui/svelte/components/response-stream';
@@ -221,7 +222,7 @@
                                         <Spinner size={14} aria-hidden="true" />
                                     {:else}
                                         <span in:iconIn class="flex">
-                                            <Globe />
+                                            <Icon icon={GlobeIcon} />
                                         </span>
                                     {/if}
                                 {/snippet}
@@ -252,7 +253,7 @@
                                 status={index < thoughtsDone ? 'complete' : 'active'}
                             >
                                 {#snippet icon()}
-                                    <Lightbulb />
+                                    <Icon icon={LightbulbIcon} />
                                 {/snippet}
                                 <ResponseStream
                                     as="p"

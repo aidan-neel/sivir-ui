@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
     import { Button, type ButtonProps } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import { onMount } from 'svelte';
     import { getPopoverContext } from '../popover/context.svelte';
@@ -73,7 +74,7 @@
     {label}
     {#if comboboxState.selected?.value === item.value}
         <div aria-hidden="true">
-            <Check />
+            <Icon icon={CheckIcon} />
         </div>
     {/if}
 </Button>

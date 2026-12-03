@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Globe from '@lucide/svelte/icons/globe';
-    import Lightbulb from '@lucide/svelte/icons/lightbulb';
+    import GlobeIcon from '@hugeicons/core-free-icons/GlobeIcon';
+    import LightbulbIcon from '@hugeicons/core-free-icons/LightbulbIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
     import * as Source from '@sivir-ui/svelte/components/source';
 
@@ -29,7 +30,7 @@
         <Reasoning.Steps>
             <Reasoning.Step title="Searched 3 websites" collapsible>
                 {#snippet icon()}
-                    <Globe />
+                    <Icon icon={GlobeIcon} />
                 {/snippet}
                 <div class="flex flex-wrap gap-1.5 pt-0.5">
                     {#each sources as source (source.href)}
@@ -42,7 +43,7 @@
             </Reasoning.Step>
             <Reasoning.Step title="Checking response-time limits">
                 {#snippet icon()}
-                    <Lightbulb />
+                    <Icon icon={LightbulbIcon} />
                 {/snippet}
                 <p class="m-0 text-foreground-muted">
                     People notice a delay after about a second, so several seconds of reasoning

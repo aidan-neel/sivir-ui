@@ -1,7 +1,8 @@
 <script lang="ts">
-    import Check from '@lucide/svelte/icons/check';
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
+    import CheckIcon from '@hugeicons/core-free-icons/CheckIcon';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
 
     let model = $state('GPT-5.6 Sol');
     let effort = $state('High');
@@ -11,7 +12,7 @@
 <DropdownMenu.Root>
     <DropdownMenu.Trigger variant="outline" size="md" class="w-44 justify-between">
         <span>Configuration</span>
-        <ChevronDown size={15} class="text-foreground-muted" />
+        <Icon icon={ChevronDownIcon} size={15} class="text-foreground-muted" />
     </DropdownMenu.Trigger>
     <DropdownMenu.Content class="w-44">
         <DropdownMenu.Label>Configuration</DropdownMenu.Label>
@@ -21,13 +22,13 @@
                 <DropdownMenu.Item callback={() => (model = 'GPT-5.6 Sol')}>
                     <span>GPT-5.6 Sol</span>
                     {#if model === 'GPT-5.6 Sol'}
-                        <Check size={16} class="ml-auto" />
+                        <Icon icon={CheckIcon} size={16} class="ml-auto" />
                     {/if}
                 </DropdownMenu.Item>
                 <DropdownMenu.Item callback={() => (model = 'Opus 4.6')}>
                     <span>Opus 4.6</span>
                     {#if model === 'Opus 4.6'}
-                        <Check size={16} class="ml-auto" />
+                        <Icon icon={CheckIcon} size={16} class="ml-auto" />
                     {/if}
                 </DropdownMenu.Item>
             </DropdownMenu.SubContent>
@@ -39,7 +40,7 @@
                     <DropdownMenu.Item callback={() => (effort = option)}>
                         <span>{option}</span>
                         {#if effort === option}
-                            <Check size={16} class="ml-auto" />
+                            <Icon icon={CheckIcon} size={16} class="ml-auto" />
                         {/if}
                     </DropdownMenu.Item>
                 {/each}
@@ -52,7 +53,7 @@
                     <DropdownMenu.Item callback={() => (speed = option)}>
                         <span>{option}</span>
                         {#if speed === option}
-                            <Check size={16} class="ml-auto" />
+                            <Icon icon={CheckIcon} size={16} class="ml-auto" />
                         {/if}
                     </DropdownMenu.Item>
                 {/each}

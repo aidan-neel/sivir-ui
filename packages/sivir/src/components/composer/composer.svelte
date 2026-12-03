@@ -1,5 +1,6 @@
 <script lang="ts">
-    import CircleAlert from '@lucide/svelte/icons/circle-alert';
+    import AlertCircleIcon from '@hugeicons/core-free-icons/AlertCircleIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { ComposerProps, ComposerStatus } from '.';
     import { setComposerContext } from './context.svelte';
@@ -99,7 +100,7 @@
             class={cn(errorNoticeClass, 'ml-4')}
             data-state={effectiveStatus}
         >
-            <CircleAlert size={14} strokeWidth={2} aria-hidden="true" />
+            <Icon icon={AlertCircleIcon} size={14} aria-hidden="true" />
             <span>Message could not be sent.</span>
         </div>
     </div>

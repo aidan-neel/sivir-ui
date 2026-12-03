@@ -22,10 +22,10 @@ export const manifest: Manifest = {
         'components/question/index.ts',
         'components/question/manifest.ts'
     ],
-    components: ['card', 'button', 'spinner', 'textarea'],
+    components: ['card', 'button', 'spinner', 'textarea', 'icon'],
     shared: ['utils.cn', 'utils.createContext', 'transition'],
     peerDependencies: {
-        '@lucide/svelte': '^1.7.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0',
         'tailwind-merge': '^3.0.0'

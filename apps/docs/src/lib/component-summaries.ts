@@ -25,6 +25,7 @@ export const componentSummaries = {
     'fullscreen-nav': 'A mobile menu that fills the screen.',
     gauge: 'An arc meter for usage and limits.',
     'hover-card': 'A preview that opens on hover or focus.',
+    icon: 'Draws a Hugeicons icon as inline SVG.',
     input: 'Single-line text entry with labels and adornments.',
     label: 'A styled native label for a form control.',
     markdown: 'Renders model Markdown with raw HTML shown as text.',

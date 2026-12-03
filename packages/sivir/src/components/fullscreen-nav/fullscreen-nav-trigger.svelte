@@ -1,6 +1,7 @@
 <script lang="ts">
-    import Menu from '@lucide/svelte/icons/menu';
+    import Menu01Icon from '@hugeicons/core-free-icons/Menu01Icon';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import type { FullscreenNavTriggerProps } from '.';
     import { getFullscreenNavContext } from './context.svelte';
 
@@ -34,6 +35,6 @@
     {#if children}
         {@render children()}
     {:else}
-        <Menu aria-hidden="true" />
+        <Icon icon={Menu01Icon} aria-hidden="true" />
     {/if}
 </Button>

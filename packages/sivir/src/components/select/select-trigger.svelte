@@ -1,6 +1,7 @@
 <script lang="ts">
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
     import type { ButtonVariant } from '@sivir-ui/svelte/components/button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import * as Popover from '@sivir-ui/svelte/components/popover';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { Snippet } from 'svelte';
@@ -51,5 +52,5 @@
             <SelectValue />
         {/if}
     </div>
-    <ChevronDown aria-hidden="true" class="shrink-0 text-foreground-muted" />
+    <Icon icon={ChevronDownIcon} aria-hidden="true" class="shrink-0 text-foreground-muted" />
 </Popover.Trigger>

@@ -101,7 +101,7 @@
         "@floating-ui/dom": "^1.7.6",
         "@fontsource/inter": "^5.3.0",
         "@fontsource/jetbrains-mono": "^5.3.0",
-        "@lucide/svelte": "^1.7.0",
+        "@hugeicons/core-free-icons": "^4.4.0",
         "@scritto/core": "^0.1.0",
         "@scritto/svelte": "^0.1.0",
         "cnfast": "^0.0.8",

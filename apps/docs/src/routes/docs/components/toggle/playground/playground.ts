@@ -45,14 +45,15 @@ function toggleProps(settings: ToggleSettings) {
 
 export function toggleCode(settings: ToggleSettings) {
     return `<script lang="ts">
-    import Bold from '@lucide/svelte/icons/bold';
+    import BoldIcon from '@hugeicons/core-free-icons/BoldIcon';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { Toggle } from '@sivir-ui/svelte/components/toggle';
 
     let bold = $state(${settings.pressed});
 </script>
 
 <Toggle ${toggleProps(settings)}>
-    <Bold size={${toggleIconSize(settings.size)}} />
+    <Icon icon={BoldIcon} size={${toggleIconSize(settings.size)}} />
 </Toggle>
 `;
 }

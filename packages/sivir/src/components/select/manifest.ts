@@ -26,10 +26,10 @@ export const manifest: Manifest = {
         'components/select/index.ts',
         'components/select/manifest.ts'
     ],
-    components: ['popover', 'button', 'scroll-area'],
+    components: ['popover', 'button', 'scroll-area', 'icon'],
     shared: ['utils.cn', 'utils.createContext', 'utils.dynamicWidth', 'utils.travelingHighlight'],
     peerDependencies: {
-        '@lucide/svelte': '^1.0.0',
+        '@hugeicons/core-free-icons': '^4.4.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0'
     }

@@ -1,12 +1,13 @@
 <script lang="ts">
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
-    import CodeIcon from '@lucide/svelte/icons/code';
-    import Maximize2 from '@lucide/svelte/icons/maximize-2';
-    import RefreshCw from '@lucide/svelte/icons/refresh-cw';
-    import X from '@lucide/svelte/icons/x';
+    import ArrowExpand01Icon from '@hugeicons/core-free-icons/ArrowExpand01Icon';
+    import ChevronDownIcon from '@hugeicons/core-free-icons/ChevronDownIcon';
+    import CodeIcon from '@hugeicons/core-free-icons/CodeIcon';
+    import RefreshCwIcon from '@hugeicons/core-free-icons/RefreshCwIcon';
+    import XIcon from '@hugeicons/core-free-icons/XIcon';
     import Button from '@sivir-ui/svelte/components/button';
     import * as CodeBlock from '@sivir-ui/svelte/components/code-block';
     import { CopyButton } from '@sivir-ui/svelte/components/copy-button';
+    import { Icon } from '@sivir-ui/svelte/components/icon';
     import { cn } from '@sivir-ui/svelte/utils';
     import { onMount, type Snippet, tick, untrack } from 'svelte';
     import PreviewActions from './preview-actions.svelte';
@@ -396,7 +397,8 @@
                                             onclick={refreshPreview}
                                         >
                                             {#key refreshVersion}
-                                                <RefreshCw
+                                                <Icon
+                                                    icon={RefreshCwIcon}
                                                     size={14}
                                                     aria-hidden="true"
                                                     class={refreshVersion > 0 ? 'sivir-preview-refresh' : undefined}
@@ -412,7 +414,11 @@
                                         aria-label="Open preview full screen"
                                         onclick={openFullscreen}
                                     >
-                                        <Maximize2 size={14} aria-hidden="true" />
+                                        <Icon
+                                            icon={ArrowExpand01Icon}
+                                            size={14}
+                                            aria-hidden="true"
+                                        />
                                     </Button>
                                     <Button
                                         size="icon"
@@ -423,7 +429,7 @@
                                         aria-controls={sectionId}
                                         onclick={toggleSection}
                                     >
-                                        <CodeIcon size={14} aria-hidden="true" />
+                                        <Icon icon={CodeIcon} size={14} aria-hidden="true" />
                                     </Button>
                                 </PreviewActions>
                             </div>
@@ -464,7 +470,7 @@
                             aria-label="Close full screen preview"
                             onclick={closeFullscreen}
                         >
-                            <X size={18} aria-hidden="true" />
+                            <Icon icon={XIcon} size={18} aria-hidden="true" />
                         </Button>
                     </div>
                 {/if}
@@ -530,7 +536,8 @@
                         onclick={toggleCode}
                     >
                         {codeExpanded ? 'Collapse code' : 'Expand code'}
-                        <ChevronDown
+                        <Icon
+                            icon={ChevronDownIcon}
                             size={14}
                             aria-hidden="true"
                             class={cn(
