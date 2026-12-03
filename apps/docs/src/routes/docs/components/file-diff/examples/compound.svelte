@@ -4,7 +4,7 @@
     import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
 </script>
 
-<FileDiff.Root file="src/auth.ts" lang="ts" additions={3} deletions={1} class="max-w-2xl">
+<FileDiff.Root file="src/auth.ts" lang="ts" additions={3} deletions={1}>
     <FileDiff.TopBar>
         <FileDiff.Filename />
         <FileDiff.PlusMinus />

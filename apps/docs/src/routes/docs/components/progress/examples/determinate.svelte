@@ -3,7 +3,7 @@
     import { Progress } from '@sivir-ui/svelte/components/progress';
 </script>
 
-<div class="flex w-full max-w-md flex-col gap-3">
+<div class="flex flex-col gap-3">
     <div class="flex items-center gap-3">
         <Download size={16} class="shrink-0 text-foreground-muted" />
         <div class="flex min-w-0 flex-1 flex-col">

@@ -48,7 +48,7 @@ describe('body scroll lock', () => {
         document.body.append(scroller, overlay);
 
         const release = lockBodyScroll();
-        expect(document.documentElement.style.overflow).toBe('hidden');
+        expect(document.documentElement.style.overflow).toBe('');
         expect(document.body.style.overflow).toBe('hidden');
         expect(scroller.style.overflow).toBe('hidden');
         expect(overlay.style.overflow).toBe('auto');
@@ -57,6 +57,34 @@ describe('body scroll lock', () => {
         expect(scroller.style.overflow).toBe('auto');
         expect(document.body.style.overflow).toBe('');
         expect(document.documentElement.style.overflow).toBe('');
+    });
+
+    it('locks html and leaves body alone when html sets its own overflow', () => {
+        document.documentElement.style.overflow = 'auto';
+
+        const releaseA = lockBodyScroll();
+        const releaseB = lockBodyScroll();
+        expect(document.documentElement.style.overflow).toBe('hidden');
+        expect(document.body.style.overflow).toBe('');
+
+        releaseA();
+        expect(document.documentElement.style.overflow).toBe('hidden');
+
+        releaseB();
+        expect(document.documentElement.style.overflow).toBe('auto');
+    });
+
+    it('locks both html and body when each is a scroll container', () => {
+        document.documentElement.style.overflow = 'auto';
+        document.body.style.overflow = 'auto';
+
+        const release = lockBodyScroll();
+        expect(document.documentElement.style.overflow).toBe('hidden');
+        expect(document.body.style.overflow).toBe('hidden');
+
+        release();
+        expect(document.documentElement.style.overflow).toBe('auto');
+        expect(document.body.style.overflow).toBe('auto');
     });
 
     it('background lock inerts page branches and skips overlay roots', () => {

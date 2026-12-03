@@ -45,7 +45,7 @@
     }
 </script>
 
-<div class="flex w-full max-w-xl flex-col items-start gap-4">
+<div class="flex flex-col items-start gap-4">
     <Reasoning.Root {streaming}>
         <Reasoning.Trigger {status} />
         <Reasoning.Content>

@@ -72,7 +72,7 @@ export function sliderCode(settings: SliderSettings) {
     }
 </script>
 
-<div class="flex w-full max-w-xs flex-col gap-3">
+<div class="flex flex-col gap-3">
 ${sliderTags(settings).join('\n')}
 </div>
 `;

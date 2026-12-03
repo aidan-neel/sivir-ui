@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -29,7 +30,25 @@
         changedCardProps
     } from './playground/playground';
 
-    const installCommand = 'bunx @sivir-ui/svelte add card';
+    const meta = getComponentDocMeta('card');
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { Button } from '@sivir-ui/svelte/components/button';
+    import * as Card from '@sivir-ui/svelte/components/card';
+<\/script>
+
+<Card.Root>
+    <Card.Header>
+        <Card.Title>Delete project?</Card.Title>
+        <Card.Description>This removes all deployments and logs.</Card.Description>
+    </Card.Header>
+    <Card.Footer>
+        <Button variant="outline">Cancel</Button>
+        <Button variant="destructive">Delete</Button>
+    </Card.Footer>
+</Card.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 
     let settings = $state<CardSettings>({
         ...cardDefaults
@@ -52,18 +71,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Card</title>
-    <meta
-        name="description"
-        content="A container that groups a title, body content, and actions on one surface."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Card </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 A bordered surface built from Header, Title, Description, Content, and Footer. The
                 panel and inset variants add a frame around it; inset also moves the footer into a
@@ -87,60 +103,71 @@
 
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Installation </Typography.H2>
-        <InstallCommand command={installCommand} />
+        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Usage </Typography.H2>
+        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             Card.Root takes a variant of default (a bordered surface), panel, or inset. Every other
             part is optional.
         </Typography.Text>
-        <CodeBlock
-            code={`import { Button } from '@sivir-ui/svelte/components/button';\nimport * as Card from '@sivir-ui/svelte/components/card';\n\n<Card.Root>\n  <Card.Header>\n    <Card.Title>Delete project?</Card.Title>\n    <Card.Description>This removes all deployments and logs.</Card.Description>\n  </Card.Header>\n  <Card.Footer>\n    <Button variant="outline">Cancel</Button>\n    <Button variant="destructive">Delete</Button>\n  </Card.Footer>\n</Card.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
-        </div>
+        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
 
         <div id="full" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Full composition </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Full composition</Typography.H3>
+            <Typography.Text variant="supporting">
+                Header, Content, and Footer together on the default bordered surface.
+            </Typography.Text>
             <ComponentPreview code={FullSrc}>
                 <Full />
             </ComponentPreview>
         </div>
 
         <div id="content-only" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Content only </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Content only</Typography.H3>
+            <Typography.Text variant="supporting">
+                Every part except Root is optional; Content alone makes a simple panel.
+            </Typography.Text>
             <ComponentPreview code={ContentOnlySrc}>
                 <ContentOnly />
             </ComponentPreview>
         </div>
 
         <div id="header-footer" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Header and footer </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Header and footer</Typography.H3>
+            <Typography.Text variant="supporting">
+                Skip Content for short confirmations with a title and actions.
+            </Typography.Text>
             <ComponentPreview code={HeaderFooterSrc}>
                 <HeaderFooter />
             </ComponentPreview>
         </div>
 
         <div id="panel" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Panel frame </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Panel frame</Typography.H3>
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>variant="panel"</Typography.InlineCode>
+                sets the content on a surface inside an outer frame.
+            </Typography.Text>
             <ComponentPreview code={PanelSrc}>
                 <Panel />
             </ComponentPreview>
         </div>
 
         <div id="inset" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Inset frame </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Inset frame</Typography.H3>
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>variant="inset"</Typography.InlineCode>
+                places the content on an inset surface; Footer sits on the frame below it.
+            </Typography.Text>
             <ComponentPreview code={InsetSrc}>
                 <Inset />
             </ComponentPreview>

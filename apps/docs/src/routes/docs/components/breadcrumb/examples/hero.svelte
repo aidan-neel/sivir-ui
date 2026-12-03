@@ -3,12 +3,10 @@
     import * as Breadcrumb from '@sivir-ui/svelte/components/breadcrumb';
 </script>
 
-<div class="flex items-center justify-center">
-    <Breadcrumb.Root>
-        <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-        <Breadcrumb.Separator><ChevronRight size={14} /></Breadcrumb.Separator>
-        <Breadcrumb.Item href="/docs">Docs</Breadcrumb.Item>
-        <Breadcrumb.Separator><ChevronRight size={14} /></Breadcrumb.Separator>
-        <Breadcrumb.Item href="/docs/components/breadcrumb">Breadcrumb</Breadcrumb.Item>
-    </Breadcrumb.Root>
-</div>
+<Breadcrumb.Root>
+    <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+    <Breadcrumb.Separator><ChevronRight size={14} /></Breadcrumb.Separator>
+    <Breadcrumb.Item href="/docs">Docs</Breadcrumb.Item>
+    <Breadcrumb.Separator><ChevronRight size={14} /></Breadcrumb.Separator>
+    <Breadcrumb.Item href="/docs/components/breadcrumb">Breadcrumb</Breadcrumb.Item>
+</Breadcrumb.Root>

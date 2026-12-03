@@ -16,7 +16,7 @@ async function openCombobox() {
     await flush();
 }
 
-async function expectHighlightToMatchOption(option: ReturnType<typeof page.getByText>) {
+async function expectHighlightToMatchOption(option: ReturnType<typeof page.getByRole>) {
     await option.hover();
     await new Promise((r) => setTimeout(r, 300));
 
@@ -162,7 +162,7 @@ describe('Combobox -- search input', () => {
         await page.getByPlaceholder('Select a language').click();
         await flush();
 
-        const spanish = page.getByText('Spanish');
+        const spanish = page.getByRole('option', { name: 'Spanish' });
         await expectHighlightToMatchOption(spanish);
 
         expect(document.querySelectorAll('.sivir-item-highlight')).toHaveLength(1);
@@ -278,7 +278,7 @@ describe('Combobox -- search input', () => {
         await page.getByPlaceholder('Search fruits').fill('a');
         await flush();
 
-        const banana = page.getByText('Banana');
+        const banana = page.getByRole('option', { name: 'Banana' });
         await expectHighlightToMatchOption(banana);
 
         expect(document.querySelector('[data-collection-active="true"]')).toHaveTextContent(
@@ -340,7 +340,7 @@ describe('Combobox -- menu search', () => {
         await flush();
         await openCombobox();
 
-        const banana = page.getByText('Banana');
+        const banana = page.getByRole('option', { name: 'Banana' });
         await expectHighlightToMatchOption(banana);
 
         expect(document.querySelector('[data-collection-active="true"]')).toHaveTextContent(

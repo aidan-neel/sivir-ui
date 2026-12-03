@@ -28,4 +28,4 @@
     ];
 </script>
 
-<FileDiff.Root file="src/styles.css" lang="css" {diff} showLineNumbers={false} class="max-w-2xl" />
+<FileDiff.Root file="src/styles.css" lang="css" {diff} showLineNumbers={false} />

@@ -1,8 +1,9 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import type { ComposerStatus } from '@sivir-ui/svelte/components/composer';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -14,7 +15,6 @@
     } from '#lib/components/docs/index.js';
 
     import Hero from './examples/hero.svelte';
-    import HeroSrc from './examples/hero.svelte?raw';
     import Idle from './examples/idle.svelte';
     import IdleSrc from './examples/idle.svelte?raw';
     import ErrorExample from './examples/state-error.svelte';
@@ -34,7 +34,30 @@
         label: string;
     };
 
-    const installCommand = 'bunx @sivir-ui/svelte add composer';
+    const meta = getComponentDocMeta('composer');
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as Composer from '@sivir-ui/svelte/components/composer';
+
+    let value = $state('');
+
+    async function sendPrompt(prompt: string) {
+        await fetch('/api/chat', { method: 'POST', body: JSON.stringify({ prompt }) });
+        value = '';
+    }
+<\/script>
+
+<Composer.Root bind:value onSubmit={sendPrompt}>
+    <Composer.Input placeholder="Ask about this repository..." />
+    <Composer.Toolbar>
+        <Composer.Actions>
+            <!-- Attachment, model, or permission controls -->
+        </Composer.Actions>
+        <Composer.Submit />
+    </Composer.Toolbar>
+</Composer.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 
     const statusOptions: Option<ComposerStatus>[] = [
         {
@@ -66,7 +89,7 @@
         ...composerDefaults
     });
 
-    const heroCode = $derived(composerCode(HeroSrc, settings));
+    const heroCode = $derived(composerCode(settings));
     const changed = $derived(changedComposerProps(settings));
 </script>
 
@@ -95,17 +118,14 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Composer</title>
-    <meta
-        name="description"
-        content="A prompt form with an auto-resizing input, a toolbar for controls, and a send button that switches to stop."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Composer </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
 
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 The input grows with its text. While a response generates, the submit button becomes
@@ -130,101 +150,67 @@
 
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             <Typography.InlineCode>onSubmit</Typography.InlineCode>
-            is required. Empty prompts are not submitted unless you set
+            is required, and empty prompts are not submitted unless you set
             <Typography.InlineCode>allowEmpty</Typography.InlineCode>. While an async
             <Typography.InlineCode>onSubmit</Typography.InlineCode>
-            runs, the input is read-only and the submit button shows a pending state. Pass
+            runs, the input is read-only and Submit shows a pending state; pass
             <Typography.InlineCode>generating</Typography.InlineCode>
             and
             <Typography.InlineCode>onStop</Typography.InlineCode>
-            to show the stop button while a response streams.
-        </Typography.Text>
-        <CodeBlock
-            code={`import * as Composer from '@sivir-ui/svelte/components/composer';
-
-let value = $state('');
-
-async function sendPrompt(prompt: string) {
-  await chat.send(prompt);
-  value = '';
-}
-
-<Composer.Root bind:value onSubmit={sendPrompt}>
-  <Composer.Input placeholder="Ask about this repository..." />
-  <Composer.Toolbar>
-    <Composer.Actions>
-      <!-- Attachment, model, or permission controls -->
-    </Composer.Actions>
-    <Composer.Submit />
-  </Composer.Toolbar>
-</Composer.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
-        <Typography.Text variant="supporting">
-            To accept files, wrap Root in
-            <Typography.InlineCode>Attachment.Root</Typography.InlineCode>
-            and place
-            <Typography.InlineCode>Attachment.List</Typography.InlineCode>
-            directly before
-            <Typography.InlineCode>Input</Typography.InlineCode>. Dropped and pasted files show as
-            chips beside the prompt.
-        </Typography.Text>
-        <Typography.Text variant="supporting">
-            By default, <Shortcut shortcut="enter" /> submits and
+            to show the stop button while a response streams. <Shortcut shortcut="enter" /> submits
+            and
             <Shortcut shortcut="shift+enter" />
-            inserts a new line. Set
-            <Typography.InlineCode>submitOnEnter={false}</Typography.InlineCode>
-            on
-            <Typography.InlineCode>Input</Typography.InlineCode>
-            when Enter should always create a new line.
+            inserts a new line unless you set
+            <Typography.InlineCode>{'submitOnEnter={false}'}</Typography.InlineCode>
+            on Input. To accept files, wrap Root in
+            <Typography.InlineCode>Attachment.Root</Typography.InlineCode>
+            and place <Typography.InlineCode>Attachment.List</Typography.InlineCode> directly before
+            Input.
         </Typography.Text>
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
-
-    <!-- ─── Example Descriptions ─────────────────────────────────────── -->
-    {#snippet errorDescription()}
-        <Typography.Text variant="supporting">
-            Set <Typography.InlineCode>status</Typography.InlineCode> when your app tracks
-            submission itself. <Typography.InlineCode>"error"</Typography.InlineCode> shows “Message
-            could not be sent.” above the form.
-        </Typography.Text>
-    {/snippet}
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
-        </div>
+        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
 
         <div id="idle" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Idle </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Idle</Typography.H3>
+            <Typography.Text variant="supporting">
+                A prompt ready to send with the default toolbar.
+            </Typography.Text>
             <ComponentPreview code={IdleSrc}>
                 <Idle />
             </ComponentPreview>
         </div>
 
         <div id="submitting" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Submitting </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Submitting</Typography.H3>
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>status="submitting"</Typography.InlineCode>
+                makes the input read-only and shows the pending state.
+            </Typography.Text>
             <ComponentPreview code={SubmittingSrc}>
                 <Submitting />
             </ComponentPreview>
         </div>
 
         <div id="error" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Error </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Error</Typography.H3>
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>status="error"</Typography.InlineCode>
+                shows “Message could not be sent.” above the form.
+            </Typography.Text>
             <ComponentPreview code={ErrorSrc} refreshable>
                 <ErrorExample />
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render errorDescription()}
-            </div>
         </div>
     </section>
 </div>

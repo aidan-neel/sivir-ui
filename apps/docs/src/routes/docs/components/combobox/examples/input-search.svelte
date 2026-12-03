@@ -10,17 +10,13 @@
     ];
 </script>
 
-<div class="flex justify-center">
-    <div class="w-[280px]">
-        <Combobox.Root>
-            <Combobox.Trigger appearance="input" placeholder="Search customers" class="w-full" />
-            <Combobox.Content>
-                <Combobox.Results>
-                    {#each customers as item (item.value)}
-                        <Combobox.Item value={item.value} label={item.label} callback={() => {}} />
-                    {/each}
-                </Combobox.Results>
-            </Combobox.Content>
-        </Combobox.Root>
-    </div>
-</div>
+<Combobox.Root>
+    <Combobox.Trigger appearance="input" placeholder="Search customers" class="w-70" />
+    <Combobox.Content>
+        <Combobox.Results>
+            {#each customers as item (item.value)}
+                <Combobox.Item value={item.value} label={item.label} callback={() => {}} />
+            {/each}
+        </Combobox.Results>
+    </Combobox.Content>
+</Combobox.Root>

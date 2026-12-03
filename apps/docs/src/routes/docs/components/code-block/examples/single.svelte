@@ -2,7 +2,7 @@
     import * as CodeBlock from '@sivir-ui/svelte/components/code-block';
 
     const code = `const greet = (name: string) => {
-  return \`Hello, \${name}!\`;
+    return \`Hello, \${name}!\`;
 };
 
 console.log(greet('world'));`;

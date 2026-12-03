@@ -1,15 +1,19 @@
 import { changelogLlmVersions, changelogVersions } from '#lib/changelog.js';
+import type { ComponentSlug } from '#lib/component-anatomy.js';
+import {
+    type ComponentApiSection,
+    getComponentDocMeta,
+    isComponentSlug
+} from '#lib/component-docs.js';
+import { playgroundHeroCode } from '#lib/component-hero-code.js';
+import {
+    pageExamples,
+    type SourceSnippet,
+    staticHeroSource,
+    usageSnippets
+} from '#lib/component-sources.js';
 import { components, sanitizeComponent } from '#lib/components.js';
 import { sivirGuideMarkdown } from '#lib/skill.js';
-
-type ComponentManifest = {
-    name: string;
-    version: string;
-    visibility: 'public' | 'internal';
-    description: string;
-    components: string[];
-    shared: string[];
-};
 
 const removedComponents = [
     {
@@ -38,96 +42,124 @@ const removedComponents = [
     }
 ] as const;
 
-const manifests = import.meta.glob<{ manifest: ComponentManifest }>(
-    '../../../../packages/sivir/src/components/*/manifest.ts',
-    { eager: true }
-);
 const indexes = import.meta.glob<string>('../../../../packages/sivir/src/components/*/index.ts', {
     eager: true,
     query: '?raw',
     import: 'default'
 });
-const examples = import.meta.glob<string>('../routes/docs/components/*/examples/*.svelte', {
-    eager: true,
-    query: '?raw',
-    import: 'default'
-});
 
-function sourceFor(sources: Record<string, string>, component: string, suffix: string): string {
-    const entry = Object.entries(sources).find(([path]) =>
-        path.endsWith(`/components/${component}/${suffix}`)
-    );
-    if (!entry) throw new Error(`Missing ${suffix} for ${component}`);
-    return entry[1];
+function indexSource(slug: ComponentSlug): string {
+    const source = indexes[`../../../../packages/sivir/src/components/${slug}/index.ts`];
+    if (source === undefined)
+        throw new Error(`Missing packages/sivir/src/components/${slug}/index.ts`);
+    return source;
 }
 
 function fence(language: string, content: string): string {
     return `~~~~${language}\n${content.trim()}\n~~~~`;
 }
 
-function titleFromFile(path: string): string {
-    return path
-        .slice(path.lastIndexOf('/') + 1)
-        .replace(/\.svelte$/, '')
-        .split('-')
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
+function tableCell(text: string): string {
+    return text.replace(/\|/g, '\\|').replace(/\s+/g, ' ');
+}
+
+function apiMarkdown(part: ComponentApiSection): string[] {
+    const lines = [`### ${part.name}`, ''];
+    if (part.summary) lines.push(part.summary, '');
+    if (part.aliases.length) {
+        lines.push(
+            `Also exported as ${part.aliases.map((alias) => `\`${alias}\``).join(', ')}.`,
+            ''
+        );
+    }
+    if (part.props.length) {
+        lines.push('| Prop | Type | Default | Description |', '| --- | --- | --- | --- |');
+        for (const prop of part.props) {
+            const flags = [prop.required && 'required', prop.bindable && 'bindable'].filter(
+                Boolean
+            );
+            const name = `\`${prop.name}\`${flags.length ? ` (${flags.join(', ')})` : ''}`;
+            const fallback = prop.default === undefined ? '-' : `\`${tableCell(prop.default)}\``;
+            lines.push(
+                `| ${name} | \`${tableCell(prop.type)}\` | ${fallback} | ${tableCell(prop.description ?? '')} |`
+            );
+        }
+        lines.push('');
+    } else if (!part.accepts.length) {
+        lines.push('Takes no props.', '');
+    }
+    if (part.accepts.length) {
+        const accepted = part.accepts.map((name) => `\`${name}\``).join(', ');
+        lines.push(`${part.props.length ? 'Also accepts' : 'Accepts'} ${accepted}.`, '');
+    }
+    return lines;
+}
+
+function heroCode(slug: ComponentSlug): string | undefined {
+    return playgroundHeroCode[slug]?.() ?? staticHeroSource(slug);
+}
+
+function snippetsMarkdown(snippets: SourceSnippet[]): string[] {
+    return snippets.flatMap(({ title, lang, code }) => ['', `### ${title}`, '', fence(lang, code)]);
 }
 
 export function componentMarkdown(component: string): string | undefined {
-    if (!components.includes(component as (typeof components)[number])) return undefined;
+    if (!isComponentSlug(component)) return undefined;
 
-    const manifestEntry = Object.entries(manifests).find(([path]) =>
-        path.endsWith(`/components/${component}/manifest.ts`)
-    );
-    if (!manifestEntry) throw new Error(`Missing manifest for ${component}`);
-
-    const manifest = manifestEntry[1].manifest;
-    const componentExamples = Object.entries(examples)
-        .filter(([path]) => path.includes(`/components/${component}/examples/`))
-        .sort(([left], [right]) => left.localeCompare(right));
-    const dependencies = manifest.components.length ? manifest.components.join(', ') : 'None';
-    const shared = manifest.shared.length ? manifest.shared.join(', ') : 'None';
+    const meta = getComponentDocMeta(component);
+    const dependencies = meta.dependencies.length ? meta.dependencies.join(', ') : 'None';
+    const shared = meta.shared.length ? meta.shared.join(', ') : 'None';
     const install =
-        manifest.visibility === 'public'
-            ? fence('sh', `bunx @sivir-ui/svelte add ${component}`)
+        meta.visibility === 'public'
+            ? [
+                  '### CLI',
+                  '',
+                  fence('sh', meta.install.cli),
+                  '',
+                  `Copies the source into \`${meta.install.cliImport}\`. Run \`bunx @sivir-ui/svelte init\` once per project first.`,
+                  '',
+                  '### Package',
+                  '',
+                  fence('sh', meta.install.package),
+                  '',
+                  `Import from \`${meta.install.packageImport}\`, and import \`@sivir-ui/svelte/ui.css\` once in your root stylesheet.`
+              ]
             : [
                   'This component is available from the package API but is not a standalone CLI registry target. The CLI copies it only as a dependency of other components.',
                   '',
-                  fence('sh', 'bun add @sivir-ui/svelte')
-              ].join('\n');
+                  fence('sh', meta.install.package)
+              ];
+    const usage = usageSnippets(component);
+    const hero = heroCode(component);
+    const examples = pageExamples(component);
 
     return [
-        `# ${sanitizeComponent(component)}`,
+        `# ${meta.title}`,
         '',
-        manifest.description,
+        meta.description,
         '',
         `- Package: \`@sivir-ui/svelte\``,
-        `- Component version: \`${manifest.version}\``,
+        `- Component version: \`${meta.version}\``,
         `- Depends on Sivir components: ${dependencies}`,
         `- Shared utilities: ${shared}`,
         '',
         '## Install',
         '',
-        install,
+        ...install,
+        ...(usage.length
+            ? ['', '## Usage', ...usage.flatMap(({ lang, code }) => ['', fence(lang, code)])]
+            : []),
+        ...(hero ? ['', '## Example', '', fence('svelte', hero)] : []),
         '',
         '## API',
         '',
-        'Generated at build time from the component manifest, the public `index.ts` below, and the documentation examples. Changes to those source files are reflected here. Prop types that extend HTML attributes also accept those attributes.',
+        "Generated at build time from the component source: prop tables from each part's typed props, then the public `index.ts`. Changes to those source files are reflected here. Parts that accept HTML attributes forward them to the rendered element.",
         '',
-        fence('ts', sourceFor(indexes, component, 'index.ts')),
-        ...(componentExamples.length
-            ? [
-                  '',
-                  '## Examples',
-                  ...componentExamples.flatMap(([path, source]) => [
-                      '',
-                      `### ${titleFromFile(path)}`,
-                      '',
-                      fence('svelte', source)
-                  ])
-              ]
-            : []),
+        ...meta.api.flatMap(apiMarkdown),
+        '### Types',
+        '',
+        fence('ts', indexSource(component)),
+        ...(examples.length ? ['', '## Examples', ...snippetsMarkdown(examples)] : []),
         '',
         `For the rendered reference, visit [/docs/components/${component}](/docs/components/${component}).`,
         ''

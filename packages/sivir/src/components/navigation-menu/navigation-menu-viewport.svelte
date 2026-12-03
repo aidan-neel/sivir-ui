@@ -249,7 +249,7 @@
             >
                 {#key displayValue}
                     <div
-                        class="absolute top-0 left-0 w-max"
+                        class="absolute top-0 left-0 max-h-[max(calc(var(--spacing)*40),calc(var(--sivir-viewport-height,100dvh)-var(--navigation-menu-viewport-y)-var(--overlay-gutter)))] w-max overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:thin]"
                         use:measurePanel={displayValue}
                         in:slide={{ exit: false }}
                         out:slide={{ exit: true }}

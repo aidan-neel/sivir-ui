@@ -83,7 +83,7 @@
     });
 </script>
 
-<div class="flex w-full max-w-xl flex-col items-start gap-4">
+<div class="flex flex-col items-start gap-4">
     <Tool.Root {running} class="w-full">
         <Tool.Trigger {status} summary="Searched once, read 1 file, ran tests" />
         <Tool.Content>

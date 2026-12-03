@@ -32,7 +32,7 @@
     }
 </script>
 
-<div class="w-full max-w-2xl space-y-3">
+<div class="space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <p class="flex items-center gap-2 text-sm text-foreground-muted" role="status">
             <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>

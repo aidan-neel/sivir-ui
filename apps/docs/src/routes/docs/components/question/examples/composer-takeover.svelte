@@ -24,7 +24,7 @@
 </script>
 
 <div
-    class="flex h-[34rem] w-full max-w-3xl flex-col gap-3 rounded-[var(--radius-xl)] border border-border bg-panel p-3"
+    class="flex h-[34rem] flex-col gap-3 rounded-[var(--radius-xl)] border border-border bg-panel p-3"
 >
     <Conversation.Root class="min-h-0 flex-1">
         <Conversation.Content aria-label="Migration planning conversation">

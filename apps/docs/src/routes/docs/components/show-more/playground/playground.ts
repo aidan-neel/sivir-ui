@@ -56,15 +56,13 @@ ${paragraphLines()}
     ];
 </script>
 
-<div class="w-full max-w-md">
-    <ShowMore ${showMoreProps(settings).join(' ')}>
-        <div class="flex flex-col gap-2">
-            {#each paragraphs as paragraph (paragraph)}
-                <p>{paragraph}</p>
-            {/each}
-        </div>
-    </ShowMore>
-</div>
+<ShowMore ${showMoreProps(settings).join(' ')}>
+    <div class="flex flex-col gap-2">
+        {#each paragraphs as paragraph (paragraph)}
+            <p>{paragraph}</p>
+        {/each}
+    </div>
+</ShowMore>
 `;
 }
 

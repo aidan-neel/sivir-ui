@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -29,7 +30,7 @@
         changedAttachmentProps
     } from './playground/playground';
 
-    const installCommand = 'bunx @sivir-ui/svelte add attachment';
+    const meta = getComponentDocMeta('attachment');
 
     const maxFilesOptions: {
         value: AttachmentMaxFiles;
@@ -55,41 +56,58 @@
 
     const heroCode = $derived(attachmentCode(settings));
     const changed = $derived(changedAttachmentProps(settings));
-    const usageSnippet = `import * as Attachment from '@sivir-ui/svelte/components/attachment';
-import type { AttachmentRejection } from '@sivir-ui/svelte/components/attachment';
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as Attachment from '@sivir-ui/svelte/components/attachment';
+    import type { AttachmentRejection } from '@sivir-ui/svelte/components/attachment';
 
-let files: File[] = $state([]);
+    let files = $state<File[]>([]);
 
-function handleReject(rejections: AttachmentRejection[]) {
-  console.log(rejections);
-}
+    function handleReject(rejections: AttachmentRejection[]) {
+        console.log(rejections);
+    }
+<\/script>
 
 <Attachment.Root
-  bind:files
-  accept="image/*,.pdf"
-  maxFiles={3}
-  maxSize={5 * 1024 * 1024}
-  onReject={handleReject}
+    bind:files
+    accept="image/*,.pdf"
+    maxFiles={3}
+    maxSize={5 * 1024 * 1024}
+    onReject={handleReject}
 >
-  <Attachment.Trigger>Choose files</Attachment.Trigger>
-  <Attachment.List />
+    <Attachment.Trigger>Choose files</Attachment.Trigger>
+    <Attachment.List />
 </Attachment.Root>`;
-    const compositionSnippet = `import * as Attachment from '@sivir-ui/svelte/components/attachment';
 
-<Attachment.List>
-  {#snippet children(file)}
-    <Attachment.Item
-      {file}
-      status={uploads.get(file)?.status}
-      progress={uploads.get(file)?.progress}
-    >
-      <Attachment.Preview />
-      <Attachment.Name />
-      <Attachment.Status />
-      <Attachment.Remove />
-    </Attachment.Item>
-  {/snippet}
-</Attachment.List>`;
+    const compositionCode = `<script lang="ts">
+    import * as Attachment from '@sivir-ui/svelte/components/attachment';
+    import type { AttachmentStatus } from '@sivir-ui/svelte/components/attachment';
+    import { SvelteMap } from 'svelte/reactivity';
+
+    let files = $state<File[]>([]);
+
+    // Your upload code writes each file's status and progress here.
+    const uploads = new SvelteMap<File, { status: AttachmentStatus; progress?: number }>();
+<\/script>
+
+<Attachment.Root bind:files>
+    <Attachment.Trigger>Choose files</Attachment.Trigger>
+    <Attachment.List>
+        {#snippet children(file)}
+            <Attachment.Item
+                {file}
+                status={uploads.get(file)?.status}
+                progress={uploads.get(file)?.progress}
+            >
+                <Attachment.Preview />
+                <Attachment.Name />
+                <Attachment.Status />
+                <Attachment.Remove />
+            </Attachment.Item>
+        {/snippet}
+    </Attachment.List>
+</Attachment.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroProps()}
@@ -113,17 +131,14 @@ function handleReject(rejections: AttachmentRejection[]) {
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Attachment</title>
-    <meta
-        name="description"
-        content="A file picker that accepts drops and pastes, enforces type, size, and count limits, and lists the selected files."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Attachment </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Users choose, drop, or paste files, and each accepted file appears as a card with a
                 preview and a remove button. Attachment does not upload; your app sends the files.
@@ -144,37 +159,32 @@ function handleReject(rejections: AttachmentRejection[]) {
     </section>
 
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Installation </Typography.H2>
-        <InstallCommand command={installCommand} />
+        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Usage </Typography.H2>
+        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>files</Typography.InlineCode> on Root to read the selected
             <Typography.InlineCode>File</Typography.InlineCode>
-            objects. Files arrive from the picker, from a drop anywhere on Root, or from a paste
-            into a focused field inside it. Duplicates and files that break
+            objects. They arrive from the picker, a drop anywhere on Root, or a paste into a focused
+            field inside it; set
+            <Typography.InlineCode>{'addOnPaste={false}'}</Typography.InlineCode>
+            to handle pastes yourself. Duplicates and files that break
             <Typography.InlineCode>accept</Typography.InlineCode>,
             <Typography.InlineCode>maxSize</Typography.InlineCode>, or
             <Typography.InlineCode>maxFiles</Typography.InlineCode>
-            are not added and are passed to
-            <Typography.InlineCode>onReject</Typography.InlineCode>. Your app owns uploading and
-            upload status.
+            go to
+            <Typography.InlineCode>onReject</Typography.InlineCode>
+            instead, and the drag overlay explains a rule the browser can check before the drop.
+            Your app owns uploading.
         </Typography.Text>
-        <CodeBlock code={usageSnippet} lang="svelte" copy="overlay" />
-        <Typography.Text variant="supporting">
-            While files are dragged over the root, an overlay confirms the drop. When the drag
-            already breaks a rule the browser can check, such as the file limit or a MIME type in
-            <Typography.InlineCode>accept</Typography.InlineCode>, the overlay says why before the
-            drop. Set
-            <Typography.InlineCode>{'addOnPaste={false}'}</Typography.InlineCode>
-            to leave pasted files to your own handler.
-        </Typography.Text>
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <section id="composition" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Composition </Typography.H2>
+        <Typography.H2 class="docs-section-heading">Composition</Typography.H2>
         <Typography.Text variant="supporting">
             <Typography.InlineCode>List</Typography.InlineCode>
             renders a default
@@ -190,7 +200,7 @@ function handleReject(rejections: AttachmentRejection[]) {
             <Typography.InlineCode>Remove</Typography.InlineCode>. Compose them yourself to omit,
             reorder, or add controls; extra children sit beside the remove button.
         </Typography.Text>
-        <CodeBlock code={compositionSnippet} lang="svelte" copy="overlay" />
+        <CodeBlock code={compositionCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
             Inside a root,
             <Typography.InlineCode>Remove</Typography.InlineCode>
@@ -208,87 +218,57 @@ function handleReject(rejections: AttachmentRejection[]) {
         </Typography.Text>
     </section>
 
-    <!-- ─── Example Descriptions ──────────────────────────────────── -->
-    {#snippet uploadProgressDescription()}
-        <Typography.Text variant="supporting">
-            Keep upload state in a map keyed by file and pass it to each item. In this demo the
-            second file fails its first attempt, and a retry button is composed beside
-            <Typography.InlineCode>Remove</Typography.InlineCode>
-            only while the item is in error.
-        </Typography.Text>
-    {/snippet}
-
-    {#snippet rejectionsDescription()}
-        <Typography.Text variant="supporting">
-            Each rejection carries a typed
-            <Typography.InlineCode>code</Typography.InlineCode>
-            and a
-            <Typography.InlineCode>reason</Typography.InlineCode>
-            sentence such as “This file is larger than the 1.0 MB limit.” Show the reason next to
-            the trigger. Root also announces added, removed, and rejected files to screen readers.
-        </Typography.Text>
-    {/snippet}
-
-    {#snippet composerDescription()}
-        <Typography.Text variant="supporting">
-            Wrap the composer in Root so files can be dropped anywhere on it and screenshots can be
-            pasted into the prompt. Place List directly before Composer.Input: inside a composer,
-            attachments render as slim chips on the prompt's first line, and the text moves below
-            them once it wraps.
-        </Typography.Text>
-    {/snippet}
-
-    {#snippet statusVariantsDescription()}
-        <Typography.Text variant="supporting">
-            Render standalone items outside a root when another part of your interface owns the file
-            list.
-        </Typography.Text>
-    {/snippet}
-
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
-        </div>
+        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
 
         <div id="upload-progress" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Upload progress </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Upload progress</Typography.H3>
+            <Typography.Text variant="supporting">
+                Keep upload state in a map keyed by file and pass each item its
+                <Typography.InlineCode>status</Typography.InlineCode>
+                and
+                <Typography.InlineCode>progress</Typography.InlineCode>.
+            </Typography.Text>
             <ComponentPreview code={UploadProgressSrc}>
                 <UploadProgress />
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render uploadProgressDescription()}
-            </div>
         </div>
 
         <div id="rejections" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Rejections </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Rejections</Typography.H3>
+            <Typography.Text variant="supporting">
+                Each rejection carries a typed
+                <Typography.InlineCode>code</Typography.InlineCode>
+                and a readable
+                <Typography.InlineCode>reason</Typography.InlineCode>
+                to show next to the trigger.
+            </Typography.Text>
             <ComponentPreview code={RejectionsSrc}>
                 <Rejections />
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render rejectionsDescription()}
-            </div>
         </div>
 
         <div id="composer" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> In a composer </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">In a composer</Typography.H3>
+            <Typography.Text variant="supporting">
+                Place Attachment.List directly before Composer.Input to show files as chips on the
+                prompt's first line.
+            </Typography.Text>
             <ComponentPreview code={ComposerExampleSrc}>
                 <ComposerExample />
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render composerDescription()}
-            </div>
         </div>
 
         <div id="status-variants" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Upload status </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Upload status</Typography.H3>
+            <Typography.Text variant="supporting">
+                Render standalone items outside a root when another part of your interface owns the
+                file list.
+            </Typography.Text>
             <ComponentPreview code={StatusVariantsSrc}>
                 <StatusVariants />
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render statusVariantsDescription()}
-            </div>
         </div>
     </section>
 </div>

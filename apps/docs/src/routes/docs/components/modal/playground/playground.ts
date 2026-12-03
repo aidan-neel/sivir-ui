@@ -51,10 +51,10 @@ function contentProps(settings: ModalSettings) {
 
 export function modalCode(settings: ModalSettings) {
     return `<script lang="ts">
-    import Globe from '@lucide/svelte/icons/globe';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Modal from '@sivir-ui/svelte/components/modal';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
+    import Globe from '@lucide/svelte/icons/globe';
 
     let open = $state(false);
     let domain = $state('');

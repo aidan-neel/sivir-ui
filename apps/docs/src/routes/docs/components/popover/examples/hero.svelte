@@ -79,84 +79,82 @@
     }
 </script>
 
-<div class="flex w-full max-w-md justify-center">
-    <Popover.Root {placement} {hoverable}>
-        <Popover.Trigger variant="outline" size="md">Share</Popover.Trigger>
-        <Popover.Content aria-label="Share" class="w-[28rem] max-w-[calc(100vw-2rem)]">
-            <div class="flex flex-col gap-4">
-                <form class="flex items-center gap-2" onsubmit={addCollaborator}>
-                    <div class="min-w-0 flex-1">
-                        <Input
-                            bind:value={invite}
-                            type="email"
-                            placeholder="Add people by email"
-                            aria-label="Email address"
-                        />
-                    </div>
-                    <Button type="submit" size="md" disabled={!invite.trim()}>Invite</Button>
-                </form>
+<Popover.Root {placement} {hoverable}>
+    <Popover.Trigger variant="outline" size="md">Share</Popover.Trigger>
+    <Popover.Content aria-label="Share" class="w-[28rem] max-w-[calc(100vw-2rem)]">
+        <div class="flex flex-col gap-4">
+            <form class="flex items-center gap-2" onsubmit={addCollaborator}>
+                <div class="min-w-0 flex-1">
+                    <Input
+                        bind:value={invite}
+                        type="email"
+                        placeholder="Add people by email"
+                        aria-label="Email address"
+                    />
+                </div>
+                <Button type="submit" size="md" disabled={!invite.trim()}>Invite</Button>
+            </form>
 
-                <ul class="m-0 flex list-none flex-col gap-3 p-0">
+            <ul class="m-0 flex list-none flex-col gap-3 p-0">
+                <li class="flex items-center gap-3">
+                    <Avatar.Root size="sm">
+                        <Avatar.Fallback>S</Avatar.Fallback>
+                    </Avatar.Root>
+                    <div class="flex min-w-0 flex-1 flex-col">
+                        <p class="m-0 truncate text-sm">Seth (you)</p>
+                        <p class="m-0 truncate text-xs text-foreground-muted">seth@sivir.dev</p>
+                    </div>
+                    <p class="m-0 w-40 shrink-0 pr-3 text-right text-sm text-foreground-muted">
+                        Owner
+                    </p>
+                </li>
+
+                {#each collaborators as collaborator (collaborator.email)}
                     <li class="flex items-center gap-3">
                         <Avatar.Root size="sm">
-                            <Avatar.Fallback>S</Avatar.Fallback>
+                            <Avatar.Fallback>{initials(collaborator.name)}</Avatar.Fallback>
                         </Avatar.Root>
                         <div class="flex min-w-0 flex-1 flex-col">
-                            <p class="m-0 truncate text-sm">Seth (you)</p>
-                            <p class="m-0 truncate text-xs text-foreground-muted">seth@sivir.dev</p>
+                            <p class="m-0 truncate text-sm">{collaborator.name}</p>
+                            <p class="m-0 truncate text-xs text-foreground-muted">
+                                {collaborator.email}
+                            </p>
                         </div>
-                        <p class="m-0 w-40 shrink-0 pr-3 text-right text-sm text-foreground-muted">
-                            Owner
-                        </p>
+                        <Select.Root bind:value={collaborator.role}>
+                            <Select.Trigger
+                                variant="ghost"
+                                size="sm"
+                                aria-label={`Access for ${collaborator.name}`}
+                                class="w-40 shrink-0 justify-between"
+                            >
+                                {roleLabels[collaborator.role]}
+                            </Select.Trigger>
+                            <Select.Content>
+                                {#each roles as role (role)}
+                                    <Select.Item value={role}>{roleLabels[role]}</Select.Item>
+                                {/each}
+                            </Select.Content>
+                        </Select.Root>
                     </li>
+                {/each}
+            </ul>
 
-                    {#each collaborators as collaborator (collaborator.email)}
-                        <li class="flex items-center gap-3">
-                            <Avatar.Root size="sm">
-                                <Avatar.Fallback>{initials(collaborator.name)}</Avatar.Fallback>
-                            </Avatar.Root>
-                            <div class="flex min-w-0 flex-1 flex-col">
-                                <p class="m-0 truncate text-sm">{collaborator.name}</p>
-                                <p class="m-0 truncate text-xs text-foreground-muted">
-                                    {collaborator.email}
-                                </p>
-                            </div>
-                            <Select.Root bind:value={collaborator.role}>
-                                <Select.Trigger
-                                    variant="ghost"
-                                    size="sm"
-                                    aria-label={`Access for ${collaborator.name}`}
-                                    class="w-40 shrink-0 justify-between"
-                                >
-                                    {roleLabels[collaborator.role]}
-                                </Select.Trigger>
-                                <Select.Content>
-                                    {#each roles as role (role)}
-                                        <Select.Item value={role}>{roleLabels[role]}</Select.Item>
-                                    {/each}
-                                </Select.Content>
-                            </Select.Root>
-                        </li>
-                    {/each}
-                </ul>
-
-                <div class="flex items-center gap-3 border-t border-border pt-4">
-                    <Building2 size={16} class="shrink-0 text-foreground-muted" />
-                    <div class="flex min-w-0 flex-1 flex-col">
-                        <p class="m-0 text-sm">Anyone at Sivir with the link</p>
-                        <p class="m-0 text-xs text-foreground-muted">Can view</p>
-                    </div>
-                    <CopyButton
-                        text={docLink}
-                        label="Copy link"
-                        copiedLabel="Copied"
-                        variant="outline"
-                        class="shrink-0 whitespace-nowrap"
-                    >
-                        Copy link
-                    </CopyButton>
+            <div class="flex items-center gap-3 border-t border-border pt-4">
+                <Building2 size={16} class="shrink-0 text-foreground-muted" />
+                <div class="flex min-w-0 flex-1 flex-col">
+                    <p class="m-0 text-sm">Anyone at Sivir with the link</p>
+                    <p class="m-0 text-xs text-foreground-muted">Can view</p>
                 </div>
+                <CopyButton
+                    text={docLink}
+                    label="Copy link"
+                    copiedLabel="Copied"
+                    variant="outline"
+                    class="shrink-0 whitespace-nowrap"
+                >
+                    Copy link
+                </CopyButton>
             </div>
-        </Popover.Content>
-    </Popover.Root>
-</div>
+        </div>
+    </Popover.Content>
+</Popover.Root>

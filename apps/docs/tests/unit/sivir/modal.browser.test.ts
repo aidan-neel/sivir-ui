@@ -253,7 +253,7 @@ describe('Modal -- body scroll lock in browser', () => {
         await flush();
 
         const dialog = document.querySelector('[role="dialog"]') as HTMLElement;
-        const surface = dialog.firstElementChild as HTMLElement;
+        const surface = queryRequired(dialog, '[data-ui="modal-surface"]');
         expect(document.body.style.overflow).toBe('hidden');
         expect(surface.className).toContain('overflow-y-auto');
         expect(surface.className).toContain('overscroll-contain');

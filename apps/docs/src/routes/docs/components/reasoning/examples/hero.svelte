@@ -12,7 +12,7 @@
     } = $props();
 </script>
 
-<Reasoning.Root {streaming} duration={streaming ? undefined : 6} open class="w-full max-w-xl">
+<Reasoning.Root {streaming} duration={streaming ? undefined : 6} open>
     <Reasoning.Trigger status="Matching the first failing request" {summary}>
         {#snippet icon(state)}
             {#if orb}

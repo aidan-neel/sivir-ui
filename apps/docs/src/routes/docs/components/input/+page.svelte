@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -13,6 +14,7 @@
 
     import Adornments from './examples/adornments.svelte';
     import AdornmentsSrc from './examples/adornments.svelte?raw';
+    import Hero from './examples/hero.svelte';
     import Validation from './examples/validation.svelte';
     import ValidationSrc from './examples/validation.svelte?raw';
     import {
@@ -22,9 +24,8 @@
         inputCode,
         inputDefaults
     } from './playground/playground';
-    import Preview from './playground/preview.svelte';
 
-    const installCommand = 'bunx @sivir-ui/svelte add input';
+    const meta = getComponentDocMeta('input');
 
     const variantOptions: {
         value: InputVariant;
@@ -48,6 +49,16 @@
     const heroCode = $derived(inputCode(settings));
     const changed = $derived(changedInputProps(settings));
     const morphKey = $derived([settings.label, settings.description, settings.leading].join('-'));
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { Input } from '@sivir-ui/svelte/components/input';
+
+    let email = $state('');
+<\/script>
+
+<Input bind:value={email} type="email" label="Email" placeholder="you@example.com" />`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet variantControl()}
@@ -66,18 +77,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Input</title>
-    <meta
-        name="description"
-        content="A single-line text field with an optional label, description, and leading or trailing adornments."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Input </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Wraps a native input and forwards its attributes, so type, required, pattern, and
                 autocomplete work as usual. Choose the outline or secondary variant.
@@ -90,20 +98,22 @@
     <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
         <ComponentPreview code={heroCode} controls={variantControl} props={inputProps} {changed}>
             <PreviewMorph key={morphKey}>
-                <Preview {settings} bind:value={email} />
+                <div class="w-[min(20rem,calc(100vw-5rem))]">
+                    <Hero {settings} bind:value={email} />
+                </div>
             </PreviewMorph>
         </ComponentPreview>
     </section>
 
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Installation </Typography.H2>
-        <InstallCommand command={installCommand} />
+        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Usage </Typography.H2>
+        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>value</Typography.InlineCode> to read the text. Setting
             <Typography.InlineCode>label</Typography.InlineCode>
@@ -111,56 +121,43 @@
             <Typography.InlineCode>&lt;label&gt;</Typography.InlineCode>, so you don't need a
             separate one.
         </Typography.Text>
-        <CodeBlock
-            code={`import { Input } from '@sivir-ui/svelte/components/input';\n\nlet email = $state('');\n\n<Input bind:value={email} type="email" label="Email" placeholder="you@example.com" />`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
-
-    <!-- ─── Example Descriptions ──────────────────────────────────── -->
-    {#snippet adornmentsDescription()}
-        <Typography.Text variant="supporting">
-            The <Typography.InlineCode>leading</Typography.InlineCode> and
-            <Typography.InlineCode>trailing</Typography.InlineCode>
-            snippets render inside the field border and ignore pointer events. Use them for icons,
-            units, or a fixed suffix. They are ignored for checkbox, file, range, and other non-text
-            types.
-        </Typography.Text>
-    {/snippet}
-
-    {#snippet validationDescription()}
-        <Typography.Text variant="supporting">
-            Input has no error prop. This example sets native constraints, reads validity through
-            <Typography.InlineCode>bind:element</Typography.InlineCode>, and shows messages after
-            blur or submit.
-        </Typography.Text>
-    {/snippet}
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
         <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
         </div>
 
         <div id="adornments" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Adornments </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Adornments</Typography.H3>
+            <Typography.Text variant="supporting">
+                Put icons, units, or a fixed suffix inside a text field with the
+                <Typography.InlineCode>leading</Typography.InlineCode>
+                and
+                <Typography.InlineCode>trailing</Typography.InlineCode>
+                snippets.
+            </Typography.Text>
             <ComponentPreview code={AdornmentsSrc}>
-                <Adornments />
+                <div class="w-full max-w-xs">
+                    <Adornments />
+                </div>
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render adornmentsDescription()}
-            </div>
         </div>
 
         <div id="validation" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Validation </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Validation</Typography.H3>
+            <Typography.Text variant="supporting">
+                Use native constraints and read validity through
+                <Typography.InlineCode>bind:element</Typography.InlineCode>
+                to show errors after blur or submit.
+            </Typography.Text>
             <ComponentPreview code={ValidationSrc}>
-                <Validation />
+                <div class="w-full max-w-md">
+                    <Validation />
+                </div>
             </ComponentPreview>
-            <div class="flex max-w-2xl flex-col gap-2">
-                {@render validationDescription()}
-            </div>
         </div>
     </section>
 </div>

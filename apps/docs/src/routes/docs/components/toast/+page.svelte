@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -23,7 +24,7 @@
         toastDefaults
     } from './playground/playground';
 
-    const installCommand = 'bunx @sivir-ui/svelte add toast';
+    const meta = getComponentDocMeta('toast');
 
     const typeOptions: {
         value: ToastPlaygroundType;
@@ -79,6 +80,24 @@
 
     const heroCode = $derived(toastCode(settings));
     const changed = $derived(changedToastProps(settings));
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { Button } from '@sivir-ui/svelte/components/button';
+    import { Toaster, toast } from '@sivir-ui/svelte/components/toast';
+
+    function save() {
+        toast.success('Saved to drafts', {
+            description: 'Publish it from the Drafts tab.'
+        });
+    }
+<\/script>
+
+<!-- Mount once, usually in your root layout -->
+<Toaster />
+
+<Button onclick={save}>Save</Button>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroControls()}
@@ -104,18 +123,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Toast</title>
-    <meta
-        name="description"
-        content="Short notifications that you trigger from code and that close on a timer."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Toast </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Call <Typography.InlineCode>toast()</Typography.InlineCode> from any component.
                 Toasts stack at the bottom of the screen, pause while hovered, and can carry action
@@ -141,7 +157,7 @@
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
@@ -153,21 +169,25 @@
             mounted. Toasts close after 5.6 seconds unless you pass
             <Typography.InlineCode>duration</Typography.InlineCode>.
         </Typography.Text>
-        <CodeBlock
-            code={`import { Button } from '@sivir-ui/svelte/components/button';\nimport { toast, Toaster } from '@sivir-ui/svelte/components/toast';\n\n<!-- Mount once, usually in your root layout -->\n<Toaster />\n\n<Button\n  onclick={() =>\n    toast.success('Saved to drafts', {\n      description: 'Publish it from the Drafts tab.'\n    })}\n>\n  Save\n</Button>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
         <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
         </div>
 
         <div id="types" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> All types </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">All types</Typography.H3>
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>toast()</Typography.InlineCode>
+                and its <Typography.InlineCode>success</Typography.InlineCode>,
+                <Typography.InlineCode>error</Typography.InlineCode>,
+                <Typography.InlineCode>warning</Typography.InlineCode>, and
+                <Typography.InlineCode>info</Typography.InlineCode>
+                helpers set the icon and color.
+            </Typography.Text>
             <ComponentPreview code={AllTypesSrc}>
                 <AllTypes />
             </ComponentPreview>

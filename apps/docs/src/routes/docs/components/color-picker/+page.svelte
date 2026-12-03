@@ -2,6 +2,7 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import type { ColorFormat } from '@sivir-ui/svelte/components/color-picker';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -33,10 +34,20 @@
         label: string;
     };
 
-    const TITLE = 'Color Picker';
-    const SLUG = 'color-picker';
+    const meta = getComponentDocMeta('color-picker');
 
-    const installCommand = `bunx @sivir-ui/svelte add ${SLUG}`;
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as ColorPicker from '@sivir-ui/svelte/components/color-picker';
+
+    let value = $state('#5e6ad2');
+<\/script>
+
+<ColorPicker.Root bind:value format="hsl">
+    <ColorPicker.Trigger />
+    <ColorPicker.Content />
+</ColorPicker.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 
     const variantOptions: Option<ColorPickerTriggerVariant>[] = [
         {
@@ -94,20 +105,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · {TITLE}</title>
-    <meta
-        name="description"
-        content="A popover color picker that edits a hex value, with optional preset swatches."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>
-                {TITLE}
-            </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 The trigger opens a popover with a color area, hue strip, hex field, and channel
                 sliders. Edits come back as a lowercase hex string.
@@ -133,13 +139,13 @@
 
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Installation </Typography.H2>
-        <InstallCommand command={installCommand} />
+        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Usage </Typography.H2>
+        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>value</Typography.InlineCode> on Root, or pass
             <Typography.InlineCode>value</Typography.InlineCode>
@@ -150,43 +156,49 @@
             <Typography.InlineCode>hsl</Typography.InlineCode>
             (default),
             <Typography.InlineCode>rgb</Typography.InlineCode>, or
-            <Typography.InlineCode>hsv</Typography.InlineCode>.
+            <Typography.InlineCode>hsv</Typography.InlineCode>. Arrow keys move the color area and
+            hue strip, Shift moves them in steps of 10, and where the EyeDropper API is supported
+            the pipette in the hex field picks a color from anywhere on screen.
         </Typography.Text>
-        <CodeBlock
-            code={`import * as ColorPicker from '@sivir-ui/svelte/components/color-picker';\n\nlet value = $state('#5e6ad2');\n\n<ColorPicker.Root bind:value format="hsl">\n\t<ColorPicker.Trigger />\n\t<ColorPicker.Content />\n</ColorPicker.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
-        <Typography.Text variant="supporting">
-            Opening the picker focuses the color area, not the hex field. Arrow keys move the color
-            area and hue strip, and Shift moves them in steps of 10. In browsers that support the
-            EyeDropper API, the pipette button in the hex field picks a color from anywhere on
-            screen.
-        </Typography.Text>
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
-        </div>
+        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
 
         <div id="default" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Default </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Default</Typography.H3>
+            <Typography.Text variant="supporting">
+                Pass <Typography.InlineCode>value</Typography.InlineCode> with
+                <Typography.InlineCode>onValueChange</Typography.InlineCode>, and a
+                <Typography.InlineCode>label</Typography.InlineCode>
+                for the trigger.
+            </Typography.Text>
             <ComponentPreview code={DefaultSrc}>
-                <Default />
+                <div class="w-full max-w-sm">
+                    <Default />
+                </div>
             </ComponentPreview>
         </div>
 
         <div id="formats" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Channel formats </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Channel formats</Typography.H3>
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>format</Typography.InlineCode>
+                picks HSL, RGB, or HSV sliders.
+            </Typography.Text>
             <ComponentPreview code={FormatsSrc}>
                 <Formats />
             </ComponentPreview>
         </div>
 
         <div id="with-presets" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> With preset swatches </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">With preset swatches</Typography.H3>
+            <Typography.Text variant="supporting">
+                Pass <Typography.InlineCode>options</Typography.InlineCode> to offer preset
+                swatches.
+            </Typography.Text>
             <ComponentPreview code={WithPresetsSrc}>
                 <WithPresets />
             </ComponentPreview>

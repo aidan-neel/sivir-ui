@@ -204,3 +204,23 @@ describe('Sheet -- focus restoration', () => {
         expect(document.activeElement).toBe(trigger);
     });
 });
+
+describe('Sheet -- stacking while closing', () => {
+    it('keeps the overlay root layered above page chrome until the exit transition ends', async () => {
+        render(SheetFixture, { open: true });
+        await flush();
+
+        const panel = queryRequired<HTMLElement>(document, '[data-ui="sheet-content"]');
+        const root = required(panel.closest<HTMLElement>('[data-overlay-root]'));
+        expect(getComputedStyle(root).zIndex).toBe('101');
+
+        await userEvent.keyboard('{Escape}');
+        await flush();
+        expect(panel.isConnected).toBe(true);
+        expect(getComputedStyle(root).zIndex).toBe('101');
+
+        await waitForClose();
+        expect(panel.isConnected).toBe(false);
+        expect(root.style.zIndex).toBe('');
+    });
+});

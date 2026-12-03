@@ -23,7 +23,7 @@
     const [first] = sources;
 </script>
 
-<p class="m-0 max-w-xl leading-body text-foreground">
+<p class="m-0 leading-body text-foreground">
     Drive the motion from the browser’s frame loop so the indicator and the text stay smooth without
     blocking input.
     <Source.Root href={first.href} count={sources.length}>

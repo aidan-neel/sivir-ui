@@ -62,9 +62,7 @@ ${stepLines()}
     ];
 </script>
 
-<div class="w-full max-w-sm">
-    <TaskSteps ${taskStepsProps(settings).join(' ')} />
-</div>
+<TaskSteps ${taskStepsProps(settings).join(' ')} />
 `;
 }
 

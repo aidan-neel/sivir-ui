@@ -2,7 +2,7 @@
     import * as Source from '@sivir-ui/svelte/components/source';
 </script>
 
-<p class="m-0 max-w-xl leading-body text-foreground">
+<p class="m-0 leading-body text-foreground">
     People notice a delay after about a second and lose focus after ten, so a model that reasons for
     several seconds needs feedback that changes.
     <Source.Root href="https://www.nngroup.com/articles/response-times-3-important-limits/">

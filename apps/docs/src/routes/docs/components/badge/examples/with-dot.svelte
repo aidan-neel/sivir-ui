@@ -2,7 +2,7 @@
     import { Badge } from '@sivir-ui/svelte/components/badge';
 </script>
 
-<div class="w-full max-w-md flex flex-col gap-3">
+<div class="flex flex-col gap-3">
     <div class="flex items-center justify-between">
         <span class="text-sm">Server status</span>
         <Badge variant="success" dot>Online</Badge>

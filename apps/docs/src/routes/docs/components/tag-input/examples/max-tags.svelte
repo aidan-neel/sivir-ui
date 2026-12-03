@@ -5,24 +5,22 @@
     let error = $state('');
 </script>
 
-<div class="w-full max-w-md">
-    <TagInput.Root
-        bind:tags
-        {error}
-        max={5}
-        label="Labels"
-        description="Up to 5 labels."
-        onAdd={() => {
-            error = '';
-        }}
-        onRemove={() => {
-            error = '';
-        }}
-        onReject={(rejection) => {
-            error = rejection.reason;
-        }}
-    >
-        <TagInput.List />
-        <TagInput.Input placeholder="Add a label…" />
-    </TagInput.Root>
-</div>
+<TagInput.Root
+    bind:tags
+    {error}
+    max={5}
+    label="Labels"
+    description="Up to 5 labels."
+    onAdd={() => {
+        error = '';
+    }}
+    onRemove={() => {
+        error = '';
+    }}
+    onReject={(rejection) => {
+        error = rejection.reason;
+    }}
+>
+    <TagInput.List />
+    <TagInput.Input placeholder="Add a label…" />
+</TagInput.Root>

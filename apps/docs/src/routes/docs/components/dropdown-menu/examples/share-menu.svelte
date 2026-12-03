@@ -5,7 +5,7 @@
     import Send from '@lucide/svelte/icons/send';
     import User from '@lucide/svelte/icons/user';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
 </script>
 
 <DropdownMenu.Root>

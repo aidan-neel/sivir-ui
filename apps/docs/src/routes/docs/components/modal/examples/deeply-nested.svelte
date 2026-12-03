@@ -1,6 +1,6 @@
 <script lang="ts">
     import * as Modal from '@sivir-ui/svelte/components/modal';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
 
     const MAX_LEVEL = 5;
     const open = $state<boolean[]>(Array.from({ length: MAX_LEVEL }, () => false));

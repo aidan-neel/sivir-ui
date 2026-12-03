@@ -55,8 +55,8 @@ export function playgroundCode(settings: PlaygroundSettings) {
     switch (settings.example) {
         case 'leading': {
             const imports = script([
-                "import Plus from '@lucide/svelte/icons/plus';",
-                BUTTON_IMPORT
+                BUTTON_IMPORT,
+                "import Plus from '@lucide/svelte/icons/plus';"
             ]);
 
             return `${imports}
@@ -69,8 +69,8 @@ export function playgroundCode(settings: PlaygroundSettings) {
         }
         case 'trailing': {
             const imports = script([
-                "import ArrowRight from '@lucide/svelte/icons/arrow-right';",
-                BUTTON_IMPORT
+                BUTTON_IMPORT,
+                "import ArrowRight from '@lucide/svelte/icons/arrow-right';"
             ]);
 
             return `${imports}
@@ -112,8 +112,8 @@ ${statusProps}
         }
         case 'link': {
             const imports = script([
-                "import ExternalLink from '@lucide/svelte/icons/external-link';",
-                BUTTON_IMPORT
+                BUTTON_IMPORT,
+                "import ExternalLink from '@lucide/svelte/icons/external-link';"
             ]);
 
             return `${imports}

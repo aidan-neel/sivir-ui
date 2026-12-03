@@ -140,9 +140,7 @@ ${body}
     }
 </script>
 
-<div class="flex items-center justify-center">
-    <Button onclick={deploy}>Deploy</Button>
-</div>
+<Button onclick={deploy}>Deploy</Button>
 `;
 }
 

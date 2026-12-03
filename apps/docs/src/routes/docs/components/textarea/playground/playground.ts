@@ -47,16 +47,16 @@ function textareaProps(settings: TextareaSettings) {
 
 function textareaElement(props: string[]) {
     if (props.length <= 2) {
-        return `    <Textarea ${props.join(' ')} />`;
+        return `<Textarea ${props.join(' ')} />`;
     }
 
     const stacked = props
         .map((prop) => {
-            return `        ${prop}`;
+            return `    ${prop}`;
         })
         .join('\n');
 
-    return `    <Textarea\n${stacked}\n    />`;
+    return `<Textarea\n${stacked}\n/>`;
 }
 
 export function textareaCode(settings: TextareaSettings) {
@@ -68,9 +68,7 @@ export function textareaCode(settings: TextareaSettings) {
     );
 </script>
 
-<div class="w-full max-w-sm">
 ${textareaElement(textareaProps(settings))}
-</div>
 `;
 }
 

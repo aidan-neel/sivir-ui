@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -31,9 +32,20 @@
         label: string;
     };
 
-    const _TITLE = 'Copy Button';
+    const meta = getComponentDocMeta('copy-button');
 
-    const installCommand = 'bunx @sivir-ui/svelte add copy-button';
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { CopyButton } from '@sivir-ui/svelte/components/copy-button';
+
+    const apiKey = 'sk_live_4f9a2c';
+    const inviteUrl = 'https://example.com/invite/8f3k';
+<\/script>
+
+<CopyButton text="bun add @sivir-ui/svelte" />
+<CopyButton text={apiKey} label="Copy key" variant="outline" />
+<CopyButton text={inviteUrl} size="sm">Copy link</CopyButton>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 
     const variantOptions: Option<CopyButtonVariant>[] = [
         {
@@ -99,18 +111,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Copy Button</title>
-    <meta
-        name="description"
-        content="A button that copies a string to the clipboard and confirms with a check icon and tooltip."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Copy Button </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Copies its text on click. The icon turns into a check and the tooltip reads Copied
                 for two seconds, then both revert.
@@ -134,56 +143,50 @@
 
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Installation </Typography.H2>
-        <InstallCommand command={installCommand} />
+        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Usage </Typography.H2>
+        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             <Typography.InlineCode>text</Typography.InlineCode>
             is required. The button is icon-only by default, so
             <Typography.InlineCode>label</Typography.InlineCode>
-            sets both the tooltip and the accessible name. To show a visible label, pass children
-            and a text
-            <Typography.InlineCode>size</Typography.InlineCode>
-            such as
-            <Typography.InlineCode>sm</Typography.InlineCode>; the default
-            <Typography.InlineCode>icon</Typography.InlineCode>
-            size clips text.
-        </Typography.Text>
-        <CodeBlock
-            code={`import { CopyButton } from '@sivir-ui/svelte/components/copy-button';\n\n<CopyButton text="bun add @sivir-ui/svelte" />\n<CopyButton text={apiKey} label="Copy key" variant="outline" />\n<CopyButton text={inviteUrl} size="sm">Copy link</CopyButton>`}
-            lang="svelte"
-            copy="overlay"
-        />
-        <Typography.Text variant="supporting">
-            The tooltip opens after 125ms. Raise
+            sets both the tooltip and the accessible name; to show a visible label, pass children
+            and a text <Typography.InlineCode>size</Typography.InlineCode> such as
+            <Typography.InlineCode>sm</Typography.InlineCode>.
             <Typography.InlineCode>tooltipDelay</Typography.InlineCode>
-            in a row of message actions so tooltips appear only when the pointer rests.
-            <Typography.InlineCode>duration</Typography.InlineCode>
-            sets how long the copied state holds (2000ms by default), and
+            (125ms by default) and <Typography.InlineCode>duration</Typography.InlineCode> (2000ms
+            of copied state) tune the feedback, and
             <Typography.InlineCode>oncopy</Typography.InlineCode>
             fires after a successful write.
         </Typography.Text>
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
-        </div>
+        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
 
         <div id="in-a-field" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> In a field </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">In a field</Typography.H3>
+            <Typography.Text variant="supporting">
+                Place the button beside the text it copies.
+            </Typography.Text>
             <ComponentPreview code={BasicSrc}>
                 <Basic />
             </ComponentPreview>
         </div>
 
         <div id="variants" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Variants </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Variants</Typography.H3>
+            <Typography.Text variant="supporting">
+                Ghost is the default; <Typography.InlineCode>outline</Typography.InlineCode> and
+                <Typography.InlineCode>secondary</Typography.InlineCode>
+                add a visible frame.
+            </Typography.Text>
             <ComponentPreview code={VariantsSrc}>
                 <Variants />
             </ComponentPreview>

@@ -2,7 +2,7 @@
     import * as Typography from '@sivir-ui/svelte/components/typography';
 </script>
 
-<div class="flex w-full max-w-xl flex-col gap-5">
+<div class="flex flex-col gap-5">
     <Typography.H1>Heading one</Typography.H1>
     <Typography.H2>Heading two</Typography.H2>
     <Typography.H3>Heading three</Typography.H3>

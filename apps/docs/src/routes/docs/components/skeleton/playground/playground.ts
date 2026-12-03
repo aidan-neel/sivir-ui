@@ -36,14 +36,14 @@ function skeletonOpenTag(settings: SkeletonSettings) {
     const props = skeletonProps(settings);
 
     if (props.length <= 4) {
-        return `    <SkeletonSwap ${props.join(' ')}>`;
+        return `<SkeletonSwap ${props.join(' ')}>`;
     }
 
     const lines = props.map((prop) => {
-        return `        ${prop}`;
+        return `    ${prop}`;
     });
 
-    return `    <SkeletonSwap\n${lines.join('\n')}\n    >`;
+    return `<SkeletonSwap\n${lines.join('\n')}\n>`;
 }
 
 export function skeletonCode(settings: SkeletonSettings) {
@@ -60,15 +60,13 @@ export function skeletonCode(settings: SkeletonSettings) {
     });
 </script>
 
-<div class="w-full max-w-sm">
 ${skeletonOpenTag(settings)}
-        {#if ready}
-            <p class="text-sm leading-[21px] text-foreground-muted">
-                ${profileBio}
-            </p>
-        {/if}
-    </SkeletonSwap>
-</div>
+    {#if ready}
+        <p class="text-sm leading-[21px] text-foreground-muted">
+            ${profileBio}
+        </p>
+    {/if}
+</SkeletonSwap>
 `;
 }
 

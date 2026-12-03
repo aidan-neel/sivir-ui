@@ -16,6 +16,7 @@
         "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
         "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
         "format": "biome format --write .",
+        "generate:api": "bun scripts/generate-component-api.ts",
         "lint": "biome lint .",
         "test": "bun run test:ci",
         "test:all": "vitest run",

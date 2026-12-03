@@ -69,8 +69,8 @@ function inputTag(settings: InputSettings) {
 export function inputCode(settings: InputSettings) {
     const imports = settings.leading
         ? [
-              "    import Mail from '@lucide/svelte/icons/mail';",
-              "    import { Input } from '@sivir-ui/svelte/components/input';"
+              "    import { Input } from '@sivir-ui/svelte/components/input';",
+              "    import Mail from '@lucide/svelte/icons/mail';"
           ]
         : ["    import { Input } from '@sivir-ui/svelte/components/input';"];
 

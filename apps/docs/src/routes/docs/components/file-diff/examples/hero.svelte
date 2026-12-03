@@ -46,4 +46,4 @@
     ];
 </script>
 
-<FileDiff.Root file="src/auth.ts" lang="ts" {diff} {showLineNumbers} {theme} class="max-w-2xl" />
+<FileDiff.Root file="src/auth.ts" lang="ts" {diff} {showLineNumbers} {theme} />

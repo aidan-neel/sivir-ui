@@ -17,21 +17,19 @@
     }
 </script>
 
-<div class="w-full max-w-md">
-    <TagInput.Root
-        bind:tags
-        {validate}
-        {error}
-        label="Slugs"
-        description="Lowercase, with hyphens. Try adding “Release Notes”."
-        onAdd={() => {
-            error = '';
-        }}
-        onReject={(rejection) => {
-            error = rejection.reason;
-        }}
-    >
-        <TagInput.List />
-        <TagInput.Input placeholder="e.g. release-notes" />
-    </TagInput.Root>
-</div>
+<TagInput.Root
+    bind:tags
+    {validate}
+    {error}
+    label="Slugs"
+    description="Lowercase, with hyphens. Try adding “Release Notes”."
+    onAdd={() => {
+        error = '';
+    }}
+    onReject={(rejection) => {
+        error = rejection.reason;
+    }}
+>
+    <TagInput.List />
+    <TagInput.Input placeholder="e.g. release-notes" />
+</TagInput.Root>

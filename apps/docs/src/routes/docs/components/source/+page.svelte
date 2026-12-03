@@ -1,9 +1,9 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
-
     import Citation from './examples/citation.svelte';
     import CitationSrc from './examples/citation.svelte?raw';
     import Fallback from './examples/fallback.svelte';
@@ -13,23 +13,50 @@
     import Multiple from './examples/multiple.svelte';
     import MultipleSrc from './examples/multiple.svelte?raw';
 
-    const TITLE = 'Source';
-    const SLUG = 'source';
-    const installCommand = `bunx @sivir-ui/svelte add ${SLUG}`;
+    const meta = getComponentDocMeta('source');
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as Source from '@sivir-ui/svelte/components/source';
+<\/script>
+
+<Source.Root href="https://web.dev/articles/optimize-inp">
+    <Source.Icon src="/favicons/web.dev.png" fallback="web.dev" />
+    <Source.Label>web.dev</Source.Label>
+</Source.Root>`;
+
+    const citationCode = `<script lang="ts">
+    import * as Source from '@sivir-ui/svelte/components/source';
+
+<\/script>
+
+<p>
+    Keep the main thread free so input stays responsive.
+    <Source.Root href="https://web.dev/articles/optimize-inp">
+        <Source.Icon src="/favicons/web.dev.png" fallback="web.dev" />
+        <Source.Label>web.dev</Source.Label>
+        <Source.Content>
+            <Source.Item href="https://web.dev/articles/optimize-inp">
+                <Source.Icon src="/favicons/web.dev.png" fallback="web.dev" />
+                <Source.Label>web.dev</Source.Label>
+                <Source.Title>Optimize Interaction to Next Paint</Source.Title>
+                <Source.Description>Keeping the main thread free.</Source.Description>
+            </Source.Item>
+        </Source.Content>
+    </Source.Root>
+</p>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 <svelte:head>
-    <title>Sivir · {TITLE}</title>
-    <meta
-        name="description"
-        content="A favicon link chip for a page the model read, with an optional card of cited pages."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>{TITLE}</Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 A small link chip with a favicon and a label for a page the model searched, read, or
                 cited. Use it in a reasoning step to show what was read, or inline after a claim
@@ -41,13 +68,15 @@
 
     <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
         <ComponentPreview code={HeroSrc}>
-            <Hero />
+            <div class="max-w-xl">
+                <Hero />
+            </div>
         </ComponentPreview>
     </section>
 
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
@@ -64,53 +93,27 @@
             <Typography.InlineCode>Label</Typography.InlineCode>
             truncates long names.
         </Typography.Text>
-        <CodeBlock
-            code={`import * as Source from '@sivir-ui/svelte/components/source';
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
 
-<Source.Root href="https://web.dev/articles/optimize-inp">
-  <Source.Icon src="/favicons/web.dev.png" fallback="web.dev" />
-  <Source.Label>web.dev</Source.Label>
-</Source.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
-    </section>
-
-    <section id="citations" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Citations</Typography.H2>
-        <Typography.Text variant="supporting">
-            Place <Typography.InlineCode>Root</Typography.InlineCode> inside the paragraph, right
-            after the sentence it supports. There the chip tightens to sit on the text line. Add a
-            <Typography.InlineCode>Content</Typography.InlineCode>
-            and the chip opens it on hover and focus. Put one
-            <Typography.InlineCode>Item</Typography.InlineCode>
-            in it per cited page, each with an
-            <Typography.InlineCode>Icon</Typography.InlineCode>,
-            <Typography.InlineCode>Label</Typography.InlineCode>,
-            <Typography.InlineCode>Title</Typography.InlineCode>, and an optional
-            <Typography.InlineCode>Description</Typography.InlineCode>. Content renders only in the
-            browser, so it is safe inside a
-            <Typography.InlineCode>&lt;p&gt;</Typography.InlineCode>.
-        </Typography.Text>
-        <CodeBlock
-            code={`<p>
-  Keep the main thread free so input stays responsive.
-  <Source.Root href="https://web.dev/articles/optimize-inp">
-    <Source.Icon src="/favicons/web.dev.png" fallback="web.dev" />
-    <Source.Label>web.dev</Source.Label>
-    <Source.Content>
-      <Source.Item href="https://web.dev/articles/optimize-inp">
-        <Source.Icon src="/favicons/web.dev.png" fallback="web.dev" />
-        <Source.Label>web.dev</Source.Label>
-        <Source.Title>Optimize Interaction to Next Paint</Source.Title>
-        <Source.Description>Keeping the main thread free.</Source.Description>
-      </Source.Item>
-    </Source.Content>
-  </Source.Root>
-</p>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <div id="citations" class="scroll-mt-20 flex flex-col gap-3">
+            <Typography.H3 class="docs-subsection-heading">Citations</Typography.H3>
+            <Typography.Text variant="supporting">
+                Place <Typography.InlineCode>Root</Typography.InlineCode> inside the paragraph,
+                right after the sentence it supports. There the chip tightens to sit on the text
+                line. Add a
+                <Typography.InlineCode>Content</Typography.InlineCode>
+                and the chip opens it on hover and focus. Put one
+                <Typography.InlineCode>Item</Typography.InlineCode>
+                in it per cited page, each with an
+                <Typography.InlineCode>Icon</Typography.InlineCode>,
+                <Typography.InlineCode>Label</Typography.InlineCode>,
+                <Typography.InlineCode>Title</Typography.InlineCode>, and an optional
+                <Typography.InlineCode>Description</Typography.InlineCode>. Content renders only in
+                the browser, so it is safe inside a
+                <Typography.InlineCode>&lt;p&gt;</Typography.InlineCode>.
+            </Typography.Text>
+            <CodeBlock code={citationCode} lang="svelte" copy="overlay" />
+        </div>
     </section>
 
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
@@ -126,7 +129,9 @@
                 <Typography.InlineCode>fallback</Typography.InlineCode>, or a globe without one.
             </Typography.Text>
             <ComponentPreview code={FallbackSrc}>
-                <Fallback />
+                <div class="max-w-xl">
+                    <Fallback />
+                </div>
             </ComponentPreview>
         </div>
 
@@ -136,7 +141,9 @@
                 Hover or focus the chip to preview the cited page.
             </Typography.Text>
             <ComponentPreview code={CitationSrc}>
-                <Citation />
+                <div class="max-w-xl">
+                    <Citation />
+                </div>
             </ComponentPreview>
         </div>
 
@@ -147,11 +154,12 @@
                 <Typography.InlineCode>Root</Typography.InlineCode>
                 to the number of cited pages, and
                 <Typography.InlineCode>Count</Typography.InlineCode>
-                shows how many follow the first, such as +1. Count reads the prop, because the
-                card's items are not mounted until it opens.
+                shows how many follow the first.
             </Typography.Text>
             <ComponentPreview code={MultipleSrc}>
-                <Multiple />
+                <div class="max-w-xl">
+                    <Multiple />
+                </div>
             </ComponentPreview>
         </div>
     </section>

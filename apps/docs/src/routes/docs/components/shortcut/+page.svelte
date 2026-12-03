@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
     import Basic from './examples/basic.svelte';
@@ -12,24 +13,44 @@
     import Modifiers from './examples/modifiers.svelte';
     import ModifiersSrc from './examples/modifiers.svelte?raw';
 
-    const TITLE = 'Shortcut';
+    const meta = getComponentDocMeta('shortcut');
 
-    const installCommand = 'bunx @sivir-ui/svelte add shortcut';
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { Button } from '@sivir-ui/svelte/components/button';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
+
+    let saved = $state(false);
+    let searchOpen = $state(false);
+
+    function save() {
+        saved = true;
+    }
+
+    function openSearch() {
+        searchOpen = true;
+    }
+<\/script>
+
+<Button onclick={save}>
+    Save
+    <Shortcut shortcut="cmd+S" />
+</Button>
+
+<Shortcut shortcut="ctrl+K" ontrigger={openSearch} />`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 <svelte:head>
-    <title>Sivir · {TITLE}</title>
-    <meta
-        name="description"
-        content="Shows a keyboard shortcut as a key chip and runs it when the keys are pressed."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>{TITLE}</Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Renders key glyphs such as ⌘K. While it is mounted, pressing those keys clicks the
                 button or link it sits in, or calls
@@ -49,7 +70,7 @@
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
@@ -69,11 +90,7 @@
             <Typography.InlineCode>sm</Typography.InlineCode>
             breakpoint, but the binding stays active.
         </Typography.Text>
-        <CodeBlock
-            code={`import { Button } from '@sivir-ui/svelte/components/button';\nimport Shortcut from '@sivir-ui/svelte/components/shortcut';\n\n<Button onclick={save}>\n  Save\n  <Shortcut shortcut="cmd+S" />\n</Button>\n\n<Shortcut shortcut="ctrl+K" ontrigger={openSearch} />`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
@@ -82,25 +99,33 @@
             <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
         </div>
 
-        <!-- Basic -->
         <div id="basic" class="scroll-mt-20 flex flex-col gap-3">
             <Typography.H3 class="docs-subsection-heading">Basic</Typography.H3>
+            <Typography.Text variant="supporting">
+                A single key renders as one chip.
+            </Typography.Text>
             <ComponentPreview code={BasicSrc}>
                 <Basic />
             </ComponentPreview>
         </div>
 
-        <!-- With modifiers -->
         <div id="modifiers" class="scroll-mt-20 flex flex-col gap-3">
             <Typography.H3 class="docs-subsection-heading">With modifiers</Typography.H3>
+            <Typography.Text variant="supporting">
+                Modifier names such as <Typography.InlineCode>cmd</Typography.InlineCode> and
+                <Typography.InlineCode>shift</Typography.InlineCode>
+                render as their glyphs.
+            </Typography.Text>
             <ComponentPreview code={ModifiersSrc}>
                 <Modifiers />
             </ComponentPreview>
         </div>
 
-        <!-- In context -->
         <div id="context" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">In context</Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">In a button</Typography.H3>
+            <Typography.Text variant="supporting">
+                Inside a button, pressing the keys clicks the button.
+            </Typography.Text>
             <ComponentPreview code={ContextSrc}>
                 <Context />
             </ComponentPreview>

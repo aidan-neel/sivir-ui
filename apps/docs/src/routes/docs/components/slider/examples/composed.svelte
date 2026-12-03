@@ -15,7 +15,7 @@
     }
 </script>
 
-<div class="flex w-full max-w-xs flex-col gap-2">
+<div class="flex flex-col gap-2">
     <Slider.Root
         bind:value={exposure}
         min={-2}

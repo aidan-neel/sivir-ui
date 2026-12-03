@@ -63,7 +63,7 @@
     ];
 </script>
 
-<div class="flex w-full max-w-2xl flex-col gap-4">
+<div class="flex flex-col gap-4">
     <FileDiff.Root file="src/auth.ts" lang="ts" diff={authDiff} />
     <FileDiff.Root file="src/styles.css" lang="css" diff={stylesDiff} />
 </div>

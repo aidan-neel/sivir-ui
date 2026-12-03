@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -10,6 +11,11 @@
         PropRow,
         PropSegmented
     } from '#lib/components/docs/index.js';
+    import Compact from './examples/compact.svelte';
+    import CompactSrc from './examples/compact.svelte?raw';
+    import Hero from './examples/hero.svelte';
+    import PageChange from './examples/page-change.svelte';
+    import PageChangeSrc from './examples/page-change.svelte?raw';
     import {
         changedPaginationProps,
         PAGINATION_START_PAGE,
@@ -19,14 +25,13 @@
         paginationCode,
         paginationDefaults
     } from './playground/playground';
-    import Preview from './playground/preview.svelte';
 
     type Option<T extends string> = {
         value: T;
         label: string;
     };
 
-    const installCommand = 'bunx @sivir-ui/svelte add pagination';
+    const meta = getComponentDocMeta('pagination');
 
     const totalOptions: Option<PaginationTotal>[] = [
         {
@@ -77,6 +82,16 @@
         settings.total = next;
         page = Math.min(page, Number(next));
     }
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import { Pagination } from '@sivir-ui/svelte/components/pagination';
+
+    let page = $state(1);
+<\/script>
+
+<Pagination bind:page total={20} />`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet paginationProps()}
@@ -101,18 +116,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Pagination</title>
-    <meta
-        name="description"
-        content="Numbered page buttons with previous and next controls that collapse long ranges into an ellipsis."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Pagination </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 The first and last page always stay visible. Pages more than
                 <Typography.InlineCode>siblings</Typography.InlineCode>
@@ -126,7 +138,9 @@
     <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
         <ComponentPreview code={heroCode} props={paginationProps} {changed}>
             <PreviewMorph key={`${settings.total}-${settings.siblings}`}>
-                <Preview {settings} bind:page />
+                <div class="flex justify-center p-6">
+                    <Hero {settings} bind:page />
+                </div>
             </PreviewMorph>
         </ComponentPreview>
     </section>
@@ -134,7 +148,7 @@
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
@@ -145,10 +159,35 @@
             the number of items. Bind <Typography.InlineCode>page</Typography.InlineCode>, which
             starts at 1, or listen with <Typography.InlineCode>onPageChange</Typography.InlineCode>.
         </Typography.Text>
-        <CodeBlock
-            code={`import { Pagination } from '@sivir-ui/svelte/components/pagination';\n\nlet page = $state(1);\n\n<Pagination bind:page total={20} />`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
+    </section>
+
+    <!-- ─── Examples ──────────────────────────────────────────────── -->
+    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
+        <div>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
+        </div>
+
+        <div id="result-range" class="scroll-mt-20 flex flex-col gap-3">
+            <Typography.H3 class="docs-subsection-heading">Result range</Typography.H3>
+            <Typography.Text variant="supporting">
+                Derive <Typography.InlineCode>total</Typography.InlineCode> from an item count and
+                show which results the current page holds.
+            </Typography.Text>
+            <ComponentPreview code={PageChangeSrc}>
+                <PageChange />
+            </ComponentPreview>
+        </div>
+
+        <div id="compact" class="scroll-mt-20 flex flex-col gap-3">
+            <Typography.H3 class="docs-subsection-heading">Compact</Typography.H3>
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>{'siblings={0}'}</Typography.InlineCode> to show only the
+                current, first, and last pages in tight spaces.
+            </Typography.Text>
+            <ComponentPreview code={CompactSrc}>
+                <Compact />
+            </ComponentPreview>
+        </div>
     </section>
 </div>

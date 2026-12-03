@@ -2,7 +2,7 @@
     import * as Collapsible from '@sivir-ui/svelte/components/collapsible';
 </script>
 
-<div class="flex w-full max-w-md flex-col">
+<div class="flex flex-col">
     <Collapsible.Root disabled>
         <Collapsible.Trigger>v0.5.0 release notes (not yet published)</Collapsible.Trigger>
         <Collapsible.Content>Notes appear here when the release ships.</Collapsible.Content>

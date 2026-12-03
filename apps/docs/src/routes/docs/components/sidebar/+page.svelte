@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -10,7 +11,6 @@
         PropRow,
         PropSegmented
     } from '#lib/components/docs/index.js';
-
     import BadgesActions from './examples/badges-actions.svelte';
     import BadgesActionsSrc from './examples/badges-actions.svelte?raw';
     import CollapsibleGroups from './examples/collapsible-groups.svelte';
@@ -35,9 +35,7 @@
         sidebarDefaults
     } from './playground/playground';
 
-    const TITLE = 'Sidebar';
-
-    const installCommand = 'bunx @sivir-ui/svelte add sidebar';
+    const meta = getComponentDocMeta('sidebar');
 
     const variantOptions: {
         value: SidebarVariant;
@@ -92,36 +90,41 @@
     const heroCode = $derived(sidebarCode(HeroSrc, settings));
     const changed = $derived(changedSidebarProps(settings));
 
-    const usageSnippet = `import * as Sidebar from '@sivir-ui/svelte/components/sidebar';
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import Inbox from '@lucide/svelte/icons/inbox';
+    import * as Sidebar from '@sivir-ui/svelte/components/sidebar';
 
-let open = $state(true);
+    let open = $state(true);
+<\/script>
 
 <Sidebar.Root bind:open variant="inset" collapsible="icon" class="h-svh">
-  <Sidebar.Panel>
-    <Sidebar.Header><!-- workspace switcher --></Sidebar.Header>
-    <Sidebar.Content>
-      <Sidebar.Group collapsible>
-        <Sidebar.GroupLabel>Private</Sidebar.GroupLabel>
-        <Sidebar.GroupContent>
-          <Sidebar.Menu>
-            <Sidebar.Item>
-              <Sidebar.ItemButton href="/inbox" active tooltip="Inbox">
-                <InboxIcon />
-                <Sidebar.ItemLabel>Inbox</Sidebar.ItemLabel>
-              </Sidebar.ItemButton>
-              <Sidebar.ItemBadge>3</Sidebar.ItemBadge>
-            </Sidebar.Item>
-          </Sidebar.Menu>
-        </Sidebar.GroupContent>
-      </Sidebar.Group>
-    </Sidebar.Content>
-    <Sidebar.Footer><!-- settings --></Sidebar.Footer>
-  </Sidebar.Panel>
-  <Sidebar.Inset>
-    <header><Sidebar.Trigger /></header>
-    <!-- page content -->
-  </Sidebar.Inset>
+    <Sidebar.Panel>
+        <Sidebar.Header><!-- workspace switcher --></Sidebar.Header>
+        <Sidebar.Content>
+            <Sidebar.Group collapsible>
+                <Sidebar.GroupLabel>Private</Sidebar.GroupLabel>
+                <Sidebar.GroupContent>
+                    <Sidebar.Menu>
+                        <Sidebar.Item>
+                            <Sidebar.ItemButton href="/inbox" active tooltip="Inbox">
+                                <Inbox />
+                                <Sidebar.ItemLabel>Inbox</Sidebar.ItemLabel>
+                            </Sidebar.ItemButton>
+                            <Sidebar.ItemBadge>3</Sidebar.ItemBadge>
+                        </Sidebar.Item>
+                    </Sidebar.Menu>
+                </Sidebar.GroupContent>
+            </Sidebar.Group>
+        </Sidebar.Content>
+        <Sidebar.Footer><!-- settings --></Sidebar.Footer>
+    </Sidebar.Panel>
+    <Sidebar.Inset>
+        <header><Sidebar.Trigger /></header>
+        <!-- page content -->
+    </Sidebar.Inset>
 </Sidebar.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroControls()}
@@ -150,17 +153,14 @@ let open = $state(true);
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Sidebar</title>
-    <meta
-        name="description"
-        content="A collapsible app-shell sidebar with an inset layout, an icon rail, collapsible groups, badges, and a mobile drawer."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>{TITLE}</Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 An app-shell navigation column. It collapses out of view or down to an icon rail on
                 desktop, and becomes a drawer on small screens.
@@ -181,7 +181,7 @@ let open = $state(true);
 
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
@@ -214,7 +214,7 @@ let open = $state(true);
             <Typography.InlineCode>Sidebar.Trigger</Typography.InlineCode>
             opens, and following a link inside it closes it.
         </Typography.Text>
-        <CodeBlock code={usageSnippet} lang="svelte" copy="overlay" />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">

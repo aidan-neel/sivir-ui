@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -30,10 +31,7 @@
         toggleDefaults
     } from './playground/playground';
 
-    const TITLE = 'Toggle';
-    const SLUG = 'toggle';
-
-    const installCommand = `bunx @sivir-ui/svelte add ${SLUG}`;
+    const meta = getComponentDocMeta('toggle');
 
     const variantOptions: {
         value: ToggleVariant;
@@ -73,6 +71,19 @@
 
     const heroCode = $derived(toggleCode(settings));
     const changed = $derived(changedToggleProps(settings));
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import Bold from '@lucide/svelte/icons/bold';
+    import { Toggle } from '@sivir-ui/svelte/components/toggle';
+
+    let bold = $state(false);
+<\/script>
+
+<Toggle bind:pressed={bold} aria-label="Bold">
+    <Bold size={14} />
+</Toggle>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroControls()}
@@ -92,18 +103,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · {TITLE}</title>
-    <meta
-        name="description"
-        content="A button that holds a pressed or unpressed state and reports it with aria-pressed."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>{TITLE}</Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Each click flips <Typography.InlineCode>pressed</Typography.InlineCode> and sets
                 aria-pressed on the button. Bind the state or listen with
@@ -130,7 +138,7 @@
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
@@ -144,42 +152,54 @@
             <Typography.InlineCode>variant="outline"</Typography.InlineCode>
             adds a border.
         </Typography.Text>
-        <CodeBlock
-            code={`import { Toggle } from '@sivir-ui/svelte/components/toggle';\nimport Bold from '@lucide/svelte/icons/bold';\n\nlet bold = $state(false);\n\n<Toggle bind:pressed={bold} aria-label="Bold">\n  <Bold size={14} />\n</Toggle>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
         <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
         </div>
 
         <div id="icon" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Icon toggle </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Icon toggle</Typography.H3>
+            <Typography.Text variant="supporting">
+                Icon-only toggles need an <Typography.InlineCode>aria-label</Typography.InlineCode>.
+            </Typography.Text>
             <ComponentPreview code={IconSrc}>
                 <Icon />
             </ComponentPreview>
         </div>
 
         <div id="text" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Text toggle </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Text toggle</Typography.H3>
+            <Typography.Text variant="supporting">
+                Visible text names the toggle, so it needs no extra label.
+            </Typography.Text>
             <ComponentPreview code={TextSrc}>
                 <Text />
             </ComponentPreview>
         </div>
 
         <div id="sizes" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Sizes </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Sizes</Typography.H3>
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>size</Typography.InlineCode> to
+                <Typography.InlineCode>sm</Typography.InlineCode>,
+                <Typography.InlineCode>md</Typography.InlineCode>
+                (the default), or
+                <Typography.InlineCode>lg</Typography.InlineCode>.
+            </Typography.Text>
             <ComponentPreview code={SizesSrc}>
                 <Sizes />
             </ComponentPreview>
         </div>
 
         <div id="disabled" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Disabled </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Disabled</Typography.H3>
+            <Typography.Text variant="supporting">
+                A disabled toggle keeps its pressed state and ignores clicks.
+            </Typography.Text>
             <ComponentPreview code={DisabledSrc}>
                 <Disabled />
             </ComponentPreview>

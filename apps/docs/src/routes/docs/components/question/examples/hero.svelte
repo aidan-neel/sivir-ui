@@ -96,62 +96,60 @@
     }
 </script>
 
-<div class="w-full max-w-xl">
-    <Question.Root
-        {variant}
-        bind:value={answers[step]}
-        required={!complete}
-        {status}
-        {disabled}
-        onSubmit={next}
-    >
-        <Question.Content {step}>
-            {#if complete}
-                <Question.Title>Ready to export</Question.Title>
-                <Question.Description>
-                    Check your choices before the export starts. Go back to change one.
-                </Question.Description>
-                <dl class="grid gap-3 px-3 pt-3 pb-3">
-                    {#each questions as item, index (item.title)}
-                        <div class="grid gap-1">
-                            <dt class="text-xs text-foreground-muted">{item.title}</dt>
-                            <dd class="m-0 text-sm font-medium">
-                                {item.options.find((option) => option.value === answers[index])?.label}
-                            </dd>
-                        </div>
-                    {/each}
-                </dl>
-            {:else}
-                <Question.Title>{question.title}</Question.Title>
-                <Question.Description>{question.description}</Question.Description>
-                <Question.Options>
-                    {#each question.options as option (option.value)}
-                        <Question.Option {...option} />
-                    {/each}
-                </Question.Options>
-            {/if}
-        </Question.Content>
-        <Question.Actions>
-            <span class="me-auto text-xs tabular-nums text-foreground-muted" role="status">
-                {complete ? 'All questions answered' : `Question ${step + 1} of ${questions.length}`}
-            </span>
-            <Question.Cancel
-                disabled={step === 0}
-                onclick={(event) => {
-                    event.preventDefault();
-                    step -= 1;
-                }}
-            >
-                <ArrowLeft size={14} aria-hidden="true" />
-                Back
-            </Question.Cancel>
-            {#if complete}
-                <Button type="button" variant="primary" size="md" onclick={restart}>
-                    Start again
-                </Button>
-            {:else}
-                <Question.Submit label={step === questions.length - 1 ? 'Finish' : 'Next'} />
-            {/if}
-        </Question.Actions>
-    </Question.Root>
-</div>
+<Question.Root
+    {variant}
+    bind:value={answers[step]}
+    required={!complete}
+    {status}
+    {disabled}
+    onSubmit={next}
+>
+    <Question.Content {step}>
+        {#if complete}
+            <Question.Title>Ready to export</Question.Title>
+            <Question.Description>
+                Check your choices before the export starts. Go back to change one.
+            </Question.Description>
+            <dl class="grid gap-3 px-3 pt-3 pb-3">
+                {#each questions as item, index (item.title)}
+                    <div class="grid gap-1">
+                        <dt class="text-xs text-foreground-muted">{item.title}</dt>
+                        <dd class="m-0 text-sm font-medium">
+                            {item.options.find((option) => option.value === answers[index])?.label}
+                        </dd>
+                    </div>
+                {/each}
+            </dl>
+        {:else}
+            <Question.Title>{question.title}</Question.Title>
+            <Question.Description>{question.description}</Question.Description>
+            <Question.Options>
+                {#each question.options as option (option.value)}
+                    <Question.Option {...option} />
+                {/each}
+            </Question.Options>
+        {/if}
+    </Question.Content>
+    <Question.Actions>
+        <span class="me-auto text-xs tabular-nums text-foreground-muted" role="status">
+            {complete ? 'All questions answered' : `Question ${step + 1} of ${questions.length}`}
+        </span>
+        <Question.Cancel
+            disabled={step === 0}
+            onclick={(event) => {
+                event.preventDefault();
+                step -= 1;
+            }}
+        >
+            <ArrowLeft size={14} aria-hidden="true" />
+            Back
+        </Question.Cancel>
+        {#if complete}
+            <Button type="button" variant="primary" size="md" onclick={restart}>
+                Start again
+            </Button>
+        {:else}
+            <Question.Submit label={step === questions.length - 1 ? 'Finish' : 'Next'} />
+        {/if}
+    </Question.Actions>
+</Question.Root>

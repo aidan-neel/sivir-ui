@@ -6,6 +6,4 @@
     }
 </script>
 
-<div class="w-full max-w-xs">
-    <Slider value={40} disabled label="Grain" format={formatPercent} />
-</div>
+<Slider value={40} disabled label="Grain" format={formatPercent} />

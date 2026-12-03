@@ -100,7 +100,7 @@
                     className,
                     'sivir-modal-frame origin-center text-foreground shadow-[var(--elevation-modal)]',
                     // token-lint-disable-next-line no-literal-length
-                    'fixed top-[var(--sivir-viewport-center)] left-1/2 z-[120] m-auto flex min-h-20 w-[calc(100%-var(--overlay-gutter))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden md:top-[calc(var(--sivir-viewport-center)-3rem)] md:w-full max-h-[calc(var(--sivir-viewport-height)-var(--overlay-gutter))]',
+                    'fixed top-[calc(var(--sivir-viewport-center)-var(--sivir-modal-lift,0px))] left-1/2 z-[120] m-auto flex min-h-20 w-[calc(100%-var(--overlay-gutter))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden md:[--sivir-modal-lift:min(3rem,6dvh)] md:w-full max-h-[min(85dvh,calc(var(--sivir-viewport-height)-var(--overlay-gutter)-2*var(--sivir-modal-lift,0px)))]',
                     sizeClass
                 )}
                 {role}
@@ -114,6 +114,18 @@
                 tabindex="-1"
                 {...rest}
             >
+                {#if showClose}
+                    <button
+                        type="button"
+                        onclick={() => {
+                            modal.state.open = false;
+                        }}
+                        aria-label="Close"
+                        class="absolute top-[calc(var(--sivir-modal-inset)+var(--spacing)*3)] right-[calc(var(--sivir-modal-inset)+var(--spacing)*3)] z-[2] inline-flex size-8 items-center justify-center rounded-[var(--radius-md)] bg-card text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
+                    >
+                        <X size={16} />
+                    </button>
+                {/if}
                 {#if modal.headerSlot}
                     <div
                         {...modal.headerSlot.rest}
@@ -135,18 +147,6 @@
                     )}
                     data-ui="modal-surface"
                 >
-                    {#if showClose}
-                        <button
-                            type="button"
-                            onclick={() => {
-                                modal.state.open = false;
-                            }}
-                            aria-label="Close"
-                            class="absolute top-3 right-3 z-[2] inline-flex size-8 items-center justify-center rounded-[var(--radius-md)] text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
-                        >
-                            <X size={16} />
-                        </button>
-                    {/if}
                     {@render children?.()}
                 </div>
                 {#if modal.footerSlot}

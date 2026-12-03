@@ -1,6 +1,6 @@
 <script lang="ts">
     import { Button } from '@sivir-ui/svelte/components/button';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
     import { toast } from '@sivir-ui/svelte/components/toast';
 
     function ontrigger() {

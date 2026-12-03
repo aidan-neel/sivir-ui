@@ -381,7 +381,8 @@ export const componentAnatomy = {
         { name: 'Slider.Range', description: 'Fills the field up to the value.' },
         { name: 'Slider.Thumb', description: 'Marks the value edge and reacts to press.' },
         { name: 'Slider.Label', description: 'Names the value inside the field.' },
-        { name: 'Slider.Value', description: 'Shows the formatted value.' }
+        { name: 'Slider.Value', description: 'Shows the formatted value.' },
+        { name: 'Slider', description: 'Renders the default labeled slider.' }
     ],
     source: [
         {

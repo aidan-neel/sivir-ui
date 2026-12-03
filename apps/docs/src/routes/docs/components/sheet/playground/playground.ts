@@ -10,8 +10,27 @@ export const sheetDefaults: SheetSettings = {
     allowClickOutside: true
 };
 
-const PROPS_BLOCK = /\n {4}let \{\n[\s\S]*?\n {4}\} = \$props\(\);\n/;
-const CONTENT_TAG = '<Sheet.Content {side} {allowClickOutside}>';
+const HERO_PROPS = `
+    let {
+        side = 'right',
+        allowClickOutside = true
+    }: {
+        side?: 'left' | 'right';
+        allowClickOutside?: boolean;
+    } = $props();
+`;
+const HERO_CONTENT = '<Sheet.Content {side} {allowClickOutside}>';
+
+function replaceOnce(source: string, anchor: string, replacement: string) {
+    const index = source.indexOf(anchor);
+
+    if (index === -1 || source.includes(anchor, index + anchor.length)) {
+        throw new Error(
+            `sheetCode expects exactly one "${anchor.trim().split('\n')[0]}" in sheet/examples/hero.svelte. Update the anchor in sheet/playground/playground.ts to match the hero.`
+        );
+    }
+    return source.slice(0, index) + replacement + source.slice(index + anchor.length);
+}
 
 function contentProps(settings: SheetSettings) {
     const props: string[] = [];
@@ -22,16 +41,14 @@ function contentProps(settings: SheetSettings) {
     if (!settings.allowClickOutside) {
         props.push('allowClickOutside={false}');
     }
-    if (props.length === 0) {
-        return '';
-    }
-    return ` ${props.join(' ')}`;
+    return props.map((prop) => ` ${prop}`).join('');
 }
 
+/** The hero source with its playground props removed and the settings written onto `Sheet.Content`. */
 export function sheetCode(source: string, settings: SheetSettings) {
-    return source
-        .replace(PROPS_BLOCK, '')
-        .replace(CONTENT_TAG, `<Sheet.Content${contentProps(settings)}>`);
+    const withoutProps = replaceOnce(source, HERO_PROPS, '');
+
+    return replaceOnce(withoutProps, HERO_CONTENT, `<Sheet.Content${contentProps(settings)}>`);
 }
 
 export function changedSheetProps(settings: SheetSettings) {

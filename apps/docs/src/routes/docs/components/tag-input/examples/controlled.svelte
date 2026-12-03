@@ -7,7 +7,7 @@
     let lastChange = $state('No changes yet');
 </script>
 
-<div class="flex w-full max-w-md flex-col gap-3">
+<div class="flex flex-col gap-3">
     <TagInput.Root
         bind:tags
         label="Channels"

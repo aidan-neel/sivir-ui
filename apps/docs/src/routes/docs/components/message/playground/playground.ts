@@ -104,7 +104,7 @@ export function messageCode(settings: MessageSettings) {
 ${imports.join('\n')}
 </script>
 
-<div class="w-full max-w-2xl space-y-7">
+<div class="space-y-7">
 ${blocks}
 </div>
 `;

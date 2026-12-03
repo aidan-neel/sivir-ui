@@ -20,7 +20,7 @@
     }
 </script>
 
-<div class="w-full max-w-2xl space-y-4">
+<div class="space-y-4">
     <div
         class="min-h-52 rounded-[var(--radius-xl)] border border-border bg-panel px-5 py-4 sm:px-6"
     >

@@ -21,7 +21,7 @@ export const manifest: Manifest = {
         'components/context-menu/index.ts',
         'components/context-menu/manifest.ts'
     ],
-    components: ['popover', 'button'],
+    components: ['popover', 'button', 'scroll-area'],
     shared: [
         'utils.closeMenuLayers',
         'utils.cn',

@@ -6,7 +6,7 @@
     let offline = $state(false);
 </script>
 
-<div class="w-full max-w-sm space-y-4">
+<div class="space-y-4">
     <Switch
         bind:checked={autoSave}
         label="Auto-save"

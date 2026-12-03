@@ -2,6 +2,7 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import type { ModalOrientation, ModalSize } from '@sivir-ui/svelte/components/modal';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -23,7 +24,30 @@
         changedAlertDialogProps
     } from './playground/playground';
 
-    const installCommand = 'bunx @sivir-ui/svelte add alert-dialog';
+    const meta = getComponentDocMeta('alert-dialog');
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as AlertDialog from '@sivir-ui/svelte/components/alert-dialog';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
+<\/script>
+
+<AlertDialog.Root error>
+    <AlertDialog.Trigger>Delete project</AlertDialog.Trigger>
+    <AlertDialog.Content>
+        <AlertDialog.Header>
+            <AlertDialog.Title>Delete project?</AlertDialog.Title>
+            <AlertDialog.Description>
+                Its deployments and history will be removed. This cannot be undone.
+            </AlertDialog.Description>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+            <AlertDialog.Exit>Cancel <Shortcut shortcut="esc" /></AlertDialog.Exit>
+            <AlertDialog.Confirm>Delete <Shortcut shortcut="enter" /></AlertDialog.Confirm>
+        </AlertDialog.Footer>
+    </AlertDialog.Content>
+</AlertDialog.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 
     const sizeOptions: {
         value: ModalSize;
@@ -95,18 +119,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · Alert Dialog</title>
-    <meta
-        name="description"
-        content="A modal that interrupts the user to confirm a consequential action."
-    />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1> Alert Dialog </Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 Asks the user to confirm or cancel before a destructive or irreversible action.
                 Clicking outside does not close it.
@@ -129,13 +150,13 @@
 
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Installation </Typography.H2>
-        <InstallCommand command={installCommand} />
+        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
     <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading"> Usage </Typography.H2>
+        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
         <Typography.Text variant="supporting">
             Set <Typography.InlineCode>error</Typography.InlineCode> on
             <Typography.InlineCode>AlertDialog.Root</Typography.InlineCode>
@@ -143,30 +164,30 @@
             <Typography.InlineCode>AlertDialog.Confirm</Typography.InlineCode>
             the destructive style and turn supported browser chrome red while the dialog is open.
         </Typography.Text>
-        <CodeBlock
-            code={`import * as AlertDialog from '@sivir-ui/svelte/components/alert-dialog';\nimport Shortcut from '@sivir-ui/svelte/components/shortcut';\n\n<AlertDialog.Root error>\n  <AlertDialog.Trigger>Delete project</AlertDialog.Trigger>\n  <AlertDialog.Content>\n    <AlertDialog.Header>\n      <AlertDialog.Title>Delete project?</AlertDialog.Title>\n      <AlertDialog.Description>Its deployments and history will be removed. This cannot be undone.</AlertDialog.Description>\n    </AlertDialog.Header>\n    <AlertDialog.Footer>\n      <AlertDialog.Exit>Cancel <Shortcut shortcut="esc" /></AlertDialog.Exit>\n      <AlertDialog.Confirm>Delete <Shortcut shortcut="enter" /></AlertDialog.Confirm>\n    </AlertDialog.Footer>\n  </AlertDialog.Content>\n</AlertDialog.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
-        </div>
+        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
 
         <div id="destructive" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">
-                Destructive confirmation
-            </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Destructive confirmation</Typography.H3>
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>error</Typography.InlineCode> on Root to give the confirm
+                button the destructive style.
+            </Typography.Text>
             <ComponentPreview code={DestructiveSrc}>
                 <Destructive />
             </ComponentPreview>
         </div>
 
         <div id="sign-out" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Sign out confirmation </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Sign out confirmation</Typography.H3>
+            <Typography.Text variant="supporting">
+                Without <Typography.InlineCode>error</Typography.InlineCode>, the confirm button
+                keeps the primary style for routine confirmations.
+            </Typography.Text>
             <ComponentPreview code={SignOutSrc}>
                 <SignOut />
             </ComponentPreview>

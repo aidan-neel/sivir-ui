@@ -17,7 +17,7 @@
     ];
 </script>
 
-<div class="w-full max-w-md divide-y divide-border">
+<div class="divide-y divide-border">
     {#each questions as item (item.question)}
         <div class="py-1">
             <Collapsible.Root>

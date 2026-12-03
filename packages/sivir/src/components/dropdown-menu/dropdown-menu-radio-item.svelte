@@ -41,13 +41,15 @@
     aria-checked={checked}
     data-collection-item
     onclick={select}
-    class={cn(className, 'sivir-menu-item flex-row gap-3 text-sm')}
+    class={cn(className, 'sivir-menu-item flex-row gap-3 text-sm whitespace-nowrap')}
     unstyled
 >
+    <span class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-x-clip">
+        {@render children?.()}
+    </span>
     <span class="grid size-4 shrink-0 place-items-center" aria-hidden="true">
         {#if checked}
-            <Check size={13} strokeWidth={2.25} />
+            <Check />
         {/if}
     </span>
-    {@render children?.()}
 </Button>

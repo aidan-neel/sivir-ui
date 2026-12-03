@@ -13,12 +13,10 @@
     } = $props();
 </script>
 
-<div class="w-full max-w-md">
-    <ShowMore {lines} {maxHeight} {defaultExpanded} label="Incident summary">
-        <div class="flex flex-col gap-2">
-            {#each incidentParagraphs as paragraph (paragraph)}
-                <p>{paragraph}</p>
-            {/each}
-        </div>
-    </ShowMore>
-</div>
+<ShowMore {lines} {maxHeight} {defaultExpanded} label="Incident summary">
+    <div class="flex flex-col gap-2">
+        {#each incidentParagraphs as paragraph (paragraph)}
+            <p>{paragraph}</p>
+        {/each}
+    </div>
+</ShowMore>

@@ -1,6 +1,7 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { getComponentDocMeta } from '#lib/component-docs.js';
     import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
@@ -10,7 +11,6 @@
         PropSegmented,
         PropSwitch
     } from '#lib/components/docs/index.js';
-
     import Hero from './examples/hero.svelte';
     import Multiple from './examples/multiple.svelte';
     import MultipleSrc from './examples/multiple.svelte?raw';
@@ -24,10 +24,7 @@
         toggleGroupDefaults
     } from './playground/playground';
 
-    const TITLE = 'Toggle Group';
-    const SLUG = 'toggle-group';
-
-    const installCommand = `bunx @sivir-ui/svelte add ${SLUG}`;
+    const meta = getComponentDocMeta('toggle-group');
 
     const typeOptions: {
         value: ToggleGroupType;
@@ -51,6 +48,20 @@
 
     const heroCode = $derived(toggleGroupCode(settings));
     const changed = $derived(changedToggleGroupProps(settings));
+
+    // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
+    const usageCode = `<script lang="ts">
+    import * as ToggleGroup from '@sivir-ui/svelte/components/toggle-group';
+
+    let alignment = $state('center');
+<\/script>
+
+<ToggleGroup.Root type="single" bind:value={alignment}>
+    <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
+    <ToggleGroup.Item value="center">Center</ToggleGroup.Item>
+    <ToggleGroup.Item value="right">Right</ToggleGroup.Item>
+</ToggleGroup.Root>`;
+    // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet heroProps()}
@@ -65,15 +76,15 @@
 {/snippet}
 
 <svelte:head>
-    <title>Sivir · {TITLE}</title>
-    <meta name="description" content="A row of toggles with shared selection state." />
+    <title>{meta.pageTitle}</title>
+    <meta name="description" content={meta.summary} />
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
     <header class="flex items-start justify-between gap-4">
         <div>
-            <Typography.H1>{TITLE}</Typography.H1>
+            <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-2xl">
                 In single mode, pressing an item releases the others, and pressing the active item
                 clears the value. In multiple mode, each item toggles in and out of an array.
@@ -96,7 +107,7 @@
     <!-- ─── Installation ──────────────────────────────────────────── -->
     <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
         <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={installCommand} />
+        <InstallCommand command={meta.install.cli} />
     </section>
 
     <!-- ─── Usage ─────────────────────────────────────────────────── -->
@@ -111,28 +122,32 @@
             <Typography.InlineCode>multiple</Typography.InlineCode>. Icon-only items need an
             <Typography.InlineCode>aria-label</Typography.InlineCode>.
         </Typography.Text>
-        <CodeBlock
-            code={`import * as ToggleGroup from '@sivir-ui/svelte/components/toggle-group';\n\nlet alignment = $state('center');\n\n<ToggleGroup.Root type="single" bind:value={alignment}>\n  <ToggleGroup.Item value="left">Left</ToggleGroup.Item>\n  <ToggleGroup.Item value="center">Center</ToggleGroup.Item>\n  <ToggleGroup.Item value="right">Right</ToggleGroup.Item>\n</ToggleGroup.Root>`}
-            lang="svelte"
-            copy="overlay"
-        />
+        <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </section>
 
     <!-- ─── Examples ──────────────────────────────────────────────── -->
     <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
         <div>
-            <Typography.H2 class="docs-section-heading"> Examples </Typography.H2>
+            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
         </div>
 
         <div id="single" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Single select </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Single select</Typography.H3>
+            <Typography.Text variant="supporting">
+                With <Typography.InlineCode>type="single"</Typography.InlineCode>, pressing an item
+                releases the others.
+            </Typography.Text>
             <ComponentPreview code={SingleSrc}>
                 <Single />
             </ComponentPreview>
         </div>
 
         <div id="multiple" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"> Multiple select </Typography.H3>
+            <Typography.H3 class="docs-subsection-heading">Multiple select</Typography.H3>
+            <Typography.Text variant="supporting">
+                With <Typography.InlineCode>type="multiple"</Typography.InlineCode>, any number of
+                items can stay pressed.
+            </Typography.Text>
             <ComponentPreview code={MultipleSrc}>
                 <Multiple />
             </ComponentPreview>

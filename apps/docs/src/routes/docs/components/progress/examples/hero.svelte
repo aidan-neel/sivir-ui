@@ -10,4 +10,4 @@
     } = $props();
 </script>
 
-<Progress {value} {indeterminate} class="w-full max-w-md" />
+<Progress {value} {indeterminate} />

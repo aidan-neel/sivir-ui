@@ -11,10 +11,6 @@ export const fileDiffDefaults: FileDiffSettings = {
 };
 
 const LINE_WIDTH = 100;
-const PROPS_BLOCK = /\n {4}let \{\n[\s\S]*?\n {4}\} = \$props\(\);\n/;
-const TYPE_IMPORT = 'import type { FileDiffLine, FileDiffTheme } from';
-const ROOT_TAG =
-    '<FileDiff.Root file="src/auth.ts" lang="ts" {diff} {showLineNumbers} {theme} class="max-w-2xl" />';
 
 function rootProps(settings: FileDiffSettings) {
     const props = ['file="src/auth.ts"', 'lang="ts"', '{diff}'];
@@ -25,7 +21,6 @@ function rootProps(settings: FileDiffSettings) {
     if (settings.theme !== fileDiffDefaults.theme) {
         props.push(`theme="${settings.theme}"`);
     }
-    props.push('class="max-w-2xl"');
 
     return props;
 }
@@ -47,11 +42,49 @@ function rootTag(settings: FileDiffSettings) {
     return `<FileDiff.Root\n${stacked}\n/>`;
 }
 
-export function fileDiffCode(source: string, settings: FileDiffSettings) {
-    return source
-        .replace(TYPE_IMPORT, 'import type { FileDiffLine } from')
-        .replace(PROPS_BLOCK, '')
-        .replace(ROOT_TAG, rootTag(settings));
+export function fileDiffCode(settings: FileDiffSettings) {
+    return `<script lang="ts">
+    import type { FileDiffLine } from '@sivir-ui/svelte/components/file-diff';
+    import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
+
+    const diff: FileDiffLine[] = [
+        {
+            type: 'context',
+            oldLineNumber: 12,
+            newLineNumber: 12,
+            content: 'export function getToken() {'
+        },
+        {
+            type: 'remove',
+            oldLineNumber: 13,
+            content: '  return localStorage.token;'
+        },
+        {
+            type: 'add',
+            newLineNumber: 13,
+            content: '  const t = cookies.get("session");'
+        },
+        {
+            type: 'add',
+            newLineNumber: 14,
+            content: '  if (!t) throw new Error("no session");'
+        },
+        {
+            type: 'add',
+            newLineNumber: 15,
+            content: '  return t;'
+        },
+        {
+            type: 'context',
+            oldLineNumber: 14,
+            newLineNumber: 16,
+            content: '}'
+        }
+    ];
+</script>
+
+${rootTag(settings)}
+`;
 }
 
 export function changedFileDiffProps(settings: FileDiffSettings) {

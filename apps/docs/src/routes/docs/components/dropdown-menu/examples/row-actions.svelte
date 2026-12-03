@@ -5,7 +5,7 @@
     import Pencil from '@lucide/svelte/icons/pencil';
     import Trash from '@lucide/svelte/icons/trash-2';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
-    import Shortcut from '@sivir-ui/svelte/components/shortcut';
+    import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
 </script>
 
 <DropdownMenu.Root>

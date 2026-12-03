@@ -8,7 +8,7 @@ it('disables result filtering motion when reduced motion is requested', async ()
     render(ComboboxFixture, {});
     await page.getByTestId('combobox-trigger').click();
 
-    const apple = page.getByText('Apple').element() as HTMLElement;
+    const apple = page.getByRole('option', { name: 'Apple' }).element() as HTMLElement;
     const search = page.getByPlaceholder('Search fruits').element() as HTMLInputElement;
     search.value = 'cherry';
     search.dispatchEvent(new InputEvent('input', { bubbles: true, data: 'cherry' }));
