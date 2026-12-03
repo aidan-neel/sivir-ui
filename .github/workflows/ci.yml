@@ -50,6 +50,8 @@ jobs:
 
             # `bun run audit` ignores GHSA-gcqx-w48m-w2h4: deepmerge has no fixed release, and only
             # @sveltejs/vite-plugin-svelte uses it, at build time, on trusted config objects.
+            # Also ignores 19 node-tar advisories on tar 7.5.24; revisit when @mapbox/node-pre-gyp
+            # allows tar ^8 (via docs > @sveltejs/adapter-vercel > @vercel/nft).
             - name: Dependency audit
               run: bun run audit
 

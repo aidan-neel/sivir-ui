@@ -2,3 +2,4 @@
 - The registry's Prisma dependency now resolves `effect` 3.22.1 instead of 3.20.0, closing the high ReDoS advisory GHSA-7589-6fvf-x4pw that was failing `bun audit`.
 - `@sivir-ui/svelte` now accepts SvelteKit 3 as a peer dependency, so apps on Kit 3 no longer need a package-manager override to install it.
 - Development dependencies now resolve patched `cross-spawn`, `ws`, `glob`, `minimatch`, and `tar` 7.x releases, clearing the `bun audit` advisories that have fixes within their current major versions.
+- Pin `tar` 7.5.24 and ignore its remaining 19 advisories until `@mapbox/node-pre-gyp` allows `tar` ^8 (via docs > `@sveltejs/adapter-vercel` > `@vercel/nft`).
