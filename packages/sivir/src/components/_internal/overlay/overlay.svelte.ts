@@ -59,13 +59,44 @@ function applyOverlayRootLayer(panel: HTMLElement, depth: number) {
     root.style.zIndex = String(100 + depth);
 }
 
+/**
+ * Drops the root's layer once the closing panel leaves the DOM. Clearing it
+ * while the exit transition still runs lets page chrome stacked between the
+ * root layer and the content's own z-index paint over the closing overlay.
+ */
 function clearOverlayRootLayer(panel: HTMLElement) {
     const root = panel.closest('[data-overlay-root]');
     if (!(root instanceof HTMLElement)) {
         return;
     }
-    root.style.removeProperty('position');
-    root.style.removeProperty('z-index');
+
+    const clear = () => {
+        const reopened = overlayStack.some((layer) => {
+            return layer.panel.closest('[data-overlay-root]') === root;
+        });
+        if (reopened) {
+            return;
+        }
+        root.style.removeProperty('position');
+        root.style.removeProperty('z-index');
+    };
+
+    if (!panel.isConnected) {
+        clear();
+        return;
+    }
+
+    const observer = new MutationObserver(() => {
+        if (panel.isConnected) {
+            return;
+        }
+        observer.disconnect();
+        clear();
+    });
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
 }
 
 function overlayKind(panel: HTMLElement): OverlayKind {
