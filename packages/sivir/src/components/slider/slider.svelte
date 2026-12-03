@@ -402,7 +402,7 @@
     data-disabled={disabled ? '' : undefined}
     class={cn(
         className,
-        'group/slider relative isolate flex min-h-[var(--size-control-lg)] w-full cursor-ew-resize touch-pan-y select-none items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-lg)] border-[length:var(--border-size)] bg-[var(--color-field)] px-3 text-sm text-[var(--color-field-foreground)] transition-[border-color,box-shadow,background-color] hover:bg-[color-mix(in_oklab,var(--color-field),var(--color-foreground)_4%)] data-[disabled]:hover:bg-[var(--color-field)] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-out)] motion-reduce:transition-none',
+        'group/slider relative isolate flex min-h-[var(--size-control-lg)] w-full cursor-ew-resize touch-pan-y select-none items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-lg)] border-[length:var(--border-size)] bg-[var(--color-field)] px-3 text-sm [font-weight:calc(var(--font-weight-body)+100)] text-[var(--color-field-foreground)] transition-[border-color,box-shadow,background-color] hover:bg-[color-mix(in_oklab,var(--color-field),var(--color-foreground)_4%)] data-[disabled]:hover:bg-[var(--color-field)] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-out)] motion-reduce:transition-none',
         focusVisible ? 'border-primary shadow-[var(--focus-ring)]' : 'border-border',
         disabled && 'cursor-not-allowed opacity-[var(--opacity-disabled)]'
     )}

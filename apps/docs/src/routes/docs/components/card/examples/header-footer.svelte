@@ -9,6 +9,6 @@
     </Card.Header>
     <Card.Footer>
         <Button variant="outline" size="md">Cancel</Button>
-        <Button size="md">Discard</Button>
+        <Button size="md" variant="destructive">Discard</Button>
     </Card.Footer>
 </Card.Root>

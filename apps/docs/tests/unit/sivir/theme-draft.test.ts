@@ -56,12 +56,12 @@ describe('Studio draft', () => {
         const exported = draftToTheme({
             ...draft,
             brandColors: {
-                light: '#1e78e6',
+                light: '#1b6ee0',
                 dark: '#7457d9'
             }
         });
 
-        expect(exported.brand).toBe('#1e78e6');
+        expect(exported.brand).toBe('#1b6ee0');
         expect(exported.tokens?.dark?.['--color-primary']).toBe('#7457d9');
         expect(themeToDraft(exported).brandColors.dark).toBe('#7457d9');
         expect(themeToDraft(exported).advancedTokens.colors.dark).toEqual({});

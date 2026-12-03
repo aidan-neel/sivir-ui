@@ -23,18 +23,13 @@
         mobileMenuOpen = false;
     });
 
-    const navItems = [
-        { href: '/docs/introduction', label: 'Docs' },
-        { href: '/docs/components', label: 'Components' },
-        { href: '/studio', label: 'Studio' }
-    ];
     const docsPages = [
         { title: 'Introduction', href: resolve('/docs/introduction') },
         { title: 'Installation', href: resolve('/docs/installation') },
         { title: 'Theming', href: resolve('/docs/theming') },
         { title: 'Skill', href: resolve('/docs/skill') },
         { title: 'Changelog', href: resolve('/docs/changelog') },
-        { title: 'Components', href: resolve('/docs/components') }
+        { title: 'Studio', href: resolve('/studio') }
     ];
     const sortedComponents = $derived(
         [...components].sort((a, b) => sanitizeComponent(a).localeCompare(sanitizeComponent(b)))
@@ -161,19 +156,14 @@
         </header>
 
         <div class="min-h-0 flex-1 overflow-y-auto px-3 py-4">
-            <FullscreenNav.Group heading="Navigate">
-                {#each navItems as item (item.href)}
-                    <FullscreenNav.Link href={item.href}>{item.label}</FullscreenNav.Link>
-                {/each}
-            </FullscreenNav.Group>
-
-            <FullscreenNav.Group heading="Getting started" class="mt-10">
+            <FullscreenNav.Group heading="Getting started">
                 {#each docsPages as item (item.href)}
                     <FullscreenNav.Link href={item.href}>{item.title}</FullscreenNav.Link>
                 {/each}
             </FullscreenNav.Group>
 
             <FullscreenNav.Group heading="Components" class="mt-10">
+                <FullscreenNav.Link href={resolve('/docs/components')}>Overview</FullscreenNav.Link>
                 {#each sortedComponents as component (component)}
                     <FullscreenNav.Link href={`/docs/components/${component}`}>
                         {sanitizeComponent(component)}

@@ -285,7 +285,7 @@
         class={cn(
             className,
             // token-lint-disable-next-line no-literal-length: switch track and thumb geometry
-            'relative isolate inline-flex h-[20px] w-[32px] shrink-0 cursor-[var(--ui-cursor-interactive)] touch-pan-y select-none rounded-full bg-foreground/[0.12] transition-[background-color,box-shadow] [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] group-hover/switch:bg-foreground/[0.16] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] group-hover/switch:disabled:bg-foreground/[0.12] motion-reduce:transition-none'
+            'relative isolate inline-flex h-[20px] w-[32px] shrink-0 cursor-[var(--ui-cursor-interactive)] touch-pan-y select-none rounded-full bg-foreground/[0.18] shadow-[inset_0_0_0_var(--border-size)_var(--color-input)] transition-[background-color,box-shadow] [transition-duration:var(--motion-duration-hover)] ease-[var(--ease-out)] group-hover/switch:bg-foreground/[0.22] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring),inset_0_0_0_var(--border-size)_var(--color-input)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] group-hover/switch:disabled:bg-foreground/[0.18] motion-reduce:transition-none'
         )}
         onpointerdown={handlePointerDown}
         onpointermove={handlePointerMove}
@@ -324,13 +324,14 @@
             onpointercancel={release}
             class={cn(
                 'flex min-w-0 flex-col gap-0.5 select-none',
-                disabled
-                    ? 'cursor-not-allowed opacity-[var(--opacity-disabled)]'
-                    : 'cursor-[var(--ui-cursor-interactive)]'
+                disabled ? 'cursor-not-allowed' : 'cursor-[var(--ui-cursor-interactive)]'
             )}
         >
             {#if label}
-                <span id={labelId} class={labelClass}>
+                <span
+                    id={labelId}
+                    class={cn(labelClass, disabled && 'opacity-[var(--opacity-disabled)]')}
+                >
                     {label}
                 </span>
             {/if}

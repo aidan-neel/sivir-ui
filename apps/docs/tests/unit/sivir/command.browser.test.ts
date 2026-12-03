@@ -265,6 +265,23 @@ describe('Command -- search input', () => {
             )
         ).toHaveLength(0);
     });
+
+    it('marks the results list empty only while a search has no matches', async () => {
+        render(CommandFixture, { open: true });
+        await flush();
+        const results = required(document.querySelector('[data-ui="command-results"]'));
+        const search = page.getByPlaceholder('Search commands');
+
+        expect(results.hasAttribute('data-empty')).toBe(false);
+
+        await search.fill('road');
+        await flush();
+        expect(results.hasAttribute('data-empty')).toBe(true);
+
+        await search.fill('p');
+        await flush();
+        expect(results.hasAttribute('data-empty')).toBe(false);
+    });
 });
 
 describe('Command -- nested in a Modal', () => {

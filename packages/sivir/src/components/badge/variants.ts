@@ -10,11 +10,14 @@ export const badge = tv({
             ghost: 'bg-transparent text-foreground hover:bg-[color-mix(in_srgb,var(--color-foreground)_6%,transparent)]',
             outline:
                 'border-[length:var(--border-size)] border-border bg-transparent text-foreground',
-            destructive: 'bg-error-soft text-[var(--color-error)]',
-            info: 'bg-info-soft text-[var(--color-info)]',
-            success: 'bg-success-soft text-[var(--color-success)]',
-            warning: 'bg-warning-soft text-[var(--color-warning)]',
-            error: 'bg-error-soft text-[var(--color-error)]'
+            destructive:
+                'bg-error-soft text-[color-mix(in_srgb,var(--color-error)_60%,var(--color-foreground))]',
+            info: 'bg-info-soft text-[color-mix(in_srgb,var(--color-info)_60%,var(--color-foreground))]',
+            success:
+                'bg-success-soft text-[color-mix(in_srgb,var(--color-success)_60%,var(--color-foreground))]',
+            warning:
+                'bg-warning-soft text-[color-mix(in_srgb,var(--color-warning)_60%,var(--color-foreground))]',
+            error: 'bg-error-soft text-[color-mix(in_srgb,var(--color-error)_60%,var(--color-foreground))]'
         }
     },
     defaultVariants: {

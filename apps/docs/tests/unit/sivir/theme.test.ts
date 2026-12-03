@@ -11,7 +11,7 @@ describe('DEFAULT_THEME', () => {
     it('matches the public visual axes baked into ui.css', () => {
         expect(DEFAULT_THEME).toMatchObject({
             version: THEME_VERSION,
-            brand: '#1e78e6',
+            brand: '#1b6ee0',
             neutral: 'warm',
             radius: 'default',
             density: 'default',
@@ -28,7 +28,7 @@ describe('themeToCss', () => {
     it('emits fonts, radii, density, brand, motion, and mode-specific neutrals', () => {
         expect(css).toContain("--font-sans: 'Inter', sans-serif");
         expect(css).toContain('--radius-lg: 10px');
-        expect(css).toContain('--color-primary: #1e78e6');
+        expect(css).toContain('--color-primary: #1b6ee0');
         expect(css).toContain('--sivir-space-unit: 3.6px');
         expect(css).toContain('--motion-duration-menu: 40ms');
         expect(css).toContain(':root {');
@@ -41,6 +41,19 @@ describe('themeToCss', () => {
             if (!declaration) continue;
             expect(declaration[2]).not.toContain(`var(${declaration[1]})`);
         }
+    });
+
+    it('flattens the raised primary and outline buttons when control shadows are off', () => {
+        const flat = themeToCss({
+            ...DEFAULT_THEME,
+            chrome: {
+                controlShadows: false
+            }
+        });
+
+        expect(flat).toContain('--elevation-button-primary: 0 0 transparent;');
+        expect(flat).toContain('--surface-button-primary: none;');
+        expect(flat).toContain('--surface-button-outline: none;');
     });
 
     it('derives custom brand tokens without changing the schema', () => {

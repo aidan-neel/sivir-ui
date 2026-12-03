@@ -17,9 +17,9 @@ export type MessageEntry = {
 
 export const messageDefaults: MessageSettings = {
     status: 'idle',
-    name: false,
-    timestamp: false,
-    avatar: false
+    name: true,
+    timestamp: true,
+    avatar: true
 };
 
 export const messageEntries: MessageEntry[] = [

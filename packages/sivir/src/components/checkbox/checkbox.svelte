@@ -19,6 +19,11 @@
         checked = next;
         onCheckedChange?.(next);
     }
+
+    const labelClass = $derived(
+        // token-lint-disable-next-line no-literal-length: fine-tuning vertical alignment of label
+        cn(checkboxText({ disabled: disabled ?? false }), 'mt-[-0.2rem]')
+    );
 </script>
 
 <label
@@ -51,7 +56,7 @@
         use:pressable
         data-ui="checkbox-box"
         data-state={checked ? 'checked' : 'unchecked'}
-        class={checkboxBox({ checked: checked ?? false })}
+        class={checkboxBox({ checked: checked ?? false, disabled: disabled ?? false })}
         aria-hidden="true"
     >
         <svg
@@ -83,8 +88,7 @@
 
     {#if label}
         <div class="flex flex-col justify-center">
-            <!-- token-lint-disable-next-line no-literal-length: fine-tuning vertical alignment of label -->
-            <span class={cn(checkboxText(), 'mt-[-0.2rem]')} role="presentation">
+            <span class={labelClass} role="presentation">
                 {label}
             </span>
             {#if description}

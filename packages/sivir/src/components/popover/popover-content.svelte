@@ -253,6 +253,32 @@
         }
     });
 
+    /**
+     * Returns focus to the trigger when the panel closes with focus inside it, or
+     * with focus dropped to the body. Menus run without the focus trap, so the
+     * trap's own restore never fires for them.
+     */
+    $effect(() => {
+        const panel = panelEl;
+        const trigger = popoverState.buttonRef;
+
+        if (!popoverState.open || popoverState.hoverable || !panel || !trigger) {
+            return;
+        }
+
+        return () => {
+            const active = document.activeElement;
+            const focusWasInside =
+                active === document.body || (active !== null && panel.contains(active));
+
+            if (focusWasInside && trigger.isConnected) {
+                trigger.focus({
+                    preventScroll: true
+                });
+            }
+        };
+    });
+
     $effect(() => {
         if (
             typeof document === 'undefined' ||

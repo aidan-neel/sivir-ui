@@ -57,7 +57,9 @@
             <Typography.InlineCode>href</Typography.InlineCode>. Command registers no key binding;
             put a Shortcut inside Command.Trigger to open it from the keyboard. Command.Header and
             Command.Footer add optional rows above the search and below the results, pinned while
-            the results scroll. Use them for a title or key hints.
+            the results scroll. Use them for a title or key hints. While a search has no matches,
+            Command.Results carries <Typography.InlineCode>data-empty</Typography.InlineCode>, so
+            hints like navigate and open can hide until there is something to act on.
         </Typography.Text>
         <CodeBlock
             code={`import * as Command from '@sivir-ui/svelte/components/command';\nimport Shortcut from '@sivir-ui/svelte/components/shortcut';\n\n<Command.Root>\n  <Command.Trigger>\n    Search or jump to…\n    <Shortcut shortcut="cmd+K" />\n  </Command.Trigger>\n  <Command.Content>\n    <Command.Header>Commands</Command.Header>\n    <Command.Search />\n    <Command.Results>\n      <Command.Group heading="Jump to">\n        <Command.Item name="Inbox" href="/inbox">Inbox</Command.Item>\n        <Command.Item name="Settings" href="/settings">Settings</Command.Item>\n      </Command.Group>\n      <Command.Group heading="Create">\n        <Command.Item name="New issue" onclick={createIssue}>New issue</Command.Item>\n      </Command.Group>\n    </Command.Results>\n    <Command.Footer>\n      <Shortcut shortcut="enter" /> open\n      <Shortcut shortcut="esc" /> close\n    </Command.Footer>\n  </Command.Content>\n</Command.Root>`}

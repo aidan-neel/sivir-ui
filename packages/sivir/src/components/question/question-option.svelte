@@ -99,7 +99,7 @@
             aria-hidden="true"
             class={cn(
                 'hidden min-h-4 min-w-4 shrink-0 select-none items-center justify-center rounded-[var(--radius-sm)] border-[length:var(--border-size)] px-1 py-0.5 font-sans text-[length:var(--font-size-meta)] font-medium leading-none tabular-nums transition-[border-color,color] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] before:content-[counter(question-option)] motion-reduce:transition-none sm:inline-flex',
-                selected ? 'border-primary/50 text-primary' : 'border-border bg-card text-foreground-muted'
+                selected ? 'border-primary/50 text-[color-mix(in_srgb,var(--color-primary)_75%,var(--color-foreground))]' : 'border-border bg-card text-foreground-muted'
             )}
         ></kbd>
     </label>

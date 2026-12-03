@@ -1,1 +1,26 @@
 - The live theme helpers in `@sivir-ui/svelte/themes/live` no longer import SvelteKit's `$app/environment`, so they also load in apps that do not run SvelteKit.
+- Select, Dropdown Menu and other menus return focus to their trigger when Escape closes them, instead of dropping it to the page.
+- Checkbox draws its unchecked border from `--color-input`, like Radio Group, and the default `--color-input` is stronger, so unchecked boxes and radios stay visible in dark mode.
+- In the Sivir preset, inputs match the 30px button height.
+- The Inspiration preset's purple and muted text, and Raven's dark muted text, now reach 4.5:1 contrast.
+- The Slider thumb hides sooner as it nears the label or value, so it no longer crowds `100%`.
+- The destructive Button is a solid, raised red with white text at 4.5:1 contrast, instead of a pale tint that read like a badge.
+- The focus ring is stronger and has a small gap from the control, so it stays visible on filled buttons.
+- The Slider handle and filled track are easier to see, so it reads as adjustable at rest.
+- Inline code no longer breaks across lines on wider screens.
+- The Raven preset's buttons use a deeper blue so white labels reach 4.5:1, and its light borders are easier to see. The Sivir preset's muted text is a step darker.
+- The default primary is a slightly deeper blue, so white button labels reach 4.5:1 contrast.
+- Light-mode code comments, keywords, built-ins and tags are darker, so each reaches 4.5:1 contrast.
+- Checkbox and Radio Group indicators are a step larger, about 16px, to sit evenly with their labels.
+- Disabled Switch, Checkbox and Radio Group rows dim the control and its label but keep the description readable.
+- Soft Badge variants use darker text, so labels like Active and Failed read clearly on their tint.
+- The Switch track is easier to see when off.
+- Code Block's copy button no longer sits on top of long lines. The code fades out before it.
+- The Raven preset lifts cards one step off the page, so they no longer blend into the true-black or white background.
+- Toast actions, Markdown links and the selected Question option use a primary text color that reaches 4.5:1 contrast in dark mode.
+- An off Switch has a visible track outline, matching unchecked Checkbox and Radio Group borders.
+- The Slider handle is wider and stronger, and its filled range is easier to tell apart from the empty track.
+- Disabled primary and destructive Buttons use a flat neutral face with muted text instead of fading the colored fill, so the label stays readable.
+- Slider labels stay readable over the filled range in light and dark mode.
+- Soft Badge text is darker again, so Online and Syncing labels reach 4.5:1 on their tint.
+- The Command search placeholder uses full muted text, so it reaches 4.5:1 contrast.

@@ -8,7 +8,7 @@
     const slider = getSliderContext();
     const TEXT_SELECTOR = '[data-ui="slider-label"], [data-ui="slider-value"]';
     const EDGE_INSET = 4;
-    const TEXT_CLEARANCE = 2;
+    const TEXT_CLEARANCE = 8;
 
     let element = $state<HTMLSpanElement>();
     let ducked = $state(false);
@@ -19,18 +19,18 @@
         }
 
         if (slider.dragging) {
-            return 'scale-y-100 bg-foreground/55';
+            return 'scale-y-100 bg-foreground/80';
         }
 
         if (slider.focusVisible) {
-            return 'scale-y-80 bg-foreground/50';
+            return 'scale-y-90 bg-foreground/70';
         }
 
         if (slider.disabled) {
-            return 'scale-y-60 bg-foreground/20';
+            return 'scale-y-70 bg-foreground/25';
         }
 
-        return 'scale-y-60 bg-foreground/20 group-hover/slider:scale-y-80 group-hover/slider:bg-foreground/35';
+        return 'scale-y-75 bg-foreground/55 group-hover/slider:scale-y-90 group-hover/slider:bg-foreground/70';
     });
 
     function overlapsText(thumb: HTMLSpanElement) {
@@ -97,7 +97,7 @@
     data-ducked={ducked ? '' : undefined}
     class={cn(
         className,
-        'pointer-events-none absolute top-1/2 h-5 w-0.75 -translate-y-1/2 rounded-full transition-[scale,background-color,opacity] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-out)] motion-reduce:transition-none',
+        'pointer-events-none absolute top-1/2 h-5 w-1 -translate-y-1/2 rounded-full transition-[scale,background-color,opacity] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-out)] motion-reduce:transition-none',
         tone
     )}
     style:left={`max(${EDGE_INSET}px, calc(${slider.fill}% - 7px))`}

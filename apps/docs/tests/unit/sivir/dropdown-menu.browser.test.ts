@@ -47,6 +47,23 @@ describe('DropdownMenu -- open and close', () => {
         await expect.element(page.getByTestId('item-1')).not.toBeInTheDocument();
     });
 
+    it('returns focus to the trigger when Escape closes the menu from an item', async () => {
+        render(DropdownMenuFixture, {});
+        await flush();
+        await openMenu();
+        const item = document.querySelector('[data-testid="item-1"]')?.closest('button');
+        item?.focus();
+
+        await userEvent.keyboard('{Escape}');
+        await flush();
+
+        const trigger = document
+            .querySelector('[data-testid="dropdown-trigger"]')
+            ?.closest('button');
+        expect(trigger).toBeTruthy();
+        expect(document.activeElement).toBe(trigger);
+    });
+
     it('closes on click outside', async () => {
         render(DropdownMenuFixture, {});
         await flush();

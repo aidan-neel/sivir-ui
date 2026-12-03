@@ -97,9 +97,16 @@
         inset 0 0 0 var(--border-size) var(--color-border),
         inset 0 -2px 3px -2px rgb(15 15 16 / 0.08), inset 0 1px 0 0 rgb(255 255 255 / 0.4);
     --elevation-button-outline:
-        inset 0 0 0 var(--border-size) var(--color-border),
-        inset 0 -2px 3px -2px rgb(15 15 16 / 0.08), inset 0 1px 0 0 rgb(255 255 255 / 0.45);
-    --focus-ring: 0 0 0 3px var(--color-ring);
+        inset 0 0 0 var(--border-size) var(--color-border), 0 1px 1px rgb(0 0 0 / 0.025);
+    --elevation-button-primary:
+        inset 0 0 0 var(--border-size)
+        color-mix(in srgb, var(--color-primary) 80%, var(--color-foreground)),
+        inset 0 calc(var(--border-size) * 2) 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.08);
+    --surface-button-outline: linear-gradient(transparent, rgb(0 0 0 / 0.012));
+    --surface-button-primary: linear-gradient(rgb(255 255 255 / 0.1), transparent);
+    --focus-ring:
+        0 0 0 2px var(--color-card),
+        0 0 0 4px color-mix(in srgb, var(--color-ring), var(--color-primary) 60%);
 
     --motion-duration-hover: 120ms;
     --motion-duration-menu: 40ms;
@@ -153,10 +160,10 @@
     --color-secondary: var(--sivir-neutral-100);
     --color-border: var(--sivir-neutral-150);
     --color-border-strong: var(--sivir-neutral-300);
-    --color-input: var(--sivir-neutral-300);
+    --color-input: hsl(60 3% 70%);
     --color-foreground: var(--sivir-neutral-900);
     --color-foreground-muted: var(--sivir-neutral-500);
-    --color-primary: #1e78e6;
+    --color-primary: #1b6ee0;
     --color-primary-hover: color-mix(in srgb, var(--color-primary) 78%, black);
     --color-on-primary: hsl(0 0% 100%);
     --color-button-foreground: var(--color-foreground);
@@ -177,14 +184,14 @@
     --color-field: var(--color-card);
     --color-field-hover: var(--color-secondary);
     --color-field-foreground: var(--color-foreground);
-    --color-code-comment: #6a737d;
-    --color-code-keyword: #d73a49;
+    --color-code-comment: #636c76;
+    --color-code-keyword: #c4313f;
     --color-code-string: #032f62;
     --color-code-number: #005cc5;
     --color-code-function: #6f42c1;
     --color-code-property: #005cc5;
-    --color-code-builtin: #e36209;
-    --color-code-entity: #22863a;
+    --color-code-builtin: #b94d00;
+    --color-code-entity: #1f7a35;
     --color-code-meta: #005cc5;
     --code-block-token-comment: var(--color-code-comment);
     --code-block-token-keyword: var(--color-code-keyword);
@@ -226,7 +233,7 @@
     --color-secondary: hsl(0 0% 14.5%);
     --color-border: hsl(0 0% 16.5%);
     --color-border-strong: hsl(0 0% 26%);
-    --color-input: hsl(0 0% 24%);
+    --color-input: hsl(0 0% 36%);
     --color-overlay: rgb(0 0 0 / 0.55);
     --color-field: var(--color-secondary);
     --color-code-comment: #8b949e;
@@ -243,8 +250,8 @@
         inset 0 0 0 var(--border-size) var(--color-border), inset 0 -2px 3px -2px rgb(0 0 0 / 0.32),
         inset 0 1px 0 0 rgb(255 255 255 / 0.05);
     --elevation-button-outline:
-        inset 0 0 0 var(--border-size) var(--color-border), inset 0 -2px 3px -2px rgb(0 0 0 / 0.32),
-        inset 0 1px 0 0 rgb(255 255 255 / 0.05);
+        inset 0 0 0 var(--border-size) var(--color-border), 0 1px 1px rgb(0 0 0 / 0.1);
+    --surface-button-outline: linear-gradient(rgb(255 255 255 / 0.012), transparent);
 }
 
 /*

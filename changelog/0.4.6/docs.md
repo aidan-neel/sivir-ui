@@ -1,0 +1,23 @@
+- Component previews size to their example instead of a fixed tall frame.
+- Install commands no longer color words like `select` and `add` as shell keywords.
+- The Tabs example shows a panel for each tab.
+- Studio no longer covers the preview with a toast when a preset loads, and leaves room for the Customize button on small screens.
+- Docs paragraphs wrap at a readable line length.
+- The docs sidebar keeps the logo, GitHub link and theme toggle pinned while its list scrolls.
+- The home page example card has Comment and Resolve actions, and its theme swatches are larger tap targets.
+- The Sidebar example is tall enough to show every page without clipping a row.
+- Component previews sit on a subtle dot grid.
+- On small screens, the home page shows the theme swatches above the example card and moves the install command below it.
+- The Studio Customize sheet has a visible title and close button on small screens.
+- Studio color swatches have a stronger outline, so white values stay visible.
+- The Studio canvas leaves room below the last card, and team member names use full-strength text.
+- Docs sidebar links fade as they scroll under the pinned header.
+- The mobile docs menu no longer lists Docs and Components twice.
+- The docs sidebar has a Find a page filter. Enter opens the first match and Escape clears it.
+- The Checkbox, Message and Tabs previews open on a fuller example: a checked box with its description, a named conversation, and panels with rows.
+- The Button icon group example sits in a toolbar, and the Card confirmation example uses a destructive Discard button.
+- The Command example hides its navigate and open hints when nothing matches.
+- Previous and next page buttons are larger on touch screens, and the home example's assignee avatar is easier to read.
+- Preview stages are shorter around small controls.
+- The vertical Tabs example shows a panel beside its list.
+- The sidebar's Dev only and component count labels reach 4.5:1 contrast, and the home page's black theme swatch has a visible edge in dark mode.

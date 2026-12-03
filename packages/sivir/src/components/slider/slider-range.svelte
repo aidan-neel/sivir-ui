@@ -8,14 +8,14 @@
     const slider = getSliderContext();
     const tone = $derived.by(() => {
         if (slider.dragging) {
-            return 'bg-foreground/10';
+            return 'bg-foreground/[0.17]';
         }
 
         if (slider.disabled) {
-            return 'bg-foreground/[0.06]';
+            return 'bg-foreground/[0.07]';
         }
 
-        return 'bg-foreground/[0.06] group-hover/slider:bg-foreground/[0.08]';
+        return 'bg-foreground/[0.13] group-hover/slider:bg-foreground/[0.15]';
     });
 </script>
 

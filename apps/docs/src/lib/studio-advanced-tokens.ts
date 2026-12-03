@@ -171,7 +171,7 @@ export const colorTokenDefinitions = [
         name: '--color-primary',
         label: 'Brand',
         group: 'Brand',
-        fallback: '#1e78e6'
+        fallback: '#1b6ee0'
     },
     {
         name: '--color-primary-hover',
@@ -277,14 +277,14 @@ export const colorTokenDefinitions = [
         name: '--color-code-comment',
         label: 'Comment',
         group: 'Code',
-        fallback: '#6a737d',
+        fallback: '#636c76',
         darkFallback: '#8b949e'
     },
     {
         name: '--color-code-keyword',
         label: 'Keyword',
         group: 'Code',
-        fallback: '#d73a49',
+        fallback: '#c4313f',
         darkFallback: '#ff7b72'
     },
     {
@@ -319,14 +319,14 @@ export const colorTokenDefinitions = [
         name: '--color-code-builtin',
         label: 'Builtin',
         group: 'Code',
-        fallback: '#e36209',
+        fallback: '#b94d00',
         darkFallback: '#ffa657'
     },
     {
         name: '--color-code-entity',
         label: 'Entity',
         group: 'Code',
-        fallback: '#22863a',
+        fallback: '#1f7a35',
         darkFallback: '#7ee787'
     },
     {
@@ -1309,7 +1309,19 @@ export const detailTokenDefinitions = [
         name: '--elevation-button-outline',
         label: 'Outline button',
         group: 'Shadows',
-        fallback: 'inset 0 0 0 var(--border-size) var(--color-border)',
+        fallback:
+            'inset 0 0 0 var(--border-size) var(--color-border), 0 1px 1px rgb(0 0 0 / 0.025)',
+        darkFallback:
+            'inset 0 0 0 var(--border-size) var(--color-border), 0 1px 1px rgb(0 0 0 / 0.1)',
+        kind: 'shadow',
+        scope: 'mode'
+    },
+    {
+        name: '--elevation-button-primary',
+        label: 'Primary button',
+        group: 'Shadows',
+        fallback:
+            'inset 0 0 0 var(--border-size) color-mix(in srgb, var(--color-primary) 80%, var(--color-foreground)), inset 0 calc(var(--border-size) * 2) 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.08)',
         kind: 'shadow',
         scope: 'mode'
     },
@@ -1317,7 +1329,8 @@ export const detailTokenDefinitions = [
         name: '--focus-ring',
         label: 'Focus ring shadow',
         group: 'Shadows',
-        fallback: '0 0 0 3px var(--color-ring)',
+        fallback:
+            '0 0 0 2px var(--color-card), 0 0 0 4px color-mix(in srgb, var(--color-ring), var(--color-primary) 60%)',
         kind: 'shadow',
         scope: 'mode'
     },

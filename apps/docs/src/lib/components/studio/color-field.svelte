@@ -37,7 +37,7 @@
         <span class="ml-auto flex shrink-0 items-center gap-2">
             <span class="font-mono text-xs text-foreground">{value}</span>
             <span
-                class="size-4 shrink-0 rounded-full ring-1 ring-inset ring-[color-mix(in_srgb,var(--color-foreground)_12%,transparent)]"
+                class="size-4 shrink-0 rounded-full ring-1 ring-inset ring-[color-mix(in_srgb,var(--color-foreground)_20%,transparent)]"
                 style:background={value}
             ></span>
         </span>

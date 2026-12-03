@@ -59,7 +59,7 @@ describe('ui.css Tier 2 semantic', () => {
     it('maps semantic color tokens to neutral/blue primitives', () => {
         expect(css).toContain('--color-background: var(--sivir-neutral-10)');
         expect(css).toContain('--color-card: var(--sivir-neutral-0)');
-        expect(css).toContain('--color-primary: #1e78e6');
+        expect(css).toContain('--color-primary: #1b6ee0');
         expect(css).toContain(
             '--color-ring: color-mix(in srgb, var(--color-primary) 30%, transparent)'
         );
@@ -99,7 +99,7 @@ describe('ui.css Tier 3 + structure', () => {
     /** Mirrors the budget in packages/sivir/release.test.ts -- keep the two in step. */
     it('stays within the release size budget', () => {
         const normalizedCss = css.replace(/\s+/g, ' ').trim();
-        expect(css.split('\n').length).toBeLessThanOrEqual(582);
+        expect(css.split('\n').length).toBeLessThanOrEqual(588);
         expect(Buffer.byteLength(normalizedCss)).toBeLessThanOrEqual(19 * 1024);
     });
 

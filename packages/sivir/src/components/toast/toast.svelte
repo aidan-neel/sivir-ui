@@ -104,7 +104,7 @@
                             class={cn(
                                 '!h-auto min-h-0 rounded-[var(--radius-sm)] !bg-transparent px-0 py-0 [font-size:var(--font-size-label)] [font-weight:var(--font-weight-button)] underline-offset-2 hover:!bg-transparent hover:underline',
                                 i === 0
-                                    ? 'text-[var(--color-primary)] hover:text-[var(--color-primary)]'
+                                    ? 'text-[color-mix(in_srgb,var(--color-primary)_75%,var(--color-foreground))]'
                                     : 'text-foreground-muted hover:text-foreground'
                             )}
                             onclick={() => {

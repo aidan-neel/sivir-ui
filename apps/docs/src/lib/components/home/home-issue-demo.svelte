@@ -1,8 +1,8 @@
 <script lang="ts">
-    import * as Combobox from '@sivir-ui/svelte/components/combobox';
+    import * as Avatar from '@sivir-ui/svelte/components/avatar';
+    import { Button } from '@sivir-ui/svelte/components/button';
     import * as Select from '@sivir-ui/svelte/components/select';
     import { Switch } from '@sivir-ui/svelte/components/switch';
-    import * as TagInput from '@sivir-ui/svelte/components/tag-input';
 
     type Option = {
         value: string;
@@ -32,25 +32,6 @@
         }
     ];
 
-    const priorities: Option[] = [
-        {
-            value: 'urgent',
-            label: 'Urgent'
-        },
-        {
-            value: 'high',
-            label: 'High'
-        },
-        {
-            value: 'medium',
-            label: 'Medium'
-        },
-        {
-            value: 'low',
-            label: 'Low'
-        }
-    ];
-
     const people: Option[] = [
         {
             value: 'maya',
@@ -74,13 +55,11 @@
     const labelClass = '[font-size:var(--font-size-body)] text-foreground-muted';
 
     let status = $state('in-progress');
-    let priority = $state('high');
-    let assignee = $state<string | undefined>();
-    let labels = $state(['checkout', 'safari']);
+    let assignee = $state('maya');
     let notify = $state(true);
 
     const statusLabel = $derived(labelFor(statuses, status));
-    const priorityLabel = $derived(labelFor(priorities, priority));
+    const assigneeLabel = $derived(labelFor(people, assignee));
 
     function labelFor(options: Option[], value: string) {
         const match = options.find((option) => {
@@ -89,11 +68,20 @@
 
         return match?.label ?? value;
     }
+
+    function initialsOf(name: string) {
+        return name
+            .split(' ')
+            .map((part) => {
+                return part.charAt(0);
+            })
+            .join('');
+    }
 </script>
 
 <section
     aria-labelledby="home-issue-title"
-    class="flex w-full max-w-sm flex-col gap-5 rounded-[var(--radius-xl)] bg-card p-5 shadow-[inset_0_0_0_var(--border-size)_var(--color-border)]"
+    class="flex w-full max-w-sm flex-col gap-5 rounded-[var(--radius-xl)] bg-card p-5 lg:max-w-[27rem] lg:gap-6 lg:p-6 shadow-[inset_0_0_0_var(--border-size)_var(--color-border),var(--elevation-float)] transition-[translate,box-shadow] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_var(--border-size)_var(--color-border),var(--elevation-modal)] motion-reduce:transition-none"
 >
     <div class="flex flex-col gap-1.5">
         <h3
@@ -124,28 +112,15 @@
 
         <div class={rowClass}>
             <span class={labelClass}>Assignee</span>
-            <div class="w-48">
-                <Combobox.Root bind:value={assignee}>
-                    <Combobox.Trigger placeholder="Assign someone" class="w-full" />
-                    <Combobox.Content>
-                        <Combobox.Results>
-                            {#each people as person (person.value)}
-                                <Combobox.Item value={person.value} label={person.label} />
-                            {/each}
-                        </Combobox.Results>
-                    </Combobox.Content>
-                </Combobox.Root>
-            </div>
-        </div>
-
-        <div class={rowClass}>
-            <span class={labelClass}>Priority</span>
-            <Select.Root bind:value={priority}>
-                <Select.Trigger variant="ghost" class="w-auto gap-1.5 px-2.5" aria-label="Priority">
-                    {priorityLabel}
+            <Select.Root bind:value={assignee}>
+                <Select.Trigger variant="ghost" class="w-auto gap-2 px-2.5" aria-label="Assignee">
+                    <Avatar.Root size="sm" class="size-6.5">
+                        <Avatar.Fallback>{initialsOf(assigneeLabel)}</Avatar.Fallback>
+                    </Avatar.Root>
+                    {assigneeLabel}
                 </Select.Trigger>
                 <Select.Content dynamic>
-                    {#each priorities as option (option.value)}
+                    {#each people as option (option.value)}
                         <Select.Item value={option.value}>{option.label}</Select.Item>
                     {/each}
                 </Select.Content>
@@ -153,14 +128,12 @@
         </div>
     </div>
 
-    <TagInput.Root bind:tags={labels} label="Labels">
-        <TagInput.List />
-        <TagInput.Input placeholder="Add a label" />
-    </TagInput.Root>
+    <Switch bind:checked={notify} label="Notify watchers" />
 
-    <Switch
-        bind:checked={notify}
-        label="Notify watchers"
-        description="3 people follow this issue."
-    />
+    <div
+        class="-mx-5 -mb-5 flex justify-end gap-2 border-t-[length:var(--border-size)] border-border px-5 py-3.5 lg:-mx-6 lg:-mb-6 lg:px-6"
+    >
+        <Button variant="outline">Comment</Button>
+        <Button>Resolve</Button>
+    </div>
 </section>

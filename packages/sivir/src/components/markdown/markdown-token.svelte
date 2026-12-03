@@ -150,7 +150,7 @@
                 title={token.title ?? undefined}
                 target={isExternalUrl(href) ? '_blank' : undefined}
                 rel={isExternalUrl(href) ? 'noopener noreferrer' : undefined}
-                class="break-words text-primary underline decoration-primary/50 underline-offset-2 [text-decoration-skip-ink:auto] [text-decoration-thickness:from-font] [text-underline-position:from-font] hover:decoration-primary focus-visible:rounded-[var(--radius-sm)] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
+                class="break-words text-[color-mix(in_srgb,var(--color-primary)_75%,var(--color-foreground))] underline decoration-primary/50 underline-offset-2 [text-decoration-skip-ink:auto] [text-decoration-thickness:from-font] [text-underline-position:from-font] hover:decoration-primary focus-visible:rounded-[var(--radius-sm)] focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
             >
                 <Self tokens={token.tokens ?? [{ type: 'text', text: token.text ?? href }]} />
             </a>

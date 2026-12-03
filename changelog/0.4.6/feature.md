@@ -1,0 +1,5 @@
+- Primary and outline buttons are raised: primary gets a darker rim, a soft light from the top, and a short drop shadow, and outline gets a card face that darkens faintly toward the bottom. Themes with `controlShadows: false` keep them flat.
+- New `--elevation-button-primary` token sets the primary button's rim and shadow.
+- Slider text is one weight step heavier, at rest and while dragging.
+- The docs home page is now a single screen: the pitch on the left and one live issue card on the right, with swatches that switch the whole page between built-in themes.
+- Command results carry `data-empty` while a search has no matches, so footer hints can hide until there is something to act on.

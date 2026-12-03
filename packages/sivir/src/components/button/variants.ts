@@ -9,20 +9,32 @@ export const button = tv({
              * popover or menu trigger reads as hovered for as long as its surface
              * is open.
              */
+            /**
+             * Primary is raised: a rim darker than the fill, a soft light from the
+             * top, and a short drop shadow. The light is a translucent image over
+             * the fill, so hover still shows, and focus keeps the lift. Disabled
+             * drops the brand fill for a flat secondary face with muted text, so the
+             * label stays readable instead of fading the whole control.
+             */
             primary:
-                'bg-primary text-[var(--color-on-primary)] shadow-[inset_0_0_0_var(--border-size)_var(--color-primary-stroke)] hover:bg-[var(--color-primary-hover)] data-[state=open]:bg-[var(--color-primary-hover)]',
+                'bg-primary bg-[image:var(--surface-button-primary)] text-[var(--color-on-primary)] shadow-[inset_0_0_0_var(--border-size)_var(--color-primary-stroke),var(--elevation-button-primary)] hover:bg-[var(--color-primary-hover)] data-[state=open]:bg-[var(--color-primary-hover)] focus-visible:shadow-[var(--focus-ring),inset_0_0_0_var(--border-size)_var(--color-primary-stroke),var(--elevation-button-primary)] disabled:opacity-100 disabled:bg-secondary disabled:bg-none disabled:text-foreground-muted disabled:shadow-[inset_0_0_0_var(--border-size)_var(--color-border)]',
             secondary:
                 'bg-secondary text-[var(--color-button-foreground)] hover:bg-[color-mix(in_srgb,var(--color-secondary)_92%,var(--color-foreground))] data-[state=open]:bg-[color-mix(in_srgb,var(--color-secondary)_92%,var(--color-foreground))]',
             ghost: 'bg-transparent text-[var(--color-button-foreground)] hover:bg-foreground/[0.08] data-[state=open]:bg-foreground/[0.08]',
             quiet: 'bg-transparent text-[var(--color-button-foreground)]',
             /**
-             * Outline keeps the soft raised shadow. Focus composes the ring on top
+             * Outline is a card face that darkens faintly toward the bottom, with a
+             * hairline rim and a short drop shadow. Focus composes the ring on top
              * of the lift so the raised look survives focus.
              */
             outline:
-                'bg-card text-[var(--color-button-foreground)] shadow-[var(--elevation-button-outline)] hover:bg-secondary data-[state=open]:bg-secondary focus-visible:shadow-[var(--focus-ring),var(--elevation-button-outline)]',
+                'bg-card bg-[image:var(--surface-button-outline)] text-[var(--color-button-foreground)] shadow-[var(--elevation-button-outline)] hover:bg-secondary data-[state=open]:bg-secondary focus-visible:shadow-[var(--focus-ring),var(--elevation-button-outline)]',
+            /**
+             * Destructive is raised like primary, on the error color darkened enough
+             * to keep white text at 4.5:1 in both modes.
+             */
             destructive:
-                'bg-error-soft text-[var(--color-error)] hover:bg-[color-mix(in_srgb,var(--color-error)_20%,transparent)] data-[state=open]:bg-[color-mix(in_srgb,var(--color-error)_20%,transparent)]',
+                'bg-[color-mix(in_srgb,var(--color-error)_85%,black)] bg-[image:var(--surface-button-primary)] text-white shadow-[inset_0_0_0_var(--border-size)_color-mix(in_srgb,var(--color-error)_65%,black),var(--elevation-button-primary)] hover:bg-[color-mix(in_srgb,var(--color-error)_75%,black)] data-[state=open]:bg-[color-mix(in_srgb,var(--color-error)_75%,black)] focus-visible:shadow-[var(--focus-ring),inset_0_0_0_var(--border-size)_color-mix(in_srgb,var(--color-error)_65%,black),var(--elevation-button-primary)] disabled:opacity-100 disabled:bg-secondary disabled:bg-none disabled:text-foreground-muted disabled:shadow-[inset_0_0_0_var(--border-size)_var(--color-border)]',
             /**
              * A clickable Panel: the same interaction as `outline` wearing Panel's
              * concentric frame -- the semantic border outside and the inset surface

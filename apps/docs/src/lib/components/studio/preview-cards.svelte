@@ -332,7 +332,11 @@
                         <Avatar.Fallback>{member.initials}</Avatar.Fallback>
                     </Avatar.Root>
                     <div class="flex min-w-0 flex-1 flex-col">
-                        <Typography.Text class="truncate">{member.name}</Typography.Text>
+                        <span
+                            class="truncate [font-size:var(--font-size-body)] [font-weight:var(--font-weight-label)] leading-snug text-foreground"
+                        >
+                            {member.name}
+                        </span>
                         <Typography.Metadata class="truncate">{member.email}</Typography.Metadata>
                     </div>
                     <Select.Root bind:value={members[index].role}>

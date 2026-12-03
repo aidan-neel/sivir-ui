@@ -63,12 +63,16 @@
                 </Command.Group>
             </Command.Results>
             <Command.Footer class="max-sm:hidden">
-                <span class="flex items-center gap-1.5">
+                <span
+                    class="flex items-center gap-1.5 in-[[data-ui=command-content]:has([data-ui=command-results][data-empty])]:hidden"
+                >
                     <Shortcut shortcut="up" />
                     <Shortcut shortcut="down" />
                     navigate
                 </span>
-                <span class="flex items-center gap-1.5">
+                <span
+                    class="flex items-center gap-1.5 in-[[data-ui=command-content]:has([data-ui=command-results][data-empty])]:hidden"
+                >
                     <Shortcut shortcut="enter" />
                     open
                 </span>

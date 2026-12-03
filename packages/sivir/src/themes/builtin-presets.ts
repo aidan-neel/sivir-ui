@@ -217,31 +217,37 @@ export const ravenTheme: Theme = {
     foundation: {
         light: {
             base: '#ffffff',
-            border: '#eff3f4',
-            background: '#ffffff',
-            secondary: '#f7f9f9',
+            border: '#dfe5e8',
+            background: '#f5f8f9',
+            secondary: '#eef2f3',
             foreground: '#0f1419',
             foregroundMuted: '#536471',
             onPrimary: '#ffffff',
             buttonForeground: '#0f1419'
         },
         dark: {
-            base: '#000000',
+            base: '#0e1012',
             border: '#2f3336',
             background: '#000000',
-            secondary: '#16181c',
+            secondary: '#181b1f',
             foreground: '#e7e9ea',
-            foregroundMuted: '#71767b',
+            foregroundMuted: '#7f858a',
             onPrimary: '#ffffff',
             buttonForeground: '#e7e9ea'
         }
     },
     tokens: {
         light: {
-            '--color-input': '#cfd9de'
+            '--color-primary': '#0b74b5',
+            '--color-primary-hover': 'color-mix(in srgb, #0b74b5 85%, black)',
+            '--color-ring': 'color-mix(in srgb, #1d9bf0 30%, transparent)',
+            '--color-input': '#a9b7be'
         },
         dark: {
-            '--color-input': '#333639'
+            '--color-primary': '#0b74b5',
+            '--color-primary-hover': 'color-mix(in srgb, #0b74b5 85%, black)',
+            '--color-ring': 'color-mix(in srgb, #1d9bf0 30%, transparent)',
+            '--color-input': '#55595e'
         },
         shared: {
             '--radius-sm': '4px',
@@ -310,7 +316,7 @@ export const sivirTheme: Theme = {
             background: '#faf9f5',
             secondary: '#f0eee6',
             foreground: '#141413',
-            foregroundMuted: '#73726c',
+            foregroundMuted: '#6b6a64',
             onPrimary: '#ffffff',
             buttonForeground: '#141413'
         },
@@ -327,10 +333,10 @@ export const sivirTheme: Theme = {
     },
     tokens: {
         light: {
-            '--color-input': '#dcd9cc'
+            '--color-input': '#b9b5a7'
         },
         dark: {
-            '--color-input': '#3d3d3a'
+            '--color-input': '#5e5d58'
         },
         shared: {
             '--sivir-space-unit': '3.4px',
@@ -338,6 +344,7 @@ export const sivirTheme: Theme = {
             '--radius-md': '7px',
             '--radius-lg': '9px',
             '--radius-xl': '13px',
+            '--size-control-md': '30px',
             '--size-button-md': '32px',
             '--padding-button-x': '9px',
             '--motion-duration-step-in': '30ms',
@@ -413,7 +420,7 @@ export const clawdTheme: Theme = {
             background: '#faf9f5',
             secondary: '#f0eee6',
             foreground: '#141413',
-            foregroundMuted: '#73726c',
+            foregroundMuted: '#6b6a64',
             onPrimary: '#ffffff',
             buttonForeground: '#141413'
         },
@@ -430,7 +437,7 @@ export const clawdTheme: Theme = {
     },
     tokens: {
         light: {
-            '--color-input': '#dcd9cc',
+            '--color-input': '#b9b5a7',
             ...codeTokens({
                 comment: '#8c8779',
                 keyword: '#b5452a',
@@ -447,7 +454,7 @@ export const clawdTheme: Theme = {
             '--color-primary': '#e8e8e8',
             '--color-primary-hover': 'color-mix(in srgb, #e8e8e8 78%, black)',
             '--color-ring': 'color-mix(in srgb, #e8e8e8 30%, transparent)',
-            '--color-input': '#3d3d3a',
+            '--color-input': '#5e5d58',
             ...codeTokens({
                 comment: '#8c8779',
                 keyword: '#e8917a',
@@ -516,7 +523,7 @@ export const inspirationTheme: Theme = {
     slug: 'inspiration',
     name: 'Inspiration',
     description: 'Violet primary, sharp corners, heavier type, and quick, unblurred menus.',
-    brand: '#bc3afc',
+    brand: '#a92ee6',
     neutral: 'warm',
     radius: 'sharp',
     density: 'default',
@@ -532,7 +539,7 @@ export const inspirationTheme: Theme = {
             background: '#fdfdfc',
             secondary: '#f0f0ef',
             foreground: '#1f1f1e',
-            foregroundMuted: '#808080',
+            foregroundMuted: '#737373',
             onPrimary: '#ffffff',
             buttonForeground: '#1c1c1b'
         },
@@ -549,9 +556,9 @@ export const inspirationTheme: Theme = {
     },
     tokens: {
         dark: {
-            '--color-primary': '#be3dff',
-            '--color-primary-hover': 'color-mix(in srgb, #be3dff 78%, black)',
-            '--color-ring': 'color-mix(in srgb, #be3dff 30%, transparent)'
+            '--color-primary': '#a92ee6',
+            '--color-primary-hover': 'color-mix(in srgb, #a92ee6 78%, black)',
+            '--color-ring': 'color-mix(in srgb, #a92ee6 30%, transparent)'
         },
         shared: {
             '--radius-sm': '4px',

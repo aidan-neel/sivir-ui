@@ -15,7 +15,7 @@
             return 'text-foreground-muted';
         }
 
-        return 'text-foreground-muted group-hover/slider:text-foreground';
+        return 'text-[color-mix(in_srgb,var(--color-foreground)_45%,var(--color-foreground-muted))] group-hover/slider:text-foreground';
     });
 </script>
 
@@ -32,14 +32,14 @@
     <span
         class={cn(
             'min-w-0 truncate transition-[font-weight] [grid-area:1/1] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-out)] motion-reduce:transition-none',
-            slider.dragging && '[font-weight:var(--font-weight-header)]'
+            slider.dragging && '[font-weight:calc(var(--font-weight-header)+100)]'
         )}
     >
         {@render children?.()}
     </span>
     <span
         aria-hidden="true"
-        class="invisible min-w-0 truncate [font-weight:var(--font-weight-header)] [grid-area:1/1]"
+        class="invisible min-w-0 truncate [font-weight:calc(var(--font-weight-header)+100)] [grid-area:1/1]"
     >
         {@render children?.()}
     </span>

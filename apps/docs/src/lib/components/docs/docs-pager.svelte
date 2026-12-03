@@ -35,7 +35,7 @@
                 href={prevPage.href}
                 variant="outline"
                 size="icon"
-                class="size-8"
+                class="size-8 pointer-coarse:size-[var(--size-touch)]"
                 aria-label={`Previous: ${prevPage.label}`}
                 title={`Previous: ${prevPage.label}`}
             >
@@ -47,7 +47,7 @@
                 href={nextPage.href}
                 variant="outline"
                 size="icon"
-                class="size-8"
+                class="size-8 pointer-coarse:size-[var(--size-touch)]"
                 aria-label={`Next: ${nextPage.label}`}
                 title={`Next: ${nextPage.label}`}
             >

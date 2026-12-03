@@ -33,7 +33,7 @@
     data-disabled={isDisabled || undefined}
     class={cn(
         'group flex min-h-[var(--size-touch)] select-none items-start gap-2.5 md:min-h-0',
-        isDisabled ? 'cursor-not-allowed opacity-60' : 'cursor-[var(--ui-cursor-interactive)]',
+        isDisabled ? 'cursor-not-allowed' : 'cursor-[var(--ui-cursor-interactive)]',
         className
     )}
 >
@@ -49,14 +49,14 @@
         onchange={handleChange}
         class="sr-only"
     />
-    <span class="flex h-5 shrink-0 items-center">
+    <span class={cn('flex h-5 shrink-0 items-center', isDisabled && 'opacity-60')}>
         <span
             use:pressable
             data-ui="radio-group-item"
             data-state={selected ? 'checked' : 'unchecked'}
             aria-hidden="true"
             class={cn(
-                'sivir-press relative flex size-4 items-center justify-center overflow-hidden rounded-full border-[length:var(--border-size)] transition-[background-color,border-color,box-shadow,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none',
+                'sivir-press relative flex size-4.5 items-center justify-center overflow-hidden rounded-full border-[length:var(--border-size)] transition-[background-color,border-color,box-shadow,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none',
                 selected
                     ? 'border-primary bg-primary [transition-delay:100ms,0ms,0ms,0ms]'
                     : 'border-[var(--color-input)] bg-[var(--color-field)] [transition-delay:0ms]',
@@ -86,7 +86,10 @@
         <span class="flex min-w-0 flex-col gap-0.5">
             {#if label}
                 <span
-                    class="leading-5 [font-size:var(--font-size-body)] [font-weight:var(--font-weight-label)] [letter-spacing:var(--tracking-label)] text-foreground"
+                    class={cn(
+                        'leading-5 [font-size:var(--font-size-body)] [font-weight:var(--font-weight-label)] [letter-spacing:var(--tracking-label)] text-foreground',
+                        isDisabled && 'opacity-60'
+                    )}
                 >
                     {label}
                 </span>

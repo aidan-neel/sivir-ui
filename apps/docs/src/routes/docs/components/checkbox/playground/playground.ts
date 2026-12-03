@@ -9,8 +9,8 @@ export type CheckboxSettings = {
 
 export const checkboxDefaults: CheckboxSettings = {
     variant: 'default',
-    checked: false,
-    description: false,
+    checked: true,
+    description: true,
     disabled: false
 };
 

@@ -29,7 +29,7 @@
             }
             return {
                 label: m.label,
-                lang: 'bash',
+                lang: 'text',
                 value: m.id,
                 code
             };

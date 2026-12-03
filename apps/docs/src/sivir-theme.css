@@ -67,10 +67,10 @@
     --color-card: #fffefb;
     --color-panel: #fffefb;
     --color-border: #d9d5c4;
-    --color-input: #d9d5c4;
+    --color-input: #b9b5a7;
     --color-button-foreground: #141413;
     --color-foreground: #141413;
-    --color-foreground-muted: #73726c;
+    --color-foreground-muted: #6b6a64;
     --color-on-primary: #ffffff;
     --color-secondary: #f0eee6;
 }
@@ -79,7 +79,7 @@
     --color-card: #222220;
     --color-panel: #222220;
     --color-border: #3c3c39;
-    --color-input: #3c3c39;
+    --color-input: #5e5d58;
     --color-button-foreground: #faf9f5;
     --color-foreground: #faf9f5;
     --color-foreground-muted: #a1a09a;
@@ -123,13 +123,14 @@
     --sivir-space-unit: 3.4px;
     --size-button-sm: 28px;
     --size-button-md: 32px;
+    --size-control-md: 30px;
     --size-button-lg: 40px;
 }
 :root:not(.dark) {
-    --color-input: #dcd9cc;
+    --color-input: #b9b5a7;
 }
 .dark {
-    --color-input: #3d3d3a;
+    --color-input: #5e5d58;
 }
 :root:not(.dark) {
     --color-primary-stroke: color-mix(in srgb, black 14%, transparent);
@@ -236,7 +237,7 @@
     font-size: calc(var(--font-size-body) * 1.1);
 }
 [data-ui='command-search'] > input::placeholder {
-    color: color-mix(in oklab, var(--color-foreground-muted) 70%, transparent);
+    color: var(--color-foreground-muted);
 }
 [data-ui='command-results'] {
     padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 1.5);

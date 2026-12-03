@@ -170,6 +170,8 @@ src/lib/sivir/components/button/
                 <Typography.InlineCode>--elevation-1</Typography.InlineCode>,
                 <Typography.InlineCode>--elevation-float</Typography.InlineCode>,
                 <Typography.InlineCode>--elevation-control</Typography.InlineCode>,
+                <Typography.InlineCode>--elevation-button-primary</Typography.InlineCode>,
+                <Typography.InlineCode>--elevation-button-outline</Typography.InlineCode>,
                 <Typography.InlineCode>--elevation-modal</Typography.InlineCode>
             </li>
         </ul>

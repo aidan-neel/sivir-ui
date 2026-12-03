@@ -1,10 +1,13 @@
 <script lang="ts">
+    import Search from '@lucide/svelte/icons/search';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import { Input } from '@sivir-ui/svelte/components/input';
     import { travelingHighlight } from '@sivir-ui/svelte/utils';
     import { blocks } from '#lib/blocks.js';
     import Logo from '#lib/components/logo.svelte';
     import { components, sanitizeComponent } from '#lib/components.js';
     import { dev } from '$app/env';
+    import { goto } from '$app/navigation';
     import { page } from '$app/state';
     import GitHubLink from './github-link.svelte';
     import ThemeToggle from './theme-toggle.svelte';
@@ -53,6 +56,37 @@
             }))
     ];
 
+    let query = $state('');
+    const normalizedQuery = $derived(query.trim().toLowerCase());
+    const visibleGettingStarted = $derived(gettingStartedItems.filter(matchesQuery));
+    const visibleBlocks = $derived(blockItems.filter(matchesQuery));
+    const visibleComponents = $derived(componentItems.filter(matchesQuery));
+    const firstMatch = $derived(
+        [...visibleGettingStarted, ...(dev ? visibleBlocks : []), ...visibleComponents][0]
+    );
+
+    function matchesQuery(item: NavItem): boolean {
+        return item.label.toLowerCase().includes(normalizedQuery);
+    }
+
+    async function handleFilterKeydown(event: KeyboardEvent) {
+        if (event.key === 'Escape' && query !== '') {
+            event.preventDefault();
+            query = '';
+            return;
+        }
+
+        if (event.key !== 'Enter' || !normalizedQuery || !firstMatch) {
+            return;
+        }
+
+        event.preventDefault();
+        const target = firstMatch.href;
+        query = '';
+        onNavigate?.();
+        await goto(target);
+    }
+
     $effect(() => {
         void pageName;
         const activeLink = asideEl?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -97,71 +131,99 @@
     bind:this={asideEl}
     class={`${classProp} hide-scrollbar flex flex-col overflow-y-auto overscroll-contain pb-6`}
 >
-    <div class="flex items-center justify-between gap-2 pl-2">
-        <Logo />
+    <div
+        class="sticky -top-5 z-10 -mx-3 -mt-5 flex flex-col gap-3 bg-background pt-5 pr-3 pb-3 pl-5 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-5 after:bg-linear-to-b after:from-background after:to-transparent"
+    >
+        <div class="flex items-center justify-between gap-2">
+            <Logo />
 
-        <div class="-my-1 flex items-center">
-            <GitHubLink
-                {starCount}
-                variant="quiet"
-                iconClass="size-3.5 opacity-60 transition-opacity group-hover:opacity-100"
-                class="h-7 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs text-foreground-muted hover:text-foreground"
-            />
-            <ThemeToggle
-                variant="quiet"
-                iconSize={14}
-                class="size-7 rounded-[var(--radius-md)] text-foreground-muted hover:text-foreground"
-            />
+            <div class="-my-1 flex items-center">
+                <GitHubLink
+                    {starCount}
+                    variant="quiet"
+                    iconClass="size-3.5 opacity-60 transition-opacity group-hover:opacity-100"
+                    class="h-7 gap-1.5 rounded-[var(--radius-md)] px-2 text-xs text-foreground-muted hover:text-foreground"
+                />
+                <ThemeToggle
+                    variant="quiet"
+                    iconSize={14}
+                    class="size-7 rounded-[var(--radius-md)] text-foreground-muted hover:text-foreground"
+                />
+            </div>
         </div>
+
+        <search>
+            <Input
+                type="text"
+                bind:value={query}
+                placeholder="Find a page"
+                aria-label="Filter documentation pages"
+                autocomplete="off"
+                spellcheck="false"
+                onkeydown={handleFilterKeydown}
+            >
+                {#snippet leading()}
+                    <Search size={14} aria-hidden="true" />
+                {/snippet}
+            </Input>
+        </search>
     </div>
 
-    <nav aria-label="Documentation" class="mt-8 flex flex-col gap-8">
-        <section aria-labelledby="nav-getting-started" class="flex flex-col gap-1">
-            <h3
-                id="nav-getting-started"
-                class="px-3 pb-1 text-[13px] text-foreground-muted [font-weight:var(--font-weight-body,400)]"
-            >
-                Getting started
-            </h3>
-            <div use:travelingHighlight class="flex flex-col">
-                {#each gettingStartedItems as item (item.href)}
-                    {@render navLink(item)}
-                {/each}
-            </div>
-        </section>
-
-        {#if dev}
-            <section aria-labelledby="nav-blocks" class="flex flex-col gap-1">
+    <nav aria-label="Documentation" class="mt-5 flex flex-col gap-8">
+        {#if visibleGettingStarted.length > 0}
+            <section aria-labelledby="nav-getting-started" class="flex flex-col gap-1">
                 <h3
-                    id="nav-blocks"
-                    class="flex items-baseline gap-2 px-3 pb-1 text-[13px] text-foreground-muted [font-weight:var(--font-weight-body,400)]"
+                    id="nav-getting-started"
+                    class="px-3 pb-1 text-[13px] text-foreground-muted [font-weight:var(--font-weight-body,400)]"
                 >
-                    Blocks
-                    <span class="text-foreground-muted/70">Dev only</span>
+                    Getting started
                 </h3>
                 <div use:travelingHighlight class="flex flex-col">
-                    {#each blockItems as item (item.href)}
+                    {#each visibleGettingStarted as item (item.href)}
                         {@render navLink(item)}
                     {/each}
                 </div>
             </section>
         {/if}
 
-        <section aria-labelledby="nav-components" class="flex flex-col gap-1">
-            <h3
-                id="nav-components"
-                class="flex items-baseline gap-2 px-3 pb-1 text-[13px] text-foreground-muted [font-weight:var(--font-weight-body,400)]"
-            >
-                Components
-                <span class="tabular-nums text-foreground-muted/70">
-                    {components.length}
-                </span>
-            </h3>
-            <div use:travelingHighlight class="flex flex-col">
-                {#each componentItems as item (item.href)}
-                    {@render navLink(item)}
-                {/each}
-            </div>
-        </section>
+        {#if dev && visibleBlocks.length > 0}
+            <section aria-labelledby="nav-blocks" class="flex flex-col gap-1">
+                <h3
+                    id="nav-blocks"
+                    class="flex items-baseline gap-2 px-3 pb-1 text-[13px] text-foreground-muted [font-weight:var(--font-weight-body,400)]"
+                >
+                    Blocks
+                    <span class="text-foreground-muted">Dev only</span>
+                </h3>
+                <div use:travelingHighlight class="flex flex-col">
+                    {#each visibleBlocks as item (item.href)}
+                        {@render navLink(item)}
+                    {/each}
+                </div>
+            </section>
+        {/if}
+
+        {#if visibleComponents.length > 0}
+            <section aria-labelledby="nav-components" class="flex flex-col gap-1">
+                <h3
+                    id="nav-components"
+                    class="flex items-baseline gap-2 px-3 pb-1 text-[13px] text-foreground-muted [font-weight:var(--font-weight-body,400)]"
+                >
+                    Components
+                    <span class="tabular-nums text-foreground-muted">
+                        {components.length}
+                    </span>
+                </h3>
+                <div use:travelingHighlight class="flex flex-col">
+                    {#each visibleComponents as item (item.href)}
+                        {@render navLink(item)}
+                    {/each}
+                </div>
+            </section>
+        {/if}
+
+        {#if !firstMatch}
+            <p class="px-3 text-sm text-foreground-muted">No pages match “{query.trim()}”.</p>
+        {/if}
     </nav>
 </aside>

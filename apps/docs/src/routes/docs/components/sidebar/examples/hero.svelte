@@ -168,7 +168,7 @@
     bind:open
     {collapsible}
     {variant}
-    class="h-120 rounded-[var(--radius-xl)] border border-border"
+    class="h-[29rem] rounded-[var(--radius-xl)] border border-border"
 >
     <Sidebar.Panel {side} aria-label="Workspace">
         <Sidebar.Header

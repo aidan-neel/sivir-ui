@@ -46,8 +46,9 @@ bunx @sivir-ui/svelte add button`;
             <Typography.InlineCode>sivir</Typography.InlineCode>
             CLI to copy component files into your repo and edit them like your own code.
             <Typography.InlineCode>sivir add</Typography.InlineCode>
-            does not overwrite existing files unless you pass
-            <Typography.InlineCode>--overwrite</Typography.InlineCode>.
+            keeps existing files unless you pass the
+            <Typography.InlineCode class="whitespace-nowrap">--overwrite</Typography.InlineCode>
+            flag.
         </Typography.Text>
     </section>
 

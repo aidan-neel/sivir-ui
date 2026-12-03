@@ -5,8 +5,12 @@
     import { Button } from '@sivir-ui/svelte/components/button';
 </script>
 
-<div class="flex items-center gap-2">
-    <Button variant="ghost" aria-label="Download"><Download size={14} /></Button>
-    <Button variant="ghost" aria-label="Send"><Send size={14} /></Button>
-    <Button variant="ghost" aria-label="Delete"><Trash size={14} /></Button>
+<div
+    role="toolbar"
+    aria-label="File actions"
+    class="flex gap-1 rounded-[var(--radius-lg)] border border-border bg-card p-1"
+>
+    <Button variant="ghost" size="icon" aria-label="Download"><Download size={14} /></Button>
+    <Button variant="ghost" size="icon" aria-label="Send"><Send size={14} /></Button>
+    <Button variant="ghost" size="icon" aria-label="Delete"><Trash size={14} /></Button>
 </div>

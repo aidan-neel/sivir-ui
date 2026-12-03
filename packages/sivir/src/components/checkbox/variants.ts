@@ -9,7 +9,7 @@ export const checkbox = tv({
                 'rounded-lg border-[length:var(--border-size)] p-4 focus-within:bg-secondary hover:bg-secondary'
         },
         disabled: {
-            true: 'opacity-60',
+            true: 'cursor-not-allowed',
             false: ''
         },
         checked: {
@@ -31,15 +31,25 @@ export const checkbox = tv({
 });
 
 export const checkboxBox = tv({
-    base: 'sivir-press flex size-4 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border-[length:var(--border-size)] p-0 transition-[background-color,border-color,box-shadow,transform,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none peer-focus-visible:shadow-[var(--focus-ring)]',
+    base: 'sivir-press flex size-4.5 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border-[length:var(--border-size)] p-0 transition-[background-color,border-color,box-shadow,transform,scale] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-press)] motion-reduce:transition-none peer-focus-visible:shadow-[var(--focus-ring)]',
     variants: {
         checked: {
             true: 'border-primary bg-primary',
-            false: 'border-border bg-[var(--color-field)] peer-hover:bg-[var(--color-field-hover)] peer-focus-visible:bg-[var(--color-field-hover)]'
+            false: 'border-[var(--color-input)] bg-[var(--color-field)] peer-hover:border-[var(--color-foreground-muted)] peer-hover:bg-[var(--color-field-hover)] peer-focus-visible:bg-[var(--color-field-hover)]'
+        },
+        disabled: {
+            true: 'opacity-60',
+            false: ''
         }
     }
 });
 
 export const checkboxText = tv({
-    base: '[font-size:var(--font-size-body)] [font-weight:var(--font-weight-body)] [letter-spacing:var(--tracking-body)] text-text'
+    base: '[font-size:var(--font-size-body)] [font-weight:var(--font-weight-body)] [letter-spacing:var(--tracking-body)] text-text',
+    variants: {
+        disabled: {
+            true: 'opacity-60',
+            false: ''
+        }
+    }
 });

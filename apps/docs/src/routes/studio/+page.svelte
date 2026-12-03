@@ -205,11 +205,12 @@
     const STUDIO_META_KEY = 'sivir-studio-meta-v2';
     const EDIT_TOKEN_KEY_PREFIX = 'sivir-studio-edit-token-v1:';
     const FLAT_CONTROL_SHADOW = 'inset 0 0 0 var(--border-size) var(--color-border)';
+    const FLAT_PRIMARY_BUTTON_SHADOW = '0 0 transparent';
     const fontWeights = ['400', '500', '600', '700'] as const;
     const cursorChoices = ['default', 'pointer'] as const;
 
     const brandSwatches = [
-        { label: 'Sivir blue', value: '#1e78e6' },
+        { label: 'Sivir blue', value: '#1b6ee0' },
         { label: 'Graphite', value: '#4d607f' },
         { label: 'Grove', value: '#2f7a54' },
         { label: 'Linen', value: '#a44a2f' },
@@ -602,7 +603,7 @@
     });
     let advancedTokens = $state<AdvancedTokens>(emptyAdvancedTokens());
     let extraTokens = $state<ThemeTokenOverrides>({});
-    let brandColors = $state<BrandColors>({ light: '#1e78e6', dark: '#1e78e6' });
+    let brandColors = $state<BrandColors>({ light: '#1b6ee0', dark: '#1b6ee0' });
     let surfaceShadows = $state(true);
     let controlShadows = $state(true);
     let dialogShadows = $state(true);
@@ -815,6 +816,10 @@
             (name === '--elevation-control' || name === '--elevation-button-outline')
         ) {
             return FLAT_CONTROL_SHADOW;
+        }
+
+        if (!controlShadows && name === '--elevation-button-primary') {
+            return FLAT_PRIMARY_BUTTON_SHADOW;
         }
 
         return null;
@@ -1197,12 +1202,6 @@
         baseTheme = { ...loaded };
         const draft = themeToDraft(loaded);
         applyDraft(loaded.slug in editTokens ? draft : withIdentity(draft, identityOf(theme)));
-        toast({
-            title: `${loaded.name} loaded`,
-            description: 'Customize it, then copy it or publish your own version.',
-            type: 'success',
-            duration: 2200
-        });
     }
 
     async function loadRegistryTheme(slug: string) {
@@ -4242,7 +4241,7 @@
                 </div>
                 <div
                     bind:this={previewFrame}
-                    class={`min-h-0 flex-1 ${tokenEditMode ? 'cursor-crosshair! [&_*]:cursor-crosshair!' : ''}`}
+                    class={`min-h-0 flex-1 pb-20 min-[1100px]:pb-6 ${tokenEditMode ? 'cursor-crosshair! [&_*]:cursor-crosshair!' : ''}`}
                     id="theme-preview"
                     onclickcapture={openTokenEditor}
                     onpointerdowncapture={suppressTokenEditPointer}
@@ -4291,9 +4290,11 @@
             Customize
         </Sheet.Trigger>
         <Sheet.Content side="left" class="p-0 min-[1100px]:hidden">
-            <Sheet.Header class="sr-only">
-                <Sheet.Title>Theme configuration</Sheet.Title>
-                <Sheet.Description>Configure the live Sivir theme preview.</Sheet.Description>
+            <Sheet.Header class="px-6 pt-5 pb-1">
+                <Sheet.Title class="[font-size:var(--font-size-body)]">Customize</Sheet.Title>
+                <Sheet.Description class="sr-only">
+                    Configure the live Sivir theme preview.
+                </Sheet.Description>
             </Sheet.Header>
             <div class="-mb-4 min-h-0 flex-1 overflow-hidden px-6">
                 {@render inspector()}
@@ -4407,7 +4408,7 @@
                                             >
                                                 {#if row.bucket === 'color'}
                                                     <span
-                                                        class="size-3.5 rounded-full shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-foreground)_16%,transparent)]"
+                                                        class="size-3.5 rounded-full shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--color-foreground)_20%,transparent)]"
                                                         style:background={`var(${row.definition.name})`}
                                                     ></span>
                                                 {:else if row.definition.group === 'Corners'}

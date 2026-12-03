@@ -113,7 +113,7 @@
         {#if copyPlacement === 'overlay'}
             <Copy
                 class={cn(
-                    'absolute right-2 z-10 bg-card',
+                    'absolute right-2 z-10 bg-card shadow-[calc(var(--spacing)*2)_0_0_var(--color-card),calc(var(--spacing)*-4)_0_calc(var(--spacing)*3)_var(--color-card)]',
                     layout === 'single-line' ? 'top-1/2 -translate-y-1/2' : 'top-2'
                 )}
             />

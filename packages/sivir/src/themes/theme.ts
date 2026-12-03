@@ -59,7 +59,11 @@ export type ThemeChrome = {
     shadows?: boolean;
     /** Shadows on cards, floating menus, and other surfaces (`--elevation-1`, `--elevation-float`). */
     surfaceShadows?: boolean;
-    /** Shadows on inputs, buttons, and similar controls (`--elevation-control`, `--elevation-button-outline`). */
+    /**
+     * Shadows on inputs, buttons, and similar controls (`--elevation-control`,
+     * `--elevation-button-outline`, `--elevation-button-primary`). Turning it off
+     * also drops the buttons' top light (`--surface-button-outline`, `--surface-button-primary`).
+     */
     controlShadows?: boolean;
     /** Shadows on dialogs and sheets (`--elevation-modal`). */
     dialogShadows?: boolean;
@@ -117,7 +121,7 @@ export const DEFAULT_THEME: Theme = {
     name: 'Legacy',
     description: 'Original Sivir defaults — a calm, warm-neutral interface system.',
     publisher: 'Sivir UI',
-    brand: '#1e78e6',
+    brand: '#1b6ee0',
     neutral: 'warm',
     radius: 'default',
     density: 'default',
@@ -483,7 +487,7 @@ function commandPanelingOffCss(): string {
             'font-size: calc(var(--font-size-body) * 1.1);'
         ]) +
         block("[data-ui='command-search'] > input::placeholder", [
-            'color: color-mix(in oklab, var(--color-foreground-muted) 70%, transparent);'
+            'color: var(--color-foreground-muted);'
         ]) +
         block("[data-ui='command-results']", [
             'padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 1.5);',
@@ -556,7 +560,10 @@ function chromeBlocks(chrome: ThemeChrome | undefined): string {
     if (!controlShadows) {
         elevationOff.push(
             '--elevation-control: inset 0 0 0 var(--border-size) var(--color-border);',
-            '--elevation-button-outline: inset 0 0 0 var(--border-size) var(--color-border);'
+            '--elevation-button-outline: inset 0 0 0 var(--border-size) var(--color-border);',
+            '--elevation-button-primary: 0 0 transparent;',
+            '--surface-button-outline: none;',
+            '--surface-button-primary: none;'
         );
     }
     const shared = [`--ui-cursor-interactive: ${chrome.interactiveCursor ?? 'default'};`];
