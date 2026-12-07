@@ -9,5 +9,5 @@
 - `Command.Search` no longer compresses vertically when results overflow inside a capped command palette.
 - Opening a combobox, popover, modal, sheet, or a select inside one no longer moves sticky elements, such as a pinned `Sidebar.Panel`, back to the top of a scrolled page.
 - Closing a sheet, full-screen nav, or mobile sidebar no longer lets fixed page chrome, such as a `z-50` header, flash over the overlay while it animates out.
-- Development dependencies now resolve patched `cross-spawn`, `ws`, `glob`, `minimatch`, and `tar` 7.x releases, clearing the `bun audit` advisories that have fixes within their current major versions.
-- Pin `tar` 7.5.24 and ignore its remaining 19 advisories until `@mapbox/node-pre-gyp` allows `tar` ^8 (via docs > `@sveltejs/adapter-vercel` > `@vercel/nft`).
+- Development dependencies now resolve patched `cross-spawn` (7.1.2), `ws`, `glob`, `minimatch`, and `tar` 7.x releases, clearing the `bun audit` advisories that have fixes within their current major versions.
+- Pin `tar` 7.5.24 and ignore its remaining 20 advisories until `@mapbox/node-pre-gyp` allows `tar` ^8 (via docs > `@sveltejs/adapter-vercel` > `@vercel/nft`).
