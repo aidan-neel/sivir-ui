@@ -1,0 +1,1 @@
+- Development dependencies now resolve `tar` 8.1.5 instead of 7.5.24, closing the two high `bun audit` advisories GHSA-5qxq-cgm8-6j7r and GHSA-343g-5v7x-x325 that arrive through docs > `@sveltejs/adapter-vercel` > `@vercel/nft` > `@mapbox/node-pre-gyp`.
