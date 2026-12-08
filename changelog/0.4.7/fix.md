@@ -1,0 +1,1 @@
+- The theme registry's Prisma migrations now replay on an empty database, so `prisma migrate deploy` can build a new registry database from scratch; existing registry databases deploy the added migration as a no-op.
