@@ -325,10 +325,9 @@ export class CanvasState {
         const { count, indices } = this.barGroups;
         const span = this.horizontal ? rect.height : rect.width;
         const delta = (this.horizontal ? y : x) - this.xPositions.positions[index] * span;
-        const pitch = Math.min(
-            26,
-            Math.max(3, (span * this.xPositions.bandWidth * 0.8 + 2) / count)
-        );
+        const slot = (span * this.xPositions.bandWidth * 0.8) / count;
+        const barGap = count > 1 ? Math.min(2, slot * 0.2) : 0;
+        const pitch = Math.max(1e-6, Math.min(24, slot - barGap) + barGap);
         const group = Math.max(0, Math.min(count - 1, Math.floor(delta / pitch + count / 2)));
 
         for (const [key, { tops, bases }] of this.#curves) {
