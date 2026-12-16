@@ -10,6 +10,7 @@ export const componentSummaries = {
     breadcrumb: 'Shows where a page sits in a hierarchy.',
     button: 'Actions with loading, success, and error states.',
     card: 'A surface that groups related content.',
+    chart: 'Composable line, area, bar, and pie charts with pointer and keyboard inspection.',
     checkbox: 'A labeled on or off choice.',
     'code-block': 'Highlighted code with language tabs and copy.',
     collapsible: 'One panel that opens and closes.',

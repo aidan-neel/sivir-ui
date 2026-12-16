@@ -1123,6 +1123,684 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "accepts": []
         }
     ],
+    "chart": [
+        {
+            "name": "Chart.Area",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "series",
+                    "type": "string | readonly string[]",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Series key or keys to draw."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Bar",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "series",
+                    "type": "string | readonly string[]",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Series key or keys to draw."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Canvas",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "orientation",
+                    "type": "'vertical' | 'horizontal'",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Direction in which bars grow."
+                },
+                {
+                    "name": "domain",
+                    "type": "ChartDomain",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Bounds for the value axis."
+                },
+                {
+                    "name": "series",
+                    "type": "readonly string[]",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Restrict this plot to the listed series keys."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Crosshair",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Empty",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Grid",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Header",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Key",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "Series key."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Legend",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "interactive",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "true",
+                    "description": "Allow legend items to toggle visibility."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.LegendItem",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "Series key."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Line",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "series",
+                    "type": "string | readonly string[]",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Series key or keys to draw."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Marker",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "series",
+                    "type": "string | readonly string[]",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Series key or keys to draw."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Pie",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "series",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Series key supplying slice values."
+                },
+                {
+                    "name": "inner",
+                    "type": "number",
+                    "required": false,
+                    "bindable": false,
+                    "default": "0",
+                    "description": "Inner radius as a fraction of the outer radius."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.ReferenceLine",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Text displayed alongside the guide."
+                },
+                {
+                    "name": "y",
+                    "type": "number",
+                    "required": true,
+                    "bindable": false
+                },
+                {
+                    "name": "x",
+                    "type": "undefined",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Root",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "Accessible name for the chart."
+                },
+                {
+                    "name": "data",
+                    "type": "readonly Datum[]",
+                    "required": true,
+                    "bindable": false,
+                    "description": "Samples in display order."
+                },
+                {
+                    "name": "x",
+                    "type": "XKey<Datum> | ((datum: Datum, index: number) => ChartX)",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Field or accessor for the data axis."
+                },
+                {
+                    "name": "type",
+                    "type": "'line' | 'area' | 'bar' | 'pie'",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Default rendering for each series."
+                },
+                {
+                    "name": "curve",
+                    "type": "'linear' | 'smooth' | 'step'",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Default interpolation for lines and areas."
+                },
+                {
+                    "name": "stack",
+                    "type": "boolean | string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Stack bars and areas together or in a named group."
+                },
+                {
+                    "name": "format",
+                    "type": "ChartFormat",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Default number formatting for series values."
+                },
+                {
+                    "name": "formatX",
+                    "type": "Intl.DateTimeFormatOptions | ((value: ChartX, index: number) => string)",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Date options or custom axis labels. Dates use UTC by default."
+                },
+                {
+                    "name": "locale",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Locale used by the built-in formatters."
+                },
+                {
+                    "name": "activeIndex",
+                    "type": "number | null",
+                    "required": false,
+                    "bindable": true,
+                    "default": "null",
+                    "description": "Index currently under inspection."
+                },
+                {
+                    "name": "activeSeries",
+                    "type": "string | null",
+                    "required": false,
+                    "bindable": true,
+                    "default": "null",
+                    "description": "Key of the highlighted series."
+                },
+                {
+                    "name": "selectedIndex",
+                    "type": "number | null",
+                    "required": false,
+                    "bindable": true,
+                    "default": "null",
+                    "description": "Index retained as a selection."
+                },
+                {
+                    "name": "hiddenKeys",
+                    "type": "string[]",
+                    "required": false,
+                    "bindable": true,
+                    "default": "[]",
+                    "description": "Keys excluded from the plot."
+                },
+                {
+                    "name": "selectable",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Allow users to select a datum."
+                },
+                {
+                    "name": "interactive",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Enable interactive inspection."
+                },
+                {
+                    "name": "onActiveIndexChange",
+                    "type": "(index: number | null) => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Called when inspection moves or clears."
+                },
+                {
+                    "name": "onSelectedIndexChange",
+                    "type": "(index: number | null) => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Called when the selection changes or clears."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Compose chart parts inside the root."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "series",
+                    "type": "readonly ChartSeries<Datum>[]",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Chart.Table",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Title",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Tooltip",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "limit",
+                    "type": "number",
+                    "required": false,
+                    "bindable": false,
+                    "default": "8",
+                    "description": "Maximum number of entries in the built-in readout."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet<[ChartReadout]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Render a custom tooltip from the current readout."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.TooltipItem",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "Entry key."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet<[ChartReadoutItem]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Render the entry using its value and metadata."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.TooltipLabel",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.Value",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "series",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Series key to summarize."
+                },
+                {
+                    "name": "summary",
+                    "type": "'last' | 'sum' | 'mean'",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Aggregation used outside inspection."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet<[ChartReadout]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Render a custom summary from the current readout."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.XAxis",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "ticks",
+                    "type": "number",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Target count of visible labels."
+                },
+                {
+                    "name": "format",
+                    "type": "Intl.DateTimeFormatOptions | ((value: ChartX, index: number) => string)",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Override the root's data labels."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Chart.YAxis",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "ticks",
+                    "type": "number",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Target tick count."
+                },
+                {
+                    "name": "format",
+                    "type": "ChartFormat",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Override the root's number formatting."
+                },
+                {
+                    "name": "side",
+                    "type": "'start' | 'end'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'start'",
+                    "description": "Edge of the plot that carries the labels."
+                }
+            ],
+            "accepts": []
+        }
+    ],
     "checkbox": [
         {
             "name": "Checkbox",

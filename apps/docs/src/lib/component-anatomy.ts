@@ -76,6 +76,43 @@ export const componentAnatomy = {
                 'Aligns actions to the end; in the inset variant, renders below the surface.'
         }
     ],
+    chart: [
+        {
+            name: 'Chart.Root',
+            description: 'Sets data, series, formatting, and inspection state for the chart.'
+        },
+        {
+            name: 'Chart.Header',
+            description: 'Groups the title, value, and legend above the plot.'
+        },
+        { name: 'Chart.Title', description: 'Renders the visible heading for the chart.' },
+        {
+            name: 'Chart.Value',
+            description: 'Summarizes or shows the inspected value for a series.'
+        },
+        { name: 'Chart.Legend', description: 'Lists series keys and toggles their visibility.' },
+        { name: 'Chart.LegendItem', description: 'Renders one series entry with its key.' },
+        { name: 'Chart.Key', description: 'Draws the color swatch for a series.' },
+        { name: 'Chart.Canvas', description: 'Holds the plot area shared by marks and overlays.' },
+        { name: 'Chart.Grid', description: 'Draws lines aligned with the value axis ticks.' },
+        { name: 'Chart.XAxis', description: 'Renders labels along the data axis.' },
+        { name: 'Chart.YAxis', description: 'Renders labels along the value axis.' },
+        {
+            name: 'Chart.ReferenceLine',
+            description: 'Draws a guide at one coordinate with an optional label.'
+        },
+        { name: 'Chart.Area', description: 'Fills regions between a series and its baseline.' },
+        { name: 'Chart.Line', description: 'Draws strokes for the chosen series.' },
+        { name: 'Chart.Bar', description: 'Draws bars for the chosen series.' },
+        { name: 'Chart.Pie', description: 'Draws slices for one series, optionally as a donut.' },
+        { name: 'Chart.Crosshair', description: 'Draws a guide through the inspected datum.' },
+        { name: 'Chart.Marker', description: 'Draws point markers for line and area series.' },
+        { name: 'Chart.Tooltip', description: 'Shows a floating readout for the inspected datum.' },
+        { name: 'Chart.TooltipLabel', description: 'Renders the datum label inside a tooltip.' },
+        { name: 'Chart.TooltipItem', description: 'Renders one series value inside a tooltip.' },
+        { name: 'Chart.Empty', description: 'Shows the fallback content when there is no data.' },
+        { name: 'Chart.Table', description: 'Renders the tabular fallback for the plot.' }
+    ],
     checkbox: [{ name: 'Checkbox', description: 'Selects or clears a boolean value.' }],
     'code-block': [
         { name: 'CodeBlock.Root', description: 'Provides code block state and layout.' },
