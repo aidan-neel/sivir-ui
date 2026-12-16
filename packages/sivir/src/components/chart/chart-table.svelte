@@ -9,7 +9,7 @@
     const chart = getChartContext();
     const rows = $derived(
         chart.xLabels.flatMap((label, index) => {
-            if (chart.isPie && chart.hiddenKeys.includes(label)) {
+            if (chart.isPie && chart.hiddenKeys.includes(chart.pieSliceKey(index))) {
                 return [];
             }
 

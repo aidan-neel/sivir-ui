@@ -21,6 +21,7 @@ async function frames(count: number) {
 
 it('snaps chart inspection and data updates without lingering animation frames', async () => {
     render(ChartBrowser, { scenario: 'reduced' });
+    await document.fonts.ready;
     await frames(2);
 
     const canvas = document.querySelector<HTMLElement>('[data-testid="reduced-canvas"]');
@@ -72,6 +73,7 @@ it('snaps chart inspection and data updates without lingering animation frames',
     const update = document.querySelector<HTMLButtonElement>('[data-testid="reduced-update"]');
 
     update?.click();
+    await tick();
     await frames(2);
 
     const afterPath = linePath()?.getAttribute('d');

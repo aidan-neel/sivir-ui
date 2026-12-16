@@ -92,8 +92,20 @@ export class ChartState<Datum = unknown> {
             counts.set(label, (counts.get(label) ?? 0) + 1);
         }
 
+        const used = new Set<string>();
+
         return this.xLabels.map((label, index) => {
-            return (counts.get(label) ?? 0) > 1 ? `${label}::${index}` : label;
+            let candidate = (counts.get(label) ?? 0) > 1 ? `${label}::${index}` : label;
+            let suffix = 1;
+
+            while (used.has(candidate)) {
+                candidate = `${label}::${index}::${suffix}`;
+                suffix++;
+            }
+
+            used.add(candidate);
+
+            return candidate;
         });
     });
 
