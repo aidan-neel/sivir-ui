@@ -23,6 +23,7 @@ Use this guide to narrow candidates, then read each candidate's current Markdown
 | Confirm a transient action | Toast | Do not use a toast for errors or decisions that require immediate action. |
 | Show determinate work | Progress or Task Steps | Progress shows how much is done. Task Steps names ordered stages and the current or failed one. |
 | Show a bounded quantity | Gauge | A compact meter for values such as context remaining, usage limits, or storage. |
+| Show a trend, comparison, or part-to-whole | Chart | Compose `Chart.Root` with `Chart.Canvas`, marks (`Chart.Line`, `Chart.Area`, `Chart.Bar`, `Chart.Pie`), and chrome (`Chart.Header`, `Chart.Title`, `Chart.Value`, `Chart.Legend`, `Chart.Tooltip`). Use `number[]` data for sparklines, row-shaped data for pie slices, and a separate `Chart.Canvas` for each value scale instead of dual axes. |
 | Show indeterminate work | Spinner, Skeleton, or Progress | Spinner marks compact activity, Skeleton reserves the shape of incoming content, and Progress also has an indeterminate bar. |
 | Organize related content | Card | Use only when a surface communicates a real grouping or interactive object better than spacing. `Card.Root` `variant` is `default`, `panel`, or `inset`. |
 | Reveal optional detail | Collapsible, Accordion, or Show More | Collapsible controls one region, Accordion manages peer sections, and Show More clamps long prose. |

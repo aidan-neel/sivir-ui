@@ -111,7 +111,7 @@ import * as AlertDialog from '@sivir-ui/svelte/components/alert-dialog';
   `Slider`, `Spinner`, `Switch`, `TaskSteps`, `Textarea`, `Toggle`, and the toast API (`Toast`, `Toaster`,
   `toast`, `getToastUIState`).
 - **Namespaced:** `Accordion`, `Alert`, `AlertDialog`, `Attachment`, `Avatar`,
-  `Breadcrumb`, `Card` (includes `variant="panel"`), `Collapsible`, `ColorPicker`,
+  `Breadcrumb`, `Card` (includes `variant="panel"`), `Chart`, `Collapsible`, `ColorPicker`,
   `Combobox`, `Command`, `Composer`, `ContextMenu`, `Conversation`, `DropdownMenu`,
   `FileDiff`, `FullscreenNav`, `Gauge`, `HoverCard`, `Message`, `Modal`, `NavigationMenu`, `Popover`,
   `Question`, `RadioGroup`, `Reasoning`, `Select`, `Sheet`, `Sidebar`, `Source`, `Tabs`, `TagInput`, `ToggleGroup`, `Tool`, `Tooltip`, `Typography`.
