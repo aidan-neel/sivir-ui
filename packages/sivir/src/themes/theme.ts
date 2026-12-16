@@ -644,7 +644,8 @@ export function themeToCss(themeInput: Theme): string {
             '--motion-duration-press: 0ms;',
             '--motion-duration-item: 0ms;',
             '--motion-duration-switch: 0ms;',
-            '--motion-duration-gauge: 0ms;'
+            '--motion-duration-gauge: 0ms;',
+            '--motion-duration-chart: 0ms;'
         );
     }
 

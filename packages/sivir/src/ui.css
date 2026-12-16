@@ -134,6 +134,7 @@
     --motion-duration-item: 160ms;
     --motion-duration-switch: 280ms;
     --motion-duration-gauge: 480ms;
+    --motion-duration-chart: 240ms;
     --motion-switch-stretch: 1;
     --motion-slider-stretch: 1;
     --motion-duration-swap: var(--motion-duration-panel);
@@ -186,6 +187,12 @@
     --color-code-builtin: #e36209;
     --color-code-entity: #22863a;
     --color-code-meta: #005cc5;
+    --color-chart-1: #1682e1;
+    --color-chart-2: #1f9486;
+    --color-chart-3: #a78707;
+    --color-chart-4: #9e2a73;
+    --color-chart-5: #6049b2;
+    --color-chart-6: #ae4606;
     --code-block-token-comment: var(--color-code-comment);
     --code-block-token-keyword: var(--color-code-keyword);
     --code-block-token-string: var(--color-code-string);
@@ -238,6 +245,12 @@
     --color-code-builtin: #ffa657;
     --color-code-entity: #7ee787;
     --color-code-meta: #79c0ff;
+    --color-chart-1: #399df4;
+    --color-chart-2: #45b39d;
+    --color-chart-3: #bd992e;
+    --color-chart-4: #be4b8c;
+    --color-chart-5: #7a62ce;
+    --color-chart-6: #c7570e;
     --elevation-1: 0 1px 2px rgb(0 0 0 / 0.4);
     --elevation-control:
         inset 0 0 0 var(--border-size) var(--color-border), inset 0 -2px 3px -2px rgb(0 0 0 / 0.32),
@@ -563,6 +576,7 @@
         --motion-duration-item: 0ms;
         --motion-duration-switch: 0ms;
         --motion-duration-gauge: 0ms;
+        --motion-duration-chart: 0ms;
     }
 
     .sivir-press:active,
