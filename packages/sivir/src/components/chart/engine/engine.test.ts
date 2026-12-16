@@ -360,6 +360,14 @@ test('tooltip stays on the fitting side during jitter and clamps to viewport mar
     const narrow = computeTooltipPlacement({ ...input, isNarrow: true, plotRect: { top: 10 } });
     expect(narrow.goalY).toBe(18);
     expect(computeTooltipPlacement({ ...input, hasBars: true }).offsetGoalX).toBe(-188);
+    expect(
+        computeTooltipPlacement({
+            ...input,
+            anchorX: 760,
+            canvasRect: { top: 100, bottom: 500, width: 600, left: 200, right: 800 },
+            currentSide: 1
+        }).side
+    ).toBe(-1);
     expect(updateSessionWidth(150, 119)).toBe(150);
 });
 

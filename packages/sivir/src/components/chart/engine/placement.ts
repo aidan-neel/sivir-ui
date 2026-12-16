@@ -4,7 +4,7 @@ type TooltipPlacement = {
     anchorX: number;
     anchorY: number;
     plotRect: { top: number };
-    canvasRect: { top: number; bottom: number; width: number };
+    canvasRect: { top: number; bottom: number; width: number; left?: number; right?: number };
     viewportWidth: number;
     viewportHeight: number;
     tooltipWidth: number;
@@ -39,16 +39,32 @@ export function computeTooltipPlacement({
     const rightX = anchorX + gap;
     let side = currentSide;
 
-    function fits(side: Side) {
-        const x = side === 1 ? rightX : leftX;
+    function fitsViewport(candidate: Side) {
+        const x = candidate === 1 ? rightX : leftX;
 
         return x >= 8 && x <= right;
     }
 
+    function fitsCanvas(candidate: Side) {
+        if (canvasRect.left == null || canvasRect.right == null) {
+            return fitsViewport(candidate);
+        }
+
+        const x = candidate === 1 ? rightX : leftX;
+        const minX = Math.max(8, canvasRect.left);
+        const maxX = Math.min(right, canvasRect.right - tooltipWidth);
+
+        return x >= minX && x <= maxX;
+    }
+
     const opposite = side === 1 ? -1 : 1;
 
-    if (!top && !fits(side) && fits(opposite)) {
-        side = opposite;
+    if (!top) {
+        if (!fitsCanvas(side) && fitsCanvas(opposite)) {
+            side = opposite;
+        } else if (!fitsViewport(side) && fitsViewport(opposite)) {
+            side = opposite;
+        }
     }
 
     const sideX = side === 1 ? rightX : leftX;

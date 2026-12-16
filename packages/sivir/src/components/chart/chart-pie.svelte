@@ -49,7 +49,7 @@
         </svg>
     {/key}
     {#if children}
-        <div class="pointer-events-none relative grid place-items-center">
+        <div class="pointer-events-none relative grid place-items-center text-center">
             {@render children()}
         </div>
     {/if}

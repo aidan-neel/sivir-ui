@@ -33,8 +33,9 @@
 </script>
 
 {#snippet tick(index: number, visibility: string)}
-    {@const first = index === 0 && labels.length > 1}
-    {@const last = index > 0 && index === labels.length - 1}
+    {@const clampEnds = canvas.xMode === 'point' && labels.length > 1}
+    {@const first = clampEnds && index === 0}
+    {@const last = clampEnds && index === labels.length - 1}
     <span
         class={cn(visibility, first && 'left-0', last && 'right-0', !first && !last && '-translate-x-1/2', plan.truncateAll && 'max-w-12', 'absolute bottom-0 max-w-1/2')}
         style:left={!first && !last ? `${positions[index] * 100}%` : undefined}
