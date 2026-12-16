@@ -10,7 +10,20 @@
     const canvas = getCanvasContext();
     canvas.registerInteraction();
     const { chart } = canvas;
-    const readout = $derived(chart.readout);
+    const liveReadout = $derived(
+        canvas.isPie ? chart.readoutFor(chart.effectiveIndex, canvas.pieSeriesKey) : chart.readout
+    );
+    let frozenReadout = $state<typeof liveReadout | null>(null);
+
+    $effect(() => {
+        if (liveReadout.index != null) {
+            frozenReadout = liveReadout;
+        }
+    });
+
+    const readout = $derived(
+        liveReadout.index != null ? liveReadout : (frozenReadout ?? liveReadout)
+    );
     const rows = $derived.by(() => {
         const items = readout.items;
         const count = Math.max(1, Math.floor(limit));

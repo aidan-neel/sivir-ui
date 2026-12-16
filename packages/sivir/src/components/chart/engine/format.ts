@@ -118,6 +118,37 @@ export function formatXValue(
     return formatter.format(value);
 }
 
+export function summarizeValues(
+    values: readonly (number | null)[],
+    summary?: 'last' | 'sum' | 'mean'
+) {
+    if (!summary || summary === 'last') {
+        for (let i = values.length - 1; i >= 0; i--) {
+            if (values[i] != null) {
+                return values[i];
+            }
+        }
+
+        return null;
+    }
+
+    let sum = 0;
+    let count = 0;
+
+    for (const value of values) {
+        if (value != null) {
+            sum += value;
+            count++;
+        }
+    }
+
+    if (!count) {
+        return null;
+    }
+
+    return summary === 'sum' ? sum : sum / count;
+}
+
 export function isLocalMidnightSeries(values: readonly ChartX[]) {
     return (
         values.length >= 2 &&

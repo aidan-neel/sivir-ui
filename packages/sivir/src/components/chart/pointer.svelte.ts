@@ -3,6 +3,7 @@ import { onDestroy, untrack } from 'svelte';
 import type { CanvasState } from './canvas-state.svelte';
 import {
     CROSSHAIR_TAU,
+    readChartMotionDuration,
     SIDE_FLIP_TAU,
     snapToDevicePixel,
     stepFollow,
@@ -47,6 +48,12 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
     let observer: ResizeObserver | undefined;
     let width = 0;
     let height = 0;
+
+    function clearTimers() {
+        clearTimeout(fade);
+        clearTimeout(hole);
+        fade = hole = undefined;
+    }
 
     function wake() {
         if (!raf && typeof requestAnimationFrame === 'function') {
@@ -188,17 +195,9 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
         }
     }
 
-    function reset() {
-        clearTimeout(fade);
-        clearTimeout(hole);
-        fade = hole = undefined;
-        point = null;
-        pending = pin = tap = false;
+    function finishLeave() {
+        fade = undefined;
         hideTip();
-
-        if (chart.activeCanvasId === id) {
-            chart.clearInspection();
-        }
 
         if (chart.effectiveIndex == null) {
             hideMarks();
@@ -206,6 +205,18 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
         }
 
         wake();
+    }
+
+    function reset() {
+        clearTimers();
+        point = null;
+        pending = pin = tap = false;
+
+        if (chart.activeCanvasId === id) {
+            chart.clearInspection();
+        }
+
+        finishLeave();
     }
 
     function leave() {
@@ -218,6 +229,8 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
             return;
         }
 
+        chart.clearInspection();
+
         if (chart.selectedIndex == null) {
             hideMarks();
         }
@@ -225,9 +238,9 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
         visible(tip, false);
 
         if (canvas.reduced) {
-            reset();
+            finishLeave();
         } else {
-            fade = setTimeout(reset, 100);
+            fade = setTimeout(finishLeave, 100);
         }
     }
 
@@ -275,7 +288,8 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
         hole = undefined;
         const { index } = hit;
         const source = event.pointerType === 'touch' ? 'touch' : 'pointer';
-        const key = hit.kind === 'slice' ? chart.xLabels[index] : hit.key;
+        const key = hit.kind === 'slice' ? chart.pieSliceKey(index) : hit.key;
+        const pieSeries = hit.kind === 'slice' ? canvas.pieSeriesKey : undefined;
 
         if (tap && chart.activeCanvasId === id && chart.activeIndex === index) {
             reset();
@@ -286,13 +300,20 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
             chart.activeCanvasId !== id ||
             chart.activeIndex !== index ||
             chart.activeSeries !== key ||
+            chart.activePieSeries !== pieSeries ||
             chart.interactionSource !== source
         ) {
-            chart.inspect(id, source, index, key);
+            chart.inspect(id, source, index, key, pieSeries);
         }
 
         if (pin && chart.selectable) {
-            chart.selectedIndex = chart.selectedIndex === index ? null : index;
+            const unpinning = chart.selectedIndex === index;
+            chart.selectedIndex = unpinning ? null : index;
+
+            if (unpinning && source === 'touch') {
+                reset();
+                return;
+            }
         }
 
         pin = tap = false;
@@ -380,12 +401,16 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
     }
 
     function keyboard(index: number) {
-        clearTimeout(fade);
-        clearTimeout(hole);
-        fade = hole = undefined;
+        clearTimers();
         point = null;
         pending = false;
-        chart.inspect(id, 'keyboard', index, canvas.isPie ? chart.xLabels[index] : null);
+        chart.inspect(
+            id,
+            'keyboard',
+            index,
+            canvas.isPie ? chart.pieSliceKey(index) : null,
+            canvas.isPie ? canvas.pieSeriesKey : undefined
+        );
         wake();
     }
 
@@ -400,13 +425,7 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
         const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 
         function motion() {
-            const raw = getComputedStyle(node).getPropertyValue('--motion-duration-chart').trim();
-            const duration = Number.parseFloat(raw) * (raw.endsWith('ms') ? 1 : 1000);
-            canvas.duration = media?.matches
-                ? 0
-                : Number.isFinite(duration)
-                  ? Math.max(0, duration)
-                  : 240;
+            canvas.duration = readChartMotionDuration(node, Boolean(media?.matches));
         }
 
         motion();
@@ -452,8 +471,7 @@ export function createPointer(canvas: CanvasState, enabled: () => boolean) {
     });
 
     onDestroy(() => {
-        clearTimeout(fade);
-        clearTimeout(hole);
+        clearTimers();
         hideTip();
 
         if (chart.activeCanvasId === id) {

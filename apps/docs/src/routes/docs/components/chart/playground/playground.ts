@@ -17,6 +17,7 @@ function rootProps(settings: ChartSettings) {
         'label="Revenue and costs"',
         'data={rows}',
         'x="month"',
+        '{series}',
         `type="${settings.type}"`,
         `curve="${settings.curve}"`,
         'format={currency}'
@@ -56,6 +57,10 @@ export function chartCode(settings: ChartSettings) {
         { month: 'Mar', revenue: 74_200, costs: 46_100 },
         { month: 'Apr', revenue: 78_900, costs: 47_900 }
     ];
+    const series = [
+        { key: 'revenue', label: 'Revenue' },
+        { key: 'costs', label: 'Costs' }
+    ] as const;
     const currency = { style: 'currency', currency: 'USD', notation: 'compact' } as const;
 </script>
 

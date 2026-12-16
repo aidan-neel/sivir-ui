@@ -120,7 +120,7 @@ export function hitTestPie(
             continue;
         }
 
-        const delta = Math.abs(angle - slice.midAngle);
+        const delta = Math.abs(angle - slice.midAngle) % turn;
         const halfSweep = (slice.endAngle - slice.startAngle) / 2;
         const separation = Math.min(delta, turn - delta) - halfSweep;
 

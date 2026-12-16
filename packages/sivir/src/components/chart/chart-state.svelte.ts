@@ -3,7 +3,8 @@ import {
     formatNumber,
     formatXValue,
     isLocalMidnightSeries,
-    resolveSeriesColor
+    resolveSeriesColor,
+    summarizeValues
 } from './engine/format';
 import type {
     ChartCurve,
@@ -45,34 +46,6 @@ export type ChartStateOptions<Datum> = Pick<
 
 type Source = 'pointer' | 'touch' | 'keyboard';
 
-function summarize(values: readonly (number | null)[], summary: ChartValueProps['summary']) {
-    if (!summary || summary === 'last') {
-        for (let i = values.length - 1; i >= 0; i--) {
-            if (values[i] != null) {
-                return values[i];
-            }
-        }
-
-        return null;
-    }
-
-    let sum = 0;
-    let count = 0;
-
-    for (const value of values) {
-        if (value != null) {
-            sum += value;
-            count++;
-        }
-    }
-
-    if (!count) {
-        return null;
-    }
-
-    return summary === 'mean' ? sum / count : sum;
-}
-
 export class ChartState<Datum = unknown> {
     #options: () => ChartStateOptions<Datum>;
     #props = $derived.by(() => {
@@ -112,6 +85,22 @@ export class ChartState<Datum = unknown> {
         })
     );
 
+    #pieKeys = $derived.by(() => {
+        const counts = new Map<string, number>();
+
+        for (const label of this.xLabels) {
+            counts.set(label, (counts.get(label) ?? 0) + 1);
+        }
+
+        return this.xLabels.map((label, index) => {
+            return (counts.get(label) ?? 0) > 1 ? `${label}::${index}` : label;
+        });
+    });
+
+    pieSliceKey(index: number) {
+        return this.#pieKeys[index] ?? this.xLabels[index] ?? String(index);
+    }
+
     series = $derived(
         (this.#definitions ?? [undefined]).map((definition, slot) => {
             const key = definition?.key ?? 'value';
@@ -130,7 +119,7 @@ export class ChartState<Datum = unknown> {
             });
 
             const colors = this.#data.map((datum, index) => {
-                const position = type === 'pie' ? this.#sliceSlot(this.xLabels[index]) : slot;
+                const position = type === 'pie' ? this.#sliceSlot(this.pieSliceKey(index)) : slot;
 
                 return resolveSeriesColor(definition?.color, position, datum, index);
             });
@@ -231,8 +220,11 @@ export class ChartState<Datum = unknown> {
     }
 
     #index = $derived(this.activeIndex);
-    #owner = $state.raw<{ id: symbol; source: Source; index: number }>();
+    #owner = $state.raw<{ id: symbol; source: Source; index: number; pieSeries?: string }>();
     activeCanvasId = $derived(this.#owner?.index === this.#index ? this.#owner.id : null);
+    activePieSeries = $derived(
+        this.#owner?.index === this.#index ? this.#owner.pieSeries : undefined
+    );
     interactionSource = $derived.by(() => {
         if (this.#index == null) {
             return null;
@@ -241,8 +233,8 @@ export class ChartState<Datum = unknown> {
         return this.#owner?.index === this.#index ? this.#owner.source : 'external';
     });
 
-    inspect(id: symbol, source: Source, index: number, series: string | null) {
-        this.#owner = { id, source, index };
+    inspect(id: symbol, source: Source, index: number, series: string | null, pieSeries?: string) {
+        this.#owner = { id, source, index, pieSeries };
         this.activeIndex = index;
         this.activeSeries = series;
     }
@@ -320,7 +312,7 @@ export class ChartState<Datum = unknown> {
         const pie = this.#pie;
         const entries = pie
             ? this.xLabels.map((label, index) => {
-                  return { ...pie, label, key: label, color: pie.colors[index] };
+                  return { ...pie, label, key: this.pieSliceKey(index), color: pie.colors[index] };
               })
             : this.series;
 
@@ -360,53 +352,52 @@ export class ChartState<Datum = unknown> {
         };
     }
 
-    #pieItems = $derived.by(() => {
-        const pie = this.#pie;
+    #pieReadout(index: number | null, seriesKey?: string): ChartReadout {
+        const pie =
+            (seriesKey
+                ? this.series.find((entry) => {
+                      return entry.type === 'pie' && entry.key === seriesKey;
+                  })
+                : undefined) ?? this.#pie;
 
         if (!pie) {
-            return [];
+            return { index, label: null, items: [], total: null };
         }
 
-        return pie.values.flatMap((value, index) => {
-            const key = this.xLabels[index];
+        const raw = pie.values.flatMap((amount, i) => {
+            const key = this.pieSliceKey(i);
 
-            if (this.hiddenKeys.includes(key) || value == null || value <= 0) {
+            if (this.hiddenKeys.includes(key) || amount == null || amount <= 0) {
                 return [];
             }
 
             return [
                 {
-                    index,
+                    index: i,
                     key,
-                    value,
-                    color: pie.colors[index],
-                    formatted: formatNumber(value, pie.format, this.locale)
+                    label: this.xLabels[i],
+                    value: amount,
+                    color: pie.colors[i],
+                    formatted: formatNumber(amount, pie.format, this.locale)
                 }
             ];
         });
-    });
-
-    #pieTotal = $derived(
-        this.#pieItems.reduce((sum, item) => {
+        const value = raw.reduce((sum, item) => {
             return sum + item.value;
-        }, 0)
-    );
-
-    #pieReadout(index: number | null): ChartReadout {
-        const value = this.#pieTotal;
-        const items = this.#pieItems
+        }, 0);
+        const items = raw
             .filter((item) => {
                 return index == null || index === item.index;
             })
-            .map(({ key, color, formatted, value: amount }) => {
+            .map(({ key, label, color, formatted, value: amount }) => {
                 return {
                     key,
-                    label: key,
+                    label,
                     color,
                     formatted,
                     value: amount,
                     active: index != null,
-                    share: amount / value
+                    share: value > 0 ? amount / value : null
                 };
             });
 
@@ -414,15 +405,21 @@ export class ChartState<Datum = unknown> {
             index,
             label: index == null ? null : this.xLabels[index],
             items,
-            total: { value, formatted: formatNumber(value, this.#pie?.format, this.locale) }
+            total: { value, formatted: formatNumber(value, pie.format, this.locale) }
         };
     }
 
-    readout = $derived(this.#read(this.effectiveIndex));
+    readoutFor(index: number | null, seriesKey?: string): ChartReadout {
+        return this.#read(index, seriesKey);
+    }
+
+    readout = $derived(this.#read(this.effectiveIndex, this.activePieSeries));
 
     getSummaryReadout(seriesKey?: string, summary?: ChartValueProps['summary']): ChartReadout {
         if (this.effectiveIndex != null) {
-            return this.readout;
+            return seriesKey != null && this.isPie
+                ? this.#pieReadout(this.effectiveIndex, seriesKey)
+                : this.readout;
         }
 
         return this.#read(null, seriesKey, summary);
@@ -434,7 +431,7 @@ export class ChartState<Datum = unknown> {
         summary?: ChartValueProps['summary']
     ): ChartReadout {
         if (this.isPie) {
-            return this.#pieReadout(index);
+            return this.#pieReadout(index, seriesKey);
         }
 
         const series = this.visibleSeries.filter((entry) => {
@@ -445,7 +442,8 @@ export class ChartState<Datum = unknown> {
 
         const items: ChartReadoutItem[] = series.map((entry) => {
             const { key, label, stack, format } = entry;
-            const value = index == null ? summarize(entry.values, summary) : entry.values[index];
+            const value =
+                index == null ? summarizeValues(entry.values, summary) : entry.values[index];
 
             if (stack) {
                 totals.set(stack, (totals.get(stack) ?? 0) + Math.abs(value ?? 0));

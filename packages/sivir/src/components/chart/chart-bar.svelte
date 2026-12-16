@@ -18,16 +18,15 @@
         })
     );
     const groups = $derived(canvas.barGroups.count);
-    const available = $derived((canvas.xPositions.bandWidth * 80) / groups);
-    const thickness = $derived(
-        `clamp(1px, ${available}% - ${(2 * (groups - 1)) / groups}px, 24px)`
-    );
+    const slot = $derived((canvas.xPositions.bandWidth * 80) / groups);
+    const barGap = $derived(groups > 1 ? `min(2px, ${slot * 0.2}%)` : '0px');
+    const thickness = $derived(`min(24px, ${slot}% - ${barGap})`);
 
     function position(index: number, group: number) {
         const center = canvas.xPositions.positions[index] * 100;
         const offset = group - (groups - 1) / 2;
 
-        return `calc(${center}% + ${offset} * (${thickness} + 2px) - ${thickness} / 2)`;
+        return `calc(${center}% + ${offset} * (${thickness} + ${barGap}) - ${thickness} / 2)`;
     }
 
     function corners(positive: boolean, negative: boolean) {

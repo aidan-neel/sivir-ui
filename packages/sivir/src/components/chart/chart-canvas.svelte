@@ -130,7 +130,7 @@
         finger = null;
 
         if (touch.onTouchUp(event.clientX, event.clientY, event.timeStamp) === 'tap') {
-            pointer.move(event, 'tap');
+            pointer.move(event, chart.selectable ? 'pin' : 'tap');
         }
     }
 

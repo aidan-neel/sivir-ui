@@ -25,3 +25,14 @@ export function stepFollow(
 export function snapToDevicePixel(value: number, dpr = 1) {
     return Math.round(value * dpr) / dpr;
 }
+
+export function readChartMotionDuration(node: HTMLElement, reduced: boolean) {
+    if (reduced) {
+        return 0;
+    }
+
+    const raw = getComputedStyle(node).getPropertyValue('--motion-duration-chart').trim();
+    const duration = Number.parseFloat(raw) * (raw.endsWith('ms') ? 1 : 1000);
+
+    return Number.isFinite(duration) ? Math.max(0, duration) : 240;
+}

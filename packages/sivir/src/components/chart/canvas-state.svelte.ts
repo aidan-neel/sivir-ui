@@ -280,13 +280,14 @@ export class CanvasState {
         return { indices, count: Math.max(1, groups.size) };
     });
 
+    pieSeriesKey = $derived(this.marks('pie', this.pieKey)[0]?.key);
     pieSlices = $derived(this.slices(this.pieKey, this.pieInner));
 
     slices(key: string | undefined, inner: number) {
         const series = this.marks('pie', key)[0];
         const values =
             series?.values.map((value, index) => {
-                return this.chart.hiddenKeys.includes(this.chart.xLabels[index]) ? null : value;
+                return this.chart.hiddenKeys.includes(this.chart.pieSliceKey(index)) ? null : value;
             }) ?? [];
 
         return computePieSlices(values, { inner });

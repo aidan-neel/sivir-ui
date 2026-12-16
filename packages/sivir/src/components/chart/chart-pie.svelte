@@ -36,7 +36,7 @@
             transition:fade={{ duration: canvas.reduced ? 0 : 120 }}
         >
             {#each slices as slice}
-                {@const key = chart.xLabels[slice.index]}
+                {@const key = chart.pieSliceKey(slice.index)}
                 {@const active = chart.effectiveIndex === slice.index}
                 <path
                     data-index={slice.index}

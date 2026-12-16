@@ -284,6 +284,13 @@ test('pie padding preserves tiny slices and gaps select the nearest edge across 
     expect(hitTestPie(-0.1, 90, 100, slices, 0)).toEqual({ kind: 'slice', index: 2 });
     const [tiny] = computePieSlices([1, 1e6]);
     expect(tiny.endAngle).toBeGreaterThan(tiny.startAngle);
+
+    const eight = computePieSlices([1, 1, 1, 1, 1, 1, 1, 1]);
+    const angle = (-170 * Math.PI) / 180;
+    expect(hitTestPie(Math.cos(angle) * 90, Math.sin(angle) * 90, 100, eight, 0)).toEqual({
+        kind: 'slice',
+        index: 6
+    });
 });
 
 test('cartesian gutters clamp and nonuniform or reversed centers resist boundary jitter', () => {
