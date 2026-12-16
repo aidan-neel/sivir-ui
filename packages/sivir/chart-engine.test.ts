@@ -2,23 +2,47 @@
 
 import { expect, test } from 'bun:test';
 
-import { computePieSlices, hitTestPie } from './arc';
-import { buildAreaPath, buildLinePath, evalCurveAtX, splitRuns, steffenSlopes } from './curve';
-import { CROSSHAIR_TAU, SIDE_FLIP_TAU, snapToDevicePixel, stepFollow, TOOLTIP_TAU } from './follow';
+import { computePieSlices, hitTestPie } from './src/components/chart/engine/arc';
+import {
+    buildAreaPath,
+    buildLinePath,
+    evalCurveAtX,
+    splitRuns,
+    steffenSlopes
+} from './src/components/chart/engine/curve';
+import {
+    CROSSHAIR_TAU,
+    SIDE_FLIP_TAU,
+    snapToDevicePixel,
+    stepFollow,
+    TOOLTIP_TAU
+} from './src/components/chart/engine/follow';
 import {
     formatCompactTick,
     formatNumber,
     formatXValue,
     isLocalMidnightSeries,
     resolveSeriesColor
-} from './format';
-import { findNearestSeries, hitTestCartesian } from './hit-test';
-import './labels.test';
-import { computeTooltipPlacement, updateSessionWidth } from './placement';
-import { computeXPositions, niceDomain, resolveDomain, valueToFraction } from './scale';
-import { computeStacks } from './stack';
-import { createTouchGestureState } from './touch';
-import { easeCubicOut, lerp, lerpNullable, planDataTransition } from './tween';
+} from './src/components/chart/engine/format';
+import { findNearestSeries, hitTestCartesian } from './src/components/chart/engine/hit-test';
+import {
+    computeTooltipPlacement,
+    updateSessionWidth
+} from './src/components/chart/engine/placement';
+import {
+    computeXPositions,
+    niceDomain,
+    resolveDomain,
+    valueToFraction
+} from './src/components/chart/engine/scale';
+import { computeStacks } from './src/components/chart/engine/stack';
+import { createTouchGestureState } from './src/components/chart/engine/touch';
+import {
+    easeCubicOut,
+    lerp,
+    lerpNullable,
+    planDataTransition
+} from './src/components/chart/engine/tween';
 
 function generator(seed: number) {
     return () => {

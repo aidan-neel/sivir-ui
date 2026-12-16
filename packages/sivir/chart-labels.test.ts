@@ -2,9 +2,14 @@
 
 import { expect, test } from 'bun:test';
 
-import { formatNumber, formatXValue } from './format';
-import { buildNestedTickSets, CHART_BREAKPOINTS, estimateLabelWidth, planXLabels } from './labels';
-import { computeXPositions } from './scale';
+import { formatNumber, formatXValue } from './src/components/chart/engine/format';
+import {
+    buildNestedTickSets,
+    CHART_BREAKPOINTS,
+    estimateLabelWidth,
+    planXLabels
+} from './src/components/chart/engine/labels';
+import { computeXPositions } from './src/components/chart/engine/scale';
 
 function seriesLabels(n: number, label: (i: number) => string) {
     return Array.from({ length: n }, (_, i) => {
