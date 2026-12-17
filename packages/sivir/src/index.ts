@@ -78,6 +78,40 @@ export type {
     CardTitleProps
 } from './components/card';
 export * as Card from './components/card';
+export type {
+    ChartAreaProps,
+    ChartBarProps,
+    ChartCanvasProps,
+    ChartCrosshairProps,
+    ChartCurve,
+    ChartDomain,
+    ChartEmptyProps,
+    ChartFormat,
+    ChartGridProps,
+    ChartHeaderProps,
+    ChartKeyProps,
+    ChartLegendItemProps,
+    ChartLegendProps,
+    ChartLineProps,
+    ChartMarkerProps,
+    ChartPieProps,
+    ChartReadout,
+    ChartReadoutItem,
+    ChartReferenceLineProps,
+    ChartRootProps,
+    ChartSeries,
+    ChartSeriesType,
+    ChartTableProps,
+    ChartTitleProps,
+    ChartTooltipItemProps,
+    ChartTooltipLabelProps,
+    ChartTooltipProps,
+    ChartValueProps,
+    ChartX,
+    ChartXAxisProps,
+    ChartYAxisProps
+} from './components/chart';
+export * as Chart from './components/chart';
 export type { CheckboxProps } from './components/checkbox';
 export { Checkbox } from './components/checkbox';
 export type {

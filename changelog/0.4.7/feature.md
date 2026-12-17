@@ -1,0 +1,1 @@
+- New Chart component: compose line, area, bar, and pie marks with axes, grid, reference lines, tooltips, keyboard inspection, legend toggles, and a tabular fallback.

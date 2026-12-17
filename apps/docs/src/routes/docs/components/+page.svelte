@@ -109,7 +109,15 @@
         {
             id: 'content',
             heading: 'Content',
-            items: ['code-block', 'copy-button', 'file-diff', 'markdown', 'shortcut', 'typography']
+            items: [
+                'chart',
+                'code-block',
+                'copy-button',
+                'file-diff',
+                'markdown',
+                'shortcut',
+                'typography'
+            ]
         }
     ];
 

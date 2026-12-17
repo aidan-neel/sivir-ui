@@ -14,6 +14,7 @@ import { avatarCode, avatarDefaults } from '../routes/docs/components/avatar/pla
 import { badgeCode, badgeDefaults } from '../routes/docs/components/badge/playground/playground';
 import { playgroundCode } from '../routes/docs/components/button/playground/playground';
 import { cardCode, cardDefaults } from '../routes/docs/components/card/playground/playground';
+import { chartCode, chartDefaults } from '../routes/docs/components/chart/playground/playground';
 import {
     checkboxCode,
     checkboxDefaults
@@ -153,6 +154,7 @@ export const playgroundHeroCode: Partial<Record<ComponentSlug, () => string>> = 
     badge: () => badgeCode(badgeDefaults),
     button: () => playgroundCode({ example: 'default', variant: 'primary', size: 'md' }),
     card: () => cardCode(cardDefaults),
+    chart: () => chartCode(chartDefaults),
     checkbox: () => checkboxCode(checkboxDefaults),
     'code-block': () => codeBlockCode(codeBlockDefaults),
     collapsible: () => collapsibleCode(collapsibleDefaults),

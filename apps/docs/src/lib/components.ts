@@ -8,6 +8,7 @@ export const components = [
     'breadcrumb',
     'button',
     'card',
+    'chart',
     'checkbox',
     'code-block',
     'collapsible',

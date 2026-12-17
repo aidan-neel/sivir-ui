@@ -24,6 +24,18 @@ const SCRIPTED_USAGE: UsageRule[] = [
     {
         selector: '[data-ui="gauge"]',
         tokens: new Set(['--motion-duration-gauge'])
+    },
+    {
+        selector: '[data-ui="chart"]',
+        tokens: new Set([
+            '--motion-duration-chart',
+            '--color-chart-1',
+            '--color-chart-2',
+            '--color-chart-3',
+            '--color-chart-4',
+            '--color-chart-5',
+            '--color-chart-6'
+        ])
     }
 ];
 const MAX_ALIAS_DEPTH = 8;

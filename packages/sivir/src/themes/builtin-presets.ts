@@ -484,7 +484,8 @@ export const clawdTheme: Theme = {
             '--motion-press-px': '0px',
             '--motion-duration-switch': '0ms',
             '--motion-switch-stretch': '0',
-            '--motion-duration-gauge': '0ms'
+            '--motion-duration-gauge': '0ms',
+            '--motion-duration-chart': '0ms'
         }
     },
     typography: {

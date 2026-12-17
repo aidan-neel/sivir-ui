@@ -335,6 +335,48 @@ export const colorTokenDefinitions = [
         group: 'Code',
         fallback: '#005cc5',
         darkFallback: '#79c0ff'
+    },
+    {
+        name: '--color-chart-1',
+        label: 'Series 1',
+        group: 'Charts',
+        fallback: '#1682e1',
+        darkFallback: '#399df4'
+    },
+    {
+        name: '--color-chart-2',
+        label: 'Series 2',
+        group: 'Charts',
+        fallback: '#1f9486',
+        darkFallback: '#45b39d'
+    },
+    {
+        name: '--color-chart-3',
+        label: 'Series 3',
+        group: 'Charts',
+        fallback: '#a78707',
+        darkFallback: '#bd992e'
+    },
+    {
+        name: '--color-chart-4',
+        label: 'Series 4',
+        group: 'Charts',
+        fallback: '#9e2a73',
+        darkFallback: '#be4b8c'
+    },
+    {
+        name: '--color-chart-5',
+        label: 'Series 5',
+        group: 'Charts',
+        fallback: '#6049b2',
+        darkFallback: '#7a62ce'
+    },
+    {
+        name: '--color-chart-6',
+        label: 'Series 6',
+        group: 'Charts',
+        fallback: '#ae4606',
+        darkFallback: '#c7570e'
     }
 ] as const;
 
@@ -821,6 +863,16 @@ export const animationTokenDefinitions = [
         kind: 'duration',
         min: 0,
         max: 1200,
+        step: 20
+    },
+    {
+        name: '--motion-duration-chart',
+        label: 'Chart duration',
+        group: 'Speed',
+        fallback: '240ms',
+        kind: 'duration',
+        min: 0,
+        max: 800,
         step: 20
     },
     {
