@@ -14,7 +14,7 @@
     <Typography.Title level={1}>Settings</Typography.Title>
     <Typography.Description> Collection defaults for this workspace. </Typography.Description>
 </div>
-<Accordion.Root type="multiple" bind:value={ledger.settingsSections}>
+<Accordion.Root type="multiple" bind:value={ledger.settingsSections} class="max-w-3xl">
     <Accordion.Item value="workspace">
         <Accordion.Trigger>Workspace</Accordion.Trigger>
         <Accordion.Content>

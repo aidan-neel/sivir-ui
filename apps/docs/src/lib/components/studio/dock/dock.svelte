@@ -38,16 +38,34 @@
     };
 
     let contentHeight = $state(0);
+    let root = $state<HTMLDivElement>();
 
     const Drawer = $derived(drawers[dock.shown]);
     const open = $derived(dock.panel !== null);
+
+    function closeFromPage(event: MouseEvent) {
+        const target = event.target;
+
+        if (!open || !(target instanceof Element)) {
+            return;
+        }
+
+        const onPage = target.closest('main') !== null;
+
+        if (onPage && !root?.contains(target)) {
+            dock.close();
+        }
+    }
 </script>
 
+<svelte:window onclickcapture={closeFromPage} />
+
 <div
+    bind:this={root}
     data-ui="studio-dock"
     class={[
         CHROME_SCOPE,
-        'fixed bottom-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-[47rem] -translate-x-1/2 overflow-hidden rounded-[18px] bg-background font-sans text-[13px] leading-5 text-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_16px_40px_-12px_rgb(0_0_0/0.18),0_2px_6px_rgb(0_0_0/0.05)] transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:bottom-5 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_16px_40px_-12px_rgb(0_0_0/0.6)]',
+        'fixed bottom-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-[56rem] -translate-x-1/2 overflow-hidden rounded-[18px] bg-background font-sans text-[13px] leading-5 text-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_16px_40px_-12px_rgb(0_0_0/0.18),0_2px_6px_rgb(0_0_0/0.05)] transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:bottom-5 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_16px_40px_-12px_rgb(0_0_0/0.6)]',
         studio.ready ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
     ]}
 >

@@ -70,10 +70,6 @@
             void loadRegistryTheme(requested);
         }
 
-        if (window.matchMedia('(min-width: 48rem)').matches) {
-            dock.open('theme');
-        }
-
         document.body.classList.add(...TOASTS_ABOVE_DOCK);
 
         return () => {
@@ -201,16 +197,20 @@
 <h1 class="sr-only">Sivir Studio</h1>
 
 <div
-    class={[
-        CHROME_SCOPE,
-        'shrink-0 border-b border-border bg-background font-sans text-[13px] text-foreground'
-    ]}
+    class="shrink-0 [--page-background:var(--color-background)] [--page-foreground-muted:var(--color-foreground-muted)] [--page-foreground:var(--color-foreground)]"
 >
-    <HomeNav starCount={null}>
-        {#snippet tools()}
-            <DockSegments label="Preview" value={view} options={views} onChange={changeView} />
-        {/snippet}
-    </HomeNav>
+    <div
+        class={[CHROME_SCOPE, 'bg-background font-sans text-[13px] text-foreground']}
+        style:--color-background="var(--page-background)"
+        style:--color-foreground="var(--page-foreground)"
+        style:--color-foreground-muted="var(--page-foreground-muted)"
+    >
+        <HomeNav starCount={null}>
+            {#snippet tools()}
+                <DockSegments label="Preview" value={view} options={views} onChange={changeView} />
+            {/snippet}
+        </HomeNav>
+    </div>
 </div>
 
 <StudioStage {view} />

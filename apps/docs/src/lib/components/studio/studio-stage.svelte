@@ -20,7 +20,7 @@
     id="theme-preview"
     role="presentation"
     class={[
-        'min-h-0 flex-1 bg-background font-sans text-foreground',
+        'relative min-h-0 flex-1 bg-background font-sans text-foreground',
         elements.picking && 'cursor-crosshair! [&_*]:cursor-crosshair!'
     ]}
     onclickcapture={elements.pick}
@@ -34,16 +34,22 @@
             <PreviewAgent />
         </div>
     {:else}
-        <ScrollArea class="h-full min-h-0" showCues={false}>
-            {#if view === 'cards'}
-                <div class="mx-auto w-full max-w-[1560px] p-4 pb-40 sm:p-5 sm:pb-36">
-                    <PreviewCards />
-                </div>
-            {:else}
-                <div class="mx-auto w-full max-w-4xl px-4 pt-6 pb-40 sm:px-6 sm:pb-36">
-                    <Ledger />
-                </div>
-            {/if}
-        </ScrollArea>
+        {#key view}
+            <ScrollArea class="h-full min-h-0" showCues={false}>
+                {#if view === 'cards'}
+                    <div class="px-4 pt-3 pb-40 sm:px-6 sm:pb-32">
+                        <PreviewCards />
+                    </div>
+                {:else}
+                    <div class="px-4 pt-4 pb-40 sm:px-6 sm:pb-32">
+                        <Ledger />
+                    </div>
+                {/if}
+            </ScrollArea>
+        {/key}
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 top-0 h-3 bg-linear-to-b from-background to-transparent"
+        ></div>
     {/if}
 </div>

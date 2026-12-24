@@ -11,7 +11,7 @@ type Invoice = {
     status: InvoiceStatus;
 };
 
-const INVOICE_PAGE_SIZE = 4;
+const INVOICE_PAGE_SIZE = 8;
 
 const initialInvoices: Invoice[] = [
     {
@@ -69,6 +69,34 @@ const initialInvoices: Invoice[] = [
         due: 'Sep 28',
         amount: '$5,600',
         status: 'Due soon'
+    },
+    {
+        client: 'Juniper Health',
+        reference: 'INV-2243',
+        due: 'Aug 30',
+        amount: '$18,200',
+        status: 'Paid'
+    },
+    {
+        client: 'Copper & Co',
+        reference: 'INV-2239',
+        due: 'Oct 2',
+        amount: '$1,980',
+        status: 'Sent'
+    },
+    {
+        client: 'Tidewater Boats',
+        reference: 'INV-2231',
+        due: 'Aug 22',
+        amount: '$8,450',
+        status: 'Paid'
+    },
+    {
+        client: 'Lantern Films',
+        reference: 'INV-2226',
+        due: 'Oct 6',
+        amount: '$11,300',
+        status: 'Draft'
     }
 ];
 
@@ -194,6 +222,11 @@ export class LedgerState {
 
         return this.dashboardRange === 'Quarter' ? 81 : 72;
     });
+    readonly awaitingPayment = $derived(
+        this.invoices.filter((invoice) => {
+            return invoice.status === 'Overdue' || invoice.status === 'Due soon';
+        })
+    );
     readonly customers = $derived(
         [...new Set(this.invoices.map((invoice) => invoice.client))].sort()
     );

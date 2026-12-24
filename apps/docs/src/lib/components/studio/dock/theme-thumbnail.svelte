@@ -15,11 +15,11 @@
     } = $props();
 </script>
 
-<div class="group relative flex min-w-0 flex-col gap-2">
+<div class="group relative flex min-w-[97px] flex-1 flex-col gap-1.5">
     <div
         inert
         class={[
-            'relative h-[98px] overflow-hidden rounded-[10px] transition-shadow duration-100',
+            'relative h-[76px] overflow-hidden rounded-[10px] transition-shadow duration-100',
             selected
                 ? 'shadow-[0_0_0_2px_var(--color-background),0_0_0_4px_var(--color-foreground)]'
                 : 'shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-foreground)_10%,transparent)] group-hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-foreground)_26%,transparent)]'
@@ -28,7 +28,7 @@
         <div
             class={[
                 thumbnailScope(theme.slug),
-                'absolute top-0 left-0 h-[200%] w-[200%] origin-top-left scale-50 overflow-hidden bg-background p-5 font-sans text-foreground'
+                'absolute top-0 left-0 h-[250%] w-[250%] origin-top-left scale-40 overflow-hidden bg-background p-4 font-sans text-foreground'
             ]}
         >
             <Card.Root>

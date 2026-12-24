@@ -30,6 +30,14 @@
               }
             : undefined;
     }
+
+    function showSelected(row: HTMLElement) {
+        const selected = row.querySelector('[aria-pressed=true]')?.parentElement;
+
+        if (selected) {
+            row.scrollLeft = selected.offsetLeft - (row.clientWidth - selected.offsetWidth) / 2;
+        }
+    }
 </script>
 
 {#snippet statusAction(label: string, onclick: () => void)}
@@ -43,7 +51,10 @@
 {/snippet}
 
 <div class="flex flex-col gap-3">
-    <div class="grid grid-cols-2 gap-x-3 gap-y-3.5 sm:grid-cols-4">
+    <div
+        {@attach showSelected}
+        class="relative -mx-4 -my-1 flex [scrollbar-width:none] gap-2.5 overflow-x-auto px-4 py-1"
+    >
         {#each builtInThemePresets as preset (preset.slug)}
             <ThemeThumbnail
                 theme={preset}

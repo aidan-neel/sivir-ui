@@ -26,7 +26,7 @@
 >
     {#each options as option (option.value)}
         <label
-            class="flex h-[30px] cursor-[var(--ui-cursor-interactive)] items-center justify-center rounded-[9px] px-3 font-medium text-foreground-muted transition-[background-color,color,box-shadow] duration-150 select-none hover:text-foreground has-checked:bg-white has-checked:text-foreground has-checked:shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_1px_2px_rgb(0_0_0/0.08)] has-focus-visible:shadow-[var(--focus-ring)] dark:has-checked:bg-white/[0.12]"
+            class="flex h-[30px] cursor-[var(--ui-cursor-interactive)] items-center justify-center rounded-[9px] px-3 font-medium text-foreground-muted transition-[background-color,color,box-shadow] duration-150 select-none hover:text-foreground has-checked:bg-background has-checked:text-foreground has-checked:shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_1px_2px_rgb(0_0_0/0.08)] has-focus-visible:shadow-[var(--focus-ring)] dark:has-checked:bg-white/[0.12]"
         >
             <input
                 type="radio"

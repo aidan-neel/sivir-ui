@@ -7,6 +7,9 @@
     import * as Tabs from '@sivir-ui/svelte/components/tabs';
     import { TaskSteps } from '@sivir-ui/svelte/components/task-steps';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import LedgerAwaiting from './ledger-awaiting.svelte';
+    import LedgerCashflow from './ledger-cashflow.svelte';
+    import LedgerSpending from './ledger-spending.svelte';
     import { getLedger } from './ledger-state.svelte.js';
 
     const collectionSteps = [
@@ -58,27 +61,47 @@
         </Alert.Description>
     </Alert.Root>
 {/if}
-<Card.Root>
-    <Card.Header>
-        <Typography.Title level={2}>Cash coverage</Typography.Title>
-        <Typography.Description> Funds available for the selected range. </Typography.Description>
-    </Card.Header>
-    <Card.Content class="flex flex-col gap-4">
-        <Gauge.Root value={ledger.coverageValue} label="Cash coverage" tone="success" size="lg">
-            <Gauge.Track />
-            <Gauge.Indicator />
-            <Gauge.Value>
-                {#snippet children({ percent })}
-                    {percent}%
-                {/snippet}
-            </Gauge.Value>
-        </Gauge.Root>
-        <Progress value={ledger.coverageValue} />
-        <Switch
-            bind:checked={ledger.autoReconcile}
-            label="Auto-reconcile"
-            description="Match confirmed bank payments as they arrive."
-        />
-        <TaskSteps label="Collection run" steps={collectionSteps} current={ledger.collectionStep} />
-    </Card.Content>
-</Card.Root>
+<div class="grid items-start gap-4 lg:grid-cols-3">
+    <div class="flex min-w-0 flex-col gap-4 lg:col-span-2">
+        <LedgerCashflow />
+        <LedgerAwaiting />
+    </div>
+    <div class="flex min-w-0 flex-col gap-4">
+        <Card.Root>
+            <Card.Header>
+                <Typography.Title level={2}>Cash coverage</Typography.Title>
+                <Typography.Description>
+                    Funds available for the selected range.
+                </Typography.Description>
+            </Card.Header>
+            <Card.Content class="flex flex-col gap-4">
+                <Gauge.Root
+                    value={ledger.coverageValue}
+                    label="Cash coverage"
+                    tone="success"
+                    size="lg"
+                >
+                    <Gauge.Track />
+                    <Gauge.Indicator />
+                    <Gauge.Value>
+                        {#snippet children({ percent })}
+                            {percent}%
+                        {/snippet}
+                    </Gauge.Value>
+                </Gauge.Root>
+                <Progress value={ledger.coverageValue} />
+                <Switch
+                    bind:checked={ledger.autoReconcile}
+                    label="Auto-reconcile"
+                    description="Match confirmed bank payments as they arrive."
+                />
+                <TaskSteps
+                    label="Collection run"
+                    steps={collectionSteps}
+                    current={ledger.collectionStep}
+                />
+            </Card.Content>
+        </Card.Root>
+        <LedgerSpending />
+    </div>
+</div>
