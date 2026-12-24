@@ -5,127 +5,16 @@
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import type { ComponentSlug } from '#lib/component-anatomy.js';
     import { componentSummaries } from '#lib/component-summaries.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import { components, sanitizeComponent } from '#lib/components.js';
+    import { componentGroups } from '#lib/docs-nav.js';
     import { goto } from '$app/navigation';
     import { resolve } from '$app/paths';
-
-    type Group = {
-        id: string;
-        heading: string;
-        items: ComponentSlug[];
-    };
-
-    const groups: Group[] = [
-        {
-            id: 'ai',
-            heading: 'AI',
-            items: [
-                'conversation',
-                'message',
-                'composer',
-                'attachment',
-                'question',
-                'reasoning',
-                'tool',
-                'response-stream',
-                'source'
-            ]
-        },
-        {
-            id: 'inputs',
-            heading: 'Inputs',
-            items: [
-                'button',
-                'checkbox',
-                'color-picker',
-                'combobox',
-                'input',
-                'label',
-                'radio-group',
-                'select',
-                'slider',
-                'switch',
-                'tag-input',
-                'textarea',
-                'toggle',
-                'toggle-group'
-            ]
-        },
-        {
-            id: 'overlays',
-            heading: 'Overlays',
-            items: [
-                'alert-dialog',
-                'command',
-                'context-menu',
-                'dropdown-menu',
-                'hover-card',
-                'modal',
-                'popover',
-                'sheet',
-                'tooltip'
-            ]
-        },
-        {
-            id: 'feedback',
-            heading: 'Feedback',
-            items: [
-                'alert',
-                'badge',
-                'gauge',
-                'progress',
-                'skeleton',
-                'spinner',
-                'task-steps',
-                'toast'
-            ]
-        },
-        {
-            id: 'navigation',
-            heading: 'Navigation',
-            items: [
-                'breadcrumb',
-                'fullscreen-nav',
-                'navigation-menu',
-                'pagination',
-                'sidebar',
-                'tabs'
-            ]
-        },
-        {
-            id: 'layout',
-            heading: 'Layout',
-            items: [
-                'accordion',
-                'avatar',
-                'card',
-                'collapsible',
-                'reorder-list',
-                'scroll-area',
-                'show-more'
-            ]
-        },
-        {
-            id: 'content',
-            heading: 'Content',
-            items: [
-                'chart',
-                'code-block',
-                'copy-button',
-                'file-diff',
-                'markdown',
-                'shortcut',
-                'typography'
-            ]
-        }
-    ];
 
     let query = $state('');
 
     const needle = $derived(query.trim().toLowerCase());
     const visibleGroups = $derived(
-        groups
+        componentGroups
             .map((group) => {
                 return {
                     ...group,
@@ -187,15 +76,12 @@
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1 class="m-0">Components</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Filter by name or purpose. Press Enter to open the first match, or Escape to clear
-                the filter.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1 class="m-0">Components</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Filter by name or purpose. Press Enter to open the first match, or Escape to clear the
+            filter.
+        </Typography.Text>
     </header>
 
     <search class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">

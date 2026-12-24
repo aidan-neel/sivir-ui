@@ -2,7 +2,6 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
         InstallCommand,
@@ -66,15 +65,12 @@
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                The native checkbox sits inside a label, so clicking the text toggles it. The
-                primary variant draws a bordered row that tints when checked.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1>{meta.title}</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            The native checkbox sits inside a label, so clicking the text toggles it. The primary
+            variant draws a bordered row that tints when checked.
+        </Typography.Text>
     </header>
 
     <!-- ─── Hero Example ──────────────────────────────────────────── -->

@@ -1,7 +1,6 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import { resolve } from '$app/paths';
 
     const overrideCss = `@theme {
@@ -48,16 +47,13 @@ src/lib/sivir/components/button/
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-16">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1 class="m-0">Theming</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Components read color, type, radius, density, motion, and elevation from CSS
-                variables. Change a token to restyle every component, or style one instance with
-                classes and data-ui selectors.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1 class="m-0">Theming</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Components read color, type, radius, density, motion, and elevation from CSS variables.
+            Change a token to restyle every component, or style one instance with classes and
+            data-ui selectors.
+        </Typography.Text>
     </header>
 
     <section id="where-tokens-live" class="scroll-mt-20 flex flex-col gap-5">

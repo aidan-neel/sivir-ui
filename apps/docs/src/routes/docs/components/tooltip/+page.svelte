@@ -3,7 +3,6 @@
     import type { TooltipPlacement } from '@sivir-ui/svelte/components/tooltip';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
         InstallCommand,
@@ -131,15 +130,12 @@
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Labels icon buttons and dense controls. One tooltip is shared across the page, so
-                moving between triggers moves the open tooltip instead of opening a new one.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1>{meta.title}</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Labels icon buttons and dense controls. One tooltip is shared across the page, so moving
+            between triggers moves the open tooltip instead of opening a new one.
+        </Typography.Text>
     </header>
 
     <!-- ─── Hero Example ──────────────────────────────────────────── -->

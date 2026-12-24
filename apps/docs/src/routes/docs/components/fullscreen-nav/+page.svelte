@@ -2,7 +2,6 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
     import CustomTrigger from './examples/custom-trigger.svelte';
     import CustomTriggerSrc from './examples/custom-trigger.svelte?raw';
@@ -37,15 +36,12 @@
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Opens a full-screen layer of grouped links from a menu button. Choosing a link
-                closes the menu.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1>{meta.title}</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Opens a full-screen layer of grouped links from a menu button. Choosing a link closes
+            the menu.
+        </Typography.Text>
     </header>
 
     <section id="hero" class="scroll-mt-20 flex flex-col gap-4">

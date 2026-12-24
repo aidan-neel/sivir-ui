@@ -2,7 +2,6 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
         InstallCommand,
@@ -155,16 +154,13 @@
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Composable charts with line, area, bar, and pie marks. Pointer and keyboard
-                inspection share one active index across charts, and every plot keeps a tabular
-                fallback for screen readers.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1>{meta.title}</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Composable charts with line, area, bar, and pie marks. Pointer and keyboard inspection
+            share one active index across charts, and every plot keeps a tabular fallback for screen
+            readers.
+        </Typography.Text>
     </header>
 
     <section id="hero" class="scroll-mt-20 flex flex-col gap-4">

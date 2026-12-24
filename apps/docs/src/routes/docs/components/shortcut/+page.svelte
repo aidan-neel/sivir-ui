@@ -2,7 +2,6 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
     import Basic from './examples/basic.svelte';
     import BasicSrc from './examples/basic.svelte?raw';
@@ -48,16 +47,13 @@
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Renders key glyphs such as ⌘K. While it is mounted, pressing those keys clicks the
-                button or link it sits in, or calls
-                <Typography.InlineCode>ontrigger</Typography.InlineCode>.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1>{meta.title}</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Renders key glyphs such as ⌘K. While it is mounted, pressing those keys clicks the
+            button or link it sits in, or calls
+            <Typography.InlineCode>ontrigger</Typography.InlineCode>.
+        </Typography.Text>
     </header>
 
     <!-- ─── Hero Example ──────────────────────────────────────────── -->

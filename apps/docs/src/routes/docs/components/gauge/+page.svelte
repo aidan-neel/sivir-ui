@@ -3,7 +3,6 @@
     import type { GaugeSize, GaugeTone } from '@sivir-ui/svelte/components/gauge';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
         InstallCommand,
@@ -153,15 +152,12 @@
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                An open arc that fills to value out of max, with the reading in its center. When the
-                value changes, the arc sweeps and the number counts to it together.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1>{meta.title}</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            An open arc that fills to value out of max, with the reading in its center. When the
+            value changes, the arc sweeps and the number counts to it together.
+        </Typography.Text>
     </header>
 
     <section id="hero" class="scroll-mt-20 flex flex-col gap-4">

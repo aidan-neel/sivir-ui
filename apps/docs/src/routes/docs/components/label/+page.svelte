@@ -2,7 +2,6 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
     import Disabled from './examples/disabled.svelte';
     import DisabledSrc from './examples/disabled.svelte?raw';
@@ -31,16 +30,13 @@
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Renders a native label and passes through its attributes. When it follows a disabled
-                control that has the <Typography.InlineCode>peer</Typography.InlineCode> class, it
-                dims to match.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1>{meta.title}</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Renders a native label and passes through its attributes. When it follows a disabled
+            control that has the <Typography.InlineCode>peer</Typography.InlineCode> class, it dims
+            to match.
+        </Typography.Text>
     </header>
 
     <!-- ─── Hero Example ──────────────────────────────────────────── -->

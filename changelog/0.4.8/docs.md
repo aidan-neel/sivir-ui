@@ -1,0 +1,3 @@
+- The home page is now an index of every component. Small components run beside their names, and hovering or focusing a name shows a preview with its install command.
+- Docs pages have a new layout: a collapsible sidebar grouped by purpose, a page bar with breadcrumbs, Copy Markdown, and previous and next links, and an outline of the current page.
+- The site header on the home, Studio, and Themes pages now lists its links beside the logo.

@@ -1,7 +1,6 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import { resolve } from '$app/paths';
     import { cliAdd, cliCss, cliUse, packageCss, packageInstall, packageUse } from './samples';
 </script>
@@ -12,15 +11,12 @@
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-16">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1 class="m-0">Installation</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Choose the package to get updates through upgrades, or the CLI to own and edit
-                component source. Both load the same stylesheet, ui.css.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1 class="m-0">Installation</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Choose the package to get updates through upgrades, or the CLI to own and edit component
+            source. Both load the same stylesheet, ui.css.
+        </Typography.Text>
     </header>
 
     <section id="prerequisites" class="scroll-mt-20 flex flex-col gap-4">

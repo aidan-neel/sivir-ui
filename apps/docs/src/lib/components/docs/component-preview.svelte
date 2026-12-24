@@ -360,7 +360,7 @@
 
 <div data-component-preview class={cn(classProp, 'flex w-full flex-col gap-2')}>
     <div
-        class="flex w-full flex-col overflow-hidden rounded-[var(--radius-xl)] border-[length:var(--border-size)] border-border bg-card"
+        class="flex w-full flex-col overflow-hidden rounded-[var(--radius-xl)] border-[length:var(--border-size)] border-border bg-background"
     >
         <div
             bind:this={slot}
@@ -376,7 +376,7 @@
             >
                 <div
                     class={cn(
-                        'relative flex w-full flex-col overflow-hidden bg-card',
+                        'relative flex w-full flex-col overflow-hidden bg-background',
                         fullscreen
                             ? 'h-full max-h-none rounded-[inherit]'
                             : 'max-h-[40rem] rounded-t-[calc(var(--radius-xl)-var(--border-size))]'
@@ -445,7 +445,7 @@
                                               : 'p-6 sm:p-10'
                                       ]
                                     : 'min-h-0 flex-1 overflow-auto p-6 sm:p-10'
-                                : 'min-h-[20rem] overflow-hidden p-6 pt-16 sm:p-10 sm:pt-16',
+                                : 'min-h-[16rem] overflow-hidden p-6 pt-16 sm:p-10 sm:pt-16',
                             'flex w-full items-center justify-center transition-[padding] [transition-timing-function:cubic-bezier(0.32,0.72,0,1)] focus:outline-none motion-reduce:transition-none'
                         )}
                     >
@@ -488,60 +488,62 @@
             <div
                 bind:offsetHeight={sectionContentHeight}
                 class={cn(
-                    'relative flex flex-col border-t-[length:var(--border-size)] border-border transition-[opacity,translate,filter] ease-[var(--ease-out)] [--code-block-line-height:1.7] [--code-block-max-height:none] [--code-block-padding-x:1.1rem] [--code-block-padding-y:0.9rem] motion-reduce:transition-none',
+                    'relative px-1.5 pb-1.5 transition-[opacity,translate,filter] ease-[var(--ease-out)] [--code-block-line-height:1.7] [--code-block-max-height:none] [--code-block-padding-x:1.1rem] [--code-block-padding-y:0.9rem] motion-reduce:transition-none',
                     codeShown
                         ? 'translate-y-0 opacity-100 blur-none [transition-delay:80ms] [transition-duration:var(--motion-duration-sheet)]'
                         : '-translate-y-1.5 opacity-0 blur-[2px] [transition-duration:var(--motion-duration-panel-out)]'
                 )}
             >
-                <CopyButton
-                    text={code}
-                    label="Copy code"
-                    class="absolute top-2 right-2 z-10 bg-card text-foreground-muted"
-                />
-                <div
-                    bind:this={codeViewport}
-                    id={codeId}
-                    ontransitionend={releaseCodeHeight}
-                    style:height={codeHeight}
-                    class={cn(
+                <div class="relative flex flex-col rounded-[var(--radius-md)] bg-card">
+                    <CopyButton
+                        text={code}
+                        label="Copy code"
+                        class="absolute top-2 right-2 z-10 bg-card text-foreground-muted"
+                    />
+                    <div
+                        bind:this={codeViewport}
+                        id={codeId}
+                        ontransitionend={releaseCodeHeight}
+                        style:height={codeHeight}
+                        class={cn(
                         'relative max-h-[40rem] transition-[height] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none',
                         codeExpanded
                             ? 'overflow-y-auto [transition-duration:var(--motion-duration-sheet)]'
                             : 'overflow-hidden [transition-duration:var(--motion-duration-sheet-out)]',
                         collapsible && 'pb-12'
                     )}
-                >
-                    <CodeBlock.Content {code} {lang} class="rounded-none bg-transparent" />
-                    {#if collapsible}
-                        <div
-                            aria-hidden="true"
-                            class={cn(
+                    >
+                        <CodeBlock.Content {code} {lang} class="rounded-none bg-transparent" />
+                        {#if collapsible}
+                            <div
+                                aria-hidden="true"
+                                class={cn(
                                 'pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-card to-transparent transition-opacity [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] motion-reduce:transition-none',
                                 codeExpanded ? 'opacity-0' : 'opacity-100'
                             )}
-                        ></div>
-                    {/if}
-                </div>
-                {#if collapsible}
-                    <Button
-                        variant="outline"
-                        class="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 gap-1.5 bg-card"
-                        aria-expanded={codeExpanded}
-                        aria-controls={codeId}
-                        onclick={toggleCode}
-                    >
-                        {codeExpanded ? 'Collapse code' : 'Expand code'}
-                        <ChevronDown
-                            size={14}
-                            aria-hidden="true"
-                            class={cn(
+                            ></div>
+                        {/if}
+                    </div>
+                    {#if collapsible}
+                        <Button
+                            variant="outline"
+                            class="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 gap-1.5 bg-card"
+                            aria-expanded={codeExpanded}
+                            aria-controls={codeId}
+                            onclick={toggleCode}
+                        >
+                            {codeExpanded ? 'Collapse code' : 'Expand code'}
+                            <ChevronDown
+                                size={14}
+                                aria-hidden="true"
+                                class={cn(
                                 'transition-transform [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] motion-reduce:transition-none',
                                 codeExpanded && 'rotate-180'
                             )}
-                        />
-                    </Button>
-                {/if}
+                            />
+                        </Button>
+                    {/if}
+                </div>
             </div>
         </div>
     </div>

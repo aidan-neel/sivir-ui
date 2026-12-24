@@ -2,7 +2,6 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
         InstallCommand,
@@ -62,16 +61,13 @@
 
 <div data-docs-page class="flex flex-col gap-10">
     <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Each item renders a native radio input with an optional label and description.
-                Selecting an option fills its ring from the center while the previous choice clears,
-                and with a shared name, arrow keys move the selection within the group.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1>{meta.title}</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Each item renders a native radio input with an optional label and description. Selecting
+            an option fills its ring from the center while the previous choice clears, and with a
+            shared name, arrow keys move the selection within the group.
+        </Typography.Text>
     </header>
 
     <!-- ─── Hero Example ──────────────────────────────────────────── -->

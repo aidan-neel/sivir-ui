@@ -1,6 +1,5 @@
 <script lang="ts">
     import * as Typography from '@sivir-ui/svelte/components/typography';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import InstallCommand from '#lib/components/install-command.svelte';
     import { resolve } from '$app/paths';
 
@@ -27,16 +26,12 @@
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-16">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1 class="m-0">Agent skill</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Teach your coding agent to build with Sivir. The skill reads the current component
-                APIs before writing code, so the agent uses real props and imports instead of
-                guessing.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1 class="m-0">Agent skill</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Teach your coding agent to build with Sivir. The skill reads the current component APIs
+            before writing code, so the agent uses real props and imports instead of guessing.
+        </Typography.Text>
     </header>
 
     <section id="install" class="scroll-mt-20 flex flex-col gap-4">

@@ -2,7 +2,6 @@
     import { Markdown } from '@sivir-ui/svelte/components/markdown';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { changelogDocsMarkdown } from '#lib/changelog.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
 
     const content = changelogDocsMarkdown();
 </script>
@@ -13,15 +12,12 @@
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-16">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1 class="m-0">Changelog</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Release notes for each @sivir-ui/svelte version, newest first. An LLM generates
-                them. Each version is also published as Markdown at /changelog/&lt;version&gt;.md.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1 class="m-0">Changelog</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            Release notes for each @sivir-ui/svelte version, newest first. An LLM generates them.
+            Each version is also published as Markdown at /changelog/&lt;version&gt;.md.
+        </Typography.Text>
     </header>
 
     <section id="releases" class="scroll-mt-20">
