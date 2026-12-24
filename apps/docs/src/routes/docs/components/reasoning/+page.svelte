@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropSwitch
@@ -113,121 +115,103 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            While the model works, the trigger names the current step, counts the seconds, and opens
-            the trace. When it finishes, the label settles into a short summary like Worked for 6s,
-            and the trail stays one tap away.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                While the model works, the trigger names the current step, counts the seconds, and
+                opens the trace. When it finishes, the label settles into a short summary like
+                Worked for 6s, and the trail stays one tap away.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <div class="w-full max-w-xl">
-                <Hero
-                    streaming={settings.streaming}
-                    summary={settings.summary ? reasoningSummary : undefined}
-                    orb={settings.orb}
-                />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <div class="w-full max-w-xl">
+                    <Hero
+                        streaming={settings.streaming}
+                        summary={settings.summary ? reasoningSummary : undefined}
+                        orb={settings.orb}
+                    />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
-        <div class="flex flex-col gap-3">
-            <div>
-                <Typography.H3 class="docs-subsection-heading">Live reasoning</Typography.H3>
-                <Typography.Text variant="supporting" class="mt-1">
-                    Set <Typography.InlineCode>streaming</Typography.InlineCode> on
-                    <Typography.InlineCode>Root</Typography.InlineCode>
-                    while the model works. The trace opens and the elapsed seconds count up. Pass
-                    the current activity as
-                    <Typography.InlineCode>status</Typography.InlineCode>
-                    on
-                    <Typography.InlineCode>Trigger</Typography.InlineCode>; it defaults to Thinking.
-                    When
-                    <Typography.InlineCode>streaming</Typography.InlineCode>
-                    turns off, the trace stays as it is and the trigger reads Worked for and the
-                    elapsed time, or your
-                    <Typography.InlineCode>summary</Typography.InlineCode>. Bind
-                    <Typography.InlineCode>open</Typography.InlineCode>
-                    to control visibility yourself.
-                </Typography.Text>
-            </div>
+    <DocsSection id="usage" title="Usage">
+        <DocsSubsection id="usage-live-reasoning" title="Live reasoning">
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>streaming</Typography.InlineCode> on
+                <Typography.InlineCode>Root</Typography.InlineCode>
+                while the model works. The trace opens and the elapsed seconds count up. Pass the
+                current activity as
+                <Typography.InlineCode>status</Typography.InlineCode>
+                on
+                <Typography.InlineCode>Trigger</Typography.InlineCode>; it defaults to Thinking.
+                When
+                <Typography.InlineCode>streaming</Typography.InlineCode>
+                turns off, the trace stays as it is and the trigger reads Worked for and the elapsed
+                time, or your
+                <Typography.InlineCode>summary</Typography.InlineCode>. Bind
+                <Typography.InlineCode>open</Typography.InlineCode>
+                to control visibility yourself.
+            </Typography.Text>
             <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-        </div>
+        </DocsSubsection>
 
-        <div class="flex flex-col gap-3">
-            <div>
-                <Typography.H3 class="docs-subsection-heading">Steps</Typography.H3>
-                <Typography.Text variant="supporting" class="mt-1">
-                    Compose
-                    <Typography.InlineCode>Steps</Typography.InlineCode>
-                    and
-                    <Typography.InlineCode>Step</Typography.InlineCode>
-                    inside
-                    <Typography.InlineCode>Content</Typography.InlineCode>
-                    for a trail joined by a rail. An
-                    <Typography.InlineCode>active</Typography.InlineCode>
-                    step shimmers its title, an
-                    <Typography.InlineCode>icon</Typography.InlineCode>
-                    snippet replaces the dot, and
-                    <Typography.InlineCode>collapsible</Typography.InlineCode>
-                    turns the title into a toggle for the body.
-                </Typography.Text>
-            </div>
+        <DocsSubsection id="usage-steps" title="Steps">
+            <Typography.Text variant="supporting">
+                Compose
+                <Typography.InlineCode>Steps</Typography.InlineCode>
+                and
+                <Typography.InlineCode>Step</Typography.InlineCode>
+                inside
+                <Typography.InlineCode>Content</Typography.InlineCode>
+                for a trail joined by a rail. An
+                <Typography.InlineCode>active</Typography.InlineCode>
+                step shimmers its title, an
+                <Typography.InlineCode>icon</Typography.InlineCode>
+                snippet replaces the dot, and
+                <Typography.InlineCode>collapsible</Typography.InlineCode>
+                turns the title into a toggle for the body.
+            </Typography.Text>
             <CodeBlock code={stepsCode} lang="svelte" copy="overlay" />
-        </div>
+        </DocsSubsection>
 
-        <div class="flex flex-col gap-3">
-            <div>
-                <Typography.H3 class="docs-subsection-heading">Trigger icon</Typography.H3>
-                <Typography.Text variant="supporting" class="mt-1">
-                    The trigger shows no icon by default. Pass an
-                    <Typography.InlineCode>icon</Typography.InlineCode>
-                    snippet to render one before the label. It receives the trigger state, so
-                    <Typography.InlineCode>Orb</Typography.InlineCode>
-                    can fill while
-                    <Typography.InlineCode>streaming</Typography.InlineCode>
-                    is on, or you can render any 14px icon.
-                </Typography.Text>
-            </div>
+        <DocsSubsection id="usage-trigger-icon" title="Trigger icon">
+            <Typography.Text variant="supporting">
+                The trigger shows no icon by default. Pass an
+                <Typography.InlineCode>icon</Typography.InlineCode>
+                snippet to render one before the label. It receives the trigger state, so
+                <Typography.InlineCode>Orb</Typography.InlineCode>
+                can fill while
+                <Typography.InlineCode>streaming</Typography.InlineCode>
+                is on, or you can render any 14px icon.
+            </Typography.Text>
             <CodeBlock code={triggerIconCode} lang="svelte" copy="overlay" />
-        </div>
+        </DocsSubsection>
 
-        <div class="flex flex-col gap-3">
-            <div>
-                <Typography.H3 class="docs-subsection-heading">Restored transcripts</Typography.H3>
-                <Typography.Text variant="supporting" class="mt-1">
-                    The trigger measures elapsed time while
-                    <Typography.InlineCode>streaming</Typography.InlineCode>
-                    is on. For a saved conversation, pass the recorded
-                    <Typography.InlineCode>duration</Typography.InlineCode>
-                    in seconds on
-                    <Typography.InlineCode>Root</Typography.InlineCode>
-                    instead.
-                </Typography.Text>
-            </div>
+        <DocsSubsection id="usage-restored-transcripts" title="Restored transcripts">
+            <Typography.Text variant="supporting">
+                The trigger measures elapsed time while
+                <Typography.InlineCode>streaming</Typography.InlineCode>
+                is on. For a saved conversation, pass the recorded
+                <Typography.InlineCode>duration</Typography.InlineCode>
+                in seconds on
+                <Typography.InlineCode>Root</Typography.InlineCode>
+                instead.
+            </Typography.Text>
             <CodeBlock code={restoredCode} lang="svelte" copy="overlay" />
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="live-reasoning" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Live reasoning</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="live-reasoning" title="Live reasoning">
             <Typography.Text variant="supporting">
                 Add steps as the model works and switch the trigger's status to match each one.
             </Typography.Text>
@@ -236,10 +220,9 @@
                     <Streaming />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="searched-sources" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Searched sources</Typography.H3>
+        <DocsSubsection id="searched-sources" title="Searched sources">
             <Typography.Text variant="supporting">
                 Put source chips inside a collapsible step so the trail stays short.
             </Typography.Text>
@@ -248,6 +231,6 @@
                     <Sources />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

@@ -5,6 +5,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PreviewOptions,
@@ -151,30 +153,30 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            An open arc that fills to value out of max, with the reading in its center. When the
-            value changes, the arc sweeps and the number counts to it together.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                An open arc that fills to value out of max, with the reading in its center. When the
+                value changes, the arc sweeps and the number counts to it together.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={toneControl} props={heroProps} {changed}>
-            <PreviewMorph key={settings.size}>
-                <Hero {settings} />
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={toneControl} props={heroProps} {changed}>
+                <PreviewMorph key={settings.size}>
+                    <Hero {settings} />
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>value</Typography.InlineCode>
             is required;
@@ -190,45 +192,37 @@
             snippet's <Typography.InlineCode>percent</Typography.InlineCode> to format the reading.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="live-updates" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Live updates</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="live-updates" title="Live updates">
             <Typography.Text variant="supporting">
                 The arc sweeps to each new value and switches tone as usage nears the limit.
             </Typography.Text>
             <ComponentPreview code={LiveUpdatesSrc}>
                 <LiveUpdates />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="sizes" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Sizes</Typography.H3>
+        <DocsSubsection id="sizes" title="Sizes">
             <Typography.Text variant="supporting">
                 Small is 20px, medium 32px, and large 56px; the small size hides the number.
             </Typography.Text>
             <ComponentPreview code={SizesSrc}>
                 <Sizes />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="context-window" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Context window</Typography.H3>
+        <DocsSubsection id="context-window" title="Context window">
             <Typography.Text variant="supporting">
                 At sm, put the reading in text beside the gauge.
             </Typography.Text>
             <ComponentPreview code={ContextWindowSrc}>
                 <ContextWindow />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="usage-limit" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Usage limit</Typography.H3>
+        <DocsSubsection id="usage-limit" title="Usage limit">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>max</Typography.InlineCode> to the limit and format the
                 center with the Value snippet.
@@ -236,6 +230,6 @@
             <ComponentPreview code={UsageLimitSrc}>
                 <UsageLimit />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

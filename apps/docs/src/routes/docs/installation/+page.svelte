@@ -3,31 +3,24 @@
     import * as Select from '@sivir-ui/svelte/components/select';
     import * as Tabs from '@sivir-ui/svelte/components/tabs';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import DocsSection from '#lib/components/docs/docs-section.svelte';
     import InstallStep from '#lib/components/docs/guides/install-step.svelte';
     import InstallCommand from '#lib/components/install-command.svelte';
+    import { packageManager, packageManagers } from '#lib/package-manager.svelte.js';
     import { afterNavigate } from '$app/navigation';
-    import {
-        cliCss,
-        cliUse,
-        commands,
-        type PackageManager,
-        packageCss,
-        packageManagers,
-        packageUse
-    } from './samples';
+    import { cliCss, cliUse, commands, packageCss, packageUse } from './samples';
 
     const methodByHash: Record<string, string> = {
         '#package-import': 'package',
         '#cli-source-copy': 'cli'
     };
     const commandClass = 'bg-secondary/60';
-    const bodyClass = 'm-0 max-w-[62ch] text-foreground-muted';
+    const bodyClass = 'm-0 max-w-[62ch]';
     const listClass = 'm-0 flex list-none flex-col gap-9 p-0';
 
     let method = $state('package');
-    let manager = $state<PackageManager>('bun');
 
-    const command = $derived(commands[manager]);
+    const command = $derived(commands[packageManager.current]);
 
     afterNavigate(({ to }) => {
         method = methodByHash[to?.url.hash ?? ''] ?? method;
@@ -59,9 +52,9 @@
                             <Tabs.Trigger value="cli">CLI</Tabs.Trigger>
                         </Tabs.List>
                     </div>
-                    <Select.Root bind:value={manager}>
+                    <Select.Root bind:value={packageManager.current}>
                         <Select.Trigger class="mb-1.5 w-[92px]" aria-label="Package manager"
-                            >{manager}</Select.Trigger
+                            >{packageManager.current}</Select.Trigger
                         >
                         <Select.Content>
                             {#each packageManagers as option (option)}
@@ -81,7 +74,7 @@
                             />
                         </InstallStep>
                         <InstallStep number={2} title="Import the stylesheet">
-                            <Typography.Text variant="body" class={bodyClass}>
+                            <Typography.Text variant="supporting" class={bodyClass}>
                                 Put it in your root CSS file in place of
                                 <Typography.InlineCode
                                     >@import 'tailwindcss';</Typography.InlineCode
@@ -91,7 +84,7 @@
                         </InstallStep>
                         <InstallStep number={3} title="Use a component">
                             <CodeBlock code={packageUse} lang="svelte" copy="overlay" />
-                            <Typography.Text variant="body" class={bodyClass}>
+                            <Typography.Text variant="supporting" class={bodyClass}>
                                 Components with several parts are namespaces, such as
                                 <Typography.InlineCode>Modal.Root</Typography.InlineCode>
                                 and <Typography.InlineCode>Modal.Content</Typography.InlineCode>.
@@ -108,7 +101,7 @@
                                 source="docs"
                                 class={commandClass}
                             />
-                            <Typography.Text variant="body" class={bodyClass}>
+                            <Typography.Text variant="supporting" class={bodyClass}>
                                 Copies <Typography.InlineCode>ui.css</Typography.InlineCode> and
                                 shared utilities into
                                 <Typography.InlineCode>src/lib/sivir</Typography.InlineCode>, writes
@@ -116,13 +109,13 @@
                                 and installs the shared dependencies. Leave out
                                 <Typography.InlineCode>-y</Typography.InlineCode>
                                 to choose the folder and confirm each change.
-                                {#if manager === 'bun'}
+                                {#if packageManager.current === 'bun'}
                                     Needs Bun 1.3.14 or later.
                                 {/if}
                             </Typography.Text>
                         </InstallStep>
                         <InstallStep number={2} title="Check the stylesheet import">
-                            <Typography.Text variant="body" class={bodyClass}>
+                            <Typography.Text variant="supporting" class={bodyClass}>
                                 The first step already does this in the stylesheet
                                 <Typography.InlineCode>sv add tailwindcss</Typography.InlineCode>
                                 creates. If yours is somewhere else, replace
@@ -139,7 +132,7 @@
                                 source="docs"
                                 class={commandClass}
                             />
-                            <Typography.Text variant="body" class={bodyClass}>
+                            <Typography.Text variant="supporting" class={bodyClass}>
                                 Anything it depends on comes with it. Files you already have are
                                 kept unless you pass
                                 <Typography.InlineCode>--overwrite</Typography.InlineCode>. Use
@@ -158,21 +151,17 @@
         </section>
     </div>
 
-    <section id="new-project" class="flex scroll-mt-20 flex-col gap-4">
-        <div>
-            <Typography.H2 class="docs-section-heading">Starting a new project</Typography.H2>
-            <Typography.Text variant="body" class={`${bodyClass} mt-2`}>
-                Create a SvelteKit app and add Tailwind first, then follow the steps above.
-            </Typography.Text>
-        </div>
+    <DocsSection id="new-project" title="Starting a new project">
+        <Typography.Text variant="supporting">
+            Create a SvelteKit app and add Tailwind first, then follow the steps above.
+        </Typography.Text>
         <div class="flex flex-col gap-2">
             <InstallCommand command={command.create} source="docs" class={commandClass} />
             <InstallCommand command={command.tailwind} source="docs" class={commandClass} />
         </div>
-    </section>
+    </DocsSection>
 
-    <section id="notes" class="flex scroll-mt-20 flex-col gap-5">
-        <Typography.H2 class="docs-section-heading">Good to know</Typography.H2>
+    <DocsSection id="notes" title="Good to know">
         <dl
             class="m-0 grid gap-x-8 gap-y-1 text-[14px] leading-[23px] sm:grid-cols-[152px_minmax(0,1fr)] sm:gap-y-5"
         >
@@ -196,5 +185,5 @@
                 from v4.
             </dd>
         </dl>
-    </section>
+    </DocsSection>
 </div>

@@ -72,9 +72,10 @@ function apiMarkdown(part: ComponentApiSection): string[] {
             ''
         );
     }
-    if (part.props.length) {
+    const props = [...part.props, ...part.commonProps];
+    if (props.length) {
         lines.push('| Prop | Type | Default | Description |', '| --- | --- | --- | --- |');
-        for (const prop of part.props) {
+        for (const prop of props) {
             const flags = [prop.required && 'required', prop.bindable && 'bindable'].filter(
                 Boolean
             );
@@ -90,7 +91,7 @@ function apiMarkdown(part: ComponentApiSection): string[] {
     }
     if (part.accepts.length) {
         const accepted = part.accepts.map((name) => `\`${name}\``).join(', ');
-        lines.push(`${part.props.length ? 'Also accepts' : 'Accepts'} ${accepted}.`, '');
+        lines.push(`${props.length ? 'Also accepts' : 'Accepts'} ${accepted}.`, '');
     }
     return lines;
 }

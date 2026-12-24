@@ -2,7 +2,12 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
+    import {
+        ComponentPreview,
+        DocsSection,
+        DocsSubsection,
+        InstallCommand
+    } from '#lib/components/docs/index.js';
     import Disabled from './examples/disabled.svelte';
     import DisabledSrc from './examples/disabled.svelte?raw';
     import Hero from './examples/hero.svelte';
@@ -48,31 +53,31 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Rows trade places as you drag, so the list shows the new order before you drop. With the
-            keyboard, Space or Enter grabs a row, Up and Down move it, and Escape restores the
-            original order.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Rows trade places as you drag, so the list shows the new order before you drop. With
+                the keyboard, Space or Enter grabs a row, Up and Down move it, and Escape restores
+                the original order.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={HeroSrc}>
-            <div class="w-full max-w-md">
-                <Hero />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={HeroSrc}>
+                <div class="w-full max-w-md">
+                    <Hero />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>items</Typography.InlineCode>. It updates, and
             <Typography.InlineCode>onReorder</Typography.InlineCode>
@@ -84,16 +89,10 @@
             mouse, pen, or touch.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="save-on-drop" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Save on drop</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="save-on-drop" title="Save on drop">
             <Typography.Text variant="supporting">
                 Persist the new order from <Typography.InlineCode>onCommit</Typography.InlineCode>,
                 which fires once when a row is dropped.
@@ -103,10 +102,9 @@
                     <SaveOnDrop />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="disabled" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Disabled</Typography.H3>
+        <DocsSubsection id="disabled" title="Disabled">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>disabled</Typography.InlineCode> to lock the order while
                 it can't change.
@@ -116,6 +114,6 @@
                     <Disabled />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

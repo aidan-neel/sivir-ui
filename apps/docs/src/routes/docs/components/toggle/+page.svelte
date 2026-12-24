@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PreviewOptions,
@@ -106,40 +108,36 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Each click flips <Typography.InlineCode>pressed</Typography.InlineCode> and sets
-            aria-pressed on the button. Bind the state or listen with
-            <Typography.InlineCode>onPressedChange</Typography.InlineCode>.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Each click flips <Typography.InlineCode>pressed</Typography.InlineCode> and sets
+                aria-pressed on the button. Bind the state or listen with
+                <Typography.InlineCode>onPressedChange</Typography.InlineCode>.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-            <PreviewMorph key={`${settings.variant}-${settings.size}`}>
-                <Hero
-                    variant={settings.variant}
-                    size={settings.size}
-                    disabled={settings.disabled}
-                    bind:pressed={settings.pressed}
-                />
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
+                <PreviewMorph key={`${settings.variant}-${settings.size}`}>
+                    <Hero
+                        variant={settings.variant}
+                        size={settings.size}
+                        disabled={settings.disabled}
+                        bind:pressed={settings.pressed}
+                    />
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>pressed</Typography.InlineCode> (defaults to false), or pass
             <Typography.InlineCode>onPressedChange</Typography.InlineCode>. Icon-only toggles need
@@ -149,36 +147,28 @@
             adds a border.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="icon" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Icon toggle</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="icon" title="Icon toggle">
             <Typography.Text variant="supporting">
                 Icon-only toggles need an <Typography.InlineCode>aria-label</Typography.InlineCode>.
             </Typography.Text>
             <ComponentPreview code={IconSrc}>
                 <Icon />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="text" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Text toggle</Typography.H3>
+        <DocsSubsection id="text" title="Text toggle">
             <Typography.Text variant="supporting">
                 Visible text names the toggle, so it needs no extra label.
             </Typography.Text>
             <ComponentPreview code={TextSrc}>
                 <Text />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="sizes" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Sizes</Typography.H3>
+        <DocsSubsection id="sizes" title="Sizes">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>size</Typography.InlineCode> to
                 <Typography.InlineCode>sm</Typography.InlineCode>,
@@ -189,16 +179,15 @@
             <ComponentPreview code={SizesSrc}>
                 <Sizes />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="disabled" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Disabled</Typography.H3>
+        <DocsSubsection id="disabled" title="Disabled">
             <Typography.Text variant="supporting">
                 A disabled toggle keeps its pressed state and ignores clicks.
             </Typography.Text>
             <ComponentPreview code={DisabledSrc}>
                 <Disabled />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

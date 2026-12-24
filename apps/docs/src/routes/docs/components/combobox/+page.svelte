@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PreviewOptions,
@@ -156,40 +158,36 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Matching uses fuse.js against each item's value and label, so small typos still match.
-            Lower the trigger's threshold (default 0.28) to make matching stricter.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Matching uses fuse.js against each item's value and label, so small typos still
+                match. Lower the trigger's threshold (default 0.28) to make matching stricter.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-            <PreviewMorph key={morphKey}>
-                <Hero
-                    variant={settings.variant}
-                    size={settings.size}
-                    appearance={settings.appearance}
-                    searchPlacement={settings.searchPlacement}
-                    disabled={settings.disabled}
-                />
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
+                <PreviewMorph key={morphKey}>
+                    <Hero
+                        variant={settings.variant}
+                        size={settings.size}
+                        appearance={settings.appearance}
+                        searchPlacement={settings.searchPlacement}
+                        disabled={settings.disabled}
+                    />
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>value</Typography.InlineCode> on
             <Typography.InlineCode>Combobox.Root</Typography.InlineCode>. Every item needs a
@@ -204,24 +202,19 @@
             class to change the cap.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="basic" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Basic usage</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="basic" title="Basic usage">
             <Typography.Text variant="supporting">
                 Type in the trigger to filter the items, then pick one.
             </Typography.Text>
             <ComponentPreview code={BasicSrc}>
                 <Basic />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="input-search" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Input search</Typography.H3>
+        <DocsSubsection id="input-search" title="Input search">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>appearance="input"</Typography.InlineCode>
                 styles the trigger as a field that opens on focus and shows a clear button.
@@ -229,10 +222,9 @@
             <ComponentPreview code={InputSearchSrc}>
                 <InputSearch />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="menu-search" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Search in the menu</Typography.H3>
+        <DocsSubsection id="menu-search" title="Search in the menu">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>searchPlacement="menu"</Typography.InlineCode>
                 makes the trigger read-only and puts the search field at the top of the menu.
@@ -240,10 +232,9 @@
             <ComponentPreview code={MenuSearchSrc}>
                 <MenuSearch />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="scrollable" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Scrollable</Typography.H3>
+        <DocsSubsection id="scrollable" title="Scrollable">
             <Typography.Text variant="supporting">
                 Content caps its height and scrolls longer lists; a
                 <Typography.InlineCode>max-h-*</Typography.InlineCode>
@@ -252,6 +243,6 @@
             <ComponentPreview code={ScrollableSrc}>
                 <Scrollable />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

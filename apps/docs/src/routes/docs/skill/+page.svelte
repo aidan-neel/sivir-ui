@@ -4,6 +4,7 @@
     import * as Tabs from '@sivir-ui/svelte/components/tabs';
     import * as Tool from '@sivir-ui/svelte/components/tool';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import DocsSection from '#lib/components/docs/docs-section.svelte';
     import InstallCommand from '#lib/components/install-command.svelte';
     import { page } from '$app/state';
 
@@ -76,13 +77,10 @@
         </section>
     </div>
 
-    <section id="what-it-does" class="flex scroll-mt-20 flex-col gap-6">
-        <div>
-            <Typography.H2 class="docs-section-heading">What your agent does</Typography.H2>
-            <Typography.Text variant="body" class="m-0 mt-2 max-w-[62ch] text-foreground-muted">
-                Mention Sivir in a request and the agent follows the same steps every time.
-            </Typography.Text>
-        </div>
+    <DocsSection id="what-it-does" title="What your agent does">
+        <Typography.Text variant="supporting">
+            Mention Sivir in a request and the agent follows the same steps every time.
+        </Typography.Text>
         <div class="flex flex-col gap-6 rounded-[18px] bg-secondary/60 px-4 py-6 sm:px-7 sm:py-8">
             <Message.Root from="user">
                 <Message.Content class="bg-card">{prompts[0]}</Message.Content>
@@ -127,10 +125,9 @@
                 </Tool.Content>
             </Tool.Root>
         </div>
-    </section>
+    </DocsSection>
 
-    <section id="try-it" class="flex scroll-mt-20 flex-col gap-3">
-        <Typography.H2 class="docs-section-heading">Prompts to try</Typography.H2>
+    <DocsSection id="try-it" title="Prompts to try">
         <ul class="m-0 flex list-none flex-col p-0">
             {#each prompts as prompt (prompt)}
                 <li class="flex items-center justify-between gap-4 py-1.5">
@@ -144,5 +141,5 @@
                 </li>
             {/each}
         </ul>
-    </section>
+    </DocsSection>
 </div>

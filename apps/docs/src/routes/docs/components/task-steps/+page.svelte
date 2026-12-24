@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -89,31 +91,31 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            The running step shows a spinner, and finished steps show a check. Screen readers hear
-            one sentence per step, such as “Building, step 2 of 4.”, after the step has been current
-            for half a second.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                The running step shows a spinner, and finished steps show a check. Screen readers
+                hear one sentence per step, such as “Building, step 2 of 4.”, after the step has
+                been current for half a second.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed} refreshable>
-            <div class="w-full max-w-sm">
-                <Hero current={Number(settings.current)} failed={settings.failed} />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed} refreshable>
+                <div class="w-full max-w-sm">
+                    <Hero current={Number(settings.current)} failed={settings.failed} />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>current</Typography.InlineCode>
             is the zero-based index of the running step, and steps before it show as done. Set it to
@@ -125,16 +127,10 @@
             the step is done.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="failed" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Failed step</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="failed" title="Failed step">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>failed</Typography.InlineCode> to mark the current step
                 as failed.
@@ -144,6 +140,6 @@
                     <Failed />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

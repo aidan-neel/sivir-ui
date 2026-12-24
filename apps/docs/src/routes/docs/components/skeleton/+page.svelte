@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PropGroup,
@@ -142,41 +144,37 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            SkeletonSwap waits 120ms before showing its placeholder and then keeps it up for at
-            least 380ms, so fast loads skip it and slow ones don't flash. Skeleton is a static block
-            for building your own placeholder.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                SkeletonSwap waits 120ms before showing its placeholder and then keeps it up for at
+                least 380ms, so fast loads skip it and slow ones don't flash. Skeleton is a static
+                block for building your own placeholder.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed} refreshable>
-            <PreviewMorph key={morphKey}>
-                <div class="w-96 max-w-full">
-                    <Hero
-                        lines={Number(settings.lines)}
-                        barHeight={Number(settings.barHeight)}
-                        delay={Number(settings.delay)}
-                    />
-                </div>
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed} refreshable>
+                <PreviewMorph key={morphKey}>
+                    <div class="w-96 max-w-full">
+                        <Hero
+                            lines={Number(settings.lines)}
+                            barHeight={Number(settings.barHeight)}
+                            delay={Number(settings.delay)}
+                        />
+                    </div>
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Set <Typography.InlineCode>ready</Typography.InlineCode> when the data arrives. The box
             is <Typography.InlineCode>lines</Typography.InlineCode> ×
@@ -199,17 +197,11 @@
             its default bars.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
+    <DocsSection id="examples" title="Examples">
         <!-- Rectangle -->
-        <div id="rectangle" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Rectangle</Typography.H3>
+        <DocsSubsection id="rectangle" title="Rectangle">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>w</Typography.InlineCode>
                 and <Typography.InlineCode>h</Typography.InlineCode> set the block size in pixels.
@@ -217,11 +209,10 @@
             <ComponentPreview code={RectangleSrc}>
                 <Rectangle />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
         <!-- Circle -->
-        <div id="circle" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Circle</Typography.H3>
+        <DocsSubsection id="circle" title="Circle">
             <Typography.Text variant="supporting">
                 Add <Typography.InlineCode>rounded-full</Typography.InlineCode> to a square block
                 for an avatar placeholder.
@@ -229,17 +220,16 @@
             <ComponentPreview code={CircleSrc}>
                 <Circle />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
         <!-- Card composition -->
-        <div id="card" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Card composition</Typography.H3>
+        <DocsSubsection id="card" title="Card composition">
             <Typography.Text variant="supporting">
                 Stack blocks in the shape of the content that will replace them.
             </Typography.Text>
             <ComponentPreview code={CardSrc}>
                 <Card />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

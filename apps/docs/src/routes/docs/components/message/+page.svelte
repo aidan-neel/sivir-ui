@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PropGroup,
@@ -90,32 +92,32 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            User messages sit right-aligned in a tinted bubble, assistant text runs full width, and
-            system notes are centered and muted. Name, timestamp, and avatar are optional.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                User messages sit right-aligned in a tinted bubble, assistant text runs full width,
+                and system notes are centered and muted. Name, timestamp, and avatar are optional.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={messageProps} {changed}>
-            <PreviewMorph key={morphKey}>
-                <div class="w-[min(42rem,calc(100vw-5rem))]">
-                    <Hero {settings} />
-                </div>
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={messageProps} {changed}>
+                <PreviewMorph key={morphKey}>
+                    <div class="w-[min(42rem,calc(100vw-5rem))]">
+                        <Hero {settings} />
+                    </div>
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>from</Typography.InlineCode>
             defaults to
@@ -129,16 +131,10 @@
             <Typography.InlineCode>aria-label</Typography.InlineCode>.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="actions" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">With actions</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="actions" title="With actions">
             <Typography.Text variant="supporting">
                 Add copy and regenerate buttons that appear when the message is hovered or focused.
             </Typography.Text>
@@ -147,10 +143,9 @@
                     <Actions />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="failed" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Failed response</Typography.H3>
+        <DocsSubsection id="failed" title="Failed response">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>status="error"</Typography.InlineCode> to label a failed
                 reply, and use a system message for notes between turns.
@@ -160,6 +155,6 @@
                     <Failed />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

@@ -2,7 +2,12 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
+    import {
+        ComponentPreview,
+        DocsSection,
+        DocsSubsection,
+        InstallCommand
+    } from '#lib/components/docs/index.js';
     import CustomTrigger from './examples/custom-trigger.svelte';
     import CustomTriggerSrc from './examples/custom-trigger.svelte?raw';
     import Grouped from './examples/grouped.svelte';
@@ -35,28 +40,28 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Opens a full-screen layer of grouped links from a menu button. Choosing a link closes
-            the menu.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Opens a full-screen layer of grouped links from a menu button. Choosing a link
+                closes the menu.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={HeroSrc}>
-            <Hero />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={HeroSrc}>
+                <Hero />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Each <Typography.InlineCode>Group</Typography.InlineCode> requires a
             <Typography.InlineCode>heading</Typography.InlineCode>.
@@ -66,31 +71,30 @@
             render a menu and an X icon unless you pass children.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-        <Typography.H3 class="docs-subsection-heading">Behavior</Typography.H3>
-        <ul class="flex list-disc flex-col gap-2 pl-5 text-sm text-foreground-muted">
-            <li>Focus is trapped inside the menu and restored to the trigger after it closes.</li>
-            <li>Page scrolling is locked while the navigation is open.</li>
-            <li>Press Escape, use Close, or activate a Link to dismiss the menu.</li>
-            <li>
-                Links are sized for touch, scale on press, and vibrate briefly on tap on devices
-                that support it.
-            </li>
-            <li>
-                Content is labeled "Navigation menu" by default. Pass
-                <Typography.InlineCode>label</Typography.InlineCode>
-                to name it more specifically.
-            </li>
-        </ul>
-    </section>
+        <DocsSubsection id="behavior" title="Behavior">
+            <ul
+                class="m-0 flex max-w-[62ch] list-disc flex-col gap-2 ps-5 text-sm leading-relaxed text-foreground-muted"
+            >
+                <li>
+                    Focus is trapped inside the menu and restored to the trigger after it closes.
+                </li>
+                <li>Page scrolling is locked while the navigation is open.</li>
+                <li>Press Escape, use Close, or activate a Link to dismiss the menu.</li>
+                <li>
+                    Links are sized for touch, scale on press, and vibrate briefly on tap on devices
+                    that support it.
+                </li>
+                <li>
+                    Content is labeled "Navigation menu" by default. Pass
+                    <Typography.InlineCode>label</Typography.InlineCode>
+                    to name it more specifically.
+                </li>
+            </ul>
+        </DocsSubsection>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="grouped-navigation" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Grouped navigation</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="grouped-navigation" title="Grouped navigation">
             <Typography.Text variant="supporting">
                 Use one <Typography.InlineCode>Group</Typography.InlineCode> per section; its
                 heading labels the links below it.
@@ -98,10 +102,9 @@
             <ComponentPreview code={GroupedSrc}>
                 <Grouped />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="custom-trigger" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Custom trigger</Typography.H3>
+        <DocsSubsection id="custom-trigger" title="Custom trigger">
             <Typography.Text variant="supporting">
                 Pass children to <Typography.InlineCode>Trigger</Typography.InlineCode> to replace
                 the default icon with a visible label.
@@ -109,6 +112,6 @@
             <ComponentPreview code={CustomTriggerSrc}>
                 <CustomTrigger />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

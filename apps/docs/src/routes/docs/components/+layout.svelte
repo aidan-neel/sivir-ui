@@ -12,6 +12,10 @@
 {@render children?.()}
 
 {#if meta}
-    <Anatomy items={meta.anatomy} />
-    <APIReference parts={meta.api} />
+    <div class="mt-16 flex flex-col gap-16">
+        {#if meta.api.length > 1}
+            <Anatomy parts={meta.anatomy} />
+        {/if}
+        <APIReference parts={meta.api} />
+    </div>
 {/if}

@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PropGroup,
@@ -115,47 +117,39 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Avatar.Fallback renders until Avatar.Image finishes loading and stays if the image
-            fails. Set size to sm, md, lg, or xl and shape to circle or square.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Avatar.Fallback renders until Avatar.Image finishes loading and stays if the image
+                fails. Set size to sm, md, lg, or xl and shape to circle or square.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <PreviewMorph key={morphKey}>
-                <Hero size={settings.size} shape={settings.shape} image={settings.image} />
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <PreviewMorph key={morphKey}>
+                    <Hero size={settings.size} shape={settings.shape} image={settings.image} />
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             size defaults to md and shape to circle. alt defaults to an empty string; set it to the
             person's name unless the name already appears next to the avatar.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="sizes" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Sizes</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="sizes" title="Sizes">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>size</Typography.InlineCode> to
                 <Typography.InlineCode>sm</Typography.InlineCode>,
@@ -167,10 +161,9 @@
             <ComponentPreview code={SizesSrc}>
                 <Sizes />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="shapes" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Shapes</Typography.H3>
+        <DocsSubsection id="shapes" title="Shapes">
             <Typography.Text variant="supporting">
                 Use <Typography.InlineCode>shape="square"</Typography.InlineCode> for teams,
                 projects, or bots; circle is the default.
@@ -178,16 +171,15 @@
             <ComponentPreview code={ShapesSrc}>
                 <Shapes />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="with-image" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">With image</Typography.H3>
+        <DocsSubsection id="with-image" title="With image">
             <Typography.Text variant="supporting">
                 The fallback shows while the image loads and stays if it fails.
             </Typography.Text>
             <ComponentPreview code={WithImageSrc}>
                 <WithImage />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

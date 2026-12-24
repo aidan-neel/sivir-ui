@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -84,39 +86,35 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            A vertical stack of collapsible sections. With
-            <Typography.InlineCode>type="single"</Typography.InlineCode>, the default, opening a
-            section closes the open one. With
-            <Typography.InlineCode>type="multiple"</Typography.InlineCode>, any number can stay
-            open.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                A vertical stack of collapsible sections. With
+                <Typography.InlineCode>type="single"</Typography.InlineCode>, the default, opening a
+                section closes the open one. With
+                <Typography.InlineCode>type="multiple"</Typography.InlineCode>, any number can stay
+                open.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <Hero
-                type={settings.type}
-                collapsible={settings.collapsible}
-                disabled={settings.disabled}
-            />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <Hero
+                    type={settings.type}
+                    collapsible={settings.collapsible}
+                    disabled={settings.disabled}
+                />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Give each Item a unique <Typography.InlineCode>value</Typography.InlineCode>. Root's
             bindable <Typography.InlineCode>value</Typography.InlineCode> holds the open items: a
@@ -125,14 +123,10 @@
             <Typography.InlineCode>{'collapsible={false}'}</Typography.InlineCode>.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="single-mode" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Single mode</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="single-mode" title="Single mode">
             <Typography.Text variant="supporting">
                 One section opens at a time;
                 <Typography.InlineCode>{'collapsible={false}'}</Typography.InlineCode>
@@ -143,10 +137,9 @@
                     <SingleMode />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="multiple-mode" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Multiple mode</Typography.H3>
+        <DocsSubsection id="multiple-mode" title="Multiple mode">
             <Typography.Text variant="supporting">
                 With <Typography.InlineCode>type="multiple"</Typography.InlineCode>, any number of
                 sections can stay open.
@@ -156,6 +149,6 @@
                     <MultipleMode />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

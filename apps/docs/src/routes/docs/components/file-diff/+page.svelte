@@ -5,12 +5,16 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
         PropSegmented,
         PropSwitch
     } from '#lib/components/docs/index.js';
+    import CommandRow from '#lib/components/install-command.svelte';
+    import { addCommand } from '#lib/package-manager.svelte.js';
     import Compound from './examples/compound.svelte';
     import CompoundSrc from './examples/compound.svelte?raw';
     import Hero from './examples/hero.svelte';
@@ -86,40 +90,36 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Rows are highlighted with highlight.js in a built-in GitHub palette. Set theme="custom"
-            to drop those colors and load your own highlight.js stylesheet.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Rows are highlighted with highlight.js in a built-in GitHub palette. Set
+                theme="custom" to drop those colors and load your own highlight.js stylesheet.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <div class="w-full max-w-2xl">
-                <Hero showLineNumbers={settings.showLineNumbers} theme={settings.theme} />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <div class="w-full max-w-2xl">
+                    <Hero showLineNumbers={settings.showLineNumbers} theme={settings.theme} />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
         <Typography.Text variant="supporting">
             The component needs
             <Typography.InlineCode>highlight.js</Typography.InlineCode>. The add command offers to
             install it when it's missing. To install it yourself, run:
         </Typography.Text>
-        <InstallCommand command="bun add highlight.js" />
-    </section>
+        <CommandRow command={addCommand('highlight.js')} source="docs" class="bg-secondary/60" />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Pass a <Typography.InlineCode>diff</Typography.InlineCode> array and Root renders the
             top bar and every row. The addition and deletion counts come from the
@@ -135,16 +135,10 @@
             <Typography.InlineCode>ts</Typography.InlineCode>.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="compound" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Composed parts</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="compound" title="Composed parts">
             <Typography.Text variant="supporting">
                 Leave out <Typography.InlineCode>diff</Typography.InlineCode>, compose the parts
                 yourself, and pass <Typography.InlineCode>additions</Typography.InlineCode> and
@@ -156,10 +150,9 @@
                     <Compound />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="without-line-numbers" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Without line numbers</Typography.H3>
+        <DocsSubsection id="without-line-numbers" title="Without line numbers">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>{'showLineNumbers={false}'}</Typography.InlineCode> to
                 hide both gutters; the + and − column keeps changes readable without color.
@@ -169,10 +162,9 @@
                     <WithoutLineNumbers />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="stacked" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Stacked files</Typography.H3>
+        <DocsSubsection id="stacked" title="Stacked files">
             <Typography.Text variant="supporting">
                 Render one Root per file, as in a pull request, each with its own language and
                 counts.
@@ -182,6 +174,6 @@
                     <Stacked />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

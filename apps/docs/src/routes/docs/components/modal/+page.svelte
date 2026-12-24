@@ -5,6 +5,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -133,32 +135,28 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Opens over the page, traps focus, and closes on Escape or an outside click. Modals can
-            nest, and Escape closes only the top one.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Opens over the page, traps focus, and closes on Escape or an outside click. Modals
+                can nest, and Escape closes only the top one.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={modalProps} {changed}>
-            <Hero {settings} />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={modalProps} {changed}>
+                <Hero {settings} />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>open</Typography.InlineCode> to control the modal from code.
             <Typography.InlineCode>Modal.Close</Typography.InlineCode>
@@ -171,36 +169,28 @@
             caps its height to fit the viewport and scrolls when its contents overflow.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="basic" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Basic</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="basic" title="Basic">
             <Typography.Text variant="supporting">
                 Confirm a single action with a title, description, and two buttons.
             </Typography.Text>
             <ComponentPreview code={BasicSrc}>
                 <Basic />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="nested" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Nested</Typography.H3>
+        <DocsSubsection id="nested" title="Nested">
             <Typography.Text variant="supporting">
                 Open a second modal from inside the first; Escape closes only the top one.
             </Typography.Text>
             <ComponentPreview code={NestedSrc}>
                 <Nested />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="deeply-nested" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Deeply nested</Typography.H3>
+        <DocsSubsection id="deeply-nested" title="Deeply nested">
             <Typography.Text variant="supporting">
                 Stack modals to any depth; earlier panels recede and Escape closes one level at a
                 time.
@@ -208,20 +198,18 @@
             <ComponentPreview code={DeeplyNestedSrc}>
                 <DeeplyNested />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="with-select" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">With select</Typography.H3>
+        <DocsSubsection id="with-select" title="With select">
             <Typography.Text variant="supporting">
                 Escape closes an open Select first, then the modal on the next press.
             </Typography.Text>
             <ComponentPreview code={WithSelectSrc}>
                 <WithSelect />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="size-compact" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Compact</Typography.H3>
+        <DocsSubsection id="size-compact" title="Compact">
             <Typography.Text variant="supporting">
                 Use <Typography.InlineCode>size="sm"</Typography.InlineCode> for short
                 confirmations.
@@ -229,10 +217,9 @@
             <ComponentPreview code={CompactSrc}>
                 <Compact />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="size-wide" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Wide</Typography.H3>
+        <DocsSubsection id="size-wide" title="Wide">
             <Typography.Text variant="supporting">
                 Use <Typography.InlineCode>size="xl"</Typography.InlineCode> for forms or content
                 that needs room.
@@ -240,6 +227,6 @@
             <ComponentPreview code={WideSrc}>
                 <Wide />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

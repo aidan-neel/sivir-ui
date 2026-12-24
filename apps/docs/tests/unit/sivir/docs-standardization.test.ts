@@ -71,14 +71,6 @@ function staticAttribute(node: AstNode, name: string): string | undefined {
     return value.map((part: { data?: string }) => part.data ?? '').join('');
 }
 
-function text(node: AstNode): string {
-    return collect(node.fragment, (child) => child.type === 'Text')
-        .map((child) => child.data as string)
-        .join('')
-        .replace(/\s+/g, ' ')
-        .trim();
-}
-
 type TemplateLiteral = { expressions: unknown[]; quasis: { value: { cooked: string } }[] };
 
 function cooked(node: unknown): string | undefined {
@@ -101,7 +93,7 @@ function scriptTemplates(root: AstNode): Map<string, string> {
 
 type PageStructure = {
     sections: string[];
-    headings: string[];
+    titles: string[];
     snippets: Record<string, string[]>;
     components: string[];
 };
@@ -112,7 +104,7 @@ function pageStructure(slug: string): PageStructure {
     const templates = scriptTemplates(root);
     const sectionNodes = collect(
         root.fragment,
-        (node) => node.type === 'RegularElement' && node.name === 'section'
+        (node) => node.type === 'Component' && node.name === 'DocsSection'
     );
     const snippets: Record<string, string[]> = {};
     for (const section of sectionNodes) {
@@ -140,9 +132,7 @@ function pageStructure(slug: string): PageStructure {
     const componentNodes = collect(root.fragment, (node) => node.type === 'Component');
     return {
         sections: sectionNodes.map((node) => staticAttribute(node, 'id') ?? ''),
-        headings: componentNodes
-            .filter((node) => node.name === 'Typography.H2')
-            .map((node) => text(node)),
+        titles: sectionNodes.map((node) => staticAttribute(node, 'title') ?? ''),
         snippets,
         components: componentNodes.map((node) => node.name as string)
     };
@@ -208,19 +198,24 @@ describe('component docs standardization', () => {
             expect(missing).toEqual([]);
         });
 
-        it('uses the canonical sections and headings', () => {
+        it('uses the canonical sections', () => {
             const composition = page.sections.includes('composition');
-            const sections = ['hero', 'installation', 'usage'];
-            const headings = ['Installation', 'Usage'];
-            if (composition) {
-                sections.push('composition');
-                headings.push('Composition');
-            }
-            sections.push('examples');
-            headings.push('Examples');
+            const titles = [
+                'Installation',
+                'Usage',
+                ...(composition ? ['Composition'] : []),
+                'Examples'
+            ];
 
-            expect(page.sections).toEqual(sections);
-            expect(page.headings).toEqual(headings);
+            expect(page.titles).toEqual(titles);
+            expect(page.sections).toEqual(titles.map((title) => title.toLowerCase()));
+        });
+
+        it('leaves heading styles to the shared section components', () => {
+            const headings = page.components.filter((name) => /^Typography\.H[2-6]$/.test(name));
+
+            expect(source).toContain('<section id="hero"');
+            expect(headings).toEqual([]);
         });
 
         it('leaves anatomy and the API reference to the shared layout', () => {

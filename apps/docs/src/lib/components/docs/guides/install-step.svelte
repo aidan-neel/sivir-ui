@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { Snippet } from 'svelte';
+    import { subheadingClass } from '../heading';
 
     let {
         number,
@@ -21,7 +22,7 @@
         >{number}</span
     >
     <div class="flex min-w-0 flex-col gap-3">
-        <h3 class="m-0 text-[15px] leading-6 [font-weight:600] text-foreground">{title}</h3>
+        <h3 class={subheadingClass}>{title}</h3>
         {@render children()}
     </div>
 </li>

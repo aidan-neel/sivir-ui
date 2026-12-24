@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PreviewOptions,
@@ -122,38 +124,34 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Opens below the trigger, aligned to its start edge, and closes when you pick an item.
-            Escape closes the deepest open submenu first.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Opens below the trigger, aligned to its start edge, and closes when you pick an
+                item. Escape closes the deepest open submenu first.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-            <PreviewMorph key={morphKey}>
-                <Hero
-                    variant={settings.variant}
-                    size={settings.size}
-                    disabled={settings.disabled}
-                />
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
+                <PreviewMorph key={morphKey}>
+                    <Hero
+                        variant={settings.variant}
+                        size={settings.size}
+                        disabled={settings.disabled}
+                    />
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Run an action with <Typography.InlineCode>callback</Typography.InlineCode> or
             <Typography.InlineCode>onclick</Typography.InlineCode>
@@ -172,32 +170,26 @@
             class to change the cap.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="basic-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Basic menu</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="basic-menu" title="Basic menu">
             <Typography.Text variant="supporting">
                 A trigger and a list of items is all a menu needs.
             </Typography.Text>
             <ComponentPreview code={BasicMenuSrc}>
                 <BasicMenu />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="user-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Grouped items</Typography.H3>
+        <DocsSubsection id="user-menu" title="Grouped items">
             <Typography.Text variant="supporting"> Start each group with a Label. </Typography.Text>
             <ComponentPreview code={UserMenuSrc}>
                 <UserMenu />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="row-actions" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Row actions</Typography.H3>
+        <DocsSubsection id="row-actions" title="Row actions">
             <Typography.Text variant="supporting">
                 An icon trigger with <Typography.InlineCode>aria-label</Typography.InlineCode> fits
                 table rows; Shortcut hints sit at the item's end.
@@ -205,20 +197,18 @@
             <ComponentPreview code={RowActionsSrc}>
                 <RowActions />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="share-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Share menu</Typography.H3>
+        <DocsSubsection id="share-menu" title="Share menu">
             <Typography.Text variant="supporting">
                 Labels split workspace and public actions in one menu.
             </Typography.Text>
             <ComponentPreview code={ShareMenuSrc}>
                 <ShareMenu />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="sort-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Sort menu</Typography.H3>
+        <DocsSubsection id="sort-menu" title="Sort menu">
             <Typography.Text variant="supporting">
                 Bind <Typography.InlineCode>value</Typography.InlineCode> on RadioGroup; the
                 selected RadioItem shows a trailing checkmark.
@@ -226,20 +216,18 @@
             <ComponentPreview code={SortMenuSrc}>
                 <SortMenu />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="configuration-menu" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Configuration submenu</Typography.H3>
+        <DocsSubsection id="configuration-menu" title="Configuration submenu">
             <Typography.Text variant="supporting">
                 Each SubTrigger opens its SubContent on hover.
             </Typography.Text>
             <ComponentPreview code={ConfigurationSrc}>
                 <Configuration />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="dynamic-width" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Dynamic width</Typography.H3>
+        <DocsSubsection id="dynamic-width" title="Dynamic width">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>dynamic</Typography.InlineCode> on Content or SubContent
                 to size the panel to its widest item plus 16px.
@@ -247,6 +235,6 @@
             <ComponentPreview code={DynamicWidthSrc}>
                 <DynamicWidth />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

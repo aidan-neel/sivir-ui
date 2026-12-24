@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PreviewOptions,
@@ -70,53 +72,45 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Pick one of nine variants. Set href to render an anchor instead of a div, dot to add a
-            small marker before the text, or icon to add a leading icon.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Pick one of nine variants. Set href to render an anchor instead of a div, dot to add
+                a small marker before the text, or icon to add a leading icon.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-            <PreviewMorph key={morphKey}>
-                <Hero
-                    variant={settings.variant}
-                    label={badgeText(settings.variant)}
-                    dot={settings.dot}
-                    withIcon={settings.withIcon}
-                    asLink={settings.asLink}
-                />
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
+                <PreviewMorph key={morphKey}>
+                    <Hero
+                        variant={settings.variant}
+                        label={badgeText(settings.variant)}
+                        dot={settings.dot}
+                        withIcon={settings.withIcon}
+                        asLink={settings.asLink}
+                    />
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             variant defaults to secondary. icon takes a component such as a Lucide icon, sized by
             iconSize (13 by default).
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="with-dot" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">With dot</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="with-dot" title="With dot">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>dot</Typography.InlineCode> to add a small status marker
                 before the text.
@@ -126,10 +120,9 @@
                     <WithDot />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="with-icon" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">With icon</Typography.H3>
+        <DocsSubsection id="with-icon" title="With icon">
             <Typography.Text variant="supporting">
                 Pass a component such as a Lucide icon to
                 <Typography.InlineCode>icon</Typography.InlineCode>
@@ -140,10 +133,9 @@
                     <WithIcon />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="with-href" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">As link</Typography.H3>
+        <DocsSubsection id="with-href" title="As link">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>href</Typography.InlineCode> to render the badge as an
                 anchor.
@@ -153,6 +145,6 @@
                     <WithHref />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

@@ -5,6 +5,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PreviewOptions,
@@ -112,38 +114,34 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            The menu opens with focus on the selected option, and arrow keys, Home, and End move
-            between options. Use a Combobox when people need to search the list.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                The menu opens with focus on the selected option, and arrow keys, Home, and End move
+                between options. Use a Combobox when people need to search the list.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-            <PreviewMorph key={`${settings.variant}-${settings.size}`}>
-                <Hero
-                    variant={settings.variant}
-                    size={settings.size}
-                    disabled={settings.disabled}
-                />
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
+                <PreviewMorph key={`${settings.variant}-${settings.size}`}>
+                    <Hero
+                        variant={settings.variant}
+                        size={settings.size}
+                        disabled={settings.disabled}
+                    />
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>value</Typography.InlineCode> on
             <Typography.InlineCode>Select.Root</Typography.InlineCode>; it is an empty string until
@@ -155,16 +153,10 @@
             class to change the cap.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="placeholder" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Placeholder</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="placeholder" title="Placeholder">
             <Typography.Text variant="supporting">
                 Put <Typography.InlineCode>Select.Value</Typography.InlineCode> in the trigger to
                 show placeholder text until an option is picked.
@@ -172,10 +164,9 @@
             <ComponentPreview code={PlaceholderSrc}>
                 <Placeholder />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="scrollable" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Scrollable</Typography.H3>
+        <DocsSubsection id="scrollable" title="Scrollable">
             <Typography.Text variant="supporting">
                 Long lists scroll inside the default height cap; a
                 <Typography.InlineCode>max-h-*</Typography.InlineCode>
@@ -186,10 +177,9 @@
             <ComponentPreview code={ScrollableSrc}>
                 <Scrollable />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="dynamic-width" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Dynamic width</Typography.H3>
+        <DocsSubsection id="dynamic-width" title="Dynamic width">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>dynamic</Typography.InlineCode> on
                 <Typography.InlineCode>Select.Content</Typography.InlineCode>
@@ -198,6 +188,6 @@
             <ComponentPreview code={DynamicWidthSrc}>
                 <DynamicWidth />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

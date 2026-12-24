@@ -430,7 +430,7 @@ export const componentAnatomy = {
         { name: 'Source.Label', description: 'Renders the truncated site name.' },
         { name: 'Source.Count', description: 'Shows how many sources follow the first.' },
         { name: 'Source.Content', description: 'Opens a hover card of the cited pages.' },
-        { name: 'Source.Item', description: 'Links one cited page and lays out its parts.' },
+        { name: 'Source.Item', description: 'Links one cited page, with its own icon and label.' },
         { name: 'Source.Title', description: 'Renders the page title.' },
         { name: 'Source.Description', description: 'Renders a two-line excerpt.' }
     ],

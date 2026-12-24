@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -134,33 +136,33 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Users choose, drop, or paste files, and each accepted file appears as a card with a
-            preview and a remove button. Attachment does not upload; your app sends the files.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Users choose, drop, or paste files, and each accepted file appears as a card with a
+                preview and a remove button. Attachment does not upload; your app sends the files.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <Hero
-                multiple={settings.multiple}
-                maxFiles={attachmentMaxFiles(settings)}
-                disabled={settings.disabled}
-                addOnPaste={settings.addOnPaste}
-            />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <Hero
+                    multiple={settings.multiple}
+                    maxFiles={attachmentMaxFiles(settings)}
+                    disabled={settings.disabled}
+                    addOnPaste={settings.addOnPaste}
+                />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>files</Typography.InlineCode> on Root to read the selected
             <Typography.InlineCode>File</Typography.InlineCode>
@@ -177,10 +179,9 @@
             Your app owns uploading.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <section id="composition" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Composition</Typography.H2>
+    <DocsSection id="composition" title="Composition">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>List</Typography.InlineCode>
             renders a default
@@ -212,14 +213,10 @@
             <Typography.InlineCode>grid-cols-1</Typography.InlineCode>
             to its class for full-width rows.
         </Typography.Text>
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="upload-progress" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Upload progress</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="upload-progress" title="Upload progress">
             <Typography.Text variant="supporting">
                 Keep upload state in a map keyed by file and pass each item its
                 <Typography.InlineCode>status</Typography.InlineCode>
@@ -229,10 +226,9 @@
             <ComponentPreview code={UploadProgressSrc}>
                 <UploadProgress />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="rejections" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Rejections</Typography.H3>
+        <DocsSubsection id="rejections" title="Rejections">
             <Typography.Text variant="supporting">
                 Each rejection carries a typed
                 <Typography.InlineCode>code</Typography.InlineCode>
@@ -243,10 +239,9 @@
             <ComponentPreview code={RejectionsSrc}>
                 <Rejections />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="composer" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">In a composer</Typography.H3>
+        <DocsSubsection id="composer" title="In a composer">
             <Typography.Text variant="supporting">
                 Place Attachment.List directly before Composer.Input to show files as chips on the
                 prompt's first line.
@@ -254,10 +249,9 @@
             <ComponentPreview code={ComposerExampleSrc}>
                 <ComposerExample />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="status-variants" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Upload status</Typography.H3>
+        <DocsSubsection id="status-variants" title="Upload status">
             <Typography.Text variant="supporting">
                 Render standalone items outside a root when another part of your interface owns the
                 file list.
@@ -265,6 +259,6 @@
             <ComponentPreview code={StatusVariantsSrc}>
                 <StatusVariants />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

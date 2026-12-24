@@ -2,7 +2,12 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
+    import {
+        ComponentPreview,
+        DocsSection,
+        DocsSubsection,
+        InstallCommand
+    } from '#lib/components/docs/index.js';
     import FileRow from './examples/file-row.svelte';
     import FileRowSrc from './examples/file-row.svelte?raw';
     import Hero from './examples/hero.svelte';
@@ -41,32 +46,28 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Opens at the pointer on right-click or a tap on touch screens. From the keyboard, focus
-            the trigger and press the Menu key or Shift+F10.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Opens at the pointer on right-click or a tap on touch screens. From the keyboard,
+                focus the trigger and press the Menu key or Shift+F10.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={HeroSrc}>
-            <Hero />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={HeroSrc}>
+                <Hero />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Pass the action as <Typography.InlineCode>callback</Typography.InlineCode>;
             <Typography.InlineCode>ContextMenu.Item</Typography.InlineCode>
@@ -81,40 +82,34 @@
             class to change the cap.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="file-row" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">File actions</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="file-row" title="File actions">
             <Typography.Text variant="supporting">
                 Wrap any element in Trigger to open the menu on right-click.
             </Typography.Text>
             <ComponentPreview code={FileRowSrc}>
                 <FileRow />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="image" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Image actions</Typography.H3>
+        <DocsSubsection id="image" title="Image actions">
             <Typography.Text variant="supporting">
                 Pass each action as <Typography.InlineCode>callback</Typography.InlineCode> on Item.
             </Typography.Text>
             <ComponentPreview code={ImageSrc}>
                 <Image />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="task-card" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Task actions</Typography.H3>
+        <DocsSubsection id="task-card" title="Task actions">
             <Typography.Text variant="supporting">
                 Lead items with an icon to make actions easier to scan.
             </Typography.Text>
             <ComponentPreview code={TaskCardSrc}>
                 <TaskCard />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

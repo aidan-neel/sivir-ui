@@ -5,6 +5,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewExamples,
         PropGroup,
@@ -128,39 +130,35 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Labels icon buttons and dense controls. One tooltip is shared across the page, so moving
-            between triggers moves the open tooltip instead of opening a new one.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Labels icon buttons and dense controls. One tooltip is shared across the page, so
+                moving between triggers moves the open tooltip instead of opening a new one.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <div class="p-10">
-                <Hero
-                    placement={settings.placement}
-                    delay={settings.delay}
-                    showOnClick={settings.showOnClick}
-                    shortcut={settings.shortcut}
-                />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <div class="p-10">
+                    <Hero
+                        placement={settings.placement}
+                        delay={settings.delay}
+                        showOnClick={settings.showOnClick}
+                        shortcut={settings.shortcut}
+                    />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Wrap a focusable element in
             <Typography.InlineCode>Tooltip.Trigger</Typography.InlineCode>
@@ -180,16 +178,10 @@
             <Typography.InlineCode>Shortcut</Typography.InlineCode>
             after the label to show it as a keycap, as in the toolbar above.
         </Typography.Text>
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="top" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Top placement</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="top" title="Top placement">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>top</Typography.InlineCode>
                 is the default placement.
@@ -197,10 +189,9 @@
             <ComponentPreview code={TopSrc}>
                 <Top />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="right" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Right placement</Typography.H3>
+        <DocsSubsection id="right" title="Right placement">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>placement="right"</Typography.InlineCode>
                 opens the tooltip beside the trigger.
@@ -208,10 +199,9 @@
             <ComponentPreview code={RightSrc}>
                 <Right />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="bottom" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Bottom placement</Typography.H3>
+        <DocsSubsection id="bottom" title="Bottom placement">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>placement="bottom"</Typography.InlineCode>
                 opens the tooltip below the trigger.
@@ -219,6 +209,6 @@
             <ComponentPreview code={BottomSrc}>
                 <Bottom />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

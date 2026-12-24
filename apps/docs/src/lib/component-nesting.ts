@@ -1,0 +1,194 @@
+import type { ComponentSlug } from './component-anatomy';
+
+/** Part names without their namespace, nested the way they compose. */
+export interface PartNesting {
+    [part: string]: PartNesting;
+}
+
+export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
+    accordion: { Root: { Item: { Trigger: {}, Content: {} } } },
+    alert: { Root: { Title: {}, Description: {} } },
+    'alert-dialog': {
+        Root: {
+            Trigger: {},
+            Content: {
+                Header: { Title: {}, Description: {} },
+                Footer: { Exit: {}, Confirm: {} }
+            }
+        }
+    },
+    attachment: {
+        Root: {
+            List: { Item: { Preview: {}, Name: {}, Status: {}, Remove: {} } },
+            Trigger: {}
+        }
+    },
+    avatar: { Root: { Image: {}, Fallback: {} } },
+    breadcrumb: { Root: { Item: {}, Separator: {} } },
+    card: {
+        Root: {
+            Header: { Title: {}, Description: {} },
+            Content: {},
+            Footer: {}
+        }
+    },
+    chart: {
+        Root: {
+            Header: { Title: {}, Value: {} },
+            Legend: { LegendItem: { Key: {} } },
+            Canvas: {
+                Grid: {},
+                XAxis: {},
+                YAxis: {},
+                ReferenceLine: {},
+                Area: {},
+                Line: {},
+                Bar: {},
+                Pie: {},
+                Crosshair: {},
+                Marker: {},
+                Tooltip: { TooltipLabel: {}, TooltipItem: {} },
+                Empty: {},
+                Table: {}
+            }
+        }
+    },
+    'code-block': {
+        Root: {
+            Header: { List: { Trigger: {} }, Actions: { Copy: {} } },
+            Content: {}
+        }
+    },
+    collapsible: { Root: { Trigger: {}, Content: {} } },
+    'color-picker': { Root: { Trigger: {}, Content: {} } },
+    combobox: { Root: { Trigger: {}, Content: { Results: { Label: {}, Item: {} } } } },
+    command: {
+        Root: {
+            Trigger: {},
+            Content: {
+                Header: {},
+                Search: {},
+                Results: { Group: { Item: {} }, Separator: {} },
+                Footer: {}
+            }
+        }
+    },
+    composer: { Root: { Input: {}, Toolbar: { Actions: {}, Submit: {} } } },
+    'context-menu': {
+        Root: {
+            Trigger: {},
+            Content: {
+                Item: {},
+                CheckboxItem: {},
+                Separator: {},
+                Sub: { SubTrigger: {}, SubContent: {} }
+            }
+        }
+    },
+    conversation: { Root: { Content: { Empty: {} }, ScrollButton: {} } },
+    'dropdown-menu': {
+        Root: {
+            Trigger: {},
+            Content: {
+                Label: {},
+                Item: {},
+                CheckboxItem: {},
+                RadioGroup: { RadioItem: {} },
+                Separator: {},
+                Sub: { SubTrigger: {}, SubContent: {} }
+            }
+        }
+    },
+    'file-diff': {
+        Root: {
+            TopBar: { Filename: {}, PlusMinus: {} },
+            Content: { Row: { LineNumber: {} } }
+        }
+    },
+    'fullscreen-nav': { Root: { Trigger: {}, Content: { Close: {}, Group: { Link: {} } } } },
+    gauge: { Root: { Track: {}, Indicator: {}, Value: {} } },
+    'hover-card': { Root: { Trigger: {}, Content: { Title: {}, Description: {} } } },
+    message: { Root: { Content: {}, Actions: {} } },
+    modal: {
+        Root: {
+            Trigger: {},
+            Content: {
+                Header: { Title: {}, Description: {} },
+                Body: {},
+                Footer: { Close: {}, Confirm: {} }
+            }
+        }
+    },
+    'navigation-menu': {
+        Root: {
+            List: {
+                Item: {
+                    Trigger: {},
+                    Content: { Link: { LinkTitle: {}, LinkDescription: {} } }
+                }
+            },
+            Viewport: {}
+        }
+    },
+    popover: { Root: { Trigger: {}, Content: { Title: {} } } },
+    question: {
+        Root: {
+            Content: {
+                Title: {},
+                Description: {},
+                Options: { Option: {} },
+                Input: {}
+            },
+            Actions: { Cancel: {}, Submit: {} }
+        }
+    },
+    'radio-group': { Root: { Item: {} } },
+    reasoning: { Root: { Trigger: { Orb: {} }, Content: { Steps: { Step: {} } } } },
+    select: { Root: { Trigger: { Value: {} }, Content: { Label: {}, Item: {} } } },
+    sheet: {
+        Root: {
+            Trigger: {},
+            Content: {
+                Header: { Title: {}, Description: {} },
+                Footer: { Close: {} }
+            }
+        }
+    },
+    sidebar: {
+        Root: {
+            Panel: {
+                Header: {},
+                Content: {
+                    Group: {
+                        GroupLabel: {},
+                        GroupContent: {
+                            Menu: {
+                                Item: {
+                                    ItemButton: { ItemLabel: {} },
+                                    ItemBadge: {},
+                                    ItemAction: {}
+                                }
+                            }
+                        }
+                    }
+                },
+                Footer: {}
+            },
+            Inset: { Trigger: {} }
+        }
+    },
+    slider: { Root: { Range: {}, Thumb: {}, Label: {}, Value: {} } },
+    source: {
+        Root: {
+            Icon: {},
+            Label: {},
+            Count: {},
+            Content: { Item: { Title: {}, Description: {} } }
+        }
+    },
+    tabs: { Root: { List: { Trigger: {} }, Content: {} } },
+    'tag-input': { Root: { List: { Tag: {} }, Input: {} } },
+    'toggle-group': { Root: { Item: {} } },
+    tool: { Root: { Trigger: {}, Content: { Call: { Input: {}, Output: {} } } } },
+    tooltip: { Root: { Trigger: {}, Content: {} } }
+};

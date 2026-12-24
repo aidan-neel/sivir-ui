@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewOptions,
         PropGroup,
@@ -74,81 +76,70 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            A bordered surface built from Header, Title, Description, Content, and Footer. The panel
-            and inset variants add a frame around it; inset also moves the footer into a bar below
-            it.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                A bordered surface built from Header, Title, Description, Content, and Footer. The
+                panel and inset variants add a frame around it; inset also moves the footer into a
+                bar below it.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-            <Hero
-                variant={settings.variant}
-                header={settings.header}
-                content={settings.content}
-                footer={settings.footer}
-            />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
+                <Hero
+                    variant={settings.variant}
+                    header={settings.header}
+                    content={settings.content}
+                    footer={settings.footer}
+                />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Card.Root takes a variant of default (a bordered surface), panel, or inset. Every other
             part is optional.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="full" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Full composition</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="full" title="Full composition">
             <Typography.Text variant="supporting">
                 Header, Content, and Footer together on the default bordered surface.
             </Typography.Text>
             <ComponentPreview code={FullSrc}>
                 <Full />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="content-only" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Content only</Typography.H3>
+        <DocsSubsection id="content-only" title="Content only">
             <Typography.Text variant="supporting">
                 Every part except Root is optional; Content alone makes a simple panel.
             </Typography.Text>
             <ComponentPreview code={ContentOnlySrc}>
                 <ContentOnly />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="header-footer" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Header and footer</Typography.H3>
+        <DocsSubsection id="header-footer" title="Header and footer">
             <Typography.Text variant="supporting">
                 Skip Content for short confirmations with a title and actions.
             </Typography.Text>
             <ComponentPreview code={HeaderFooterSrc}>
                 <HeaderFooter />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="panel" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Panel frame</Typography.H3>
+        <DocsSubsection id="panel" title="Panel frame">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>variant="panel"</Typography.InlineCode>
                 sets the content on a surface inside an outer frame.
@@ -156,10 +147,9 @@
             <ComponentPreview code={PanelSrc}>
                 <Panel />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="inset" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Inset frame</Typography.H3>
+        <DocsSubsection id="inset" title="Inset frame">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>variant="inset"</Typography.InlineCode>
                 places the content on an inset surface; Footer sits on the frame below it.
@@ -167,6 +157,6 @@
             <ComponentPreview code={InsetSrc}>
                 <Inset />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

@@ -1,9 +1,7 @@
+import type { PackageManager } from '#lib/package-manager.svelte.js';
+
 // The code samples live outside the page because Vite's dev dependency scan reads every
 // `<script>` in a .svelte file, including ones inside strings, and fails on the `$lib` import.
-export const packageManagers = ['bun', 'npm', 'pnpm'] as const;
-
-export type PackageManager = (typeof packageManagers)[number];
-
 export const commands = {
     bun: {
         create: 'bunx sv create my-app',
@@ -31,6 +29,15 @@ export const commands = {
         add: 'pnpm dlx @sivir-ui/svelte add button',
         list: 'pnpm dlx @sivir-ui/svelte list',
         theme: 'pnpm dlx @sivir-ui/svelte add theme raven'
+    },
+    yarn: {
+        create: 'yarn dlx sv create my-app',
+        tailwind: 'cd my-app && yarn dlx sv add tailwindcss',
+        install: 'yarn add @sivir-ui/svelte',
+        init: 'yarn dlx @sivir-ui/svelte init -y',
+        add: 'yarn dlx @sivir-ui/svelte add button',
+        list: 'yarn dlx @sivir-ui/svelte list',
+        theme: 'yarn dlx @sivir-ui/svelte add theme raven'
     }
 } satisfies Record<PackageManager, Record<string, string>>;
 

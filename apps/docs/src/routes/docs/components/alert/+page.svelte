@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         VariantPreview
     } from '#lib/components/docs/index.js';
@@ -42,21 +44,20 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            The surface stays neutral in every variant; only the icon and its color change.
-            Alert.Root has role="alert", so screen readers announce it when it appears.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                The surface stays neutral in every variant; only the icon and its color change.
+                Alert.Root has role="alert", so screen readers announce it when it appears.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <VariantPreview
-            hero={{ component: Hero, code: HeroSrc }}
-            variants={[
+        <section id="hero" class="scroll-mt-20">
+            <VariantPreview
+                hero={{ component: Hero, code: HeroSrc }}
+                variants={[
                 {
                     value: 'variant-info',
                     label: 'Info',
@@ -83,31 +84,24 @@
                     code: VariantErrorSrc
                 }
             ]}
-        />
-    </section>
+            />
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             variant defaults to info. Alert.Root draws the icon; you supply the title and
             description.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="variants" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Variants</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="variants" title="Variants">
             <Typography.Text variant="supporting">
                 Pick <Typography.InlineCode>info</Typography.InlineCode>,
                 <Typography.InlineCode>success</Typography.InlineCode>,
@@ -120,10 +114,9 @@
                     <Variants />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="title-only" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Title only</Typography.H3>
+        <DocsSubsection id="title-only" title="Title only">
             <Typography.Text variant="supporting">
                 Leave out Alert.Description for a one-line notice.
             </Typography.Text>
@@ -132,6 +125,6 @@
                     <TitleOnly />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

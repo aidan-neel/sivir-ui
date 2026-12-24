@@ -2,7 +2,12 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
+    import {
+        ComponentPreview,
+        DocsSection,
+        DocsSubsection,
+        InstallCommand
+    } from '#lib/components/docs/index.js';
     import Citation from './examples/citation.svelte';
     import CitationSrc from './examples/citation.svelte?raw';
     import Fallback from './examples/fallback.svelte';
@@ -52,31 +57,31 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            A small link chip with a favicon and a label for a page the model searched, read, or
-            cited. Use it in a reasoning step to show what was read, or inline after a claim with a
-            card that previews the cited pages.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                A small link chip with a favicon and a label for a page the model searched, read, or
+                cited. Use it in a reasoning step to show what was read, or inline after a claim
+                with a card that previews the cited pages.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={HeroSrc}>
-            <div class="max-w-xl">
-                <Hero />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={HeroSrc}>
+                <div class="max-w-xl">
+                    <Hero />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>Root</Typography.InlineCode>
             is a link, so <Typography.InlineCode>href</Typography.InlineCode> is required. Absolute
@@ -91,8 +96,7 @@
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
 
-        <div id="citations" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Citations</Typography.H3>
+        <DocsSubsection id="citations" title="Citations">
             <Typography.Text variant="supporting">
                 Place <Typography.InlineCode>Root</Typography.InlineCode> inside the paragraph,
                 right after the sentence it supports. There the chip tightens to sit on the text
@@ -109,16 +113,11 @@
                 <Typography.InlineCode>&lt;p&gt;</Typography.InlineCode>.
             </Typography.Text>
             <CodeBlock code={citationCode} lang="svelte" copy="overlay" />
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="missing-icons" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Missing icons</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="missing-icons" title="Missing icons">
             <Typography.Text variant="supporting">
                 When <Typography.InlineCode>src</Typography.InlineCode> is missing or fails to load,
                 the icon shows the first letter of
@@ -129,10 +128,9 @@
                     <Fallback />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="inline-citation" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Inline citation</Typography.H3>
+        <DocsSubsection id="inline-citation" title="Inline citation">
             <Typography.Text variant="supporting">
                 Hover or focus the chip to preview the cited page.
             </Typography.Text>
@@ -141,10 +139,9 @@
                     <Citation />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="multiple-sources" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Multiple sources</Typography.H3>
+        <DocsSubsection id="multiple-sources" title="Multiple sources">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>count</Typography.InlineCode> on
                 <Typography.InlineCode>Root</Typography.InlineCode>
@@ -157,6 +154,6 @@
                     <Multiple />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -105,30 +107,30 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            Scrub a numeric value by dragging anywhere in the field. The label and value sit inside
-            the control, so a panel of adjustments reads as one column.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Scrub a numeric value by dragging anywhere in the field. The label and value sit
+                inside the control, so a panel of adjustments reads as one column.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <div class="w-full max-w-xs">
-                <Hero step={Number(settings.step)} disabled={settings.disabled} />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <div class="w-full max-w-xs">
+                    <Hero step={Number(settings.step)} disabled={settings.disabled} />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Import <Typography.InlineCode>{'{ Slider }'}</Typography.InlineCode> for the complete
             control, and bind <Typography.InlineCode>value</Typography.InlineCode> to read and set
@@ -151,9 +153,10 @@
             to submit the value with a form.
         </Typography.Text>
 
-        <div id="interactions" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Interactions</Typography.H3>
-            <ul class="flex list-disc flex-col gap-2 ps-5 text-sm text-foreground-muted">
+        <DocsSubsection id="interactions" title="Interactions">
+            <ul
+                class="m-0 flex max-w-[62ch] list-disc flex-col gap-2 ps-5 text-sm leading-relaxed text-foreground-muted"
+            >
                 <li>
                     The fill springs to the pressed point, then tracks the pointer closely while you
                     drag. Coarse steps glide between stops instead of jumping.
@@ -191,11 +194,10 @@
                     With reduced motion, the fill moves instantly and the field never stretches.
                 </li>
             </ul>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 
-    <section id="composition" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Composition</Typography.H2>
+    <DocsSection id="composition" title="Composition">
         <Typography.Text variant="supporting">
             A slider without children renders
             <Typography.InlineCode>Range</Typography.InlineCode>,
@@ -222,15 +224,10 @@
             export.
         </Typography.Text>
         <CodeBlock code={compositionCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="composed" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Custom composition</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="composed" title="Custom composition">
             <Typography.Text variant="supporting">
                 This slider drops the thumb, tints the range, puts the value first, and applies the
                 exposure only when the drag ends.
@@ -240,10 +237,9 @@
                     <Composed />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="stepped" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">With step and units</Typography.H3>
+        <DocsSubsection id="stepped" title="With step and units">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>min</Typography.InlineCode>,
                 <Typography.InlineCode>max</Typography.InlineCode>, and
@@ -256,10 +252,9 @@
                     <Stepped />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="disabled" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Disabled</Typography.H3>
+        <DocsSubsection id="disabled" title="Disabled">
             <Typography.Text variant="supporting">
                 A disabled slider shows its value but ignores input.
             </Typography.Text>
@@ -268,6 +263,6 @@
                     <Disabled />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

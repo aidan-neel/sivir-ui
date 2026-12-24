@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -92,32 +94,28 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            A drawer that slides in from the left or right edge. It traps focus and closes on
-            Escape, an outside click, or the close button in its header.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                A drawer that slides in from the left or right edge. It traps focus and closes on
+                Escape, an outside click, or the close button in its header.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <Hero side={settings.side} allowClickOutside={settings.allowClickOutside} />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <Hero side={settings.side} allowClickOutside={settings.allowClickOutside} />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Set <Typography.InlineCode>side</Typography.InlineCode> on
             <Typography.InlineCode>Sheet.Content</Typography.InlineCode>
@@ -136,16 +134,10 @@
             to false yourself.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="left" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Left side</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="left" title="Left side">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>side="left"</Typography.InlineCode> for navigation, and
                 close the sheet when an item is picked.
@@ -153,10 +145,9 @@
             <ComponentPreview code={LeftSrc}>
                 <Left />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="keep-open" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Ignore outside clicks</Typography.H3>
+        <DocsSubsection id="keep-open" title="Ignore outside clicks">
             <Typography.Text variant="supporting">
                 Pass <Typography.InlineCode>{'allowClickOutside={false}'}</Typography.InlineCode> so
                 a stray click cannot discard an edit.
@@ -164,6 +155,6 @@
             <ComponentPreview code={KeepOpenSrc}>
                 <KeepOpen />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

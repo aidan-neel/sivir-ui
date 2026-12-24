@@ -4,6 +4,8 @@
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PropGroup,
@@ -119,53 +121,43 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            The first and last page always stay visible. Pages more than
-            <Typography.InlineCode>siblings</Typography.InlineCode>
-            (default 1) away from the current page collapse into an ellipsis.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                The first and last page always stay visible. Pages more than
+                <Typography.InlineCode>siblings</Typography.InlineCode>
+                (default 1) away from the current page collapse into an ellipsis.
+            </Typography.Text>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={paginationProps} {changed}>
-            <PreviewMorph key={`${settings.total}-${settings.siblings}`}>
-                <div class="flex justify-center p-6">
-                    <Hero {settings} bind:page />
-                </div>
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={paginationProps} {changed}>
+                <PreviewMorph key={`${settings.total}-${settings.siblings}`}>
+                    <div class="flex justify-center p-6">
+                        <Hero {settings} bind:page />
+                    </div>
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Pass the number of pages as <Typography.InlineCode>total</Typography.InlineCode>, not
             the number of items. Bind <Typography.InlineCode>page</Typography.InlineCode>, which
             starts at 1, or listen with <Typography.InlineCode>onPageChange</Typography.InlineCode>.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="result-range" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Result range</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="result-range" title="Result range">
             <Typography.Text variant="supporting">
                 Derive <Typography.InlineCode>total</Typography.InlineCode> from an item count and
                 show which results the current page holds.
@@ -173,10 +165,9 @@
             <ComponentPreview code={PageChangeSrc}>
                 <PageChange />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="compact" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Compact</Typography.H3>
+        <DocsSubsection id="compact" title="Compact">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>{'siblings={0}'}</Typography.InlineCode> to show only the
                 current, first, and last pages in tight spaces.
@@ -184,6 +175,6 @@
             <ComponentPreview code={CompactSrc}>
                 <Compact />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

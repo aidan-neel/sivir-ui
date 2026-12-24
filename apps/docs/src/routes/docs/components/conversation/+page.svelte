@@ -2,7 +2,12 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
+    import {
+        ComponentPreview,
+        DocsSection,
+        DocsSubsection,
+        InstallCommand
+    } from '#lib/components/docs/index.js';
     import EmptyState from './examples/empty-state.svelte';
     import EmptyStateSrc from './examples/empty-state.svelte?raw';
     import FollowOutput from './examples/follow-output.svelte';
@@ -35,28 +40,28 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header>
-        <Typography.H1>{meta.title}</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-            The transcript stays pinned to the latest message as output arrives. Scrolling up pauses
-            following, and the scroll button jumps back to the bottom.
-        </Typography.Text>
-    </header>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
+            <Typography.H1>{meta.title}</Typography.H1>
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                The transcript stays pinned to the latest message as output arrives. Scrolling up
+                pauses following, and the scroll button jumps back to the bottom.
+            </Typography.Text>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={HeroSrc}>
-            <Hero />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={HeroSrc}>
+                <Hero />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Give <Typography.InlineCode>Root</Typography.InlineCode> a fixed height so
             <Typography.InlineCode>Content</Typography.InlineCode>
@@ -68,14 +73,10 @@
             pixels of the bottom (80 by default).
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="empty-state" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Empty state</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="empty-state" title="Empty state">
             <Typography.Text variant="supporting">
                 Conversation.Empty takes an <Typography.InlineCode>icon</Typography.InlineCode>, a
                 <Typography.InlineCode>title</Typography.InlineCode>, and an
@@ -85,10 +86,9 @@
             <ComponentPreview code={EmptyStateSrc}>
                 <EmptyState />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="follow-output" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Follow live output</Typography.H3>
+        <DocsSubsection id="follow-output" title="Follow live output">
             <Typography.Text variant="supporting">
                 Bind <Typography.InlineCode>follow</Typography.InlineCode> to show whether new
                 output keeps the view pinned to the bottom.
@@ -98,6 +98,6 @@
                     <FollowOutput />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

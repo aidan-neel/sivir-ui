@@ -108,7 +108,7 @@
 <div data-docs-page class="flex flex-col gap-10">
     <header>
         <Typography.H1 class="m-0">Components</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+        <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
             Everything in Sivir, grouped by what you would use it for.
         </Typography.Text>
     </header>
@@ -157,13 +157,10 @@
         </section>
     {:else}
         <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
-            <section aria-label="Component list" class="flex flex-col gap-10">
+            <section aria-label="Component list" class="flex flex-col gap-14">
                 {#each visibleGroups as group (group.id)}
-                    <section aria-labelledby={`group-${group.id}`} class="flex flex-col gap-2">
-                        <Typography.H2
-                            id={`group-${group.id}`}
-                            class="m-0 scroll-mt-20 text-[15px] leading-6 [font-weight:600]"
-                        >
+                    <section aria-labelledby={`group-${group.id}`} class="flex flex-col gap-3">
+                        <Typography.H2 id={`group-${group.id}`} class="m-0 scroll-mt-20">
                             {group.heading}
                         </Typography.H2>
                         <ul

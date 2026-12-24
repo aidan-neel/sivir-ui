@@ -1,5 +1,6 @@
 <script lang="ts">
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import DocsSection from '#lib/components/docs/docs-section.svelte';
     import IntroDemo from '#lib/components/docs/guides/intro-demo.svelte';
     import InstallCommand from '#lib/components/install-command.svelte';
     import { components } from '#lib/components.js';
@@ -86,14 +87,11 @@
         </figure>
     </div>
 
-    <section id="two-ways" class="flex scroll-mt-20 flex-col gap-4">
-        <div>
-            <Typography.H2 class="docs-section-heading">Package or source</Typography.H2>
-            <Typography.Text variant="body" class="m-0 text-foreground-muted mt-2 max-w-[62ch]">
-                Import the components as a dependency, or have the CLI copy their source into your
-                project. Both use the same components and tokens.
-            </Typography.Text>
-        </div>
+    <DocsSection id="two-ways" title="Package or source">
+        <Typography.Text variant="supporting">
+            Import the components as a dependency, or have the CLI copy their source into your
+            project. Both use the same components and tokens.
+        </Typography.Text>
         <table class="w-full table-fixed border-collapse text-left">
             <colgroup>
                 <col class="w-[29%] sm:w-[27%]" />
@@ -135,16 +133,13 @@
                 {/each}
             </tbody>
         </table>
-    </section>
+    </DocsSection>
 
-    <section id="quick-start" class="flex scroll-mt-20 flex-col gap-5">
-        <div>
-            <Typography.H2 class="docs-section-heading">Quick start</Typography.H2>
-            <Typography.Text variant="body" class="m-0 text-foreground-muted mt-2 max-w-[62ch]">
-                You need Svelte 5 and Tailwind CSS v4. The docs show Bun commands, but any package
-                manager works.
-            </Typography.Text>
-        </div>
+    <DocsSection id="quick-start" title="Quick start">
+        <Typography.Text variant="supporting">
+            You need Svelte 5 and Tailwind CSS v4. The docs show Bun commands, but any package
+            manager works.
+        </Typography.Text>
         <dl
             class="m-0 grid gap-x-6 gap-y-2 sm:grid-cols-[88px_minmax(0,1fr)] sm:items-center sm:gap-y-3"
         >
@@ -165,9 +160,9 @@
                 />
             </dd>
         </dl>
-        <Typography.Text variant="supporting" class="m-0">
+        <Typography.Text variant="supporting">
             Then import the stylesheet and your first component, as shown in
             <a class={linkClass} href={installHref}>Installation</a>.
         </Typography.Text>
-    </section>
+    </DocsSection>
 </div>
