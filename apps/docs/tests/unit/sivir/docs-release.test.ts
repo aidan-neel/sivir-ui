@@ -10,6 +10,7 @@ import {
 } from '#lib/changelog.js';
 import { components } from '#lib/components.js';
 import { brandMarkMarkdown, componentMarkdown, componentsMarkdown } from '#lib/llms.js';
+import { knownReleases } from '#lib/server/published-releases.js';
 import { sivirGuideMarkdown, skillMarkdown } from '#lib/skill.js';
 import { GET as getChangelog } from '../../../src/routes/changelog/[version].md/+server';
 import { GET as getLlms } from '../../../src/routes/llms.txt/+server';
@@ -179,8 +180,8 @@ describe('docs release contracts', () => {
         expect(changelogMarkdown('0.2.6')).toContain('inset frame');
         expect(changelogMarkdown('0.2.6')).toContain('/changelog/0.2.6/llm.md');
         expect(changelogMarkdown('0.2.6')).not.toContain('## Llm');
-        expect(changelogDocsMarkdown()).toContain('## 0.2.6');
-        expect(changelogDocsMarkdown()).not.toContain(
+        expect(changelogDocsMarkdown(knownReleases)).toContain('Includes 0.2.5, 0.2.6, and 0.2.7.');
+        expect(changelogDocsMarkdown(knownReleases)).not.toContain(
             'Do not rebuild these as a flat bordered card'
         );
         expect(changelogLlmVersions).toContain('0.2.6');

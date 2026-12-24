@@ -2,9 +2,11 @@
     import BookOpen from '@lucide/svelte/icons/book-open';
     import Bot from '@lucide/svelte/icons/bot';
     import Download from '@lucide/svelte/icons/download';
+    import History from '@lucide/svelte/icons/history';
     import LayoutGrid from '@lucide/svelte/icons/layout-grid';
     import Palette from '@lucide/svelte/icons/palette';
     import Search from '@lucide/svelte/icons/search';
+    import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
     import X from '@lucide/svelte/icons/x';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Sidebar from '@sivir-ui/svelte/components/sidebar';
@@ -12,13 +14,11 @@
     import Logo from '#lib/components/logo.svelte';
     import {
         blockLinkGroup,
-        changelogLink,
         componentLinkGroups,
         findLinkGroup,
-        guideLinks
+        mainLinks
     } from '#lib/docs-nav.js';
     import { dev } from '$app/env';
-    import { resolve } from '$app/paths';
     import { page } from '$app/state';
 
     let {
@@ -31,18 +31,15 @@
         onClose: () => void;
     } = $props();
 
-    const guideIcons = {
+    const mainIcons = {
         '/docs/introduction': BookOpen,
         '/docs/installation': Download,
         '/docs/theming': Palette,
         '/docs/skill': Bot,
-        '/docs/components': LayoutGrid
+        '/docs/components': LayoutGrid,
+        '/studio': SlidersHorizontal,
+        '/docs/changelog': History
     };
-    const footerLinks = [
-        { href: resolve('/studio'), label: 'Studio' },
-        changelogLink,
-        { href: 'https://github.com/aidan-neel/sivir-ui', label: 'GitHub' }
-    ];
     const groups = dev ? [...componentLinkGroups, blockLinkGroup] : componentLinkGroups;
     const rowClass =
         'h-10 rounded-[var(--radius-md)] px-2.5 text-sm leading-none data-[active]:bg-foreground/[0.07] data-[active]:[font-weight:500] data-[active]:text-foreground md:h-[30px]';
@@ -136,8 +133,8 @@
         <Sidebar.Content class="flex-none gap-0 overflow-visible">
             <Sidebar.Group class="px-3 py-1">
                 <Sidebar.Menu class="gap-0">
-                    {#each guideLinks as link (link.href)}
-                        {@const Icon = guideIcons[link.href as keyof typeof guideIcons]}
+                    {#each mainLinks as link (link.href)}
+                        {@const Icon = mainIcons[link.href as keyof typeof mainIcons]}
                         <Sidebar.Item>
                             <Sidebar.ItemButton
                                 href={link.href}
@@ -181,17 +178,12 @@
         </Sidebar.Content>
     </div>
 
-    <Sidebar.Footer class="px-3 py-3">
-        <nav aria-label="More" class="flex items-center gap-4 px-2.5 text-sm">
-            {#each footerLinks as link (link.href)}
-                <a
-                    href={link.href}
-                    aria-current={page.url.pathname === link.href ? 'page' : undefined}
-                    class="rounded-[var(--radius-sm)] [font-weight:400] text-foreground-muted no-underline transition-colors [transition-duration:var(--motion-duration-hover)] hover:text-foreground focus-visible:shadow-[var(--focus-ring)] focus-visible:outline-none aria-[current=page]:text-foreground max-md:py-2.5"
-                >
-                    {link.label}
-                </a>
-            {/each}
-        </nav>
+    <Sidebar.Footer class="px-3 py-3 md:hidden">
+        <a
+            href="https://github.com/aidan-neel/sivir-ui"
+            class="flex h-10 items-center rounded-[var(--radius-md)] px-2.5 text-sm text-foreground-muted no-underline focus-visible:shadow-[var(--focus-ring)] focus-visible:outline-none"
+        >
+            GitHub
+        </a>
     </Sidebar.Footer>
 </Sidebar.Panel>

@@ -118,7 +118,12 @@ export const guideLinks: DocsLink[] = [
     { href: '/docs/components', label: 'Components' }
 ];
 
+export const studioLink: DocsLink = { href: '/studio', label: 'Studio' };
+
 export const changelogLink: DocsLink = { href: '/docs/changelog', label: 'Changelog' };
+
+/** The rows above the component groups in the sidebar. */
+export const mainLinks: DocsLink[] = [...guideLinks, studioLink, changelogLink];
 
 export const componentLinkGroups: DocsLinkGroup[] = componentGroups.map((group) => {
     return {
@@ -154,7 +159,7 @@ const standaloneLinks = [
 
 const linkGroups = [...componentLinkGroups, blockLinkGroup];
 
-/** Reading order for previous and next, matching the sidebar from top to bottom. */
+/** Reading order for previous and next: guides, then components, then the changelog. */
 export const docsSequence: DocsLink[] = [
     ...guideLinks,
     ...componentLinkGroups.flatMap((group) => group.links),

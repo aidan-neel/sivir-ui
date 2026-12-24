@@ -1,17 +1,11 @@
 <script lang="ts">
     import * as Command from '@sivir-ui/svelte/components/command';
-    import {
-        blockLinkGroup,
-        changelogLink,
-        componentLinkGroups,
-        guideLinks
-    } from '#lib/docs-nav.js';
+    import { blockLinkGroup, componentLinkGroups, mainLinks } from '#lib/docs-nav.js';
     import { dev } from '$app/env';
     import { page } from '$app/state';
 
     let { open = $bindable(false) }: { open?: boolean } = $props();
 
-    const guides = [...guideLinks, changelogLink];
     const groups = dev ? [...componentLinkGroups, blockLinkGroup] : componentLinkGroups;
 
     function openFromKeyboard(event: KeyboardEvent) {
@@ -48,7 +42,7 @@
         <Command.Search placeholder="Search the docs" aria-label="Search the docs" />
         <Command.Results>
             <Command.Group heading="Guides">
-                {#each guides as link (link.href)}
+                {#each mainLinks as link (link.href)}
                     <Command.Item name={link.label} href={link.href}>
                         {link.label}
                     </Command.Item>

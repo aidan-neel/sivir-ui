@@ -5,7 +5,8 @@ import {
     docsBreadcrumb,
     docsMarkdownHref,
     docsSequence,
-    findLinkGroup
+    findLinkGroup,
+    mainLinks
 } from '#lib/docs-nav.js';
 
 describe('docs navigation', () => {
@@ -21,6 +22,18 @@ describe('docs navigation', () => {
         expect(hrefs[0]).toBe('/docs/introduction');
         expect(hrefs.at(-1)).toBe('/docs/changelog');
         expect(new Set(hrefs).size).toBe(hrefs.length);
+    });
+
+    it('keeps Studio and Changelog with the guides', () => {
+        expect(mainLinks.map((link) => link.label)).toEqual([
+            'Introduction',
+            'Installation',
+            'Theming',
+            'Skill',
+            'Components',
+            'Studio',
+            'Changelog'
+        ]);
     });
 
     it('shows the group before a component and only the page elsewhere', () => {
