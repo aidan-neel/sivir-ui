@@ -199,7 +199,7 @@ describe('overlay containment -- scroll affordance', () => {
         const tall = await openOverlay('command');
         const search = queryRequired(tall, '[data-ui="command-search"]');
 
-        expect(search.offsetHeight).toBe(44);
+        expect(search.offsetHeight).toBe(Math.round(spacing(13.5)));
     });
 });
 

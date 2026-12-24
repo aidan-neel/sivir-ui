@@ -90,7 +90,7 @@
             <Typography.InlineCode>href</Typography.InlineCode>. Command registers no key binding,
             so put a Shortcut inside Command.Trigger to open it from the keyboard. Header and Footer
             add rows above the search and below the results that stay pinned while the results
-            scroll, and your theme's surface paneling decides how the palette is framed.
+            scroll.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </DocsSection>

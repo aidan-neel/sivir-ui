@@ -1,9 +1,6 @@
 <script lang="ts">
     import { cn } from '@sivir-ui/svelte/utils';
     import type { Snippet } from 'svelte';
-    import { getCommandContext } from './context.svelte';
-
-    const command = getCommandContext();
 
     type Props = {
         children: Snippet;
@@ -19,13 +16,12 @@
     data-ui="command-group"
     role="group"
     aria-label={heading}
-    data-searching={command.searchContent !== '' || undefined}
-    class="flex flex-col gap-0.5 pt-0.5"
+    class="flex flex-col pt-0.5 not-has-[[role=option]:not([hidden])]:hidden"
 >
     <p
         class={cn(
             className,
-            'sivir-menu-label [[data-searching]>&]:hidden'
+            'sivir-menu-label block px-2.5 pt-2 pb-1.5'
         )}
     >
         {heading}

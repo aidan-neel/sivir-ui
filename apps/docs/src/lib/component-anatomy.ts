@@ -156,11 +156,11 @@ export const componentAnatomy = {
         { name: 'Command.Group', description: 'Groups command items.' },
         {
             name: 'Command.Header',
-            description: 'Renders a row in the modal frame above the palette.'
+            description: 'Renders a row above the search field.'
         },
         {
             name: 'Command.Footer',
-            description: 'Renders a row in the modal frame below the results.'
+            description: 'Renders a row below the results.'
         }
     ],
     'context-menu': [

@@ -488,13 +488,15 @@
             <div
                 bind:offsetHeight={sectionContentHeight}
                 class={cn(
-                    'relative px-1.5 pb-1.5 transition-[opacity,translate,filter] ease-[var(--ease-out)] [--code-block-line-height:1.7] [--code-block-max-height:none] [--code-block-padding-x:1.1rem] [--code-block-padding-y:0.9rem] motion-reduce:transition-none',
+                    'relative transition-[opacity,translate,filter] ease-[var(--ease-out)] [--code-block-line-height:1.7] [--code-block-max-height:none] [--code-block-padding-x:1.1rem] [--code-block-padding-y:0.9rem] motion-reduce:transition-none',
                     codeShown
                         ? 'translate-y-0 opacity-100 blur-none [transition-delay:80ms] [transition-duration:var(--motion-duration-sheet)]'
                         : '-translate-y-1.5 opacity-0 blur-[2px] [transition-duration:var(--motion-duration-panel-out)]'
                 )}
             >
-                <div class="relative flex flex-col rounded-[var(--radius-md)] bg-card">
+                <div
+                    class="relative flex flex-col border-t-[length:var(--border-size)] border-border bg-card"
+                >
                     <CopyButton
                         text={code}
                         label="Copy code"

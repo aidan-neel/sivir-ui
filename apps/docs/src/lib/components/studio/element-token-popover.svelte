@@ -120,7 +120,7 @@
     bind:this={popover}
     role="dialog"
     aria-label={`${name} tokens`}
-    class="sivir-modal-frame fixed z-50 flex max-h-[min(30rem,calc(100dvh-1.5rem))] w-[22rem] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden text-foreground shadow-[var(--elevation-float)] [--sivir-modal-inset:calc(var(--spacing)*0.5)]"
+    class="sivir-modal-frame fixed z-50 flex max-h-[min(30rem,calc(100dvh-1.5rem))] w-[22rem] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden text-foreground shadow-[var(--elevation-float)]"
     style:top={`${top}px`}
     style:left={`${left}px`}
     style:transform-origin={above ? 'bottom left' : 'top left'}

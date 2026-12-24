@@ -123,9 +123,9 @@
 
 <div
     data-ui="command-search"
-    class="flex h-[var(--size-touch)] shrink-0 w-full items-center gap-2.5 border-b-[length:var(--border-size)] border-border px-3"
+    class="flex h-13.5 w-full shrink-0 items-center gap-3 border-b-[length:var(--border-size)] border-border px-4.5"
 >
-    <Search size={15} strokeWidth={1.75} class="shrink-0 text-foreground-muted" />
+    <Search size={16} strokeWidth={1.75} class="shrink-0 text-foreground-muted" />
     <input
         bind:this={searchInput}
         bind:value={command.searchContent}
@@ -133,7 +133,7 @@
         onkeydown={handleKeydown}
         class={cn(
             classProp,
-            'min-w-0 flex-1 bg-transparent text-[length:var(--font-size-body)] [font-weight:var(--font-weight-body)] [letter-spacing:var(--tracking-body)] text-foreground placeholder:text-foreground-muted focus-visible:outline-none'
+            'min-w-0 flex-1 bg-transparent text-[length:calc(var(--font-size-body)*1.1)] [font-weight:var(--font-weight-body)] [letter-spacing:var(--tracking-body)] text-foreground placeholder:text-[color-mix(in_oklab,var(--color-foreground-muted)_70%,transparent)] focus-visible:outline-none'
         )}
         placeholder="Type a command or search..."
         aria-label="Search commands"

@@ -232,7 +232,7 @@
             <Typography.InlineCode>variant="inset"</Typography.InlineCode>
             on
             <Typography.InlineCode>Question.Root</Typography.InlineCode>
-            places the content on a recessed surface inside the Card frame. The default variant is a
+            uses the inset Card, with a larger radius and a soft shadow. The default variant is a
             plain Card. Place
             <Typography.InlineCode>Question.Actions</Typography.InlineCode>
             after

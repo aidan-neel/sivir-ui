@@ -4995,7 +4995,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "description": "Classes for the inset surface (where children live) — padding, layout, background overrides. The `class` prop styles the outer Panel frame."
+                    "description": "Classes for the inner surface (where children live) — padding, layout, background overrides. The `class` prop styles the outer panel."
                 },
                 {
                     "name": "allowClickOutside",

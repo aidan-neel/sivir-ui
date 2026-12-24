@@ -12,6 +12,7 @@ const RUNTIME_VARIABLES = [
     '--code-block-padding-x',
     '--code-block-padding-y',
     '--code-block-max-height',
+    '--command-top',
     '--file-diff-line-height',
     '--file-diff-max-height',
     '--navigation-menu-viewport-height',

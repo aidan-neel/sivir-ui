@@ -16,7 +16,10 @@
 
 <div
     data-ui="file-diff-top-bar"
-    class={cn(className, 'flex w-full items-center gap-2 px-3 py-2')}
+    class={cn(
+        className,
+        'flex w-full items-center gap-2 border-b-[length:var(--border-size)] border-border bg-[color-mix(in_oklab,var(--color-foreground)_3%,var(--color-card))] px-3 py-2 last:border-b-0'
+    )}
     {...rest}
 >
     {#if children}

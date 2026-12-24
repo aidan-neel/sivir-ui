@@ -100,14 +100,6 @@ export const chromeFlags = [
         text: 'false removes shadows from dialogs.'
     },
     {
-        term: 'menuPaneling',
-        text: 'false gives menus a plain border with no inset frame.'
-    },
-    {
-        term: 'surfacePaneling',
-        text: 'false makes modals, sheets, popovers, cards and code blocks one continuous surface.'
-    },
-    {
         term: 'travelingHighlight',
         text: 'false keeps the highlight on menu items but stops it sliding between them.'
     },

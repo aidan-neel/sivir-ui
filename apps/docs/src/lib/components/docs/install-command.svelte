@@ -1,7 +1,6 @@
 <script lang="ts">
     import * as Select from '@sivir-ui/svelte/components/select';
     import * as Tabs from '@sivir-ui/svelte/components/tabs';
-    import * as Typography from '@sivir-ui/svelte/components/typography';
     import type { ComponentSlug } from '#lib/component-anatomy.js';
     import CommandRow from '#lib/components/install-command.svelte';
     import {
@@ -10,13 +9,10 @@
         packageManagers,
         runCommand
     } from '#lib/package-manager.svelte.js';
-    import { resolve } from '$app/paths';
 
     let { slug }: { slug: ComponentSlug } = $props();
 
     const rowClass = 'bg-secondary/60';
-    const noteClass = 'my-0 max-w-[62ch]';
-    const linkClass = 'text-foreground underline underline-offset-2';
 
     let method = $state('cli');
 </script>
@@ -41,32 +37,15 @@
         </Select.Root>
     </div>
 
-    <Tabs.Content value="cli" class="flex flex-col gap-3 pt-4">
+    <Tabs.Content value="cli" class="pt-4">
         <CommandRow
             command={runCommand(`@sivir-ui/svelte add ${slug}`)}
             source="docs"
             class={rowClass}
         />
-        <Typography.Text variant="supporting" class={noteClass}>
-            Copies the source into
-            <Typography.InlineCode>$lib/sivir/components/{slug}</Typography.InlineCode>. Run
-            <Typography.InlineCode>init</Typography.InlineCode>
-            once per project first, as shown in
-            <a href={resolve('/docs/installation#cli-source-copy')} class={linkClass}
-                >Installation</a
-            >.
-        </Typography.Text>
     </Tabs.Content>
 
-    <Tabs.Content value="package" class="flex flex-col gap-3 pt-4">
+    <Tabs.Content value="package" class="pt-4">
         <CommandRow command={addCommand('@sivir-ui/svelte')} source="docs" class={rowClass} />
-        <Typography.Text variant="supporting" class={noteClass}>
-            Import from
-            <Typography.InlineCode>@sivir-ui/svelte/components/{slug}</Typography.InlineCode>.
-            Import <Typography.InlineCode>ui.css</Typography.InlineCode> once, as shown in
-            <a href={resolve('/docs/installation#package-import')} class={linkClass}
-                >Installation</a
-            >.
-        </Typography.Text>
     </Tabs.Content>
 </Tabs.Root>

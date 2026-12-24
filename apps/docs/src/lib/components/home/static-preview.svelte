@@ -96,7 +96,7 @@
     <div
         class={cn(
             className,
-            'sivir-modal-frame shadow-[var(--elevation-float)] [--sivir-modal-inset:2px]'
+            'sivir-modal-frame shadow-[var(--elevation-float)]'
         )}
     >
         <div class="sivir-inset-surface p-1">
@@ -121,7 +121,7 @@
             <p class={titleClass}>{title}</p>
             <p class={cn(textClass, 'mt-1')}>{description}</p>
         </div>
-        <div class="flex justify-end gap-2 p-1.5">
+        <div class="flex justify-end gap-2 px-4 pb-4">
             <Button variant="ghost" size="sm">{cancel}</Button>
             <Button variant={destructive ? 'destructive' : 'primary'} size="sm">{confirm}</Button>
         </div>
@@ -155,9 +155,7 @@
         {/each}
     </div>
 {:else if slug === 'command'}
-    <div
-        class="sivir-modal-frame w-[300px] shadow-[var(--elevation-float)] [--sivir-modal-inset:2px]"
-    >
+    <div class="sivir-modal-frame w-[300px] shadow-[var(--elevation-float)]">
         <div class="sivir-inset-surface">
             <div
                 class="flex h-[40px] items-center gap-2 border-b border-border px-3 text-[14px] text-foreground"
@@ -182,7 +180,7 @@
             <p class={titleClass}>Rename project</p>
             <Input value="Field notes" aria-label="Project name" />
         </div>
-        <div class="flex justify-end gap-2 p-1.5">
+        <div class="flex justify-end gap-2 px-4 pb-4">
             <Button variant="ghost" size="sm">Cancel</Button>
             <Button size="sm">Save</Button>
         </div>
@@ -199,7 +197,7 @@
                 </div>
                 <p class={cn(textClass, 'mt-1')}>Open issues, updated this week.</p>
             </div>
-            <div class="flex justify-end p-1">
+            <div class="flex justify-end px-3.5 pb-3.5">
                 <Button size="sm">Apply</Button>
             </div>
         </div>
@@ -207,9 +205,7 @@
 {:else if slug === 'popover'}
     <div class="flex flex-col items-center gap-1.5">
         <Button variant="outline">Share</Button>
-        <div
-            class="sivir-modal-frame w-[260px] shadow-[var(--elevation-float)] [--sivir-modal-inset:2px]"
-        >
+        <div class="sivir-modal-frame w-[260px] shadow-[var(--elevation-float)]">
             <div class="sivir-inset-surface flex flex-col gap-2.5 p-3">
                 <p class={titleClass}>Invite to project</p>
                 <Input value="sam@example.com" aria-label="Email" />
@@ -219,9 +215,7 @@
 {:else if slug === 'hover-card'}
     <div class="flex flex-col items-start gap-1.5">
         <span class="text-[14px] text-foreground underline underline-offset-2">Mira</span>
-        <div
-            class="sivir-modal-frame w-[250px] shadow-[var(--elevation-float)] [--sivir-modal-inset:2px]"
-        >
+        <div class="sivir-modal-frame w-[250px] shadow-[var(--elevation-float)]">
             <div class="sivir-inset-surface flex items-center gap-3 p-3">
                 <Avatar.Root class="size-[40px]">
                     <Avatar.Image src={avatar} alt="" />
@@ -265,7 +259,7 @@
             </Button>
             <Button variant="ghost">Pricing</Button>
         </div>
-        <div class="sivir-modal-frame shadow-[var(--elevation-float)] [--sivir-modal-inset:2px]">
+        <div class="sivir-modal-frame shadow-[var(--elevation-float)]">
             <div class="sivir-inset-surface p-1">
                 {#each products as product, index (product.title)}
                     <div

@@ -608,8 +608,6 @@
     let dialogShadows = $state(true);
     let travelingHighlight = $state(true);
     let fancySwap = $state(true);
-    let menuPaneling = $state(true);
-    let surfacePaneling = $state(true);
     let primaryStroke = $state(false);
     let interactiveCursor = $state<InteractiveCursor>('default');
     let triggerDistance = $state(DEFAULT_TRIGGER_DISTANCE);
@@ -775,8 +773,6 @@
             dialogShadows,
             travelingHighlight,
             fancySwap,
-            menuPaneling,
-            surfacePaneling,
             primaryStroke,
             interactiveCursor,
             triggerDistance
@@ -892,8 +888,6 @@
         dialogShadows = draft.chrome.dialogShadows;
         travelingHighlight = draft.chrome.travelingHighlight;
         fancySwap = draft.chrome.fancySwap;
-        menuPaneling = draft.chrome.menuPaneling;
-        surfacePaneling = draft.chrome.surfacePaneling;
         primaryStroke = draft.chrome.primaryStroke;
         interactiveCursor = draft.chrome.interactiveCursor;
         triggerDistance = draft.chrome.triggerDistance;
@@ -1019,8 +1013,6 @@
                 dialogShadows: legacyShadow(value.dialogShadows, draft.chrome.dialogShadows),
                 travelingHighlight: value.travelingHighlight ?? draft.chrome.travelingHighlight,
                 fancySwap: draft.chrome.fancySwap,
-                menuPaneling: draft.chrome.menuPaneling,
-                surfacePaneling: draft.chrome.surfacePaneling,
                 primaryStroke: value.primaryStroke ?? draft.chrome.primaryStroke,
                 interactiveCursor: value.interactiveCursor ?? draft.chrome.interactiveCursor,
                 triggerDistance: draft.chrome.triggerDistance
@@ -3213,16 +3205,6 @@
                                     bind:checked={dialogShadows}
                                     label="Dialog shadows"
                                     description="Lift on modals and sheets."
-                                />
-                                <SwitchField
-                                    bind:checked={menuPaneling}
-                                    label="Menu paneling"
-                                    description="Inset frame around menus. Off leaves a plain 1px border with the shadow."
-                                />
-                                <SwitchField
-                                    bind:checked={surfacePaneling}
-                                    label="Surface paneling"
-                                    description="Inset frame around modals, sheets, popovers, and cards. Off makes each one a single container."
                                 />
                                 <SwitchField
                                     bind:checked={primaryStroke}

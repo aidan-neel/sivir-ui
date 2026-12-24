@@ -73,7 +73,7 @@
                     `fixed top-[calc(var(--sivir-viewport-top)+0.5rem)] bottom-auto z-50 flex h-[calc(var(--sivir-viewport-height)-1rem)] w-[calc(100%-1rem)] max-w-sm flex-col overflow-hidden text-foreground shadow-[var(--elevation-float)] will-change-transform [backface-visibility:hidden] ${
                         side === 'left' ? 'left-2' : 'right-2'
                     }`,
-                    'sivir-modal-frame [--sivir-modal-inset:calc(var(--spacing)*0.5)]'
+                    'sivir-modal-frame'
                 )}
                 role="dialog"
                 aria-modal="true"

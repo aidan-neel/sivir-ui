@@ -19,7 +19,7 @@
         data-ui="menu-separator"
         class={cn(
             className,
-            'sivir-menu-separator mx-6'
+            'sivir-menu-separator mx-2.5'
         )}
     >
         {@render children?.()}

@@ -82,8 +82,7 @@
             <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 A bordered surface built from Header, Title, Description, Content, and Footer. The
-                panel and inset variants add a frame around it; inset also moves the footer into a
-                bar below it.
+                panel variant adds a soft shadow; inset adds the same shadow and a larger radius.
             </Typography.Text>
         </header>
 
@@ -139,20 +138,20 @@
             </ComponentPreview>
         </DocsSubsection>
 
-        <DocsSubsection id="panel" title="Panel frame">
+        <DocsSubsection id="panel" title="Panel">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>variant="panel"</Typography.InlineCode>
-                sets the content on a surface inside an outer frame.
+                adds a soft shadow, so the card lifts off the page.
             </Typography.Text>
             <ComponentPreview code={PanelSrc}>
                 <Panel />
             </ComponentPreview>
         </DocsSubsection>
 
-        <DocsSubsection id="inset" title="Inset frame">
+        <DocsSubsection id="inset" title="Inset">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>variant="inset"</Typography.InlineCode>
-                places the content on an inset surface; Footer sits on the frame below it.
+                adds the same shadow with the larger corner radius that dialogs use.
             </Typography.Text>
             <ComponentPreview code={InsetSrc}>
                 <Inset />
