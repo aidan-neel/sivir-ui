@@ -4,7 +4,6 @@
     import { ModeWatcher } from 'mode-watcher';
     import DocsToolbar from '#lib/components/docs/docs-toolbar.svelte';
     import DocsShell from '#lib/components/docs/shell/docs-shell.svelte';
-    import HomeNav from '#lib/components/home/home-nav.svelte';
     import '@sivir-ui/svelte/ui.css';
     import '../app.css';
     import '../sivir-theme.css';
@@ -104,12 +103,7 @@
     </DocsShell>
 {:else if isThemeStudio}
     <main class="flex h-[100svh] w-full flex-col overflow-hidden bg-background">
-        <div class="shrink-0">
-            <HomeNav starCount={data?.starCount ?? null} />
-        </div>
-        <div class="flex min-h-0 flex-1">
-            {@render children?.()}
-        </div>
+        {@render children?.()}
     </main>
 {:else if isShellPage}
     <main class="min-h-[100svh] w-full bg-background">

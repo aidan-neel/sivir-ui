@@ -1,49 +1,25 @@
-<script lang="ts" generics="Row extends NamedTokenRow">
-    import CornerLeftUp from '@lucide/svelte/icons/corner-left-up';
-    import X from '@lucide/svelte/icons/x';
-    import { Button } from '@sivir-ui/svelte/components/button';
-    import * as ToggleGroup from '@sivir-ui/svelte/components/toggle-group';
-    import * as Typography from '@sivir-ui/svelte/components/typography';
-    import type { Snippet } from 'svelte';
-    // biome-ignore lint/correctness/noUnusedImports: referenced by the generics attribute
-    import type { NamedTokenRow } from '#lib/studio/studio-chrome.js';
+<script lang="ts">
+    import { CHROME_SCOPE } from '#lib/studio/chrome-theme.js';
+    import { elementName, getElementTokens } from '#lib/studio/element-tokens.svelte.js';
     import { surfaceTransition } from '#lib/studio/studio-chrome.js';
+    import DockIcon from './dock/dock-icon.svelte';
+    import TokenRow from './dock/token-row.svelte';
 
-    type Section = {
-        id: string;
-        label: string;
-        rows: Row[];
-    };
-
-    type Props = {
+    let {
+        target
+    }: {
         target: Element;
-        name: string;
-        detail: string;
-        sections: Section[];
-        overrides: number;
-        row: Snippet<[Row]>;
-        onReset: () => void;
-        onClose: () => void;
-        onParent?: () => void;
-        onHighlight: (name: string | null) => void;
-    };
+    } = $props();
 
-    const {
-        target,
-        name,
-        detail,
-        sections,
-        overrides,
-        row,
-        onReset,
-        onClose,
-        onParent,
-        onHighlight
-    }: Props = $props();
+    const elements = getElementTokens();
+
+    const iconClass =
+        'grid size-8 shrink-0 cursor-[var(--ui-cursor-interactive)] place-items-center rounded-[10px] text-foreground-muted transition-colors duration-100 hover:bg-foreground/[0.06] hover:text-foreground focus-visible:shadow-[var(--focus-ring)] focus-visible:outline-none';
 
     const GAP = 12;
     const LABEL_CLEARANCE = 24;
     const EDGE = 12;
+    const DOCK_CLEARANCE = 84;
 
     let popover = $state<HTMLElement>();
     let tab = $state('');
@@ -51,10 +27,11 @@
     let left = $state(0);
     let above = $state(false);
 
+    const name = $derived(elementName(target));
     const activeSection = $derived(
-        sections.find((section) => {
+        elements.sections.find((section) => {
             return section.id === tab;
-        }) ?? sections[0]
+        }) ?? elements.sections[0]
     );
 
     function place() {
@@ -65,7 +42,7 @@
         const rect = target.getBoundingClientRect();
         const width = popover.offsetWidth;
         const height = popover.offsetHeight;
-        const fitsBelow = rect.bottom + GAP + height <= window.innerHeight - EDGE;
+        const fitsBelow = rect.bottom + GAP + height <= window.innerHeight - DOCK_CLEARANCE;
         const fitsAbove = rect.top - GAP - LABEL_CLEARANCE - height >= EDGE;
         const maxLeft = window.innerWidth - width - EDGE;
 
@@ -82,7 +59,7 @@
             return;
         }
 
-        top = Math.max(EDGE, window.innerHeight - height - EDGE);
+        top = Math.max(EDGE, window.innerHeight - height - DOCK_CLEARANCE);
     }
 
     $effect(() => {
@@ -118,105 +95,112 @@
 
 <div
     bind:this={popover}
-    role="dialog"
+    role="region"
     aria-label={`${name} tokens`}
-    class="sivir-modal-frame fixed z-50 flex max-h-[min(30rem,calc(100dvh-1.5rem))] w-[22rem] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden text-foreground shadow-[var(--elevation-float)]"
+    class={[
+        CHROME_SCOPE,
+        'fixed z-[60] flex max-h-[min(30rem,calc(100svh-6.5rem))] w-88 max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[18px] bg-background font-sans text-[13px] leading-5 text-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_16px_40px_-12px_rgb(0_0_0/0.18),0_2px_6px_rgb(0_0_0/0.05)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_16px_40px_-12px_rgb(0_0_0/0.6)]'
+    ]}
     style:top={`${top}px`}
     style:left={`${left}px`}
     style:transform-origin={above ? 'bottom left' : 'top left'}
     in:surfaceTransition={{ y: above ? 6 : -6 }}
     out:surfaceTransition={{ y: above ? 6 : -6, direction: 'out' }}
 >
-    <div class="sivir-inset-surface flex min-h-0 flex-1 flex-col">
-        <header class="flex items-center gap-2 pt-3 pr-2 pb-2 pl-4">
-            <div class="flex min-w-0 flex-1 items-baseline gap-2">
-                <Typography.Text class="shrink-0 font-medium">{name}</Typography.Text>
-                <Typography.Metadata class="truncate tabular-nums">{detail}</Typography.Metadata>
-            </div>
-            {#if onParent}
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    class="shrink-0"
-                    aria-label="Select parent"
-                    onclick={onParent}
-                >
-                    <CornerLeftUp size={15} />
-                </Button>
-            {/if}
-            <Button
-                variant="ghost"
-                size="icon"
-                class="shrink-0"
-                aria-label="Close"
-                onclick={onClose}
+    <header class="flex shrink-0 items-center gap-0.5 pt-2 pr-2 pb-1.5 pl-4">
+        <div class="flex min-w-0 flex-1 items-baseline gap-2">
+            <h2 class="m-0 shrink-0 text-[13px] leading-5 font-medium">{name}</h2>
+            <span class="truncate text-foreground-muted tabular-nums">
+                {elements.detail(target)}
+            </span>
+        </div>
+        {#if elements.changedRows.length > 0}
+            <button
+                type="button"
+                class="h-8 shrink-0 cursor-[var(--ui-cursor-interactive)] rounded-[10px] px-2.5 font-medium transition-colors duration-100 hover:bg-foreground/[0.06] focus-visible:shadow-[var(--focus-ring)] focus-visible:outline-none"
+                onclick={() => {
+                    elements.resetChanges();
+                }}
             >
-                <X size={15} />
-            </Button>
-        </header>
+                Reset
+            </button>
+        {/if}
+        {#if elements.parent}
+            <button
+                type="button"
+                aria-label="Select parent"
+                title="Select parent"
+                class={iconClass}
+                onclick={() => {
+                    elements.selectParent();
+                }}
+            >
+                <DockIcon name="parent" />
+            </button>
+        {/if}
+        <button
+            type="button"
+            aria-label="Close"
+            title="Close"
+            class={iconClass}
+            onclick={() => {
+                elements.close();
+            }}
+        >
+            <DockIcon name="close" />
+        </button>
+    </header>
 
-        {#if sections.length > 1}
-            <div class="hide-scrollbar-all shrink-0 overflow-x-auto px-3 pb-2">
-                <ToggleGroup.Root
-                    type="single"
-                    value={activeSection?.id}
-                    onValueChange={(value) => {
-                        if (typeof value === 'string' && value) {
-                            tab = value;
-                        }
+    {#if elements.sections.length > 1}
+        <div
+            role="group"
+            aria-label="Token groups"
+            class="hide-scrollbar-all flex shrink-0 gap-0.5 overflow-x-auto px-2 pb-2"
+        >
+            {#each elements.sections as section (section.id)}
+                {@const current = section.id === activeSection?.id}
+                <button
+                    type="button"
+                    aria-pressed={current}
+                    class={[
+                        'h-8 shrink-0 cursor-[var(--ui-cursor-interactive)] rounded-[10px] px-2.5 font-medium transition-colors duration-100 focus-visible:shadow-[inset_0_0_0_2px_var(--color-ring)] focus-visible:outline-none',
+                        current
+                            ? 'bg-foreground/[0.08] text-foreground'
+                            : 'text-foreground/75 hover:bg-foreground/[0.045] hover:text-foreground'
+                    ]}
+                    onclick={() => {
+                        tab = section.id;
                     }}
                 >
-                    {#each sections as section (section.id)}
-                        <ToggleGroup.Item value={section.id} class="whitespace-nowrap">
-                            {section.label}
-                        </ToggleGroup.Item>
-                    {/each}
-                </ToggleGroup.Root>
-            </div>
-        {/if}
-
-        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3">
-            {#if activeSection}
-                <div class="flex flex-col gap-1.5 pt-1">
-                    {#each activeSection.rows as item (item.definition.name)}
-                        <div
-                            role="group"
-                            onpointerenter={() => {
-                                onHighlight(item.definition.name);
-                            }}
-                            onpointerleave={() => {
-                                onHighlight(null);
-                            }}
-                            onfocusin={() => {
-                                onHighlight(item.definition.name);
-                            }}
-                            onfocusout={() => {
-                                onHighlight(null);
-                            }}
-                        >
-                            {@render row(item)}
-                        </div>
-                    {/each}
-                </div>
-            {:else}
-                <Typography.Metadata class="block py-4">
-                    No editable tokens here. Try the parent.
-                </Typography.Metadata>
-            {/if}
+                    {section.label}
+                </button>
+            {/each}
         </div>
+    {/if}
 
-        <footer class="flex shrink-0 items-center gap-3 border-t border-border py-1.5 pr-2 pl-4">
-            <Typography.Metadata class="flex-1 tabular-nums">
-                {#if overrides === 0}
-                    No overrides
-                {:else}
-                    {overrides}
-                    {overrides === 1 ? 'override' : 'overrides'}
-                {/if}
-            </Typography.Metadata>
-            <Button variant="ghost" size="sm" disabled={overrides === 0} onclick={onReset}>
-                Reset
-            </Button>
-        </footer>
+    <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-3">
+        {#if activeSection}
+            {#each activeSection.rows as row (row.definition.name)}
+                <div
+                    role="group"
+                    onpointerenter={() => {
+                        elements.highlight(row.definition.name);
+                    }}
+                    onpointerleave={() => {
+                        elements.highlight(null);
+                    }}
+                    onfocusin={() => {
+                        elements.highlight(row.definition.name);
+                    }}
+                    onfocusout={() => {
+                        elements.highlight(null);
+                    }}
+                >
+                    <TokenRow {row} />
+                </div>
+            {/each}
+        {:else}
+            <p class="m-0 py-4 text-foreground-muted">Nothing to edit here. Try the parent.</p>
+        {/if}
     </div>
 </div>

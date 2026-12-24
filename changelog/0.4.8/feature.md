@@ -1,0 +1,6 @@
+- Studio is redesigned around a dock at the bottom of the screen. Theme, Color, Type, Shape and Motion each open a drawer above it, and the preview fills the rest of the page.
+- Studio shows every preset as a live thumbnail. Switching presets, resetting, and loading a theme apply straight away, and Undo brings your edits back.
+- Studio's own controls stay neutral, so the only color on screen comes from the theme you are editing.
+- Search in Studio finds any theme token by name or by the component that uses it. Press ⇧⌘K to open it.
+- Motion in Studio plays menus, modals and controls with your timing as you change it.
+- Studio now works on phones.

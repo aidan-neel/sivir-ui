@@ -3,7 +3,6 @@
     import MoreHorizontal from '@lucide/svelte/icons/more-horizontal';
     import Plus from '@lucide/svelte/icons/plus';
     import * as Alert from '@sivir-ui/svelte/components/alert';
-    import * as Avatar from '@sivir-ui/svelte/components/avatar';
     import { Badge, type BadgeVariant } from '@sivir-ui/svelte/components/badge';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Card from '@sivir-ui/svelte/components/card';
@@ -22,6 +21,7 @@
     import { Textarea } from '@sivir-ui/svelte/components/textarea';
     import * as ToggleGroup from '@sivir-ui/svelte/components/toggle-group';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import DitherAvatar from './dither-avatar.svelte';
 
     type Payment = {
         id: string;
@@ -33,7 +33,6 @@
     type Member = {
         name: string;
         email: string;
-        initials: string;
         role: string;
     };
 
@@ -103,19 +102,16 @@
         {
             name: 'Sofia Davis',
             email: 'sofia@example.com',
-            initials: 'SD',
             role: 'Owner'
         },
         {
             name: 'Jackson Lee',
             email: 'jackson@example.com',
-            initials: 'JL',
             role: 'Editor'
         },
         {
             name: 'Isabella Nguyen',
             email: 'isabella@example.com',
-            initials: 'IN',
             role: 'Viewer'
         }
     ]);
@@ -162,7 +158,9 @@
     }
 </script>
 
-<div class="columns-1 gap-4 md:columns-2 xl:columns-3 [&>*]:mb-4 [&>*]:break-inside-avoid">
+<div
+    class="columns-1 gap-4 md:columns-2 xl:columns-3 2xl:columns-4 [&>*]:mb-4 [&>*]:break-inside-avoid"
+>
     <Card.Root>
         <Card.Header>
             <Card.Description>Total revenue</Card.Description>
@@ -328,9 +326,7 @@
         <Card.Content class="flex flex-col gap-4">
             {#each members as member, index (member.email)}
                 <div class="flex items-center gap-3">
-                    <Avatar.Root size="md">
-                        <Avatar.Fallback>{member.initials}</Avatar.Fallback>
-                    </Avatar.Root>
+                    <DitherAvatar name={member.name} />
                     <div class="flex min-w-0 flex-1 flex-col">
                         <Typography.Text class="truncate">{member.name}</Typography.Text>
                         <Typography.Metadata class="truncate">{member.email}</Typography.Metadata>
@@ -356,9 +352,7 @@
 
     <Card.Root>
         <Card.Header class="flex-row items-center gap-3">
-            <Avatar.Root size="md">
-                <Avatar.Fallback>SD</Avatar.Fallback>
-            </Avatar.Root>
+            <DitherAvatar name="Sofia Davis" />
             <div class="flex min-w-0 flex-1 flex-col">
                 <Card.Title>Sofia Davis</Card.Title>
                 <Card.Description>m@example.com</Card.Description>
