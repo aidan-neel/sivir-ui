@@ -1,4 +1,4 @@
-- The home page now opens straight into an index of every component. Small components run beside their names, and hovering or focusing a name shows a preview with its install command.
+- The home page is now a single full-screen index of every component. Small components run beside their names, and hovering or focusing a name shows a preview with its install command.
 - Docs pages have a new layout: a collapsible sidebar grouped by purpose, a page bar with breadcrumbs, Copy Markdown, and previous and next links, and an outline of the current page.
 - The site header on the home, Studio, and Themes pages now lists its links beside the logo.
 - The Introduction, Installation, Theming, Skill, and Components pages are redesigned. Installation shows commands for bun, npm, or pnpm, Theming previews every built-in preset and lists each variable with its default value, and Components previews each component as you move through the list.
