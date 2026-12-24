@@ -4,7 +4,15 @@
     import InstallCommand from '#lib/components/install-command.svelte';
     import { loadIndexPreview } from './index-previews';
 
-    let { slug }: { slug: ComponentSlug } = $props();
+    let {
+        slug,
+        source = 'home',
+        copyTabindex = -1
+    }: {
+        slug: ComponentSlug;
+        source?: 'home' | 'docs';
+        copyTabindex?: number;
+    } = $props();
 
     /** Examples built for a wider column, laid out at that width and scaled down. */
     const NATURAL_WIDTHS: Partial<Record<ComponentSlug, number>> = {
@@ -73,7 +81,7 @@
 </div>
 <InstallCommand
     command={`bunx @sivir-ui/svelte add ${slug}`}
-    source="home"
-    copyTabindex={-1}
-    class="mt-1.5 rounded-[7px] ps-2"
+    {source}
+    {copyTabindex}
+    class={cn('mt-1.5 rounded-[7px] ps-2', source === 'docs' && '[&_code]:text-[12px]')}
 />
