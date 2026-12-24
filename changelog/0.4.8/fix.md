@@ -1,0 +1,1 @@
+- The docs and registry dependency graphs resolve patched `mysql2` and `parse5` releases, clearing two high-severity advisories.
