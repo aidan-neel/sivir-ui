@@ -1,5 +1,4 @@
 <script lang="ts">
-    import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import Moon from '@lucide/svelte/icons/moon';
     import Sun from '@lucide/svelte/icons/sun';
     import { Button } from '@sivir-ui/svelte/components/button';
@@ -123,10 +122,7 @@
             <Logo />
         </div>
 
-        <nav
-            aria-label="Site"
-            class="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block"
-        >
+        <nav aria-label="Site" class="me-auto hidden md:ms-4 md:block">
             <div
                 bind:this={list}
                 role="presentation"
@@ -161,7 +157,7 @@
             </div>
         </nav>
 
-        <div class="flex shrink-0 items-center gap-1.5">
+        <div class="-me-2.5 flex shrink-0 items-center gap-1.5">
             <Button
                 variant="ghost"
                 size="icon"
@@ -200,14 +196,6 @@
                 <img src={GitHubBlack} alt="" class="size-4 dark:hidden" />
                 <img src={GitHubWhite} alt="" class="hidden size-4 dark:block" />
                 <span class="tabular-nums">{stars ?? 'Star'}</span>
-            </Button>
-            <Button href={resolve('/docs/introduction')} class="group ms-1 max-sm:hidden">
-                Get started
-                <ArrowRight
-                    size={14}
-                    aria-hidden="true"
-                    class="transition-[translate] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] group-hover:translate-x-0.5 motion-reduce:transition-none"
-                />
             </Button>
         </div>
     </header>

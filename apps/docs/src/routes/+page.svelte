@@ -1,8 +1,11 @@
 <script lang="ts">
-    import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import { Button } from '@sivir-ui/svelte/components/button';
+    import ComponentIndex from '#lib/components/home/component-index.svelte';
     import HomeNav from '#lib/components/home/home-nav.svelte';
-    import HomeStage from '#lib/components/home/home-stage.svelte';
+    import NextSteps from '#lib/components/home/next-steps.svelte';
+    import SiteFooter from '#lib/components/home/site-footer.svelte';
+    import SourceOwnership from '#lib/components/home/source-ownership.svelte';
+    import InstallCommand from '#lib/components/install-command.svelte';
     import { components } from '#lib/components.js';
     import { resolve } from '$app/paths';
 
@@ -11,6 +14,7 @@
     const { data }: { data: PageData } = $props();
 
     const description = `${components.length} Svelte components for apps and AI interfaces.`;
+    const frameClass = 'mx-auto w-full max-w-[1440px] px-5 sm:px-10';
 </script>
 
 <svelte:head>
@@ -18,41 +22,39 @@
     <meta name="description" content={description} />
 </svelte:head>
 
-<div class="flex h-dvh flex-col overflow-hidden bg-background">
-    <HomeNav starCount={data.starCount ?? null} class="mx-auto max-w-[70rem] px-6 sm:px-8" />
+<div class="bg-background">
+    <HomeNav starCount={data.starCount ?? null} class={frameClass} />
 
-    <div class="flex min-h-0 flex-1 flex-col justify-center gap-5 py-6 sm:py-8">
-        <section
-            aria-labelledby="home-title"
-            class="mx-auto flex w-full max-w-[70rem] shrink-0 flex-col gap-4 px-6 sm:px-8 min-[52rem]:flex-row min-[52rem]:items-end min-[52rem]:justify-between min-[52rem]:gap-6"
+    <div class={frameClass}>
+        <div
+            class="flex flex-col gap-6 pt-8 pb-10 sm:pt-11 sm:pb-[60px] lg:flex-row lg:items-start lg:justify-between"
         >
-            <div class="min-w-0">
-                <h1
-                    id="home-title"
-                    class="m-0 [font-size:clamp(0.9375rem,4.7vw,1.5rem)] [font-weight:600] leading-[1.2] tracking-[-0.025em] text-foreground"
-                >
-                    Theme it once. Every component follows.
-                </h1>
-                <p
-                    class="m-0 mt-1 text-sm leading-[1.45] text-pretty text-foreground-muted sm:text-[0.9375rem]"
-                >
-                    {description}
-                </p>
-            </div>
-            <div class="flex shrink-0 items-center gap-2">
-                <Button href={resolve('/docs/components')} size="sm" class="group">
-                    Browse components
-                    <ArrowRight
-                        aria-hidden="true"
-                        class="size-3.5 transition-[translate] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] group-hover:translate-x-0.5 motion-reduce:transition-none"
-                    />
+            <h1
+                class="m-0 max-w-[620px] text-[20px] leading-[1.5] [font-weight:400] tracking-[-0.01em] text-foreground"
+            >
+                Sivir UI is a set of {description} Take one, or take them all.
+            </h1>
+            <div class="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
+                <InstallCommand
+                    command="bunx @sivir-ui/svelte init"
+                    source="home"
+                    class="h-[40px] bg-secondary sm:w-[300px]"
+                />
+                <Button href={resolve('/docs/installation')} size="lg" class="h-[40px]">
+                    Get started
                 </Button>
-                <Button href={resolve('/docs/skill')} variant="ghost" size="sm"
-                    >For AI agents</Button
-                >
             </div>
-        </section>
+        </div>
 
-        <HomeStage class="flex-1" />
+        <ComponentIndex />
+
+        <div class="pt-24 sm:pt-[136px]">
+            <SourceOwnership />
+        </div>
+        <div class="pt-20 pb-14 sm:pt-[104px] sm:pb-[88px]">
+            <NextSteps />
+        </div>
     </div>
+
+    <SiteFooter class={frameClass} />
 </div>
