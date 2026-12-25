@@ -55,11 +55,14 @@ async function flush() {
  * moves after them. Axe sampled before that sees a list that still overflows
  * its scrollport and reports `scrollable-region-focusable`. On a busy machine
  * the transitions can start later than any fixed delay, so this waits for the
- * collapse itself. Only CSS transitions are awaited, so an indefinite
- * animation can never hang the run.
+ * collapse itself. The highlight is re-measured a frame after the rows finish,
+ * so "no transitions" alone also matches the gap before it moves; it has to
+ * have reached the active row too. Only CSS transitions are awaited, so an
+ * indefinite animation can never hang the run.
  */
 async function settleFilteredList(visibleItems: number) {
     const list = document.querySelector('[role="listbox"]');
+    const highlight = list?.querySelector('.sivir-item-highlight');
 
     await expect
         .poll(() => {
@@ -68,15 +71,27 @@ async function settleFilteredList(visibleItems: number) {
             const transitions = (list?.getAnimations({ subtree: true }) ?? []).filter(
                 (animation) => animation instanceof CSSTransition
             );
+            const activeRow = visible.find(
+                (item) => item.getAttribute('data-collection-active') === 'true'
+            );
+            const highlightOffset =
+                highlight && activeRow
+                    ? Math.abs(
+                          highlight.getBoundingClientRect().top -
+                              activeRow.getBoundingClientRect().top
+                      )
+                    : Number.POSITIVE_INFINITY;
 
             return {
                 visible: visible.length,
-                transitions: transitions.length
+                transitions: transitions.length,
+                highlightOnActiveRow: highlightOffset < 1
             };
         })
         .toEqual({
             visible: visibleItems,
-            transitions: 0
+            transitions: 0,
+            highlightOnActiveRow: true
         });
 }
 
