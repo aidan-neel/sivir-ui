@@ -17,7 +17,7 @@ export const componentSummaries = {
     'color-picker': 'Picks a hex color, with optional presets.',
     combobox: 'A select you can type into and search.',
     command: 'A searchable command palette.',
-    composer: 'The prompt input for a chat, with submit and stop.',
+    composer: 'The prompt input for an agent, with mentions, a queue, and settings.',
     'context-menu': 'Actions for whatever was right-clicked.',
     conversation: 'A chat viewport that follows new messages.',
     'copy-button': 'Copies text and confirms it in place.',

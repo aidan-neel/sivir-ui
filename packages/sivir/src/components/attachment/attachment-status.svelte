@@ -43,7 +43,7 @@
     data-state={item.status}
     class={cn(
         className,
-        'col-start-2 row-start-2 me-2 mt-0.5 grid h-4 min-w-0 items-center text-xs tabular-nums text-foreground-muted in-data-[ui=composer-form]:mt-0 in-data-[ui=composer-form]:me-1 in-data-[ui=composer-form]:data-[state=ready]:hidden in-data-[ui=composer-form]:data-[state=uploading]:w-20'
+        'col-start-2 row-start-2 me-2 mt-0.5 grid h-4 min-w-0 items-center text-xs tabular-nums text-foreground-muted in-data-[ui=composer-card]:mt-0 in-data-[ui=composer-card]:me-1 in-data-[ui=composer-card]:data-[state=ready]:hidden in-data-[ui=composer-card]:data-[state=uploading]:w-20'
     )}
 >
     {#key item.status}

@@ -287,13 +287,26 @@ export const componentAnatomy = {
     progress: [{ name: 'Progress', description: 'Fills to value out of max, or loops.' }],
     composer: [
         { name: 'Composer.Root', description: 'Submits the prompt and tracks its status.' },
-        { name: 'Composer.Input', description: 'Grows with the prompt text.' },
+        {
+            name: 'Composer.Shelf',
+            description: 'Sits on top of the card, for queued messages or notices.'
+        },
+        { name: 'Composer.ShelfHeader', description: 'Labels a shelf or a menu.' },
+        { name: 'Composer.ShelfItem', description: 'One row, with controls shown on hover.' },
+        { name: 'Composer.Menu', description: 'Suggests items after a trigger such as @.' },
+        { name: 'Composer.MenuItem', description: 'Adds its value to the prompt.' },
+        { name: 'Composer.Card', description: 'The bordered surface around the input.' },
+        { name: 'Composer.Input', description: 'Grows with the prompt and highlights mentions.' },
         { name: 'Composer.Toolbar', description: 'Holds the actions and submit button.' },
         {
             name: 'Composer.Actions',
-            description: 'Holds controls such as attach or model pickers.'
+            description: 'Holds controls such as attach or add context.'
         },
-        { name: 'Composer.Submit', description: 'Sends, queues, or stops the prompt.' }
+        { name: 'Composer.Submit', description: 'Sends, queues, or stops the prompt.' },
+        {
+            name: 'Composer.Footer',
+            description: 'A quiet row under the card for settings such as the model.'
+        }
     ],
     question: [
         { name: 'Question.Root', description: 'Holds the answer and validates it on submit.' },

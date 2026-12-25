@@ -16,13 +16,15 @@
 
 <Attachment.Root bind:files class="w-full max-w-2xl">
     <Composer.Root bind:value onSubmit={send}>
-        <Attachment.List />
-        <Composer.Input aria-label="Prompt" placeholder="Paste a screenshot or drop files..." />
-        <Composer.Toolbar>
-            <Composer.Actions>
-                <Attachment.Trigger />
-            </Composer.Actions>
-            <Composer.Submit />
-        </Composer.Toolbar>
+        <Composer.Card>
+            <Attachment.List />
+            <Composer.Input aria-label="Prompt" placeholder="Paste a screenshot or drop files..." />
+            <Composer.Toolbar>
+                <Composer.Actions>
+                    <Attachment.Trigger />
+                </Composer.Actions>
+                <Composer.Submit />
+            </Composer.Toolbar>
+        </Composer.Card>
     </Composer.Root>
 </Attachment.Root>

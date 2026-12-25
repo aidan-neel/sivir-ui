@@ -144,7 +144,7 @@
     function flowsInline(node: HTMLElement) {
         const parent = node.parentElement;
 
-        if (!parent?.matches('[data-ui="composer-form"]')) {
+        if (!parent?.matches('[data-ui="composer-card"]')) {
             return false;
         }
 
@@ -311,7 +311,7 @@
     class={cn(
         className,
         // token-lint-disable-next-line no-literal-length: minimum attachment card width
-        'relative grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] content-start gap-2 [&>li]:min-w-0 in-data-[ui=composer-form]:flex in-data-[ui=composer-form]:flex-none in-data-[ui=composer-form]:flex-wrap in-data-[ui=composer-form]:max-w-full in-data-[ui=composer-form]:gap-1.5 in-data-[ui=composer-form]:ps-3.5 in-data-[ui=composer-form]:pt-3 [&>li[data-holding]]:static!'
+        'relative grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] content-start gap-2 [&>li]:min-w-0 in-data-[ui=composer-card]:flex in-data-[ui=composer-card]:flex-none in-data-[ui=composer-card]:flex-wrap in-data-[ui=composer-card]:max-w-full in-data-[ui=composer-card]:gap-1.5 in-data-[ui=composer-card]:ps-3.5 in-data-[ui=composer-card]:pt-3 [&>li[data-holding]]:static!'
     )}
 >
     {#each context.files as file (file)}

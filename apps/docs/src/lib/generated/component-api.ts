@@ -2690,6 +2690,48 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Composer.Card",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.Footer",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
             "name": "Composer.Input",
             "aliases": [],
             "props": [
@@ -2699,6 +2741,14 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": false,
                     "default": "true"
+                },
+                {
+                    "name": "mentions",
+                    "type": "readonly ComposerMention[]",
+                    "required": false,
+                    "bindable": false,
+                    "default": "[]",
+                    "description": "Text shown as tinted chips wherever it appears as a whole word. The value stays plain text."
                 },
                 {
                     "name": "element",
@@ -2716,6 +2766,105 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "accepts": [
                 "HTMLTextareaAttributes"
             ]
+        },
+        {
+            "name": "Composer.Menu",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "trigger",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'@'",
+                    "description": "The text that opens the menu at the start of a word."
+                },
+                {
+                    "name": "filter",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "true",
+                    "description": "Whether items are matched against the typed text. Turn off when you filter them yourself."
+                },
+                {
+                    "name": "onQueryChange",
+                    "type": "(query: string) => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Runs with the text typed after the trigger while the menu is open."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.MenuItem",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "Inserted after the trigger, and matched against the typed text."
+                },
+                {
+                    "name": "keywords",
+                    "type": "readonly string[]",
+                    "required": false,
+                    "bindable": false,
+                    "default": "[]",
+                    "description": "Extra text to match, such as a folder."
+                },
+                {
+                    "name": "insert",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "true",
+                    "description": "Whether choosing the item writes it into the prompt. When false, the typed text is removed."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false"
+                },
+                {
+                    "name": "onSelect",
+                    "type": "(value: string) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
         },
         {
             "name": "Composer.Root",
@@ -2786,6 +2935,76 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Composer.Shelf",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.ShelfHeader",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.ShelfItem",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "actions",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Controls shown at the end of the row on hover, on focus, and always on touch screens."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
             "name": "Composer.Submit",
             "aliases": [],
             "props": [
@@ -2850,13 +3069,6 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "name": "Composer.Toolbar",
             "aliases": [],
             "props": [
-                {
-                    "name": "variant",
-                    "type": "'chrome' | 'inset'",
-                    "required": false,
-                    "bindable": false,
-                    "default": "'chrome'"
-                },
                 {
                     "name": "class",
                     "type": "string",

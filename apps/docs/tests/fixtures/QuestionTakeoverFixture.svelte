@@ -37,11 +37,13 @@
         </Question.Root>
     {:else}
         <Composer.Root bind:value={draft} onSubmit={() => undefined}>
-            <Composer.Input aria-label="Prompt" />
-            <Composer.Toolbar>
-                <Composer.Actions />
-                <Composer.Submit />
-            </Composer.Toolbar>
+            <Composer.Card>
+                <Composer.Input aria-label="Prompt" />
+                <Composer.Toolbar>
+                    <Composer.Actions />
+                    <Composer.Submit />
+                </Composer.Toolbar>
+            </Composer.Card>
         </Composer.Root>
     {/if}
 </div>

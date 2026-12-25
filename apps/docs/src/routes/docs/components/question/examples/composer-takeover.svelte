@@ -90,22 +90,24 @@
             </Question.Root>
         {:else}
             <Composer.Root bind:value={draft} onSubmit={sendPrompt}>
-                <Composer.Input aria-label="Message the agent" />
-                <Composer.Toolbar>
-                    <Composer.Actions>
-                        <Button
-                            variant="quiet"
-                            size="md"
-                            onclick={() => {
-                                shouldFocusQuestion = true;
-                                asking = true;
-                            }}
-                        >
-                            Ask again
-                        </Button>
-                    </Composer.Actions>
-                    <Composer.Submit />
-                </Composer.Toolbar>
+                <Composer.Card>
+                    <Composer.Input aria-label="Message the agent" />
+                    <Composer.Toolbar>
+                        <Composer.Actions>
+                            <Button
+                                variant="quiet"
+                                size="md"
+                                onclick={() => {
+                                    shouldFocusQuestion = true;
+                                    asking = true;
+                                }}
+                            >
+                                Ask again
+                            </Button>
+                        </Composer.Actions>
+                        <Composer.Submit />
+                    </Composer.Toolbar>
+                </Composer.Card>
             </Composer.Root>
         {/if}
     </div>

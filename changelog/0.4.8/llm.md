@@ -11,3 +11,19 @@ Space now belongs to the parts. `Modal.Header` and `Modal.Footer` carry the dial
 A `CodeBlock.Header` that holds only `CodeBlock.Actions` floats over the top right of the code. With a `CodeBlock.List` or other content it is a tinted row with a rule below it.
 
 Remove `chrome.menuPaneling` and `chrome.surfacePaneling` from themes. They are typed as deprecated and ignored. `menuPanelingOffCss()` and `surfacePanelingOffCss()` are deleted; theme CSS no longer restyles these surfaces, so there is nothing to replace them with.
+
+# Composer structure
+
+`Composer.Root` is now a layout column with no surface of its own. The border, radius and background moved to `Composer.Card`. Old markup that puts `Composer.Input` and `Composer.Toolbar` directly in Root still type-checks but renders with no box, so wrap those two parts, and `Attachment.List` if you use it, in `Composer.Card`.
+
+Children of Root go in this order: `Composer.Shelf`, `Composer.Menu`, `Composer.Card`, `Composer.Footer`. Only Card is required. `Composer.Menu` must sit directly before Card, because it positions itself against it and takes no space of its own.
+
+Move settings such as the model, branch and permission mode out of the toolbar and into `Composer.Footer`. Use `variant="ghost"` on every trigger there and do not set a height, padding, radius or text colour, because Footer styles them all the same. The toolbar keeps only what acts on the message: attach or add context on the left, and dictation and Submit on the right.
+
+`Composer.Toolbar` lost `variant`. Delete `variant="inset"`.
+
+Show queued messages with `Composer.Shelf`, `Composer.ShelfHeader` and `Composer.ShelfItem`. Put row controls in the `actions` snippet of ShelfItem. Render Shelf only when it has rows. Composer does not keep a queue; your `onSubmit` receives the text while `generating` is true, and you store it.
+
+`Composer.Menu` opens when `trigger` starts a word at the caret. Use one Menu per trigger. `Composer.MenuItem` inserts the trigger plus its `value`. Set `insert={false}` for commands that should run instead, and handle them in `onSelect`. For remote results set `filter={false}` and load from `onQueryChange`.
+
+The `mentions` prop on `Composer.Input` only highlights text. The value stays a plain string such as `Fix @cart.ts`, so read mentions from the submitted text. Do not build a contenteditable or overlay your own chips. An `icon` covers the first character, so give one only to wide triggers such as `@`.

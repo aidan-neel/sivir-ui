@@ -2,12 +2,15 @@
     import { cn } from '@sivir-ui/svelte/utils';
     import type { ComposerInputProps } from '.';
     import { getComposerContext } from './context.svelte';
+    import { splitMentions } from './text';
+    import { mentionTone } from './variants';
 
     let {
         submitOnEnter = true,
         placeholder = 'Message the agent...',
         'aria-label': ariaLabel = 'Message',
         rows = 1,
+        mentions = [],
         disabled = false,
         readonly = false,
         class: className,
@@ -16,15 +19,36 @@
         onkeydown,
         oncompositionstart,
         oncompositionend,
+        onselect,
+        onkeyup,
+        onpointerup,
+        onfocus,
+        onblur,
+        onscroll,
         ...rest
     }: ComposerInputProps = $props();
 
     const context = getComposerContext();
     let composing = false;
     let stacked = $state(false);
+    let field = $state<HTMLElement>();
+    let mirror = $state<HTMLElement>();
+
+    const segments = $derived(splitMentions(context.value, mentions));
+    const highlighted = $derived(
+        segments.some((segment) => {
+            return segment.mention !== undefined;
+        })
+    );
+    const textClass = $derived(
+        cn(
+            className,
+            'min-h-14 max-h-60 w-full bg-transparent px-4 pt-3.5 pb-2.5 [font-size:var(--font-size-body)] leading-relaxed [[data-ui=attachment-list]:not([hidden])+[data-ui=composer-field]:not([data-stacked])>&]:ps-2'
+        )
+    );
 
     function wrapsBesideAttachments(target: HTMLTextAreaElement) {
-        const beside = target.previousElementSibling?.matches(
+        const beside = field?.previousElementSibling?.matches(
             '[data-ui="attachment-list"]:not([hidden])'
         );
 
@@ -60,6 +84,73 @@
             : target.scrollHeight;
         target.style.height = `${height}px`;
         target.style.overflowY = target.scrollHeight > height ? 'auto' : 'hidden';
+        alignMirror(target);
+    }
+
+    function alignMirror(target: HTMLTextAreaElement) {
+        if (!mirror) {
+            return;
+        }
+        mirror.style.width = `${target.clientWidth}px`;
+        mirror.scrollTop = target.scrollTop;
+    }
+
+    function trackCaret(target: HTMLTextAreaElement) {
+        context.caret =
+            target.selectionStart === target.selectionEnd ? target.selectionStart : undefined;
+    }
+
+    function register(target: HTMLTextAreaElement) {
+        context.input = target;
+
+        return () => {
+            context.input = undefined;
+            context.caret = undefined;
+        };
+    }
+
+    function selectAdjacentMention(target: HTMLTextAreaElement, key: string) {
+        const caret = target.selectionStart;
+
+        if (caret !== target.selectionEnd) {
+            return;
+        }
+
+        const adjacent = segments.find((segment) => {
+            const edge = key === 'Backspace' ? segment.start + segment.text.length : segment.start;
+
+            return segment.mention !== undefined && edge === caret;
+        });
+
+        if (adjacent) {
+            target.setSelectionRange(adjacent.start, adjacent.start + adjacent.text.length);
+        }
+    }
+
+    function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLTextAreaElement }) {
+        onkeydown?.(event);
+
+        if (event.defaultPrevented || composing || event.isComposing || event.keyCode === 229) {
+            return;
+        }
+
+        const plain = !event.metaKey && !event.ctrlKey && !event.altKey;
+
+        if (plain && context.menu?.handleKey(event)) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
+
+        if (plain && !event.shiftKey && (event.key === 'Backspace' || event.key === 'Delete')) {
+            selectAdjacentMention(event.currentTarget, event.key);
+            return;
+        }
+
+        if (submitOnEnter && event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            context.submit();
+        }
     }
 
     function observeSize(target: HTMLTextAreaElement) {
@@ -78,55 +169,116 @@
 
     $effect(() => {
         context.value;
+        mirror;
         resize();
     });
 </script>
 
-<textarea
-    bind:this={element}
-    {@attach observeSize}
-    {...rest}
-    data-ui="composer-input"
-    data-state={context.status}
+<div
+    bind:this={field}
+    data-ui="composer-field"
     data-stacked={stacked || undefined}
-    value={context.value}
-    {placeholder}
-    aria-label={ariaLabel}
-    aria-busy={context.status === 'submitting'}
-    {rows}
-    disabled={context.disabled || disabled}
-    readonly={context.status === 'submitting' || readonly}
-    oninput={(event) => {
-        context.value = event.currentTarget.value;
-        resize();
-        oninput?.(event);
-    }}
-    onkeydown={(event) => {
-        onkeydown?.(event);
-        if (
-            event.defaultPrevented ||
-            !submitOnEnter ||
-            event.key !== 'Enter' ||
-            event.shiftKey ||
-            composing ||
-            event.isComposing ||
-            event.keyCode === 229
-        ) {
-            return;
-        }
-        event.preventDefault();
-        context.submit();
-    }}
-    oncompositionstart={(event) => {
-        composing = true;
-        oncompositionstart?.(event);
-    }}
-    oncompositionend={(event) => {
-        composing = false;
-        oncompositionend?.(event);
-    }}
-    class={cn(
-        className,
-        'min-h-16 max-h-60 w-full resize-none overflow-y-hidden bg-transparent px-4 pt-3.5 pb-1 [font-size:var(--font-size-body)] leading-body text-foreground outline-none placeholder:text-foreground-muted disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] read-only:cursor-default [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:w-auto [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:min-w-48 [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:flex-1 [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:ps-2'
-    )}
-></textarea>
+    class="relative w-full min-w-0 [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:w-auto [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:min-w-48 [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:flex-1"
+>
+    {#if highlighted}
+        <div
+            bind:this={mirror}
+            data-ui="composer-mentions"
+            aria-hidden="true"
+            class={cn(
+                (context.disabled || disabled) && 'opacity-[var(--opacity-disabled)]',
+                textClass,
+                // token-lint-disable-next-line no-literal-length: matches the global 16px mobile textarea size
+                'pointer-events-none absolute inset-y-0 start-0 max-h-none overflow-hidden whitespace-pre-wrap [overflow-wrap:break-word] after:inline-block after:content-[""] max-md:text-[16px]'
+            )}
+        >
+            {#each segments as segment (segment.start)}
+                {#if segment.mention}
+                    {@const Icon = segment.mention.icon}
+                    <span
+                        data-ui="composer-mention"
+                        data-tone={segment.mention.tone ?? 'neutral'}
+                        class={cn(
+                            mentionTone({ tone: segment.mention.tone }),
+                            '-mx-0.5 box-decoration-clone rounded-[var(--radius-sm)] px-0.5 py-0.5'
+                        )}
+                        >{#if Icon}
+                            <span class="relative"
+                                ><span class="opacity-0">{segment.text.slice(0, 1)}</span
+                                ><span class="absolute inset-0 grid place-items-center"
+                                    ><Icon size={13} /></span
+                                ></span
+                            >{segment.text.slice(1)}
+                        {:else}
+                            {segment.text}
+                        {/if}</span
+                    >
+                {:else}
+                    {segment.text}
+                {/if}
+            {/each}
+        </div>
+    {/if}
+    <textarea
+        bind:this={element}
+        {@attach observeSize}
+        {@attach register}
+        {...rest}
+        data-ui="composer-input"
+        data-state={context.status}
+        value={context.value}
+        {placeholder}
+        aria-label={ariaLabel}
+        aria-busy={context.status === 'submitting'}
+        aria-autocomplete={context.menu ? 'list' : undefined}
+        aria-controls={context.menu?.id}
+        aria-activedescendant={context.menu?.activeId}
+        {rows}
+        disabled={context.disabled || disabled}
+        readonly={context.status === 'submitting' || readonly}
+        oninput={(event) => {
+            context.value = event.currentTarget.value;
+            trackCaret(event.currentTarget);
+            resize();
+            oninput?.(event);
+        }}
+        onkeydown={handleKeydown}
+        onkeyup={(event) => {
+            trackCaret(event.currentTarget);
+            onkeyup?.(event);
+        }}
+        onpointerup={(event) => {
+            trackCaret(event.currentTarget);
+            onpointerup?.(event);
+        }}
+        onselect={(event) => {
+            trackCaret(event.currentTarget);
+            onselect?.(event);
+        }}
+        onfocus={(event) => {
+            trackCaret(event.currentTarget);
+            onfocus?.(event);
+        }}
+        onblur={(event) => {
+            context.caret = undefined;
+            onblur?.(event);
+        }}
+        onscroll={(event) => {
+            alignMirror(event.currentTarget);
+            onscroll?.(event);
+        }}
+        oncompositionstart={(event) => {
+            composing = true;
+            oncompositionstart?.(event);
+        }}
+        oncompositionend={(event) => {
+            composing = false;
+            oncompositionend?.(event);
+        }}
+        class={cn(
+            highlighted && 'text-transparent caret-foreground selection:bg-primary/25',
+            textClass,
+            'relative block resize-none [field-sizing:content] overflow-y-hidden text-foreground outline-none placeholder:text-foreground-muted disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] read-only:cursor-default'
+        )}
+    ></textarea>
+</div>

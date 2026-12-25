@@ -143,7 +143,20 @@ const NAMESPACED = {
         'Confirm'
     ],
     popover: ['Root', 'Trigger', 'Content', 'Title'],
-    composer: ['Root', 'Input', 'Toolbar', 'Actions', 'Submit'],
+    composer: [
+        'Root',
+        'Shelf',
+        'ShelfHeader',
+        'ShelfItem',
+        'Menu',
+        'MenuItem',
+        'Card',
+        'Input',
+        'Toolbar',
+        'Actions',
+        'Submit',
+        'Footer'
+    ],
     question: [
         'Root',
         'Title',

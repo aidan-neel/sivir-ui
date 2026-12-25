@@ -2,7 +2,7 @@
     import CircleAlert from '@lucide/svelte/icons/circle-alert';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { ComposerProps, ComposerStatus } from '.';
-    import { setComposerContext } from './context.svelte';
+    import { type ComposerMenuController, setComposerContext } from './context.svelte';
 
     let {
         value = $bindable(''),
@@ -19,6 +19,10 @@
 
     let form: HTMLFormElement | undefined;
     let pending = $state(false);
+    let caret = $state<number>();
+    let input = $state.raw<HTMLTextAreaElement>();
+    let card = $state.raw<HTMLElement>();
+    let menu = $state.raw<ComposerMenuController>();
     const effectiveStatus = $derived<ComposerStatus>(
         status === 'submitting' || pending ? 'submitting' : status
     );
@@ -45,6 +49,30 @@
         },
         get pending() {
             return pending || (generating !== undefined && status === 'submitting');
+        },
+        get caret() {
+            return caret;
+        },
+        set caret(next: number | undefined) {
+            caret = next;
+        },
+        get input() {
+            return input;
+        },
+        set input(next: HTMLTextAreaElement | undefined) {
+            input = next;
+        },
+        get card() {
+            return card;
+        },
+        set card(next: HTMLElement | undefined) {
+            card = next;
+        },
+        get menu() {
+            return menu;
+        },
+        set menu(next: ComposerMenuController | undefined) {
+            menu = next;
         },
         submit() {
             if (!disabled && !pending) {
@@ -86,7 +114,7 @@
     data-disabled={disabled || undefined}
     data-generating={generating || undefined}
     aria-busy={pending}
-    class="w-full"
+    class="group/composer w-full"
 >
     <div
         data-state={effectiveStatus}
@@ -96,7 +124,10 @@
             data-ui="composer-error"
             role={effectiveStatus === 'error' ? 'alert' : undefined}
             aria-hidden={effectiveStatus !== 'error'}
-            class={cn(errorNoticeClass, 'ml-4')}
+            class={cn(
+                errorNoticeClass,
+                'ml-4 group-has-[[data-ui=composer-shelf]]/composer:ml-8'
+            )}
             data-state={effectiveStatus}
         >
             <CircleAlert size={14} strokeWidth={2} aria-hidden="true" />
@@ -113,10 +144,7 @@
         data-generating={generating || undefined}
         aria-busy={pending}
         onsubmit={handleSubmit}
-        class={cn(
-            className,
-            'flex w-full flex-col rounded-[calc(var(--radius-xl)+var(--spacing)*2)] border-[length:var(--border-size)] border-border bg-card text-foreground shadow-[var(--elevation-1)] transition-[border-color,box-shadow] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-out)] motion-reduce:transition-none focus-within:border-border-strong focus-within:shadow-[var(--elevation-float)] has-[>[data-ui=attachment-list]:not([hidden])]:flex-row has-[>[data-ui=attachment-list]:not([hidden])]:flex-wrap data-[state=error]:border-[color-mix(in_srgb,var(--color-error)_70%,transparent)] data-[state=error]:shadow-[0_0_0_calc(var(--border-size)*2)_color-mix(in_srgb,var(--color-error)_25%,transparent),var(--elevation-1)]'
-        )}
+        class={cn(className, 'isolate flex w-full min-w-0 flex-col')}
     >
         {@render children?.()}
     </form>

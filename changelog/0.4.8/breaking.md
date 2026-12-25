@@ -2,3 +2,5 @@
 - The theme flags `chrome.menuPaneling` and `chrome.surfacePaneling` no longer do anything, and the Studio switches for them are removed. Themes that set them still load.
 - `menuPanelingOffCss` and `surfacePanelingOffCss` are no longer exported from `@sivir-ui/svelte/themes/theme`.
 - Command opens as a wider palette near the top of the screen in every theme, with roomier rows.
+- `Composer.Input` and `Composer.Toolbar` now go inside a new `Composer.Card`. Without it the composer has no border or background.
+- `Composer.Toolbar` no longer has a `variant` prop. The inset look is removed.

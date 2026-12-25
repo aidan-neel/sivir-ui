@@ -16,35 +16,33 @@
 
 <div>
     <Composer.Root bind:value={prompt} onSubmit={clearPrompt}>
-        <Composer.Input aria-label="Prompt" placeholder="Ask for anything…" />
-        <Composer.Toolbar>
-            <Composer.Actions>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Add files"
-                    class="rounded-full text-foreground-muted hover:text-foreground"
-                >
-                    <Plus size={16} aria-hidden="true" />
-                </Button>
-            </Composer.Actions>
-            <div class="ml-auto flex min-w-0 items-center gap-1">
-                <Select.Root bind:value={model}>
-                    <Select.Trigger
+        <Composer.Card>
+            <Composer.Input aria-label="Prompt" placeholder="Ask for anything…" />
+            <Composer.Toolbar>
+                <Composer.Actions>
+                    <Button
                         variant="ghost"
-                        class="h-8 w-auto gap-1 rounded-full px-2.5 text-foreground-muted hover:text-foreground"
-                        aria-label="Model"
+                        size="icon"
+                        aria-label="Add files"
+                        class="text-foreground-muted hover:text-foreground"
                     >
-                        {model}
-                    </Select.Trigger>
-                    <Select.Content dynamic>
-                        {#each models as option (option)}
-                            <Select.Item value={option}>{option}</Select.Item>
-                        {/each}
-                    </Select.Content>
-                </Select.Root>
+                        <Plus size={16} aria-hidden="true" />
+                    </Button>
+                </Composer.Actions>
                 <Composer.Submit />
-            </div>
-        </Composer.Toolbar>
+            </Composer.Toolbar>
+        </Composer.Card>
+        <Composer.Footer class="justify-end">
+            <Select.Root bind:value={model}>
+                <Select.Trigger variant="ghost" class="w-auto" aria-label="Model">
+                    {model}
+                </Select.Trigger>
+                <Select.Content dynamic>
+                    {#each models as option (option)}
+                        <Select.Item value={option}>{option}</Select.Item>
+                    {/each}
+                </Select.Content>
+            </Select.Root>
+        </Composer.Footer>
     </Composer.Root>
 </div>

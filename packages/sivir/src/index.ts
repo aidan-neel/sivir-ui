@@ -145,8 +145,17 @@ export type { CommandItem, CommandItemProps, CommandProps } from './components/c
 export * as Command from './components/command';
 export type {
     ComposerActionsProps,
+    ComposerCardProps,
+    ComposerFooterProps,
     ComposerInputProps,
+    ComposerMention,
+    ComposerMentionTone,
+    ComposerMenuItemProps,
+    ComposerMenuProps,
     ComposerProps,
+    ComposerShelfHeaderProps,
+    ComposerShelfItemProps,
+    ComposerShelfProps,
     ComposerStatus,
     ComposerSubmitAction,
     ComposerSubmitProps,

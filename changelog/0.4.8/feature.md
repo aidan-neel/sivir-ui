@@ -4,3 +4,7 @@
 - Studio shows every preset as a live thumbnail. Switching presets, resetting, and loading a theme apply straight away, and Undo brings your edits back.
 - Search in Studio finds any theme token by name or by the component that uses it. Press ⇧⌘K to open it.
 - Motion in Studio plays menus, modals and controls with your timing as you change it.
+- Composer is redesigned. The input is a single bordered card with a square send button, and settings such as the model and branch sit in a quiet row under it.
+- `Composer.Shelf` shows queued messages on top of the input, with controls on each row.
+- `Composer.Menu` suggests files, skills, or anything else as you type `@`, `/`, or your own trigger, with full keyboard support.
+- `Composer.Input` takes a `mentions` list and shows matching text as tinted chips.
