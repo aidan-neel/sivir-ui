@@ -204,7 +204,18 @@ const NAMESPACED = {
     'radio-group': ['Root', 'Item'],
     reasoning: ['Root', 'Trigger', 'Orb', 'Content', 'Steps', 'Step'],
     select: ['Root', 'Trigger', 'Value', 'Label', 'Item', 'Content'],
-    source: ['Root', 'Icon', 'Label', 'Count', 'Content', 'Item', 'Title', 'Description'],
+    source: [
+        'Root',
+        'Claim',
+        'Icon',
+        'Label',
+        'Content',
+        'Pager',
+        'Item',
+        'Title',
+        'Quote',
+        'Description'
+    ],
     sheet: ['Root', 'Trigger', 'Title', 'Header', 'Footer', 'Description', 'Content', 'Close'],
     sidebar: [
         'Root',

@@ -3,17 +3,12 @@ export type ThreadSource = {
     href: string;
     icon: string;
     title: string;
-    description: string;
-};
-
-export type ThreadCitation = {
-    label: string;
-    sources: ThreadSource[];
+    quotes: string[];
 };
 
 export type ThreadSegment = {
     text: string;
-    citation?: ThreadCitation;
+    sources?: ThreadSource[];
 };
 
 export type ThreadThought = {
@@ -26,8 +21,10 @@ const nngroup: ThreadSource = {
     href: 'https://www.nngroup.com/articles/response-times-3-important-limits/',
     icon: '/favicons/nngroup.com.png',
     title: 'Response Times: The 3 Important Limits',
-    description:
-        'The classic 0.1, 1 and 10 second limits for keeping attention and a sense of control while a system works.'
+    quotes: [
+        "1.0 second is about the limit for the user's flow of thought to stay uninterrupted",
+        "10 seconds is about the limit for keeping the user's attention focused on the dialogue."
+    ]
 };
 
 const animationFrame: ThreadSource = {
@@ -35,8 +32,9 @@ const animationFrame: ThreadSource = {
     href: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame',
     icon: '/favicons/developer.mozilla.org.png',
     title: 'Window: requestAnimationFrame() method',
-    description:
-        'Schedules work right before the next repaint, the standard way to run smooth, frame-synced animation.'
+    quotes: [
+        'It requests the browser to call a user-supplied callback function before the next repaint.'
+    ]
 };
 
 const interactionToNextPaint: ThreadSource = {
@@ -44,7 +42,9 @@ const interactionToNextPaint: ThreadSource = {
     href: 'https://web.dev/articles/optimize-inp',
     icon: '/favicons/web.dev.png',
     title: 'Optimize Interaction to Next Paint',
-    description: 'Keeping the main thread free so the page answers clicks, taps and typing quickly.'
+    quotes: [
+        'The best general advice in optimizing event callbacks is to do as little work as possible in them.'
+    ]
 };
 
 const ariaBusy: ThreadSource = {
@@ -52,8 +52,9 @@ const ariaBusy: ThreadSource = {
     href: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-busy',
     icon: '/favicons/developer.mozilla.org.png',
     title: 'ARIA: aria-busy attribute',
-    description:
-        'Tells assistive technology a region is still updating, so it can wait and announce the result once.'
+    quotes: [
+        'It helps assistive technologies understand that changes to the content are not yet complete, and that they may want to wait before informing users of the update.'
+    ]
 };
 
 export const question = 'How should a chat UI show that a model is still thinking?';
@@ -80,11 +81,14 @@ export const thoughts: ThreadThought[] = [
 export const answer: ThreadSegment[][] = [
     [
         {
-            text: 'Show progress, not just activity. People notice a delay after about a second and lose focus after ten, so a model that reasons for several seconds needs feedback that changes, naming each step as it happens.',
-            citation: {
-                label: 'Nielsen Norman Group',
-                sources: [nngroup]
-            }
+            text: 'Show progress, not just activity.'
+        },
+        {
+            text: 'People notice a delay after about a second and lose focus after ten',
+            sources: [nngroup]
+        },
+        {
+            text: 'So when a model thinks for longer than that, name each step as it happens.'
         }
     ],
     [
@@ -94,18 +98,12 @@ export const answer: ThreadSegment[][] = [
     ],
     [
         {
-            text: 'Drive the motion from the browser’s frame loop so the indicator and the text stay smooth without blocking input.',
-            citation: {
-                label: 'MDN',
-                sources: [animationFrame, interactionToNextPaint]
-            }
+            text: 'Drive the motion from the browser’s frame loop so it stays smooth without blocking input',
+            sources: [animationFrame, interactionToNextPaint]
         },
         {
-            text: 'Mark the answer as busy until it settles so screen readers announce it once.',
-            citation: {
-                label: 'MDN',
-                sources: [ariaBusy]
-            }
+            text: 'Mark the answer as busy until it settles so screen readers announce it once',
+            sources: [ariaBusy]
         }
     ]
 ];

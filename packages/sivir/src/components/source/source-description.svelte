@@ -8,7 +8,7 @@
 <span
     {...rest}
     data-ui="source-description"
-    class={cn(className, 'col-span-full line-clamp-2 text-xs leading-body text-foreground-muted')}
+    class={cn(className, 'col-span-full line-clamp-2 text-[length:var(--font-size-label)] leading-body text-foreground-muted')}
 >
     {@render children?.()}
 </span>

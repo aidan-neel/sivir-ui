@@ -497,17 +497,16 @@ export const componentAnatomy = {
         { name: 'Slider', description: 'Renders the default labeled slider.' }
     ],
     source: [
-        {
-            name: 'Source.Root',
-            description: 'Links to the page as a compact chip and holds the hover state and count.'
-        },
-        { name: 'Source.Icon', description: 'Shows the favicon or a fallback.' },
-        { name: 'Source.Label', description: 'Renders the truncated site name.' },
-        { name: 'Source.Count', description: 'Shows how many sources follow the first.' },
-        { name: 'Source.Content', description: 'Opens a hover card of the cited pages.' },
-        { name: 'Source.Item', description: 'Links one cited page, with its own icon and label.' },
-        { name: 'Source.Title', description: 'Renders the page title.' },
-        { name: 'Source.Description', description: 'Renders a two-line excerpt.' }
+        { name: 'Source.Root', description: 'Links to the page and opens the card.' },
+        { name: 'Source.Claim', description: 'Underlines the words the page supports.' },
+        { name: 'Source.Icon', description: 'Shows the site icon, or a globe.' },
+        { name: 'Source.Label', description: 'Shows the site name.' },
+        { name: 'Source.Content', description: 'Holds the cited pages in a card.' },
+        { name: 'Source.Pager', description: 'Steps through several pages, one at a time.' },
+        { name: 'Source.Item', description: 'Links one cited page.' },
+        { name: 'Source.Title', description: 'Shows the page title.' },
+        { name: 'Source.Quote', description: 'Highlights a passage from the page.' },
+        { name: 'Source.Description', description: 'Shows a two-line summary of the page.' }
     ],
     spinner: [{ name: 'Spinner', description: 'Spins while loading and resolves to a checkmark.' }],
     switch: [{ name: 'Switch', description: 'Toggles a boolean value.' }],

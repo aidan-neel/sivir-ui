@@ -36,18 +36,18 @@ Each part below owns its own state. Compose them; do not fold them into one mess
 
 | Concern | Component | Role |
 | --- | --- | --- |
-| Scrollable transcript | Conversation | `follow` keeps the view pinned to the latest message. `Conversation.Empty` covers the empty state and `Conversation.ScrollButton` jumps back to the latest message. |
-| Speaker and response state | Message | `from` is `user`, `assistant`, or `system`; `status` is `idle`, `streaming`, or `error`. `Message.Actions` holds response actions. |
+| Scrollable transcript | Conversation | `follow` keeps the view pinned to the latest message. `Conversation.Empty` covers the empty state and can hold a Composer in `action`. Next to Content, `Conversation.ScrollButton` jumps back to the latest message and `Conversation.Rail` jumps between prompts. |
+| Speaker and response state | Message | `from` is `user`, `assistant`, or `system`; `status` is `idle`, `streaming`, or `error`. End every reply with `Message.Signature`, which holds the name, avatar, timestamp and `Message.Actions`, and shows the current step while streaming. `Message.Editor` edits a sent message in place. |
 | Rich answer content | Markdown or Code Block | Render model output and code with these instead of styling prose per message. |
 | Generated text arrival | Response Stream | Reveals a string or an `AsyncIterable<string>` (`textStream`) at a set `speed`. Set `streaming` when the string is a growing snapshot. Render text directly when the reveal would only delay reading. |
 | Model trace | Reasoning | One line that shows the current thought while `streaming`, then how long it took. Pass each thought as `status` on `Reasoning.Trigger`. It stays closed unless you pass `open`. Set `stopped` on Root when thinking was cut short. `name` and `avatar` say who is thinking; leave them out in a message that has a `Message.Signature`. Lay out the trace with `Reasoning.Steps` and `Reasoning.Step`. |
-| Sources and citations | Source | `Source.Root` is a favicon link chip for a page the model read. Inline in answer prose, add `Source.Content` with one `Source.Item` per cited page to open a hover card; set `count` on Root and add `Source.Count` for the `+N` badge. |
+| Sources and citations | Source | Wrap `Source.Root` around the claim: `Source.Claim` for the supported words, then a `Source.Icon` for each page. `Source.Content` opens a card with one `Source.Item` per page, holding a title and exact passages in `Source.Quote`. Add `Source.Pager` when there are several. Without a Claim it is a link with an icon and a `Source.Label`, for listing pages that were read. |
 | Agent operations | Tool | Shows a run of calls as one strip of tiles. Put `Tool.Call` parts in `Tool.Strip`, each with an `action`, a `target`, an `icon` snippet, and a `state` of `running`, `approval`, `complete`, or `error`. Give a call a `value` and add a `Tool.Detail` with the same value for its `Tool.Input`, `Tool.Output`, or `FileDiff`. Approval buttons go in `Tool.Actions`, and `Tool.Time` shows the elapsed time. |
 | Code changes | File Diff | Shows one file's unified diff with its path, addition and deletion counts, and line numbers. |
 | User prompt | Composer | `Composer.Root` takes a bindable `value` and a required `onSubmit`. While `generating` is true, `Composer.Submit` becomes stop when the input is empty and queue when it has text; `onStop` handles stop. Put `Composer.Input` and `Composer.Toolbar` inside `Composer.Card`. Before the card, `Composer.Shelf` lists queued messages and `Composer.Menu` suggests files or skills after a `trigger`; after it, `Composer.Footer` holds model, branch, and permission settings. |
-| Agent clarification | Question | `type` is `single`, `multiple`, or `text`. Requires `onSubmit`; `onCancel` adds a cancel path. |
+| Agent clarification | Question | Takes the composer's place while the agent waits. `type` is `single`, `multiple`, or `text`. Requires `onSubmit`; `onCancel` handles skipping. `Question.Other` adds a typed answer, `Question.Progress` counts several questions, and `Question.Answers` shows the result in the user message that follows. |
 | Ordered execution | Task Steps | Takes `steps` and a `current` index; `failed` marks the current step as failed. |
-| Files and artifacts | Attachment | Lists files with status `ready`, `uploading`, `complete`, or `error`, plus remove actions. |
+| Files and artifacts | Attachment | Shows files as tiles with their real content, and status `ready`, `uploading`, `complete`, or `error`. `variant="tuck"` slides them behind the composer. `onRetry` adds a retry button. For a sent message, pass `files` to `Attachment.List`. |
 
 A common coding-agent composition is:
 

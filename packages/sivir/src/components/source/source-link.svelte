@@ -3,6 +3,7 @@
     import { onDestroy, onMount } from 'svelte';
     import { getPopoverContext } from '../popover/context.svelte';
     import type { SourceRootProps } from '.';
+    import { getSourceContext } from './context.svelte';
 
     let {
         href,
@@ -10,11 +11,14 @@
         rel,
         class: className,
         children,
+        onkeydown,
         ...rest
-    }: Omit<SourceRootProps, 'open' | 'count' | 'openDelay' | 'closeDelay'> = $props();
+    }: Omit<SourceRootProps, 'open' | 'openDelay' | 'closeDelay'> = $props();
 
     const { state: popoverState } = getPopoverContext();
-    const external = $derived(/^https?:\/\//.test(href));
+    const source = getSourceContext();
+    const currentHref = $derived(source.activeHref ?? href);
+    const external = $derived(/^https?:\/\//.test(currentHref));
 
     let element = $state<HTMLAnchorElement>();
 
@@ -45,6 +49,32 @@
         }, popoverState.closeDelay ?? 180);
     }
 
+    function handleBlur(event: FocusEvent) {
+        const next = event.relatedTarget;
+
+        if (next instanceof Node && popoverState.popoverRef?.contains(next)) {
+            return;
+        }
+
+        hide();
+    }
+
+    function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLAnchorElement }) {
+        onkeydown?.(event);
+
+        if (event.defaultPrevented || !popoverState.open || !source.paged) {
+            return;
+        }
+
+        if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            source.move(1);
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            source.move(-1);
+        }
+    }
+
     onMount(() => {
         popoverState.buttonRef = element ?? null;
     });
@@ -55,18 +85,19 @@
 <a
     {...rest}
     bind:this={element}
-    {href}
+    href={currentHref}
     target={target ?? (external ? '_blank' : undefined)}
     rel={rel ?? (external ? 'noreferrer noopener' : undefined)}
     data-ui="source"
+    data-state={popoverState.open ? 'open' : 'closed'}
     onmouseenter={show}
     onmouseleave={hide}
     onfocus={show}
-    onblur={hide}
+    onblur={handleBlur}
+    onkeydown={handleKeydown}
     class={cn(
         className,
-        'inline-flex h-6 max-w-full min-w-0 items-center gap-1.5 rounded-full bg-secondary px-2 align-[calc(var(--spacing)/4)] text-xs leading-none whitespace-nowrap text-foreground-muted no-underline transition-colors [transition-duration:var(--motion-duration-hover)] in-[p]:mx-0.5 in-[p]:h-5 in-[p]:max-w-48 in-[p]:gap-1 in-[p]:px-1.5 hover:bg-[color-mix(in_oklab,var(--color-secondary),var(--color-foreground)_7%)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ring)]'
+'group/source inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-sm align-bottom leading-body text-foreground-muted no-underline transition-colors [transition-duration:var(--motion-duration-hover)] hover:text-foreground has-[[data-ui=source-claim]]:inline has-[[data-ui=source-claim]]:whitespace-nowrap has-[[data-ui=source-claim]]:text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ring)]'
     )}
+    >{@render children?.()}</a
 >
-    {@render children?.()}
-</a>

@@ -8622,6 +8622,27 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
     ],
     "source": [
         {
+            "name": "Source.Claim",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
             "name": "Source.Content",
             "aliases": [],
             "props": [
@@ -8639,21 +8660,6 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 }
             ],
             "accepts": []
-        },
-        {
-            "name": "Source.Count",
-            "aliases": [],
-            "props": [
-                {
-                    "name": "class",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false
-                }
-            ],
-            "accepts": [
-                "HTMLAttributes<HTMLSpanElement>"
-            ]
         },
         {
             "name": "Source.Description",
@@ -8685,14 +8691,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "description": "Favicon or logo URL. Falls back when missing or when it fails to load."
-                },
-                {
-                    "name": "fallback",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false,
-                    "description": "Text whose first character stands in for a missing icon, such as the site name. Without it, a globe shows."
+                    "description": "Favicon or logo URL. A globe shows when it is missing or fails to load."
                 },
                 {
                     "name": "class",
@@ -8754,6 +8753,56 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Source.Pager",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "previousLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Previous source'"
+                },
+                {
+                    "name": "nextLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Next source'"
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Source.Quote",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
             "name": "Source.Root",
             "aliases": [],
             "props": [
@@ -8762,15 +8811,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": true,
                     "bindable": false,
-                    "description": "The cited page. Absolute http and https links open in a new tab unless `target` is set."
-                },
-                {
-                    "name": "count",
-                    "type": "number",
-                    "required": false,
-                    "bindable": false,
-                    "default": "1",
-                    "description": "How many pages back this chip. `Count` shows the ones beyond the first. Defaults to 1."
+                    "description": "The cited page, or the first of several. Absolute http and https links open in a new tab unless `target` is set."
                 },
                 {
                     "name": "open",
@@ -8778,7 +8819,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": true,
                     "default": "false",
-                    "description": "Whether the `Content` card is showing. Only has an effect when the chip holds a `Content`."
+                    "description": "Whether the `Content` card is showing. Only has an effect when Root holds a `Content`."
                 },
                 {
                     "name": "openDelay",

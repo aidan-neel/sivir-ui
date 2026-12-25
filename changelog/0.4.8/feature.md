@@ -31,3 +31,5 @@
 - Reasoning is one line. While the model thinks, each new thought rolls up into place beside its name, with the elapsed time at the end of the row.
 - `Reasoning.Trigger` takes `name` and `avatar` for who is thinking, and an `action` snippet for a button at the end of the row.
 - `stopped` on `Reasoning.Root` marks thinking that was cut short. The label then says how long it ran.
+- Source underlines the words a page supports with `Source.Claim`, followed by the site's icon. Pointing at the claim opens a card with the page and the passages it came from.
+- `Source.Quote` highlights a passage in the card, and `Source.Pager` steps through several pages for one claim. The arrow keys do the same from the keyboard.

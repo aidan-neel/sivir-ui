@@ -49,7 +49,7 @@ export const componentSummaries = {
     sidebar: 'A collapsible app-shell navigation column with an inset layout.',
     skeleton: 'Placeholders that hold layout while loading.',
     slider: 'Scrubs a number with its label inside the field.',
-    source: 'A favicon link chip for a page the model read or cited.',
+    source: 'Underlines what a page supports and shows the passages on hover.',
     spinner: 'Signals indeterminate work.',
     switch: 'Turns a setting on or off immediately.',
     tabs: 'Switches between views with a sliding indicator.',

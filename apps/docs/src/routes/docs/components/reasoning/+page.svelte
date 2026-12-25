@@ -309,7 +309,7 @@
 
         <DocsSubsection id="searched-sources" title="Searched sources">
             <Typography.Text variant="supporting">
-                Put source chips inside a collapsible step so the trail stays short.
+                List the sources inside a collapsible step so the trail stays short.
             </Typography.Text>
             <ComponentPreview code={SourcesSrc}>
                 <div class="w-full max-w-xl">

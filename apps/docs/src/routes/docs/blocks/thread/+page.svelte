@@ -20,7 +20,7 @@
         {
             slug: 'source',
             title: 'Source',
-            role: 'The pages the search step read, and the inline chips with their reference cards.'
+            role: 'The pages the search step read, and the claims with the passages behind them.'
         },
         {
             slug: 'response-stream',

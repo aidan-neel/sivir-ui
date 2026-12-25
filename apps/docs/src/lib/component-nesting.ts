@@ -221,10 +221,9 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
     slider: { Root: { Range: {}, Thumb: {}, Label: {}, Value: {} } },
     source: {
         Root: {
+            Claim: {},
             Icon: {},
-            Label: {},
-            Count: {},
-            Content: { Item: { Title: {}, Description: {} } }
+            Content: { Pager: {}, Item: { Label: {}, Title: {}, Quote: {}, Description: {} } }
         }
     },
     tabs: { Root: { List: { Trigger: {} }, Content: {} } },

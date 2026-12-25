@@ -105,3 +105,17 @@ The trigger is the thinking indicator now. Update `status` with a short sentence
 Show the agent's name once. For a standalone trace, pass `name` and `avatar` to `Reasoning.Trigger`. In a message, `Message.Signature` already has both, so leave them out. While the model thinks, render only the signature and pass the thought as its `status`. Once the answer starts, render a nameless Reasoning above the text with `streaming={false}` and the `duration`. If the trace is open while it runs, do the reverse: render the nameless Reasoning first, and add the signature when the answer starts.
 
 When someone stops the model, set `streaming={false}` and `stopped` together. Put a Try again button in the `action` snippet, which shows only after streaming ends. Do not write "Stopped" in `summary`, because that replaces the elapsed time.
+
+# Source
+
+`Source.Root` now goes around the claim, not after it. Split the answer so that `Source.Claim` holds only the words the page supports, then the full stop, then one `Source.Icon` per page, all inside Root. Do not put `Source.Label` in Root next to a claim: the site name belongs in the card. An old citation with an icon and a label still type-checks, but shows as a plain link in the middle of the sentence.
+
+In `Source.Content`, give each page a `Source.Item` with an icon, a label, a title, and the passages in `Source.Quote`. A quote must be the page's exact words. If your search backend returns only a summary, use `Source.Description`, never a Quote.
+
+For several pages, add `<Source.Pager />` as the first child of Content. It shows one item at a time, and Root links to the page on show. It renders nothing for a single page, so it is safe to always include. Without it, all items are listed.
+
+While an answer streams, put the streaming text inside `Source.Claim` and add the icons and Content when that text is complete.
+
+Outside prose, such as in a `Reasoning.Step`, use Root with an Icon and a Label and no Claim. Space a row of them with `gap-x-4`, because they have no background.
+
+Delete `Source.Count`, `count` and `fallback`.

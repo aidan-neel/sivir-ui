@@ -18,9 +18,9 @@
         {...rest}
         align="start"
         data-ui="source-content"
-        class={cn(className, 'w-80')}
+        class={cn(className, 'w-96')}
     >
-        <div class="flex flex-col gap-3">
+        <div class="group/source-content relative grid gap-4">
             {@render children?.()}
         </div>
     </HoverCard.Content>

@@ -16,3 +16,6 @@
 - `Question.Submit` says Send, or Try again after an error, and `Question.Cancel` says Skip with an Esc hint. Pass your own text to change them.
 - Reasoning no longer opens by itself while the model thinks. Pass `open` to show the trace from the start.
 - The settled Reasoning label says "Thought for 12s" in place of "Worked for 12s", and the live label no longer shimmers.
+- `Source.Count` and the `count` prop are removed. Show an icon for each page and add `Source.Pager` to the card.
+- `Source.Icon` no longer has a `fallback` prop. A missing icon is always a globe.
+- Source is no longer a pill. Without a `Source.Claim` it is an icon and a name.

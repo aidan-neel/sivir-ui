@@ -9,17 +9,19 @@
     import { getCssDuration, themedSlide } from '@sivir-ui/svelte/transition';
     import { onDestroy, onMount } from 'svelte';
     import { cubicOut } from 'svelte/easing';
-    import type { TransitionConfig } from 'svelte/transition';
+    import { fade, type TransitionConfig } from 'svelte/transition';
     import {
         answer,
         question,
         searchedSources,
         searchQuery,
-        type ThreadCitation,
+        type ThreadSource,
         thoughts
     } from './thread-script';
 
     type Stage = 'thinking' | 'searching' | 'reading' | 'reflecting' | 'answering' | 'done';
+
+    const textFade = 450;
 
     const answerSegments = answer.flatMap((paragraph, paragraphIndex) => {
         return paragraph.map((segment) => {
@@ -176,25 +178,42 @@
     <img src="/avatars/ada.svg" alt="" />
 {/snippet}
 
-{#snippet citation(item: ThreadCitation)}
-    {@const [first] = item.sources}
-    <span in:chipIn={{ delay: 120 }} class="inline-block">
-        <Source.Root href={first.href} count={item.sources.length}>
-            <Source.Icon src={first.icon} fallback={first.domain} />
-            <Source.Label>{item.label}</Source.Label>
-            <Source.Count />
-            <Source.Content>
-                {#each item.sources as source (source.href)}
-                    <Source.Item href={source.href}>
-                        <Source.Icon src={source.icon} fallback={source.domain} />
-                        <Source.Label>{source.domain}</Source.Label>
-                        <Source.Title>{source.title}</Source.Title>
-                        <Source.Description>{source.description}</Source.Description>
-                    </Source.Item>
+{#snippet segmentText(text: string)}
+    <ResponseStream
+        as="span"
+        class="inline font-normal"
+        textStream={text}
+        speed={70}
+        onComplete={finishSegment}
+    />
+{/snippet}
+
+{#snippet fullStop(shown: boolean)}
+    {#if shown}
+        <span in:fade={{ delay: textFade, duration: 120 }}>.</span>
+    {/if}
+{/snippet}
+
+{#snippet citedPages(sources: ThreadSource[])}
+    {#each sources as source, index (source.href)}
+        <span in:chipIn|global={{ delay: textFade + index * 60 }} class="inline-block">
+            <Source.Icon src={source.icon} />
+        </span>
+        {' '}
+    {/each}
+    <Source.Content>
+        <Source.Pager />
+        {#each sources as source (source.href)}
+            <Source.Item href={source.href}>
+                <Source.Icon src={source.icon} />
+                <Source.Label>{source.domain}</Source.Label>
+                <Source.Title>{source.title}</Source.Title>
+                {#each source.quotes as quote (quote)}
+                    <Source.Quote>{quote}</Source.Quote>
                 {/each}
-            </Source.Content>
-        </Source.Root>
-    </span>
+            </Source.Item>
+        {/each}
+    </Source.Content>
 {/snippet}
 
 <div class="flex w-full flex-col gap-8">
@@ -229,15 +248,12 @@
                                 {#if readCount > 0}
                                     <div
                                         in:themedSlide={{ durationVar: '--motion-duration-panel' }}
-                                        class="flex flex-wrap gap-1.5 pt-0.5"
+                                        class="flex flex-wrap gap-x-4 gap-y-1 pt-0.5"
                                     >
                                         {#each searchedSources.slice(0, readCount) as source (source.href)}
                                             <span in:chipIn class="flex min-w-0">
                                                 <Source.Root href={source.href}>
-                                                    <Source.Icon
-                                                        src={source.icon}
-                                                        fallback={source.domain}
-                                                    />
+                                                    <Source.Icon src={source.icon} />
                                                     <Source.Label>{source.domain}</Source.Label>
                                                 </Source.Root>
                                             </span>
@@ -274,14 +290,17 @@
                         {#each paragraph as segment, segmentIndex (segment.text)}
                             {@const index = paragraphStarts[paragraphIndex] + segmentIndex}
                             {#if answerIndex >= index}
-                                <ResponseStream
-                                    class="inline font-normal"
-                                    textStream={segment.text}
-                                    speed={70}
-                                    onComplete={finishSegment}
-                                />
-                                {#if segment.citation && answerDone > index}
-                                    {@render citation(segment.citation)}
+                                {#if segment.sources}
+                                    <Source.Root href={segment.sources[0].href}>
+                                        <Source.Claim
+                                            >{@render segmentText(segment.text)}</Source.Claim
+                                        >{@render fullStop(answerDone > index)}
+                                        {#if answerDone > index}
+                                            {@render citedPages(segment.sources)}
+                                        {/if}
+                                    </Source.Root>
+                                {:else}
+                                    {@render segmentText(segment.text)}
                                 {/if}
                                 {#if index === answerIndex && answerDone === index}
                                     <span
