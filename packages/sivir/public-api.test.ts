@@ -342,7 +342,7 @@ describe('public API contract (v1 freeze)', () => {
     test('CLI registry public list matches the frozen catalog', async () => {
         const snapshot = await loadRegistryIndex();
         const publicNames = snapshot.components
-            .filter((component) => component.visibility === 'public')
+            .filter((entry) => entry.kind === 'component' && entry.visibility === 'public')
             .map((component) => component.name)
             .sort((a, b) => a.localeCompare(b));
 
@@ -355,6 +355,15 @@ describe('public API contract (v1 freeze)', () => {
             const plan = resolveInstallable(snapshot, slug);
             expect(plan).toBe(slug);
         }
+    });
+
+    test('CLI registry lists the published blocks', async () => {
+        const snapshot = await loadRegistryIndex();
+        const blockNames = snapshot.components
+            .filter((entry) => entry.kind === 'block' && entry.visibility === 'public')
+            .map((entry) => entry.name);
+
+        expect(blockNames).toEqual(['login']);
     });
 
     test('the panel surface is a stylesheet contract, not a shared class string', async () => {

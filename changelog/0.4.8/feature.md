@@ -4,3 +4,6 @@
 - Studio shows every preset as a live thumbnail. Switching presets, resetting, and loading a theme apply straight away, and Undo brings your edits back.
 - Search in Studio finds any theme token by name or by the component that uses it. Press ⇧⌘K to open it.
 - Motion in Studio plays menus, modals and controls with your timing as you change it.
+- New Blocks section in the docs: whole screens you add with the CLI and edit as source, each with a live preview at desktop and mobile widths.
+- New Login block: `sivir add login` copies a sign-in page with Google and GitHub, email and password, field errors, and a pending state.
+- `sivir list` shows blocks in their own section.

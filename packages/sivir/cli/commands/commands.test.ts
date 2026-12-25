@@ -114,6 +114,21 @@ describe('add command', () => {
         expect(config?.components.button).toMatch(/^\d+\.\d+\.\d+$/);
     });
 
+    test('installs a block under blocks/ with the components it composes', async () => {
+        const cwd = await initializedProject();
+        await add(['login'], { cwd, yes: false, overwrite: false });
+
+        const root = path.join(cwd, DEFAULT_CONFIG.dir);
+        const source = await readFile(path.join(root, 'blocks/login/login.svelte'), 'utf8');
+        const config = await loadConfig(cwd);
+
+        expect(source).toContain('$lib/sivir/components/button');
+        expect(source).not.toContain('@sivir-ui/svelte');
+        expect(existsSync(path.join(root, 'blocks/login/manifest.ts'))).toBe(false);
+        expect(existsSync(path.join(root, 'components/input/input.svelte'))).toBe(true);
+        expect(config?.components.login).toMatch(/^\d+\.\d+\.\d+$/);
+    });
+
     test('preserves consumer files unless overwrite is requested', async () => {
         const cwd = await initializedProject();
         const target = path.join(cwd, DEFAULT_CONFIG.dir, 'components/button/button.svelte');

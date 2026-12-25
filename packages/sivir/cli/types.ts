@@ -1,7 +1,7 @@
 /**
  * Registry artifact types.
  *
- * `scripts/build-registry.ts` snapshots every component manifest from
+ * `scripts/build-registry.ts` snapshots every component and block manifest from
  * `packages/sivir` into `registry/index.json` (this shape) plus the raw
  * source files under `registry/files/`. The published CLI ships that
  * snapshot so `sivir add` works without a server.
@@ -9,6 +9,8 @@
 
 export type RegistryComponent = {
     name: string;
+    /** Blocks are whole screens built from components, installed under `blocks/`. */
+    kind: 'component' | 'block';
     version: string;
     visibility: 'public' | 'internal';
     description?: string;

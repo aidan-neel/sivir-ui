@@ -1,3 +1,6 @@
+import { blockFiles, blockManifest } from '#lib/block-sources.js';
+import { blockUsage } from '#lib/block-usage.js';
+import { blocks, findBlock } from '#lib/blocks.js';
 import { changelogLlmVersions, changelogVersions } from '#lib/changelog.js';
 import type { ComponentSlug } from '#lib/component-anatomy.js';
 import {
@@ -243,7 +246,7 @@ bunx @sivir-ui/svelte add button
 
 \`init\` writes \`sivir.json\`, copies \`ui.css\` and shared utilities into \`src/lib/sivir\`, installs the shared dependencies, and replaces \`@import 'tailwindcss';\` in the root stylesheet \`sv add tailwindcss\` creates (\`src/routes/layout.css\` or \`src/app.css\`) with an import of \`src/lib/sivir/ui.css\`, which includes Tailwind. For any other stylesheet, make that replacement yourself. Without \`-y\`, \`init\` asks for the directory and import alias (default \`$lib/sivir\`) and confirms the dependency install and stylesheet edit.
 
-\`add\` copies each component and the Sivir components it depends on. Quote \`'*'\` to add every component. \`sivir list\` prints component and built-in theme slugs.
+\`add\` copies each component and the Sivir components it depends on. Quote \`'*'\` to add every component. Blocks such as \`login\` are added by name and go into \`src/lib/sivir/blocks\`. \`sivir list\` prints component, block, and built-in theme slugs.
 `,
     theming: `# Theming
 
@@ -279,6 +282,7 @@ export function llmsTxt(origin: string): string {
         ['Installation', '/docs/installation.md'],
         ['Theming', '/docs/theming.md'],
         ['Changelog', '/docs/changelog.md'],
+        ['Blocks index', '/docs/blocks.md'],
         ['Components index', '/docs/components.md'],
         ['Brand Mark', '/docs/brand-mark.md'],
         ['Sivir skill', '/docs/skill.md'],
@@ -290,6 +294,7 @@ export function llmsTxt(origin: string): string {
             `Changelog ${version} LLM context`,
             `/changelog/${version}/llm.md`
         ]),
+        ...blocks.map((block) => [`${block.title} block`, `/docs/blocks/${block.slug}.md`]),
         ...components.map((component) => [
             sanitizeComponent(component),
             `/docs/components/${component}.md`
@@ -302,6 +307,8 @@ export function llmsTxt(origin: string): string {
         "Svelte 5 and Tailwind CSS v4 component library. The Markdown pages below hold each component's public API, runnable examples, and per-version upgrade notes.",
         '',
         `The current catalog contains ${components.length} components. Brand Mark is package-only. Approval Request, Marquee, Panel, Separator, and Toolbar were removed as standalone components; the components index lists their replacements.`,
+        '',
+        `Blocks are whole screens built from those components: ${blocks.map((block) => block.title).join(', ')}. They install through the CLI only and have no package export.`,
         '',
         '## Agent skill',
         '',
@@ -318,6 +325,60 @@ export function llmsTxt(origin: string): string {
         '## Documentation',
         '',
         ...links.map(([title, path]) => `- [${title}](${new URL(path, origin).href})`),
+        ''
+    ].join('\n');
+}
+
+export function blocksMarkdown(): string {
+    return [
+        '# Sivir UI blocks',
+        '',
+        'Whole screens built from Sivir components. `sivir add <block>` copies the source and the components it needs into your project. Blocks have no package export.',
+        '',
+        ...blocks.map((block) => {
+            return `- [${block.title}](/docs/blocks/${block.slug}.md) - ${block.description}`;
+        }),
+        ''
+    ].join('\n');
+}
+
+export function blockMarkdown(slug: string): string | undefined {
+    const block = findBlock(slug);
+
+    if (!block) {
+        return undefined;
+    }
+
+    const manifest = blockManifest(slug);
+
+    return [
+        `# ${block.title} block`,
+        '',
+        block.description,
+        '',
+        `- Block version: \`${manifest.version}\``,
+        `- Depends on Sivir components: ${manifest.components.join(', ')}`,
+        '',
+        '## Install',
+        '',
+        fence('sh', `bunx @sivir-ui/svelte add ${slug}`),
+        '',
+        `Copies the source into \`$lib/sivir/blocks/${slug}\`, along with the components it needs. Run \`bunx @sivir-ui/svelte init\` once per project first. Blocks are not exported from the package.`,
+        '',
+        '## Usage',
+        '',
+        fence('svelte', blockUsage[slug]),
+        '',
+        '## Source',
+        ...blockFiles(slug)
+            .filter((file) => {
+                return !file.name.endsWith('-logo.svelte');
+            })
+            .flatMap((file) => {
+                return ['', `### ${file.name}`, '', fence(file.lang, file.code)];
+            }),
+        '',
+        `For the live preview, visit [/docs/blocks/${slug}](/docs/blocks/${slug}).`,
         ''
     ].join('\n');
 }

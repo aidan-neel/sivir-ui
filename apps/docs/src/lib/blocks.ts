@@ -1,12 +1,20 @@
-export type BlockSlug = 'thread' | 'agent';
-
 export type Block = {
-    slug: BlockSlug;
+    slug: string;
     title: string;
     description: string;
 };
 
 export const blocks: Block[] = [
+    {
+        slug: 'login',
+        title: 'Login',
+        description:
+            'A sign-in page with Google and GitHub, email and password, field errors, and a pending state.'
+    }
+];
+
+/** Listed and served only by the dev server until they ship through the CLI. */
+export const draftBlocks: Block[] = [
     {
         slug: 'thread',
         title: 'Thread',
@@ -20,3 +28,7 @@ export const blocks: Block[] = [
             'A coding agent that thinks, reads the code, edits a file, reruns failing tests until they pass, and reports what changed.'
     }
 ];
+
+export function findBlock(slug: string): Block | undefined {
+    return blocks.find((block) => block.slug === slug);
+}
