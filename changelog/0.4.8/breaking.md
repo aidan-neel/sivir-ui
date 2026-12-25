@@ -14,3 +14,5 @@
 - `Attachment.Root` no longer covers its content with a dashed overlay while files are dragged over it. The tile in `Attachment.List` shows the drop, and `data-state` on Root lets you style your own target.
 - `Question.Root` no longer has a `variant` prop. There is one look, made to sit where the composer was.
 - `Question.Submit` says Send, or Try again after an error, and `Question.Cancel` says Skip with an Esc hint. Pass your own text to change them.
+- Reasoning no longer opens by itself while the model thinks. Pass `open` to show the trace from the start.
+- The settled Reasoning label says "Thought for 12s" in place of "Worked for 12s", and the live label no longer shimmers.

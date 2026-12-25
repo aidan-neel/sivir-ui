@@ -7137,7 +7137,15 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": false,
                     "default": "false",
-                    "description": "While true, the orb fills and elapsed time counts up. Turning it on opens the trace; turning it off leaves the trace as it is and settles the trigger label."
+                    "description": "While true, the trigger shows the current thought and elapsed time counts up."
+                },
+                {
+                    "name": "stopped",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false",
+                    "description": "Set this when thinking was cut short. The settled label then reads Stopped after and the elapsed time."
                 },
                 {
                     "name": "open",
@@ -7145,7 +7153,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": true,
                     "default": "false",
-                    "description": "Whether the reasoning content is visible. Defaults to `false`, and opens when `streaming` turns on."
+                    "description": "Whether the reasoning content is visible. Defaults to `false`; thinking never opens it."
                 },
                 {
                     "name": "duration",
@@ -7266,31 +7274,52 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "aliases": [],
             "props": [
                 {
+                    "name": "name",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Who is thinking. Leave it out inside a message that already has a signature."
+                },
+                {
+                    "name": "avatar",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
                     "name": "status",
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "description": "The live activity label while streaming, such as Searching the web. Defaults to Thinking."
+                    "description": "The current thought while streaming. Each new text rolls up into place. Defaults to Thinking."
                 },
                 {
                     "name": "summary",
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "description": "The settled label once streaming ends. Defaults to Worked for and the elapsed time."
+                    "description": "The settled label once streaming ends. Defaults to Thought for and the elapsed time."
                 },
                 {
                     "name": "icon",
                     "type": "Snippet<[ReasoningTriggerState]>",
                     "required": false,
                     "bindable": false,
-                    "description": "Rendered before the label, such as `Reasoning.Orb`. The trigger shows no icon by default."
+                    "description": "Rendered before the label, such as `Reasoning.Orb`."
+                },
+                {
+                    "name": "action",
+                    "type": "Snippet<[ReasoningTriggerState]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Sits at the end of the row once streaming ends, for example a Try again button."
                 },
                 {
                     "name": "children",
                     "type": "Snippet<[ReasoningTriggerState]>",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "Replaces everything inside the button."
                 },
                 {
                     "name": "class",

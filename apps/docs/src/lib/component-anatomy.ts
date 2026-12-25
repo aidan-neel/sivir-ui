@@ -397,7 +397,7 @@ export const componentAnatomy = {
         {
             name: 'Reasoning.Trigger',
             description:
-                'Shows an optional icon, the live status, and timer, then the settled summary.'
+                'Shows the name, the current thought, and the elapsed time, then the summary and an action.'
         },
         {
             name: 'Reasoning.Orb',

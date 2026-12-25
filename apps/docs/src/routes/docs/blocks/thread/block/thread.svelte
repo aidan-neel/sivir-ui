@@ -39,6 +39,7 @@
     let stage = $state<Stage>('thinking');
     let readCount = $state(0);
     let searchOpen = $state(true);
+    let reasoningOpen = $state(true);
     let thoughtCount = $state(0);
     let thoughtsDone = $state(0);
     let answerIndex = $state(-1);
@@ -171,6 +172,10 @@
     });
 </script>
 
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
 {#snippet citation(item: ThreadCitation)}
     {@const [first] = item.sources}
     <span in:chipIn={{ delay: 120 }} class="inline-block">
@@ -199,12 +204,8 @@
 
     <Message.Root from="assistant" status={stage === 'done' ? 'idle' : 'streaming'}>
         <Message.Content class="flex flex-col gap-4">
-            <Reasoning.Root {streaming}>
-                <Reasoning.Trigger {status}>
-                    {#snippet icon(state)}
-                        <Reasoning.Orb active={state.streaming} />
-                    {/snippet}
-                </Reasoning.Trigger>
+            <Reasoning.Root {streaming} bind:open={reasoningOpen}>
+                <Reasoning.Trigger {status} />
                 <Reasoning.Content>
                     <Reasoning.Steps>
                         {#if stage !== 'thinking'}
@@ -256,7 +257,7 @@
                                 {/snippet}
                                 <ResponseStream
                                     as="p"
-                                    class="m-0 text-sm font-normal text-foreground"
+                                    class="m-0 text-foreground-muted"
                                     textStream={thought.body}
                                     speed={60}
                                     onComplete={finishThought}
@@ -295,5 +296,8 @@
                 {/if}
             {/each}
         </Message.Content>
+        {#if !streaming}
+            <Message.Signature name="Ada" {avatar} />
+        {/if}
     </Message.Root>
 </div>

@@ -89,7 +89,7 @@ export const answer: ThreadSegment[][] = [
     ],
     [
         {
-            text: 'Keep the reasoning one tap away. Let the label follow the work in a single line, and leave a short summary like “Worked for 6s” once the answer starts, with the full trail behind it.'
+            text: 'Keep the reasoning one tap away. Let the label follow the work in a single line, and leave a short summary like “Thought for 6s” once the answer starts, with the full trail behind it.'
         }
     ],
     [

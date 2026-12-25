@@ -6,6 +6,7 @@
 
     let {
         streaming = false,
+        stopped = false,
         open = $bindable(false),
         duration,
         onOpenChange,
@@ -17,13 +18,8 @@
 
     const id = $props.id();
     let contentRegistered = false;
-    let previousStreaming = untrack(() => streaming);
     let elapsed = $state(0);
     const seconds = $derived(duration ?? elapsed);
-
-    if (previousStreaming) {
-        open = true;
-    }
 
     let previousOpen = untrack(() => open);
 
@@ -45,6 +41,9 @@
         get streaming() {
             return streaming;
         },
+        get stopped() {
+            return stopped && !streaming;
+        },
         get seconds() {
             return seconds;
         },
@@ -59,19 +58,6 @@
             };
         },
         settle
-    });
-
-    $effect(() => {
-        const next = streaming;
-
-        if (next === previousStreaming) {
-            return;
-        }
-        previousStreaming = next;
-
-        if (next) {
-            open = true;
-        }
     });
 
     $effect(() => {
@@ -117,8 +103,9 @@
     data-ui="reasoning"
     data-state={open ? 'open' : 'closed'}
     data-streaming={streaming}
+    data-stopped={(stopped && !streaming) || undefined}
     aria-busy={streaming}
-    class={cn(className, 'flex w-full max-w-full flex-col items-start text-sm text-foreground')}
+    class={cn(className, 'group/reasoning flex w-full max-w-full flex-col items-start text-[length:var(--font-size-body)] text-foreground')}
 >
     {@render children?.()}
 </section>

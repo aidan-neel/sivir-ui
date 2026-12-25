@@ -125,6 +125,10 @@
     });
 </script>
 
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
 {#snippet callIcon(call: AgentCall)}
     {#if call.kind === 'search'}
         <Search />
@@ -145,15 +149,11 @@
     <Message.Root from="assistant" status={stage === 'done' ? 'idle' : 'streaming'}>
         <Message.Content class="flex flex-col gap-3">
             <Reasoning.Root streaming={stage === 'thinking'} bind:open={thinkingOpen}>
-                <Reasoning.Trigger>
-                    {#snippet icon(state)}
-                        <Reasoning.Orb active={state.streaming} />
-                    {/snippet}
-                </Reasoning.Trigger>
+                <Reasoning.Trigger />
                 <Reasoning.Content>
                     <ResponseStream
                         as="p"
-                        class="m-0 text-sm font-normal text-foreground-muted"
+                        class="m-0 text-foreground-muted"
                         textStream={thought}
                         speed={30}
                         onComplete={finishThought}
@@ -237,5 +237,8 @@
                 </section>
             {/if}
         </Message.Content>
+        {#if stage === 'answering' || stage === 'done'}
+            <Message.Signature name="Ada" {avatar} />
+        {/if}
     </Message.Root>
 </div>

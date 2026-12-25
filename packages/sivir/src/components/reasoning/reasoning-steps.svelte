@@ -8,7 +8,7 @@
 <ol
     {...rest}
     data-ui="reasoning-steps"
-    class={cn(className, 'm-0 flex list-none flex-col p-0 text-sm leading-body')}
+    class={cn(className, 'm-0 flex list-none flex-col p-0 leading-body')}
 >
     {@render children?.()}
 </ol>

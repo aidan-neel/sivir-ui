@@ -5,16 +5,16 @@
 
     const steps = [
         {
-            title: 'Reading the release history',
-            body: 'Release web-2418 shipped at 13:58 UTC, two minutes before the first error.'
+            title: 'Reading how the two carts are merged',
+            body: 'Items are copied from the guest cart, then the rest of it is dropped.'
         },
         {
-            title: 'Sampling current errors',
-            body: 'Every failing request times out in the address-verification call.'
+            title: 'Checking whether codes can stack',
+            body: 'Checkout accepts one code, so a second one replaces the first.'
         },
         {
-            title: 'Checking the provider status',
-            body: 'The provider reports no incident, so the new synchronous call is the likely cause.'
+            title: 'Comparing what each code saves',
+            body: 'WELCOME15 takes off more than the saved code in all 40 test carts.'
         }
     ];
 
@@ -22,6 +22,7 @@
     let shown = $state(1);
     let done = $state(0);
     let streaming = $state(true);
+    let open = $state(true);
 
     const status = $derived(streaming ? steps[shown - 1].title : undefined);
 
@@ -46,7 +47,7 @@
 </script>
 
 <div class="flex flex-col items-start gap-4">
-    <Reasoning.Root {streaming}>
+    <Reasoning.Root {streaming} bind:open>
         <Reasoning.Trigger {status} />
         <Reasoning.Content>
             {#key run}
@@ -59,7 +60,7 @@
                             <ResponseStream
                                 textStream={step.body}
                                 speed={8}
-                                class="text-sm font-normal text-foreground-muted"
+                                class="text-foreground-muted"
                                 onComplete={next}
                             />
                         </Reasoning.Step>

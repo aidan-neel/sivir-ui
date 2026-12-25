@@ -2,6 +2,14 @@ import type { Manifest } from '@sivir-ui/svelte/_manifest/types';
 
 /**
  * Version history:
+ *   4.0.0:
+ *           - Trigger is one line: avatar, name, the current thought, and the
+ *             elapsed time at the end of the row. Each thought rolls to the
+ *             next. The label no longer shimmers.
+ *           - Trigger takes `name`, `avatar` and `action`. Root takes
+ *             `stopped`.
+ *           - Thinking no longer opens the trace.
+ *           - The settled label reads Thought for in place of Worked for.
  *   3.0.0:
  *           - Drop the dot grid. Trigger takes an optional `icon` snippet,
  *             and `Orb` is a filling orb to pass to it.
@@ -23,10 +31,10 @@ import type { Manifest } from '@sivir-ui/svelte/_manifest/types';
  */
 export const manifest: Manifest = {
     name: 'reasoning',
-    version: '3.0.0',
+    version: '4.0.0',
     visibility: 'public',
     description:
-        'Expandable model reasoning status and trace for AI responses. Opens while streaming with a live activity label and elapsed timer, then settles into a Worked for summary. The trigger takes an optional icon, such as the filling Orb. Steps lay out a railed trace of titled, optionally collapsible steps. Its trigger uses the Button quiet variant for a low-emphasis, no-hover-fill control.',
+        'One line that shows what the model is thinking, then opens to the full trace. The trigger rolls from one thought to the next beside a name and avatar, counts the seconds, and settles into Thought for or Stopped after with an optional action. Steps lay out a railed trace of titled, optionally collapsible steps.',
     files: [
         'components/reasoning/reasoning.svelte',
         'components/reasoning/reasoning-trigger.svelte',
@@ -39,7 +47,7 @@ export const manifest: Manifest = {
         'components/reasoning/index.ts',
         'components/reasoning/manifest.ts'
     ],
-    components: ['button'],
+    components: ['_internal/rolling-text', 'button'],
     shared: ['utils.cn', 'utils.createContext', 'transition'],
     peerDependencies: {
         '@lucide/svelte': '^1.0.0',

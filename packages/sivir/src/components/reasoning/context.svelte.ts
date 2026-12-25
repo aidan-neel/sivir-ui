@@ -5,6 +5,7 @@ export type ReasoningContext = {
     get open(): boolean;
     set open(value: boolean);
     get streaming(): boolean;
+    get stopped(): boolean;
     get seconds(): number;
     registerContent: () => () => void;
     settle: (open: boolean) => void;

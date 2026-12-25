@@ -28,3 +28,6 @@
 - `Question.Other` adds a row for typing a different answer, and `Question.Progress` shows how many questions are left.
 - `Question.Answers` lists what was chosen, for the message that replaces the question.
 - Escape presses `Question.Cancel`, and focus follows to the next question when the step changes.
+- Reasoning is one line. While the model thinks, each new thought rolls up into place beside its name, with the elapsed time at the end of the row.
+- `Reasoning.Trigger` takes `name` and `avatar` for who is thinking, and an `action` snippet for a button at the end of the row.
+- `stopped` on `Reasoning.Root` marks thinking that was cut short. The label then says how long it ran.

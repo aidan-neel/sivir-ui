@@ -38,7 +38,7 @@ export const componentSummaries = {
     progress: 'How far along a task is, or that it is running.',
     question: 'Asks the user a question in place of the composer.',
     'radio-group': 'Picks exactly one option from a short list.',
-    reasoning: 'A live, collapsible trace of the model’s steps.',
+    reasoning: 'One line that shows the current thought and opens to the full trace.',
     'reorder-list': 'Reorders items by dragging or with the keyboard.',
     'response-stream': 'Fades streamed text in at a steady pace.',
     'scroll-area': 'A scroll container with a themed scrollbar.',

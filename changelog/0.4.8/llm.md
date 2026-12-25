@@ -95,3 +95,13 @@ For several questions use one Root. Change `step` on `Question.Content`, bind `v
 A failed submission shows `errorMessage` above the buttons by itself. Place `Question.Error` only to move it.
 
 After the answer, remove the question and add a user message with `<Question.Answers items={…} />` in `Message.Content`. Pass labels people can read, not option values.
+
+# Reasoning
+
+The trigger is the thinking indicator now. Update `status` with a short sentence for each new thought, such as "Reading how the two carts are merged", and it rolls into place. Do not add a spinner, shimmer, `Reasoning.Orb` or typing dots beside it.
+
+`streaming` no longer opens the content. If people should follow the trace live, pass `open` yourself. Code that relied on it opening still type-checks but starts closed.
+
+Show the agent's name once. For a standalone trace, pass `name` and `avatar` to `Reasoning.Trigger`. In a message, `Message.Signature` already has both, so leave them out. While the model thinks, render only the signature and pass the thought as its `status`. Once the answer starts, render a nameless Reasoning above the text with `streaming={false}` and the `duration`. If the trace is open while it runs, do the reverse: render the nameless Reasoning first, and add the signature when the answer starts.
+
+When someone stops the model, set `streaming={false}` and `stopped` together. Put a Try again button in the `action` snippet, which shows only after streaming ends. Do not write "Stopped" in `summary`, because that replaces the elapsed time.
