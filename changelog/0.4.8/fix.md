@@ -1,0 +1,1 @@
+- In Command, the highlight stays on the selected row when the arrow keys scroll the list.
