@@ -308,7 +308,7 @@ export function llmsTxt(origin: string): string {
         '',
         `The current catalog contains ${components.length} components. Brand Mark is package-only. Approval Request, Marquee, Panel, Separator, and Toolbar were removed as standalone components; the components index lists their replacements.`,
         '',
-        `Blocks are whole screens built from those components: ${blocks.map((block) => block.title).join(', ')}. They install through the CLI only and have no package export.`,
+        `Blocks are screens and sections built from those components: ${blocks.map((block) => block.title).join(', ')}. They install through the CLI only and have no package export.`,
         '',
         '## Agent skill',
         '',
@@ -333,7 +333,7 @@ export function blocksMarkdown(): string {
     return [
         '# Sivir UI blocks',
         '',
-        'Whole screens built from Sivir components. `sivir add <block>` copies the source and the components it needs into your project. Blocks have no package export.',
+        'Screens and sections built from Sivir components. `sivir add <block>` copies the source and the components it needs into your project. Blocks have no package export.',
         '',
         ...blocks.map((block) => {
             return `- [${block.title}](/docs/blocks/${block.slug}.md) - ${block.description}`;

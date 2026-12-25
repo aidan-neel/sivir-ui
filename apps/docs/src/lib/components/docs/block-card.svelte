@@ -13,7 +13,7 @@
         class="relative block aspect-[16/10] overflow-hidden rounded-[var(--radius-xl)] border-[length:var(--border-size)] border-border bg-background transition-colors [transition-duration:var(--motion-duration-hover)] group-hover:border-foreground-muted/50 motion-reduce:transition-none"
     >
         <iframe
-            src={resolve('/blocks/[block]', { block: block.slug })}
+            src={`${resolve('/blocks/[block]', { block: block.slug })}?still`}
             title={`${block.title} block`}
             inert
             tabindex="-1"

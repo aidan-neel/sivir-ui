@@ -187,7 +187,7 @@ export function docsBreadcrumb(pathname: string): DocsLink[] {
     return group ? [{ href: group.href, label: group.heading }, current] : [current];
 }
 
-/** Every published docs page has a Markdown twin; draft blocks do not. */
+/** Every page in the docs sequence has a Markdown twin. */
 export function docsMarkdownHref(pathname: string): string | undefined {
     const published = docsSequence.some((link) => link.href === pathname);
     return published ? `${pathname}.md` : undefined;

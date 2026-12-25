@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { blocks, draftBlocks } from '#lib/blocks.js';
+import { blocks } from '#lib/blocks.js';
 import {
     changelogDocsMarkdown,
     changelogLlmMarkdown,
@@ -50,14 +50,14 @@ describe('docs release contracts', () => {
             .map((block) => block.slug)
             .sort((left, right) => left.localeCompare(right));
         const routes = directoryNames(resolve(root, 'apps/docs/src/routes/docs/blocks')).filter(
-            (name) => !/^[[(]/.test(name)
+            (name) => !name.startsWith('[')
         );
 
         expect(slugs).toEqual(directoryNames(resolve(root, 'packages/sivir/src/blocks')));
         expect(slugs).toEqual(routes);
     });
 
-    it('documents published blocks for agents and leaves drafts out', async () => {
+    it('documents every block for agents', async () => {
         const url = new URL('https://preview.example/');
         const index = await (
             (await getLlms({ url } as Parameters<typeof getLlms>[0])) as Response
@@ -75,12 +75,6 @@ describe('docs release contracts', () => {
             expect(blocksMarkdown()).toContain(`/docs/blocks/${slug}.md`);
             expect(index).toContain(`https://preview.example/docs/blocks/${slug}.md`);
             expect(sitemap).toContain(`<loc>https://preview.example/docs/blocks/${slug}</loc>`);
-        }
-        for (const { slug } of draftBlocks) {
-            expect(blockMarkdown(slug)).toBeUndefined();
-            expect(blocksMarkdown()).not.toContain(`/docs/blocks/${slug}`);
-            expect(index).not.toContain(`/docs/blocks/${slug}`);
-            expect(sitemap).not.toContain(`/docs/blocks/${slug}`);
         }
         expect(sitemap).not.toContain('<loc>https://preview.example/blocks/');
     });

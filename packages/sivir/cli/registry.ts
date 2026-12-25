@@ -84,7 +84,7 @@ export class ResolveError extends Error {}
  * Resolves requested component names into a full install plan, walking
  * transitive `components` dependencies. Requested names must be public;
  * internal components are reachable only as dependencies. `*` means every public
- * component; blocks are whole screens, so each one has to be asked for by name.
+ * component; blocks are screens and sections, so each one has to be asked for by name.
  */
 export function resolveInstallPlan(index: RegistryIndex, names: string[]): InstallPlan {
     const byName = new Map(index.components.map((c) => [c.name, c]));

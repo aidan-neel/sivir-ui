@@ -9,7 +9,7 @@
 
 export type RegistryComponent = {
     name: string;
-    /** Blocks are whole screens built from components, installed under `blocks/`. */
+    /** Blocks are screens and sections built from components, installed under `blocks/`. */
     kind: 'component' | 'block';
     version: string;
     visibility: 'public' | 'internal';

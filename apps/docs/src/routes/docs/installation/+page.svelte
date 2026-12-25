@@ -140,7 +140,7 @@
                                 <Typography.InlineCode>'*'</Typography.InlineCode>, with the quotes,
                                 to add everything, or
                                 <Typography.InlineCode>list</Typography.InlineCode>
-                                to see what’s available. Whole screens such as a
+                                to see what’s available. Blocks such as a
                                 <a
                                     href={resolve('/docs/blocks/login')}
                                     class="text-foreground underline underline-offset-2"

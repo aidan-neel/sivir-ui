@@ -109,7 +109,7 @@ The short `bunx @sivir-ui/svelte` form needs Bun 1.3.14 or later. On older Bun, 
 
 `init -y` copies `ui.css` and shared utilities into `src/lib/sivir`, writes `sivir.json`, installs missing base dependencies, and replaces `@import 'tailwindcss';` with an import of `ui.css` in the stylesheet `sv add tailwindcss` created (`src/routes/layout.css` or `src/app.css`). For any other stylesheet, make that replacement yourself. Without `-y`, `init` prompts for the directory and alias and confirms the dependency install and stylesheet edit. If `sivir.json` already exists, use its `dir` and `alias` instead of the defaults. Let the CLI resolve transitive Sivir dependencies, and add only the components the design needs.
 
-Blocks are whole screens that install by slug through the same command, for example `sivir add login`. They land in `blocks/<slug>` inside the Sivir directory with every component they use. They have no package export, so in a package-mode project build the screen from the package's components, using the block page's source as the reference.
+Blocks are screens and sections that install by slug through the same command, for example `sivir add login`. They land in `blocks/<slug>` inside the Sivir directory with every component they use. They have no package export, so in a package-mode project build it from the package's components, using the block page's source as the reference.
 
 `sivir list` prints installable component slugs, block slugs, and built-in theme slugs. `sivir add theme <slug>` writes `theme.css` into the Sivir directory; import it after `ui.css`.
 

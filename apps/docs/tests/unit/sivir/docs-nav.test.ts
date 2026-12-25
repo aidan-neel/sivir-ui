@@ -63,6 +63,5 @@ describe('docs navigation', () => {
     it('offers Markdown only for published pages', () => {
         expect(docsMarkdownHref('/docs/components/tabs')).toBe('/docs/components/tabs.md');
         expect(docsMarkdownHref('/docs/blocks/login')).toBe('/docs/blocks/login.md');
-        expect(docsMarkdownHref('/docs/blocks/thread')).toBeUndefined();
     });
 });

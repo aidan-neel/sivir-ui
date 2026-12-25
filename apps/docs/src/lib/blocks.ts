@@ -10,11 +10,7 @@ export const blocks: Block[] = [
         title: 'Login',
         description:
             'A sign-in page with Google and GitHub, email and password, field errors, and a pending state.'
-    }
-];
-
-/** Listed and served only by the dev server until they ship through the CLI. */
-export const draftBlocks: Block[] = [
+    },
     {
         slug: 'thread',
         title: 'Thread',
@@ -25,7 +21,7 @@ export const draftBlocks: Block[] = [
         slug: 'agent',
         title: 'Agent',
         description:
-            'A coding agent that thinks, reads the code, edits a file, reruns failing tests until they pass, and reports what changed.'
+            'A coding agent’s run: its plan, each search, read, edit and command as it happens, a streamed report, and the files it changed.'
     }
 ];
 

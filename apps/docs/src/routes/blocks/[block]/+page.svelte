@@ -1,14 +1,10 @@
 <script lang="ts">
-    import type { Component } from 'svelte';
     import type { PageProps } from './$types';
+    import AgentDemo from './agent-demo.svelte';
     import LoginDemo from './login-demo.svelte';
+    import ThreadDemo from './thread-demo.svelte';
 
     const { data }: PageProps = $props();
-
-    const demos: Record<string, Component> = {
-        login: LoginDemo
-    };
-    const Demo = $derived(demos[data.block.slug]);
 </script>
 
 <svelte:head>
@@ -16,4 +12,10 @@
     <meta name="robots" content="noindex" />
 </svelte:head>
 
-<Demo />
+{#if data.block.slug === 'thread'}
+    <ThreadDemo still={data.still} />
+{:else if data.block.slug === 'agent'}
+    <AgentDemo still={data.still} />
+{:else}
+    <LoginDemo />
+{/if}

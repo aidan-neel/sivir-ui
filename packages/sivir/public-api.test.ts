@@ -363,7 +363,7 @@ describe('public API contract (v1 freeze)', () => {
             .filter((entry) => entry.kind === 'block' && entry.visibility === 'public')
             .map((entry) => entry.name);
 
-        expect(blockNames).toEqual(['login']);
+        expect(blockNames).toEqual(['agent', 'login', 'thread']);
     });
 
     test('the panel surface is a stylesheet contract, not a shared class string', async () => {

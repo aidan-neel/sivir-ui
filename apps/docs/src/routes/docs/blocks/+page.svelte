@@ -8,7 +8,7 @@
     <title>Sivir · Blocks</title>
     <meta
         name="description"
-        content="Whole screens built from Sivir components. Add one with the CLI, then edit the source."
+        content="Screens and sections built from Sivir components. Add one with the CLI, then edit the source."
     />
 </svelte:head>
 
@@ -16,7 +16,8 @@
     <header>
         <Typography.H1 class="m-0">Blocks</Typography.H1>
         <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
-            Whole screens built from Sivir components. Add one with the CLI, then edit the source.
+            Screens and sections built from Sivir components. Add one with the CLI, then edit the
+            source.
         </Typography.Text>
     </header>
 

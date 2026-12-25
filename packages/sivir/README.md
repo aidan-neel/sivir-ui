@@ -4,8 +4,8 @@ Svelte 5 and Tailwind CSS v4 component library, inspired by shadcn/ui.
 
 Install the package and import components from it. To own the source instead, use the
 `sivir` CLI that ships in this package: run `sivir init`, then `sivir add <component>`.
-See https://sivir.dev/docs/installation. The CLI also installs blocks, whole screens such as
-a login page: see https://sivir.dev/docs/blocks.
+See https://sivir.dev/docs/installation. The CLI also installs blocks, screens and sections
+such as a login page: see https://sivir.dev/docs/blocks.
 
 ## Requirements
 
