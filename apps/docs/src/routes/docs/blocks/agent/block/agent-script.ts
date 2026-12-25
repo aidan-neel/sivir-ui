@@ -5,7 +5,6 @@ export type AgentCallKind = 'search' | 'read' | 'edit' | 'run';
 export type AgentCall = {
     id: string;
     kind: AgentCallKind;
-    status: string;
     liveAction: string;
     doneAction: string;
     target: string;
@@ -31,13 +30,10 @@ export const question =
 export const thought =
     'Five requests a minute means the sixth should get a 429, so the limiter is probably off by one. I’ll find where it counts hits in the window and check the tests before changing anything.';
 
-export const toolSummary = 'Read 2 files, edited 1, ran tests twice';
-
 export const calls: AgentCall[] = [
     {
         id: 'search',
         kind: 'search',
-        status: 'Searching the codebase',
         liveAction: 'Searching',
         doneAction: 'Searched',
         target: 'rateLimit(',
@@ -46,7 +42,6 @@ export const calls: AgentCall[] = [
     {
         id: 'read-limiter',
         kind: 'read',
-        status: 'Reading rate-limit.ts',
         liveAction: 'Reading',
         doneAction: 'Read',
         target: limiterFile,
@@ -55,7 +50,6 @@ export const calls: AgentCall[] = [
     {
         id: 'read-tests',
         kind: 'read',
-        status: 'Reading the tests',
         liveAction: 'Reading',
         doneAction: 'Read',
         target: 'src/lib/rate-limit.test.ts',
@@ -64,7 +58,6 @@ export const calls: AgentCall[] = [
     {
         id: 'edit-limit',
         kind: 'edit',
-        status: 'Editing rate-limit.ts',
         liveAction: 'Editing',
         doneAction: 'Edited',
         target: limiterFile,
@@ -104,7 +97,6 @@ export const calls: AgentCall[] = [
     {
         id: 'test-failed',
         kind: 'run',
-        status: 'Running tests',
         liveAction: 'Running',
         doneAction: 'Ran',
         target: testCommand,
@@ -123,7 +115,6 @@ export const calls: AgentCall[] = [
     {
         id: 'edit-prune',
         kind: 'edit',
-        status: 'Dropping expired hits',
         liveAction: 'Editing',
         doneAction: 'Edited',
         target: limiterFile,
@@ -157,7 +148,6 @@ export const calls: AgentCall[] = [
     {
         id: 'test-passed',
         kind: 'run',
-        status: 'Running tests again',
         liveAction: 'Running',
         doneAction: 'Ran',
         target: testCommand,

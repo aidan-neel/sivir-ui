@@ -7,22 +7,12 @@
     import * as Message from '@sivir-ui/svelte/components/message';
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
     import { ResponseStream } from '@sivir-ui/svelte/components/response-stream';
-    import { Spinner } from '@sivir-ui/svelte/components/spinner';
     import * as Tool from '@sivir-ui/svelte/components/tool';
     import { getCssDuration, themedSlide } from '@sivir-ui/svelte/transition';
     import { onDestroy } from 'svelte';
     import { cubicOut } from 'svelte/easing';
-    import { SvelteSet } from 'svelte/reactivity';
     import type { TransitionConfig } from 'svelte/transition';
-    import {
-        type AgentCall,
-        answer,
-        calls,
-        changedFiles,
-        question,
-        thought,
-        toolSummary
-    } from './agent-script';
+    import { type AgentCall, answer, calls, changedFiles, question, thought } from './agent-script';
 
     type Stage = 'thinking' | 'working' | 'answering' | 'done';
 
@@ -32,11 +22,10 @@
     let finished = $state(0);
     let answerIndex = $state(-1);
     let answerDone = $state(0);
+    let selected = $state<string>();
 
-    const openCalls = new SvelteSet<string>();
     const timers = new Set<ReturnType<typeof setTimeout>>();
 
-    const status = $derived(calls[started - 1]?.status ?? 'Working');
     const changedLabel = $derived(
         changedFiles.length === 1 ? '1 file changed' : `${changedFiles.length} files changed`
     );
@@ -85,13 +74,14 @@
             finished += 1;
 
             if (done.open) {
-                openCalls.add(done.id);
+                selected = done.id;
             }
         }
 
         if (started === calls.length) {
             later(600, () => {
                 stage = 'answering';
+                selected = undefined;
                 later(300, () => {
                     answerIndex = 0;
                 });
@@ -135,10 +125,8 @@
     });
 </script>
 
-{#snippet callIcon(call: AgentCall, live: boolean)}
-    {#if live}
-        <Spinner size={14} aria-hidden="true" />
-    {:else if call.kind === 'search'}
+{#snippet callIcon(call: AgentCall)}
+    {#if call.kind === 'search'}
         <Search />
     {:else if call.kind === 'read'}
         <FileText />
@@ -175,57 +163,49 @@
 
             {#if started > 0}
                 <div in:blockIn>
-                    <Tool.Root running={stage === 'working'}>
-                        <Tool.Trigger {status} summary={toolSummary} />
-                        <Tool.Content>
+                    <Tool.Root running={stage === 'working'} bind:value={selected}>
+                        <Tool.Strip>
                             {#each calls.slice(0, started) as call, index (call.id)}
                                 {@const state = callState(call, index)}
-                                {@const live = state === 'running'}
-                                {#if call.diff}
-                                    <Tool.Call
-                                        action={live ? call.liveAction : call.doneAction}
-                                        target={call.target}
-                                        {state}
-                                        open={openCalls.has(call.id)}
-                                    >
-                                        {#snippet icon()}
-                                            {@render callIcon(call, live)}
-                                        {/snippet}
-                                        <FileDiff.Root
-                                            file={call.target}
-                                            lang="ts"
-                                            diff={call.diff}
-                                        />
-                                    </Tool.Call>
-                                {:else if call.output}
-                                    <Tool.Call
-                                        action={live ? call.liveAction : call.doneAction}
-                                        target={call.target}
-                                        {state}
-                                        open={openCalls.has(call.id)}
-                                    >
-                                        {#snippet icon()}
-                                            {@render callIcon(call, live)}
-                                        {/snippet}
-                                        <Tool.Output>
-                                            <pre
-                                                class="m-0 font-mono text-xs leading-5 whitespace-pre-wrap"
-                                            >{call.output}</pre>
-                                        </Tool.Output>
-                                    </Tool.Call>
-                                {:else}
-                                    <Tool.Call
-                                        action={live ? call.liveAction : call.doneAction}
-                                        target={call.target}
-                                        {state}
-                                    >
-                                        {#snippet icon()}
-                                            {@render callIcon(call, live)}
-                                        {/snippet}
-                                    </Tool.Call>
-                                {/if}
+                                <Tool.Call
+                                    value={call.id}
+                                    action={state === 'running' ? call.liveAction : call.doneAction}
+                                    target={call.target}
+                                    {state}
+                                >
+                                    {#snippet icon()}
+                                        {@render callIcon(call)}
+                                    {/snippet}
+                                </Tool.Call>
                             {/each}
-                        </Tool.Content>
+                            <Tool.Time />
+                        </Tool.Strip>
+                        {#each calls.slice(0, finished) as call (call.id)}
+                            {#if call.diff}
+                                <Tool.Detail value={call.id}>
+                                    <FileDiff.Root lang="ts">
+                                        <FileDiff.Content>
+                                            {#each call.diff as line, index (index)}
+                                                <FileDiff.Row
+                                                    type={line.type}
+                                                    oldLine={line.oldLineNumber}
+                                                    newLine={line.newLineNumber}
+                                                    code={line.content}
+                                                />
+                                            {/each}
+                                        </FileDiff.Content>
+                                    </FileDiff.Root>
+                                </Tool.Detail>
+                            {:else if call.output}
+                                <Tool.Detail value={call.id}>
+                                    <Tool.Output>
+                                        <pre
+                                            class="m-0 font-mono text-xs leading-5 whitespace-pre-wrap"
+                                        >{call.output}</pre>
+                                    </Tool.Output>
+                                </Tool.Detail>
+                            {/if}
+                        {/each}
                     </Tool.Root>
                 </div>
             {/if}

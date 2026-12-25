@@ -413,14 +413,15 @@ export { Toggle } from './components/toggle';
 export type { ToggleGroupItemProps, ToggleGroupProps } from './components/toggle-group';
 export * as ToggleGroup from './components/toggle-group';
 export type {
+    ToolActionsProps,
     ToolCallProps,
-    ToolContentProps,
+    ToolDetailProps,
     ToolInputProps,
     ToolOutputProps,
     ToolRootProps,
     ToolState,
-    ToolTriggerProps,
-    ToolTriggerState
+    ToolStripProps,
+    ToolTimeProps
 } from './components/tool';
 export * as Tool from './components/tool';
 export type {

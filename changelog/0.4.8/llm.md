@@ -27,3 +27,17 @@ Show queued messages with `Composer.Shelf`, `Composer.ShelfHeader` and `Composer
 `Composer.Menu` opens when `trigger` starts a word at the caret. Use one Menu per trigger. `Composer.MenuItem` inserts the trigger plus its `value`. Set `insert={false}` for commands that should run instead, and handle them in `onSelect`. For remote results set `filter={false}` and load from `onQueryChange`.
 
 The `mentions` prop on `Composer.Input` only highlights text. The value stays a plain string such as `Fix @cart.ts`, so read mentions from the submitted text. Do not build a contenteditable or overlay your own chips. An `icon` covers the first character, so give one only to wide triggers such as `@`.
+
+# Tool structure
+
+A run is now a strip of tiles instead of a collapsible list. `Tool.Root` contains one `Tool.Strip`, followed by any `Tool.Detail` parts. Inside Strip go `Tool.Call`, then `Tool.Actions` when a call needs approval, then `Tool.Time`.
+
+Delete `Tool.Trigger` and `Tool.Content`. There is no summary line to write any more, and nothing collapses the whole run. Replace `open` on Root with `value`, which names the one selected call, or leave it out to start with nothing selected.
+
+A `complete` call is only an icon until it is hovered or selected, so give every call an `icon` snippet that says what kind of step it is. Without one, finished calls are identical dots. `running`, `approval` and `error` calls always show their `action` and `target`. Write `action` in the matching tense, such as Reading while it runs and Read afterwards.
+
+Children of `Tool.Call` are now a short result beside the target, such as `+5 −1`. Old markup that nests `Tool.Input` or `Tool.Output` in a call still type-checks but squeezes them into the tile. Move them into `<Tool.Detail value="x">` next to the strip and set the same `value` on the call. A FileDiff inside Detail loses its own border.
+
+Group repeated steps yourself: render one call with `count={3}` and list the targets in `target`. Tool does not merge calls.
+
+Do not use Tool for steps whose notes must stay visible. Use `Reasoning.Steps` for that.

@@ -478,16 +478,15 @@ export const componentAnatomy = {
         { name: 'ToggleGroup.Item', description: 'Defines a toggle group option.' }
     ],
     tool: [
+        { name: 'Tool.Root', description: 'Times the run and tracks which call is selected.' },
+        { name: 'Tool.Strip', description: 'Lays the calls out on one line that wraps.' },
         {
-            name: 'Tool.Root',
-            description: 'Times the group while running and controls visibility.'
+            name: 'Tool.Call',
+            description: 'Shows one step as an icon, and as a label while it runs or is selected.'
         },
-        {
-            name: 'Tool.Trigger',
-            description: 'Shows an optional icon, the live status, and timer, then the summary.'
-        },
-        { name: 'Tool.Content', description: 'Lists the calls on a rail.' },
-        { name: 'Tool.Call', description: 'Shows one call with its icon, action, and target.' },
+        { name: 'Tool.Actions', description: 'Holds the buttons for a call that needs approval.' },
+        { name: 'Tool.Time', description: 'Shows how long the run has taken.' },
+        { name: 'Tool.Detail', description: 'Opens under the strip when its call is selected.' },
         { name: 'Tool.Input', description: 'Shows the arguments a call was made with.' },
         { name: 'Tool.Output', description: 'Shows what a call returned.' }
     ],

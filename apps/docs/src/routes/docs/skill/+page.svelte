@@ -1,8 +1,8 @@
 <script lang="ts">
     import { CopyButton } from '@sivir-ui/svelte/components/copy-button';
     import * as Message from '@sivir-ui/svelte/components/message';
+    import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
     import * as Tabs from '@sivir-ui/svelte/components/tabs';
-    import * as Tool from '@sivir-ui/svelte/components/tool';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import DocsSection from '#lib/components/docs/docs-section.svelte';
     import InstallCommand from '#lib/components/install-command.svelte';
@@ -85,45 +85,39 @@
             <Message.Root from="user">
                 <Message.Content class="bg-card">{prompts[0]}</Message.Content>
             </Message.Root>
-            <Tool.Root open>
-                <Tool.Trigger summary="Built the support chat" />
-                <Tool.Content>
-                    <Tool.Call action="Checked" target="package.json" open>
-                        <p class={noteClass}>
-                            Finds out if you use the package or copied source, and which version.
-                        </p>
-                    </Tool.Call>
-                    <Tool.Call action="Read" target="composer.md, conversation.md" open>
-                        <p class={noteClass}>
-                            Reads <a class={linkClass} href="/llms.txt">llms.txt</a>, then each
-                            component’s page before using it.
-                        </p>
-                    </Tool.Call>
-                    <Tool.Call action="Added" target="composer conversation message" open>
-                        <p class={noteClass}>
-                            Picks components with the
-                            <a class={linkClass} href="/docs/component-selection.md"
-                                >selection guide</a
-                            >
-                            and installs them the way your project already does.
-                        </p>
-                    </Tool.Call>
-                    <Tool.Call action="Wrote" target="src/routes/support/+page.svelte" open>
-                        <p class={noteClass}>
-                            Follows the
-                            <a class={linkClass} href="/docs/design-language.md"
-                                >design language</a
-                            >, or your app’s own style when it has one.
-                        </p>
-                    </Tool.Call>
-                    <Tool.Call action="Opened" target="localhost:5173/support" open>
-                        <p class={noteClass}>
-                            Checks light and dark mode at desktop and phone widths before reporting
-                            back.
-                        </p>
-                    </Tool.Call>
-                </Tool.Content>
-            </Tool.Root>
+            <Reasoning.Steps>
+                <Reasoning.Step title="Checked package.json">
+                    <p class={noteClass}>
+                        Finds out if you use the package or copied source, and which version.
+                    </p>
+                </Reasoning.Step>
+                <Reasoning.Step title="Read composer.md, conversation.md">
+                    <p class={noteClass}>
+                        Reads <a class={linkClass} href="/llms.txt">llms.txt</a>, then each
+                        component’s page before using it.
+                    </p>
+                </Reasoning.Step>
+                <Reasoning.Step title="Added composer conversation message">
+                    <p class={noteClass}>
+                        Picks components with the
+                        <a class={linkClass} href="/docs/component-selection.md">selection guide</a>
+                        and installs them the way your project already does.
+                    </p>
+                </Reasoning.Step>
+                <Reasoning.Step title="Wrote src/routes/support/+page.svelte">
+                    <p class={noteClass}>
+                        Follows the
+                        <a class={linkClass} href="/docs/design-language.md">design language</a>, or
+                        your app’s own style when it has one.
+                    </p>
+                </Reasoning.Step>
+                <Reasoning.Step title="Opened localhost:5173/support">
+                    <p class={noteClass}>
+                        Checks light and dark mode at desktop and phone widths before reporting
+                        back.
+                    </p>
+                </Reasoning.Step>
+            </Reasoning.Steps>
         </div>
     </DocsSection>
 

@@ -1,6 +1,11 @@
 <script lang="ts">
+    import FileText from '@lucide/svelte/icons/file-text';
+    import Globe from '@lucide/svelte/icons/globe';
+    import Pencil from '@lucide/svelte/icons/pencil';
     import Plus from '@lucide/svelte/icons/plus';
     import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+    import Search from '@lucide/svelte/icons/search';
+    import Terminal from '@lucide/svelte/icons/terminal';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Composer from '@sivir-ui/svelte/components/composer';
     import * as Conversation from '@sivir-ui/svelte/components/conversation';
@@ -175,6 +180,26 @@
     onDestroy(clearTimer);
 </script>
 
+{#snippet globeIcon()}
+    <Globe />
+{/snippet}
+
+{#snippet searchIcon()}
+    <Search />
+{/snippet}
+
+{#snippet fileIcon()}
+    <FileText />
+{/snippet}
+
+{#snippet pencilIcon()}
+    <Pencil />
+{/snippet}
+
+{#snippet terminalIcon()}
+    <Terminal />
+{/snippet}
+
 <div class="flex h-full min-h-0 flex-col gap-4">
     <Conversation.Root class="min-h-0 flex-1">
         <Conversation.Content aria-label="Agent conversation">
@@ -196,25 +221,43 @@
                             </p>
                         </Reasoning.Content>
                     </Reasoning.Root>
-                    <Tool.Root>
-                        <Tool.Trigger
-                            summary="Queried traces, searched once, read 2 files, ran 1 command"
-                        />
-                        <Tool.Content>
-                            <Tool.Call action="Queried traces" target="service:checkout last 6h">
-                                <Tool.Output>
-                                    <pre class="font-mono text-xs leading-5">{traceOutput}</pre>
-                                </Tool.Output>
-                            </Tool.Call>
-                            <Tool.Call action="Searched" target="verifyAddress(" />
-                            <Tool.Call action="Read" target="src/checkout/place-order.ts" />
-                            <Tool.Call action="Read" target="src/queue/review.ts" />
-                            <Tool.Call action="Ran" target="git log --oneline web-2417..web-2418">
-                                <Tool.Output>
-                                    <pre class="font-mono text-xs leading-5">{gitOutput}</pre>
-                                </Tool.Output>
-                            </Tool.Call>
-                        </Tool.Content>
+                    <Tool.Root duration={23} value="traces">
+                        <Tool.Strip>
+                            <Tool.Call
+                                value="traces"
+                                action="Queried"
+                                target="service:checkout last 6h"
+                                icon={globeIcon}
+                            />
+                            <Tool.Call
+                                action="Searched"
+                                target="verifyAddress("
+                                icon={searchIcon}
+                            />
+                            <Tool.Call
+                                action="Read"
+                                target="place-order.ts, review.ts"
+                                count={2}
+                                icon={fileIcon}
+                            />
+                            <Tool.Call
+                                value="log"
+                                action="Ran"
+                                target="git log --oneline web-2417..web-2418"
+                                icon={terminalIcon}
+                            />
+                            <Tool.Time />
+                        </Tool.Strip>
+                        <Tool.Detail value="traces">
+                            <Tool.Output>
+                                <pre class="font-mono text-xs leading-5">{traceOutput}</pre>
+                            </Tool.Output>
+                        </Tool.Detail>
+                        <Tool.Detail value="log">
+                            <Tool.Output>
+                                <pre class="font-mono text-xs leading-5">{gitOutput}</pre>
+                            </Tool.Output>
+                        </Tool.Detail>
                     </Tool.Root>
                     <Markdown content={finding} />
                 </Message.Content>
@@ -229,23 +272,40 @@
             <Message.Root from="assistant">
                 <Message.Content class="space-y-4">
                     <TaskSteps steps={patchSteps} current={patchSteps.length} label="Patch plan" />
-                    <Tool.Root>
-                        <Tool.Trigger summary="Edited 2 files, ran tests twice" />
-                        <Tool.Content>
-                            <Tool.Call action="Edited" target="src/checkout/place-order.ts" />
-                            <Tool.Call action="Edited" target="src/queue/review.ts" />
-                            <Tool.Call action="Ran" target="bun test checkout" state="error">
-                                <Tool.Output>
-                                    <pre class="font-mono text-xs leading-5">{failedTest}</pre>
-                                </Tool.Output>
-                            </Tool.Call>
-                            <Tool.Call action="Edited" target="src/queue/review.ts" />
-                            <Tool.Call action="Ran" target="bun test checkout">
-                                <Tool.Output>
-                                    <pre class="font-mono text-xs leading-5">{passedTest}</pre>
-                                </Tool.Output>
-                            </Tool.Call>
-                        </Tool.Content>
+                    <Tool.Root duration={64}>
+                        <Tool.Strip>
+                            <Tool.Call
+                                action="Edited"
+                                target="place-order.ts, review.ts"
+                                count={2}
+                                icon={pencilIcon}
+                            />
+                            <Tool.Call
+                                value="failed"
+                                action="Ran"
+                                target="bun test checkout"
+                                state="error"
+                                icon={terminalIcon}
+                            />
+                            <Tool.Call action="Edited" target="review.ts" icon={pencilIcon} />
+                            <Tool.Call
+                                value="passed"
+                                action="Ran"
+                                target="bun test checkout"
+                                icon={terminalIcon}
+                            />
+                            <Tool.Time />
+                        </Tool.Strip>
+                        <Tool.Detail value="failed">
+                            <Tool.Output>
+                                <pre class="font-mono text-xs leading-5">{failedTest}</pre>
+                            </Tool.Output>
+                        </Tool.Detail>
+                        <Tool.Detail value="passed">
+                            <Tool.Output>
+                                <pre class="font-mono text-xs leading-5">{passedTest}</pre>
+                            </Tool.Output>
+                        </Tool.Detail>
                     </Tool.Root>
                     <FileDiff.Root
                         file="src/checkout/place-order.ts"
@@ -335,14 +395,15 @@
                 <Message.Root from="assistant">
                     <Message.Content class="space-y-4">
                         <Tool.Root running={shipping}>
-                            <Tool.Trigger status="Running 1 command" summary="Ran 1 command" />
-                            <Tool.Content>
+                            <Tool.Strip>
                                 <Tool.Call
                                     action={shipping ? 'Running' : 'Ran'}
                                     target={shipChoice.target}
                                     state={shipping ? 'running' : 'complete'}
+                                    icon={terminalIcon}
                                 />
-                            </Tool.Content>
+                                <Tool.Time />
+                            </Tool.Strip>
                         </Tool.Root>
                         {#if !shipping}
                             <p>{shipChoice.result}</p>

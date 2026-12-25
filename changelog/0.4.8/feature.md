@@ -8,3 +8,5 @@
 - `Composer.Shelf` shows queued messages on top of the input, with controls on each row.
 - `Composer.Menu` suggests files, skills, or anything else as you type `@`, `/`, or your own trigger, with full keyboard support.
 - `Composer.Input` takes a `mentions` list and shows matching text as tinted chips.
+- Tool is redesigned. Each finished step is an icon tile that names itself on hover and widens when selected, with its diff or output opening below.
+- `Tool.Call` has an `approval` state and a `count` for repeated steps. `Tool.Actions` holds the Allow and Deny buttons, and `Tool.Time` shows the elapsed time.

@@ -1,85 +1,102 @@
 import { fireEvent, render } from '@testing-library/svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import ToolFixture from '../../fixtures/ToolFixture.svelte';
 
+function label(call: HTMLElement) {
+    return call.querySelector('[data-ui="tool-call-label"]');
+}
+
 describe('Tool', () => {
-    it('shimmers the live status and opens while running', () => {
-        const { container } = render(ToolFixture, {
-            props: {
-                running: true
-            }
-        });
-        const trigger = container.querySelector('[data-ui="tool-trigger"]');
+    it('lists the calls as named steps', () => {
+        const { getByRole, getAllByRole } = render(ToolFixture);
 
-        expect(container.querySelector('.sivir-tool-shimmer')).toHaveTextContent(
-            'Checking the deployment'
-        );
-        expect(trigger).toHaveAttribute('aria-expanded', 'true');
-        expect(container.querySelector('[data-ui="tool"]')).toHaveAttribute('aria-busy', 'true');
+        expect(getByRole('list', { name: 'Steps' })).toBeInTheDocument();
+        expect(getAllByRole('button').map((call) => call.textContent)).toEqual([
+            expect.stringMatching(/Ran\s*vercel inspect/),
+            expect.stringMatching(/Read\s*vercel\.json/)
+        ]);
     });
 
-    it('settles into the summary once running ends', () => {
-        const { container } = render(ToolFixture);
+    it('keeps a finished call as an icon until it is selected', async () => {
+        const onValueChange = vi.fn();
+        const { getByRole } = render(ToolFixture, { props: { onValueChange } });
+        const call = getByRole('button', { name: /vercel inspect/ });
 
-        expect(container.querySelector('[data-ui="tool-trigger"]')).toHaveTextContent(
-            'Checked the deployment'
-        );
-        expect(container.querySelector('.sivir-tool-shimmer')).not.toBeInTheDocument();
-        expect(container.querySelector('[data-ui="tool"]')).toHaveAttribute('aria-busy', 'false');
+        expect(label(call)).toHaveAttribute('data-open', 'false');
+        expect(call).toHaveAttribute('aria-expanded', 'false');
+
+        await fireEvent.click(call);
+        expect(label(call)).toHaveAttribute('data-open', 'true');
+        expect(call).toHaveAttribute('aria-expanded', 'true');
+        expect(onValueChange).toHaveBeenLastCalledWith('inspect');
+
+        await fireEvent.click(call);
+        expect(label(call)).toHaveAttribute('data-open', 'false');
+        expect(onValueChange).toHaveBeenLastCalledWith(undefined);
     });
 
-    it('starts collapsed and keeps content mounted after the first open', async () => {
-        const { container, getByRole } = render(ToolFixture);
-        const trigger = getByRole('button', {
-            name: /Checked the deployment/
-        });
+    it('selects one call at a time', async () => {
+        const { getByRole } = render(ToolFixture, { props: { value: 'inspect' } });
+        const first = getByRole('button', { name: /vercel inspect/ });
+        const second = getByRole('button', { name: /vercel\.json/ });
 
-        expect(trigger).toHaveAttribute('aria-expanded', 'false');
-        expect(container.querySelector('[data-ui="tool-call"]')).not.toBeInTheDocument();
+        expect(first).toHaveAttribute('aria-expanded', 'true');
 
-        await fireEvent.click(trigger);
-        expect(trigger).toHaveAttribute('aria-expanded', 'true');
-        expect(container.querySelector('[data-ui="tool-call"]')).toBeInTheDocument();
-
-        await fireEvent.click(trigger);
-        expect(trigger).toHaveAttribute('aria-expanded', 'false');
-        expect(container.querySelector('[data-ui="tool-call"]')).toBeInTheDocument();
+        await fireEvent.click(second);
+        expect(first).toHaveAttribute('aria-expanded', 'false');
+        expect(second).toHaveAttribute('aria-expanded', 'true');
     });
 
-    it('marks a failed call', () => {
-        const { container } = render(ToolFixture, {
-            props: {
-                open: true,
-                callState: 'error'
-            }
-        });
-        const call = container.querySelector('[data-ui="tool-call"]');
+    it.each([
+        ['running', /vercel inspect/],
+        ['approval', /vercel inspect\s*, needs approval/],
+        ['error', /vercel inspect\s*, failed/]
+    ] as const)('spells out a call that is in the %s state', (callState, name) => {
+        const { getByRole } = render(ToolFixture, { props: { callState } });
+        const call = getByRole('button', { name });
 
-        expect(call).toHaveAttribute('data-state', 'error');
-        expect(call).toHaveTextContent('Failed');
+        expect(label(call)).toHaveAttribute('data-open', 'true');
+        expect(call).toHaveAttribute('aria-disabled', 'true');
+        expect(call).not.toHaveAttribute('aria-expanded');
     });
 
-    it('renders a static row without details and a toggle with details', async () => {
-        const { container, rerender, getByRole } = render(ToolFixture, {
-            props: {
-                open: true
-            }
+    it('opens the detail of the selected call and keeps it mounted', async () => {
+        const { container, getByRole } = render(ToolFixture, {
+            props: { withDetail: true, callState: 'error' }
         });
+        const call = getByRole('button', { name: /vercel inspect/ });
+        const detail = container.querySelector('[data-ui="tool-detail"]');
 
-        expect(container.querySelector('[data-ui="tool-call"] button')).not.toBeInTheDocument();
+        expect(call).toHaveAttribute('aria-controls', detail?.id);
+        expect(detail).toHaveAttribute('inert');
+        expect(container.querySelector('[data-ui="tool-output"]')).not.toBeInTheDocument();
 
-        await rerender({
-            open: true,
-            withDetails: true
-        });
-
-        const row = getByRole('button', {
-            name: /vercel inspect/
-        });
-
-        expect(row).toHaveAttribute('aria-expanded', 'false');
-        await fireEvent.click(row);
-        expect(row).toHaveAttribute('aria-expanded', 'true');
+        await fireEvent.click(call);
+        expect(detail).not.toHaveAttribute('inert');
         expect(container.querySelector('[data-ui="tool-output"]')).toHaveTextContent('Ready');
+
+        await fireEvent.click(call);
+        expect(detail).toHaveAttribute('inert');
+        expect(container.querySelector('[data-ui="tool-output"]')).toBeInTheDocument();
+    });
+
+    it('shows a count only for repeated calls', async () => {
+        const { container, rerender } = render(ToolFixture, { props: { count: 1 } });
+
+        expect(container.querySelector('[data-ui="tool-call-count"]')).not.toBeInTheDocument();
+
+        await rerender({ count: 3 });
+        expect(container.querySelector('[data-ui="tool-call-count"]')).toHaveTextContent('3');
+    });
+
+    it('shows how long the run took, once it reaches a second', async () => {
+        const { container, rerender } = render(ToolFixture, { props: { duration: 72 } });
+
+        expect(container.querySelector('[data-ui="tool-time"]')).toHaveTextContent(
+            'Worked for 1m 12s'
+        );
+
+        await rerender({ duration: 0 });
+        expect(container.querySelector('[data-ui="tool-time"]')).not.toBeInTheDocument();
     });
 });

@@ -1,7 +1,11 @@
 <script lang="ts">
+    import FilePlus from '@lucide/svelte/icons/file-plus';
+    import FileText from '@lucide/svelte/icons/file-text';
     import Plus from '@lucide/svelte/icons/plus';
+    import Search from '@lucide/svelte/icons/search';
     import Settings from '@lucide/svelte/icons/settings';
     import SquarePen from '@lucide/svelte/icons/square-pen';
+    import Terminal from '@lucide/svelte/icons/terminal';
     import * as Avatar from '@sivir-ui/svelte/components/avatar';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Composer from '@sivir-ui/svelte/components/composer';
@@ -317,6 +321,22 @@
     }
 </script>
 
+{#snippet searchIcon()}
+    <Search />
+{/snippet}
+
+{#snippet fileIcon()}
+    <FileText />
+{/snippet}
+
+{#snippet createIcon()}
+    <FilePlus />
+{/snippet}
+
+{#snippet terminalIcon()}
+    <Terminal />
+{/snippet}
+
 <div class="flex flex-col gap-3">
     {#if themePicker}
         <div
@@ -441,43 +461,48 @@
 
                             <Message.Root from="assistant">
                                 <Message.Content class="space-y-4">
-                                    <Tool.Root>
-                                        <Tool.Trigger summary="Searched twice, read 3 files" />
-                                        <Tool.Content>
-                                            <Tool.Call action="Searched" target="authenticate(" />
+                                    <Tool.Root duration={14}>
+                                        <Tool.Strip>
                                             <Tool.Call
                                                 action="Searched"
-                                                target="redis.createClient"
+                                                target="authenticate(, redis.createClient"
+                                                count={2}
+                                                icon={searchIcon}
                                             />
-                                            <Tool.Call action="Read" target="src/app.ts" />
                                             <Tool.Call
                                                 action="Read"
-                                                target="src/middleware/auth.ts"
+                                                target="app.ts, auth.ts, redis.ts"
+                                                count={3}
+                                                icon={fileIcon}
                                             />
-                                            <Tool.Call action="Read" target="src/lib/redis.ts" />
-                                        </Tool.Content>
+                                            <Tool.Time />
+                                        </Tool.Strip>
                                     </Tool.Root>
                                     <Markdown content={findings} />
                                     <FileDiff.Root file="src/app.ts" lang="ts" {diff} />
-                                    <Tool.Root>
-                                        <Tool.Trigger summary="Created 2 files, ran 1 command" />
-                                        <Tool.Content>
+                                    <Tool.Root duration={41} value="test">
+                                        <Tool.Strip>
                                             <Tool.Call
                                                 action="Created"
-                                                target="src/middleware/rate-limit.ts"
+                                                target="rate-limit.ts, rate-limit.test.ts"
+                                                count={2}
+                                                icon={createIcon}
                                             />
                                             <Tool.Call
-                                                action="Created"
-                                                target="test/rate-limit.test.ts"
+                                                value="test"
+                                                action="Ran"
+                                                target="bun test api"
+                                                icon={terminalIcon}
                                             />
-                                            <Tool.Call action="Ran" target="bun test api">
-                                                <Tool.Output>
-                                                    <pre
-                                                        class="font-mono text-xs leading-5"
-                                                    >{testOutput}</pre>
-                                                </Tool.Output>
-                                            </Tool.Call>
-                                        </Tool.Content>
+                                            <Tool.Time />
+                                        </Tool.Strip>
+                                        <Tool.Detail value="test">
+                                            <Tool.Output>
+                                                <pre
+                                                    class="font-mono text-xs leading-5"
+                                                >{testOutput}</pre>
+                                            </Tool.Output>
+                                        </Tool.Detail>
                                     </Tool.Root>
                                     <Markdown content={summary} />
                                 </Message.Content>
@@ -513,17 +538,15 @@
                             >
                                 <Message.Content class="space-y-4">
                                     <Tool.Root running={!followUp.done}>
-                                        <Tool.Trigger
-                                            status="Running tests"
-                                            summary="Edited 1 file, ran 1 command"
-                                        />
-                                        <Tool.Content>
+                                        <Tool.Strip>
                                             <Tool.Call
                                                 action={followUp.done ? 'Ran' : 'Running'}
                                                 target={`bun test ${active.repo.split('/')[1]}`}
                                                 state={followUp.done ? 'complete' : 'running'}
+                                                icon={terminalIcon}
                                             />
-                                        </Tool.Content>
+                                            <Tool.Time />
+                                        </Tool.Strip>
                                     </Tool.Root>
                                     {#if followUp.done}
                                         <p class="m-0">

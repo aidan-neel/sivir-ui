@@ -1,13 +1,14 @@
 import { createContext } from '@sivir-ui/svelte/utils';
 
 export type ToolContext = {
-    id: string;
-    get open(): boolean;
-    set open(value: boolean);
+    get value(): string | undefined;
     get running(): boolean;
     get seconds(): number;
-    registerContent: () => () => void;
-    settle: (open: boolean) => void;
+    toggle: (value: string) => void;
+    callId: (value: string) => string;
+    detailId: (value: string) => string;
+    hasDetail: (value: string) => boolean;
+    registerDetail: (value: string) => () => void;
 };
 
 const { set: setToolContext, get: getToolContext } = createContext<ToolContext>('tool');

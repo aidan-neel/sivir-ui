@@ -1,4 +1,6 @@
 <script lang="ts">
+    import FileText from '@lucide/svelte/icons/file-text';
+    import Search from '@lucide/svelte/icons/search';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Message from '@sivir-ui/svelte/components/message';
     import * as Question from '@sivir-ui/svelte/components/question';
@@ -37,17 +39,25 @@
     }
 </script>
 
+{#snippet file()}
+    <FileText />
+{/snippet}
+
+{#snippet search()}
+    <Search />
+{/snippet}
+
 <div class="flex min-h-[340px] flex-col gap-5">
     <Message.Root from="user">
         <Message.Content class="bg-card">Export our orders for the finance team.</Message.Content>
     </Message.Root>
 
     <Tool.Root duration={4}>
-        <Tool.Trigger summary="Checked the orders table" />
-        <Tool.Content>
-            <Tool.Call action="Read" target="schema/orders.sql" />
-            <Tool.Call action="Counted" target="orders by month" />
-        </Tool.Content>
+        <Tool.Strip>
+            <Tool.Call action="Read" target="schema/orders.sql" icon={file} />
+            <Tool.Call action="Counted" target="orders by month" icon={search} />
+            <Tool.Time />
+        </Tool.Strip>
     </Tool.Root>
 
     {#if submitted}

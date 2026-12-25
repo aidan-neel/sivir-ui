@@ -196,7 +196,7 @@ describe('docs release contracts', () => {
 
         expect(buttonReference).toContain('Quiet matches ghost text color without a hover fill.');
         expect(toolReference).toContain('Tool.Call');
-        expect(toolReference).toContain('Tool.Trigger');
+        expect(toolReference).toContain('Tool.Strip');
         expect(reasoningReference).toContain('Button quiet variant');
         expect(buttonReference).toContain('Changes to those source files are reflected here');
     });

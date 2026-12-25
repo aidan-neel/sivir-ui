@@ -4,3 +4,6 @@
 - Command opens as a wider palette near the top of the screen in every theme, with roomier rows.
 - `Composer.Input` and `Composer.Toolbar` now go inside a new `Composer.Card`. Without it the composer has no border or background.
 - `Composer.Toolbar` no longer has a `variant` prop. The inset look is removed.
+- Tool is one strip of tiles. `Tool.Strip` and `Tool.Detail` replace `Tool.Trigger` and `Tool.Content`.
+- `Tool.Root` takes `value` and `onValueChange` for the selected call, in place of `open`, `onOpenChange` and `onOpenChangeComplete`.
+- `Tool.Input` and `Tool.Output` show a label only when you pass one.

@@ -8,21 +8,25 @@
     ].join('\n');
 </script>
 
-<Tool.Root duration={3} open class="w-full max-w-xl">
-    <Tool.Trigger summary="Ran 2 commands, 1 failed" />
-    <Tool.Content>
-        <Tool.Call action="Ran" target="bun run lint">
-            {#snippet icon()}
-                <Terminal />
-            {/snippet}
-        </Tool.Call>
-        <Tool.Call action="Ran" target="bun run build" state="error" open>
-            {#snippet icon()}
-                <Terminal />
-            {/snippet}
-            <Tool.Output label="Error">
-                <pre class="font-mono text-xs leading-5 whitespace-pre-wrap">{error}</pre>
-            </Tool.Output>
-        </Tool.Call>
-    </Tool.Content>
+{#snippet terminal()}
+    <Terminal />
+{/snippet}
+
+<Tool.Root duration={9} value="build" class="w-full max-w-xl">
+    <Tool.Strip>
+        <Tool.Call action="Ran" target="bun run lint" icon={terminal} />
+        <Tool.Call
+            value="build"
+            action="Ran"
+            target="bun run build"
+            state="error"
+            icon={terminal}
+        />
+        <Tool.Time />
+    </Tool.Strip>
+    <Tool.Detail value="build">
+        <Tool.Output>
+            <pre class="font-mono text-xs leading-5 whitespace-pre-wrap">{error}</pre>
+        </Tool.Output>
+    </Tool.Detail>
 </Tool.Root>

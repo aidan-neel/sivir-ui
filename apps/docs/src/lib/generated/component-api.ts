@@ -8455,9 +8455,37 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
     ],
     "tool": [
         {
+            "name": "Tool.Actions",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLLiAttributes"
+            ]
+        },
+        {
             "name": "Tool.Call",
             "aliases": [],
             "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Links the call to the `Tool.Detail` with the same value. Defaults to a generated id."
+                },
                 {
                     "name": "action",
                     "type": "string",
@@ -8474,32 +8502,32 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 },
                 {
                     "name": "state",
-                    "type": "'running' | 'complete' | 'error'",
+                    "type": "'running' | 'approval' | 'complete' | 'error'",
                     "required": false,
                     "bindable": false,
                     "default": "'complete'",
-                    "description": "A running call shimmers its action. Defaults to `complete`."
+                    "description": "A complete call is an icon until it is selected. Every other state shows its label. Defaults to `complete`."
                 },
                 {
-                    "name": "open",
-                    "type": "boolean",
+                    "name": "count",
+                    "type": "number",
                     "required": false,
-                    "bindable": true,
-                    "default": "false",
-                    "description": "Whether the call details are visible. Only applies when the call has children."
+                    "bindable": false,
+                    "description": "How many repeated calls this one stands for. Shown beside the icon when above 1."
                 },
                 {
                     "name": "icon",
                     "type": "Snippet",
                     "required": false,
                     "bindable": false,
-                    "description": "Rendered on the rail before the action. Defaults to a dot."
+                    "description": "Defaults to a dot. A spinner replaces it while the call runs."
                 },
                 {
                     "name": "children",
                     "type": "Snippet",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "A short result shown after the target, such as lines changed."
                 },
                 {
                     "name": "class",
@@ -8513,9 +8541,16 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
-            "name": "Tool.Content",
+            "name": "Tool.Detail",
             "aliases": [],
             "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "The `value` of the call this belongs to."
+                },
                 {
                     "name": "class",
                     "type": "string",
@@ -8530,7 +8565,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 }
             ],
             "accepts": [
-                "HTMLOlAttributes"
+                "HTMLAttributes<HTMLDivElement>"
             ]
         },
         {
@@ -8542,7 +8577,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Input'"
+                    "description": "A caption above the box, for when input and output appear together."
                 },
                 {
                     "name": "children",
@@ -8570,7 +8605,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Output'"
+                    "description": "A caption above the box, for when input and output appear together."
                 },
                 {
                     "name": "children",
@@ -8599,15 +8634,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": false,
                     "default": "false",
-                    "description": "While true, elapsed time counts up and the trigger label shimmers. Turning it on opens the calls; turning it off leaves them as they are and settles the trigger label."
-                },
-                {
-                    "name": "open",
-                    "type": "boolean",
-                    "required": false,
-                    "bindable": true,
-                    "default": "false",
-                    "description": "Whether the tool calls are visible. Defaults to `false`, and opens when `running` turns on."
+                    "description": "While true, elapsed time counts up for `Tool.Time`."
                 },
                 {
                     "name": "duration",
@@ -8617,16 +8644,18 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "description": "Elapsed seconds to show instead of the measured time, such as for a restored transcript."
                 },
                 {
-                    "name": "onOpenChange",
-                    "type": "(open: boolean) => void",
+                    "name": "value",
+                    "type": "string",
                     "required": false,
-                    "bindable": false
+                    "bindable": true,
+                    "description": "The `value` of the selected call. That call widens to show its label, and its `Tool.Detail` opens."
                 },
                 {
-                    "name": "onOpenChangeComplete",
-                    "type": "(open: boolean) => void",
+                    "name": "onValueChange",
+                    "type": "(value: string) => void",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "Runs when the user selects a call, or `undefined` when they close it."
                 },
                 {
                     "name": "children",
@@ -8646,36 +8675,30 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
-            "name": "Tool.Trigger",
+            "name": "Tool.Strip",
             "aliases": [],
             "props": [
                 {
-                    "name": "status",
+                    "name": "class",
                     "type": "string",
-                    "required": false,
-                    "bindable": false,
-                    "description": "The live label while running, such as Running tests. Defaults to Working."
-                },
-                {
-                    "name": "summary",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false,
-                    "description": "The settled label once running ends, such as Edited 2 files, ran tests. Defaults to Worked for and the elapsed time."
-                },
-                {
-                    "name": "icon",
-                    "type": "Snippet<[ToolTriggerState]>",
-                    "required": false,
-                    "bindable": false,
-                    "description": "Rendered before the label. The trigger shows no icon by default."
-                },
-                {
-                    "name": "children",
-                    "type": "Snippet<[ToolTriggerState]>",
                     "required": false,
                     "bindable": false
                 },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLOlAttributes"
+            ]
+        },
+        {
+            "name": "Tool.Time",
+            "aliases": [],
+            "props": [
                 {
                     "name": "class",
                     "type": "string",
@@ -8684,7 +8707,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 }
             ],
             "accepts": [
-                "HTMLButtonAttributes"
+                "HTMLLiAttributes"
             ]
         }
     ],

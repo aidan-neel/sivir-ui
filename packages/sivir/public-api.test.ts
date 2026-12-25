@@ -204,7 +204,7 @@ const NAMESPACED = {
     ],
     tabs: ['Root', 'List', 'Trigger', 'Content'],
     'tag-input': ['Root', 'List', 'Tag', 'Input'],
-    tool: ['Root', 'Trigger', 'Content', 'Call', 'Input', 'Output'],
+    tool: ['Root', 'Strip', 'Call', 'Actions', 'Time', 'Detail', 'Input', 'Output'],
     'toggle-group': ['Root', 'Item'],
     tooltip: ['Root', 'Content', 'Trigger'],
     typography: [

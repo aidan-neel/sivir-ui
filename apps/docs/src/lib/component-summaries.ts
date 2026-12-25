@@ -58,7 +58,7 @@ export const componentSummaries = {
     toast: 'Brief notifications fired from anywhere.',
     toggle: 'A button that stays pressed or unpressed.',
     'toggle-group': 'A row of toggles with shared selection.',
-    tool: 'Collapsible groups of an assistant’s tool calls.',
+    tool: 'An assistant’s tool calls on one line, with details on demand.',
     tooltip: 'Brief help text on hover or focus.',
     typography: 'Headings, body text, inline code, and metadata.'
 } satisfies Record<ComponentSlug, string>;

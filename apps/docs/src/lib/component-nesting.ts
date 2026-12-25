@@ -196,6 +196,11 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
     tabs: { Root: { List: { Trigger: {} }, Content: {} } },
     'tag-input': { Root: { List: { Tag: {} }, Input: {} } },
     'toggle-group': { Root: { Item: {} } },
-    tool: { Root: { Trigger: {}, Content: { Call: { Input: {}, Output: {} } } } },
+    tool: {
+        Root: {
+            Strip: { Call: {}, Actions: {}, Time: {} },
+            Detail: { Input: {}, Output: {} }
+        }
+    },
     tooltip: { Root: { Trigger: {}, Content: {} } }
 };

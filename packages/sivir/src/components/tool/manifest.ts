@@ -2,6 +2,15 @@ import type { Manifest } from '@sivir-ui/svelte/_manifest/types';
 
 /**
  * Version history:
+ *   4.0.0:
+ *           - Show a run as one strip of tiles. Strip, Actions, Time, and
+ *             Detail replace Trigger and Content.
+ *           - Root takes `value` and `onValueChange` in place of `open`,
+ *             `onOpenChange`, and `onOpenChangeComplete`.
+ *           - Calls are icons until selected, take `value`, `count`, and an
+ *             `approval` state, and use children for a short result. Details
+ *             move to Detail.
+ *           - Input and Output show a label only when given one.
  *   3.0.0:
  *           - Match Reasoning. Root takes `running` instead of `state`, measures
  *             elapsed time, opens when `running` turns on, and accepts a
@@ -22,27 +31,26 @@ import type { Manifest } from '@sivir-ui/svelte/_manifest/types';
  */
 export const manifest: Manifest = {
     name: 'tool',
-    version: '3.0.0',
+    version: '4.0.0',
     visibility: 'public',
     description:
-        'Collapsible AI tool-call groups for chat transcripts, styled to match Reasoning. While running, the trigger shows a shimmering live status and elapsed timer, then settles into a summary. The trigger takes an optional icon. Content lays out Call rows on a rail, each with an optional icon, and a Call can expand to show Input, Output, or any other detail. Opens when running starts; content stays mounted after its first open.',
+        'A run of AI tool calls as one strip of icon tiles. Running, failed, and approval calls spell themselves out, finished calls shrink to an icon that names itself on hover, and a selected call widens and opens its Detail below. Actions holds approval buttons, and Time shows how long the run took.',
     files: [
         'components/tool/tool.svelte',
-        'components/tool/tool-trigger.svelte',
-        'components/tool/tool-content.svelte',
+        'components/tool/tool-strip.svelte',
         'components/tool/tool-call.svelte',
-        'components/tool/tool-panel.svelte',
-        'components/tool/tool-label.svelte',
+        'components/tool/tool-actions.svelte',
+        'components/tool/tool-time.svelte',
+        'components/tool/tool-detail.svelte',
         'components/tool/tool-input.svelte',
         'components/tool/tool-output.svelte',
         'components/tool/context.svelte.ts',
         'components/tool/index.ts',
         'components/tool/manifest.ts'
     ],
-    components: ['button'],
+    components: ['spinner', 'tooltip'],
     shared: ['utils.cn', 'utils.createContext', 'transition'],
     peerDependencies: {
-        '@lucide/svelte': '^1.0.0',
         cnfast: '^0.0.8',
         svelte: '^5.0.0',
         'tailwind-merge': '^3.0.0'
