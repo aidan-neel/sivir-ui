@@ -1,5 +1,6 @@
 - Studio is redesigned around a dock at the bottom of the screen, and it works on phones. Theme, Color, Type, Shape and Motion each open a drawer above it, and clicking the page closes it.
-- The Studio preview fills the full width of the screen. Cards grew from 14 to 31 examples, and Ledger adds a cash flow chart, spending, and payments due.
+- The Studio preview fills the full width of the screen. Cards grew from 14 to 31 examples.
+- Studio previews a theme on a sample CRM, which replaces Ledger. It has a sales overview with a chart, a deals table with filters and bulk actions, and a record panel with notes.
 - Studio shows every preset as a live thumbnail. Switching presets, resetting, and loading a theme apply straight away, and Undo brings your edits back.
 - Search in Studio finds any theme token by name or by the component that uses it. Press ⇧⌘K to open it.
 - Motion in Studio plays menus, modals and controls with your timing as you change it.

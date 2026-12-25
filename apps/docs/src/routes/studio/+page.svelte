@@ -35,8 +35,8 @@
             label: 'Cards'
         },
         {
-            value: 'ledger',
-            label: 'Ledger'
+            value: 'crm',
+            label: 'CRM'
         },
         {
             value: 'agent',

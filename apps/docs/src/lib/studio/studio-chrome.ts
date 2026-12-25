@@ -1,6 +1,6 @@
 export type StudioMode = 'light' | 'dark';
 
-export type PreviewView = 'cards' | 'ledger' | 'agent';
+export type PreviewView = 'cards' | 'crm' | 'agent';
 
 type CssChangeSummary = {
     count: number;

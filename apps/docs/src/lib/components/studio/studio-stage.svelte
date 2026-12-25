@@ -2,7 +2,7 @@
     import { ScrollArea } from '@sivir-ui/svelte/components/scroll-area';
     import { getElementTokens } from '#lib/studio/element-tokens.svelte.js';
     import type { PreviewView } from '#lib/studio/studio-chrome.js';
-    import Ledger from './ledger/ledger.svelte';
+    import Crm from './crm/crm.svelte';
     import PreviewAgent from './preview-agent.svelte';
     import PreviewCards from './preview-cards.svelte';
 
@@ -33,20 +33,14 @@
         <div class="mx-auto h-full w-full max-w-3xl px-4 pt-4 pb-32 sm:px-6 sm:pb-24">
             <PreviewAgent />
         </div>
+    {:else if view === 'crm'}
+        <Crm />
     {:else}
-        {#key view}
-            <ScrollArea class="h-full min-h-0" showCues={false}>
-                {#if view === 'cards'}
-                    <div class="px-4 pt-3 pb-40 sm:px-6 sm:pb-32">
-                        <PreviewCards />
-                    </div>
-                {:else}
-                    <div class="px-4 pt-4 pb-40 sm:px-6 sm:pb-32">
-                        <Ledger />
-                    </div>
-                {/if}
-            </ScrollArea>
-        {/key}
+        <ScrollArea class="h-full min-h-0" showCues={false}>
+            <div class="px-4 pt-3 pb-40 sm:px-6 sm:pb-32">
+                <PreviewCards />
+            </div>
+        </ScrollArea>
         <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 top-0 h-3 bg-linear-to-b from-background to-transparent"
