@@ -34,12 +34,34 @@
     let field = $state<HTMLElement>();
     let mirror = $state<HTMLElement>();
 
+    const voice = $derived(context.voice);
+    const interim = $derived.by(() => {
+        const text = voice?.interim ?? '';
+        const joined = text === '' || context.value === '' || /\s$/.test(context.value);
+
+        return joined ? text : ` ${text}`;
+    });
     const segments = $derived(splitMentions(context.value, mentions));
     const highlighted = $derived(
         segments.some((segment) => {
             return segment.mention !== undefined;
         })
     );
+    const mirrored = $derived(highlighted || interim !== '');
+    const mirroredSegments = $derived.by(() => {
+        const settled = segments.map((segment) => {
+            return { ...segment, interim: false };
+        });
+
+        if (interim === '') {
+            return settled;
+        }
+
+        return [
+            ...settled,
+            { text: interim, start: context.value.length, mention: undefined, interim: true }
+        ];
+    });
     const textClass = $derived(
         cn(
             className,
@@ -73,7 +95,7 @@
             return;
         }
         target.style.height = 'auto';
-        if (context.value === '') {
+        if (target.value === '') {
             stacked = false;
         } else if (!stacked && wrapsBesideAttachments(target)) {
             stacked = true;
@@ -84,6 +106,9 @@
             : target.scrollHeight;
         target.style.height = `${height}px`;
         target.style.overflowY = target.scrollHeight > height ? 'auto' : 'hidden';
+        if (voice) {
+            target.scrollTop = target.scrollHeight;
+        }
         alignMirror(target);
     }
 
@@ -96,8 +121,9 @@
     }
 
     function trackCaret(target: HTMLTextAreaElement) {
-        context.caret =
-            target.selectionStart === target.selectionEnd ? target.selectionStart : undefined;
+        const collapsed = target.selectionStart === target.selectionEnd;
+
+        context.caret = collapsed && !context.voice ? target.selectionStart : undefined;
     }
 
     function register(target: HTMLTextAreaElement) {
@@ -131,6 +157,14 @@
         onkeydown?.(event);
 
         if (event.defaultPrevented || composing || event.isComposing || event.keyCode === 229) {
+            return;
+        }
+
+        if (context.voice) {
+            if (context.voice.handleKey(event)) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
             return;
         }
 
@@ -169,6 +203,7 @@
 
     $effect(() => {
         context.value;
+        interim;
         mirror;
         resize();
     });
@@ -180,7 +215,7 @@
     data-stacked={stacked || undefined}
     class="relative w-full min-w-0 [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:w-auto [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:min-w-48 [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:flex-1"
 >
-    {#if highlighted}
+    {#if mirrored}
         <div
             bind:this={mirror}
             data-ui="composer-mentions"
@@ -192,7 +227,7 @@
                 'pointer-events-none absolute inset-y-0 start-0 max-h-none overflow-hidden whitespace-pre-wrap [overflow-wrap:break-word] after:inline-block after:content-[""] max-md:text-[16px]'
             )}
         >
-            {#each segments as segment (segment.start)}
+            {#each mirroredSegments as segment}
                 {#if segment.mention}
                     {@const Icon = segment.mention.icon}
                     <span
@@ -213,6 +248,10 @@
                             {segment.text}
                         {/if}</span
                     >
+                {:else if segment.interim}
+                    <span data-ui="composer-interim" class="text-foreground-muted"
+                        >{segment.text}</span
+                    >
                 {:else}
                     {segment.text}
                 {/if}
@@ -226,8 +265,8 @@
         {...rest}
         data-ui="composer-input"
         data-state={context.status}
-        value={context.value}
-        {placeholder}
+        value={context.value + interim}
+        placeholder={voice?.message ?? placeholder}
         aria-label={ariaLabel}
         aria-busy={context.status === 'submitting'}
         aria-autocomplete={context.menu ? 'list' : undefined}
@@ -235,7 +274,7 @@
         aria-activedescendant={context.menu?.activeId}
         {rows}
         disabled={context.disabled || disabled}
-        readonly={context.status === 'submitting' || readonly}
+        readonly={context.status === 'submitting' || voice !== undefined || readonly}
         oninput={(event) => {
             context.value = event.currentTarget.value;
             trackCaret(event.currentTarget);
@@ -276,7 +315,8 @@
             oncompositionend?.(event);
         }}
         class={cn(
-            highlighted && 'text-transparent caret-foreground selection:bg-primary/25',
+            voice?.status === 'error' && 'placeholder:text-error',
+            mirrored && 'text-transparent caret-foreground selection:bg-primary/25',
             textClass,
             'relative block resize-none [field-sizing:content] overflow-y-hidden text-foreground outline-none placeholder:text-foreground-muted disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] read-only:cursor-default'
         )}

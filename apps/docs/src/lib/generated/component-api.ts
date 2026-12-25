@@ -2711,6 +2711,207 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Composer.Context",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "segments",
+                    "type": "readonly ComposerContextSegment[]",
+                    "required": true,
+                    "bindable": false,
+                    "description": "What fills the context window, largest first."
+                },
+                {
+                    "name": "limit",
+                    "type": "number",
+                    "required": true,
+                    "bindable": false,
+                    "description": "How many tokens the model can hold."
+                },
+                {
+                    "name": "variant",
+                    "type": "'ring' | 'edge'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'ring'",
+                    "description": "`ring` opens a card from the footer. `edge` fills the card's bottom border."
+                },
+                {
+                    "name": "compactAt",
+                    "type": "number",
+                    "required": false,
+                    "bindable": false,
+                    "description": "The token count at which the conversation compacts itself. The meter turns to a warning there."
+                },
+                {
+                    "name": "compacting",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false"
+                },
+                {
+                    "name": "onCompact",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Shows a compact button."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the trigger and card of a ring, or the footer details of an edge."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Composer.ContextBar",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.ContextCompact",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLButtonAttributes"
+            ]
+        },
+        {
+            "name": "Composer.ContextContent",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Composer.ContextLegend",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "orientation",
+                    "type": "'horizontal' | 'vertical'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'vertical'"
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLUListElement>"
+            ]
+        },
+        {
+            "name": "Composer.ContextStatus",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
+            "name": "Composer.ContextTotal",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
+            "name": "Composer.ContextTrigger",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
             "name": "Composer.Footer",
             "aliases": [],
             "props": [
@@ -3078,6 +3279,199 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 {
                     "name": "children",
                     "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.Voice",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "status",
+                    "type": "'idle' | 'starting' | 'listening' | 'finishing' | 'error'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'idle'",
+                    "description": "Anything but `idle` replaces the toolbar with the dictation row."
+                },
+                {
+                    "name": "level",
+                    "type": "number",
+                    "required": false,
+                    "bindable": false,
+                    "default": "0",
+                    "description": "How loud the microphone is right now, from 0 to 1."
+                },
+                {
+                    "name": "interim",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "''",
+                    "description": "Words that may still change. The input shows them muted, after the value."
+                },
+                {
+                    "name": "error",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Dictation is not available.'",
+                    "description": "Why dictation failed, shown while `status` is `error`."
+                },
+                {
+                    "name": "onFinish",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "onCancel",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "onRetry",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Shows a Try again button while `status` is `error`."
+                },
+                {
+                    "name": "startingLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Starting microphone'"
+                },
+                {
+                    "name": "listeningLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Listening'"
+                },
+                {
+                    "name": "finishingLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Finishing'"
+                },
+                {
+                    "name": "finishLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Finish dictation'"
+                },
+                {
+                    "name": "cancelLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Cancel dictation'"
+                },
+                {
+                    "name": "retryLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Try again'"
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.VoiceCancel",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLButtonAttributes"
+            ]
+        },
+        {
+            "name": "Composer.VoiceFinish",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLButtonAttributes"
+            ]
+        },
+        {
+            "name": "Composer.VoiceTime",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet<[number]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Receives the seconds spent listening."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
+            "name": "Composer.VoiceWave",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
                     "required": false,
                     "bindable": false
                 }

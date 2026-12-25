@@ -1,6 +1,9 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
-    import type { ComposerStatus } from '@sivir-ui/svelte/components/composer';
+    import type {
+        ComposerContextVariant,
+        ComposerStatus
+    } from '@sivir-ui/svelte/components/composer';
     import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
@@ -15,6 +18,10 @@
         PropSwitch
     } from '#lib/components/docs/index.js';
 
+    import ContextCustom from './examples/context-custom.svelte';
+    import ContextCustomSrc from './examples/context-custom.svelte?raw';
+    import ContextEdge from './examples/context-edge.svelte';
+    import ContextEdgeSrc from './examples/context-edge.svelte?raw';
     import Hero from './examples/hero.svelte';
     import Idle from './examples/idle.svelte';
     import IdleSrc from './examples/idle.svelte?raw';
@@ -26,6 +33,8 @@
     import ErrorSrc from './examples/state-error.svelte?raw';
     import Submitting from './examples/submitting.svelte';
     import SubmittingSrc from './examples/submitting.svelte?raw';
+    import Voice from './examples/voice.svelte';
+    import VoiceSrc from './examples/voice.svelte?raw';
     import {
         type ComposerSettings,
         changedComposerProps,
@@ -83,6 +92,17 @@
         }
     ];
 
+    const contextOptions: Option<ComposerContextVariant>[] = [
+        {
+            value: 'ring',
+            label: 'Ring'
+        },
+        {
+            value: 'edge',
+            label: 'Edge'
+        }
+    ];
+
     let settings = $state<ComposerSettings>({
         ...composerDefaults
     });
@@ -104,6 +124,16 @@
         <PropSwitch label="Generating" bind:checked={settings.generating} />
         <PropSwitch label="Disabled" bind:checked={settings.disabled} />
     </PropGroup>
+    <PropGroup title="Appearance">
+        <PropRow label="Context">
+            <PropSegmented
+                label="Context"
+                size="sm"
+                options={contextOptions}
+                bind:value={settings.contextVariant}
+            />
+        </PropRow>
+    </PropGroup>
     <PropGroup title="Behavior">
         <PropSwitch label="Allow empty" bind:checked={settings.allowEmpty} />
         <PropSwitch label="Submit on Enter" bind:checked={settings.submitOnEnter} />
@@ -122,7 +152,7 @@
 
             <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 The prompt input for an agent. It grows with its text, adds files and skills as you
-                type, and queues messages while a response is running.
+                type, takes dictation, and shows how much of the model's context is used.
             </Typography.Text>
         </header>
 
@@ -134,6 +164,7 @@
                     disabled={settings.disabled}
                     allowEmpty={settings.allowEmpty}
                     submitOnEnter={settings.submitOnEnter}
+                    contextVariant={settings.contextVariant}
                 />
             </ComponentPreview>
         </section>
@@ -217,6 +248,57 @@
             </Typography.Text>
             <ComponentPreview code={MentionsSrc}>
                 <Mentions />
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="voice" title="Voice">
+            <Typography.Text variant="supporting">
+                Place Voice in Card after Toolbar. While
+                <Typography.InlineCode>status</Typography.InlineCode>
+                is anything but <Typography.InlineCode>idle</Typography.InlineCode>, it takes the
+                toolbar's place and the input is read-only. Voice does not record or transcribe:
+                pass the microphone's loudness as
+                <Typography.InlineCode>level</Typography.InlineCode>, append settled words to the
+                value, and pass words that may still change as
+                <Typography.InlineCode>interim</Typography.InlineCode>.
+                <Shortcut shortcut="enter" />
+                finishes and <Shortcut shortcut="escape" /> cancels.
+            </Typography.Text>
+            <Typography.Text variant="supporting">
+                This example uses your microphone and the browser's speech recognition. Some
+                browsers, such as Chrome, send the audio to their own server.
+            </Typography.Text>
+            <ComponentPreview code={VoiceSrc}>
+                <Voice />
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="context" title="Context">
+            <Typography.Text variant="supporting">
+                Context goes in Footer. By default it is a ring that opens a card with the
+                breakdown. With
+                <Typography.InlineCode>variant="edge"</Typography.InlineCode>
+                the card's bottom border fills up instead. Rest the pointer on that border to see
+                the breakdown, or click it to keep the breakdown open. Pass
+                <Typography.InlineCode>onCompact</Typography.InlineCode>
+                to show the Compact button, and set
+                <Typography.InlineCode>compacting</Typography.InlineCode>
+                while it runs. Past
+                <Typography.InlineCode>compactAt</Typography.InlineCode>, or 80% of the limit
+                without it, the meter turns to a warning.
+            </Typography.Text>
+            <ComponentPreview code={ContextEdgeSrc} refreshable>
+                <ContextEdge />
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="context-custom" title="Custom context card">
+            <Typography.Text variant="supporting">
+                Compose the trigger and card yourself to leave parts out. ContextTotal, ContextBar,
+                ContextLegend, ContextStatus, and ContextCompact read the same numbers.
+            </Typography.Text>
+            <ComponentPreview code={ContextCustomSrc}>
+                <ContextCustom />
             </ComponentPreview>
         </DocsSubsection>
 

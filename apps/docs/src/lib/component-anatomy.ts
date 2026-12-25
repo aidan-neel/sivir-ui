@@ -324,10 +324,26 @@ export const componentAnatomy = {
             description: 'Holds controls such as attach or add context.'
         },
         { name: 'Composer.Submit', description: 'Sends, queues, or stops the prompt.' },
+        { name: 'Composer.Voice', description: 'Replaces the toolbar during dictation.' },
+        { name: 'Composer.VoiceCancel', description: 'Discards the dictation.' },
+        { name: 'Composer.VoiceWave', description: 'Draws the microphone level over time.' },
+        { name: 'Composer.VoiceTime', description: 'Shows how long it has listened.' },
+        { name: 'Composer.VoiceFinish', description: 'Keeps the text, or tries again.' },
         {
             name: 'Composer.Footer',
             description: 'A quiet row under the card for settings such as the model.'
-        }
+        },
+        {
+            name: 'Composer.Context',
+            description: 'Shows how full the context window is, as a ring or along the card.'
+        },
+        { name: 'Composer.ContextTrigger', description: 'The ring that opens the breakdown.' },
+        { name: 'Composer.ContextContent', description: 'The card with the breakdown.' },
+        { name: 'Composer.ContextTotal', description: 'Shows the tokens used and the limit.' },
+        { name: 'Composer.ContextBar', description: 'Splits the used tokens by segment.' },
+        { name: 'Composer.ContextLegend', description: 'Lists each segment and its tokens.' },
+        { name: 'Composer.ContextStatus', description: 'Says when the context compacts.' },
+        { name: 'Composer.ContextCompact', description: 'Calls onCompact.' }
     ],
     question: [
         { name: 'Question.Root', description: 'Holds the answer and validates it on submit.' },

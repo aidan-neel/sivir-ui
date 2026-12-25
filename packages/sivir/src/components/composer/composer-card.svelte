@@ -1,6 +1,7 @@
 <script lang="ts">
     import { cn } from '@sivir-ui/svelte/utils';
     import type { ComposerCardProps } from '.';
+    import ContextEdge from './composer-context-edge.svelte';
     import { getComposerContext } from './context.svelte';
 
     let { children, class: className, ...rest }: ComposerCardProps = $props();
@@ -26,4 +27,7 @@
     )}
 >
     {@render children?.()}
+    {#if context.usage?.variant === 'edge'}
+        <ContextEdge usage={context.usage} />
+    {/if}
 </div>

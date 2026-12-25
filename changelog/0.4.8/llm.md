@@ -28,6 +28,10 @@ Show queued messages with `Composer.Shelf`, `Composer.ShelfHeader` and `Composer
 
 The `mentions` prop on `Composer.Input` only highlights text. The value stays a plain string such as `Fix @cart.ts`, so read mentions from the submitted text. Do not build a contenteditable or overlay your own chips. An `icon` covers the first character, so give one only to wide triggers such as `@`.
 
+`Composer.Voice` goes in Card, directly after Toolbar, and stays mounted. It hides Toolbar by itself while `status` is not `idle`, so do not wrap either in a condition. It does not touch the microphone. You drive `status` through `starting`, `listening`, `finishing` and back to `idle`, pass `level` from 0 to 1, append settled words to the bound `value`, and pass unsettled words as `interim`. Never write `interim` into `value`, or it appears twice. On `onCancel`, restore the text you saved when dictation started. `status="error"` shows `error`, and a Try again button when `onRetry` is set.
+
+`Composer.Context` goes in Footer, last. Give it token counts in `segments` and the model's `limit`; it adds them up and formats them. Keep `limit` in step with the selected model. `variant="edge"` draws on the bottom border of `Composer.Card`, so it needs both Card and Footer. Children replace the ring's trigger and card, or the edge's details. Set `compacting` while your `onCompact` runs, then pass the smaller segments.
+
 # Tool structure
 
 A run is now a strip of tiles instead of a collapsible list. `Tool.Root` contains one `Tool.Strip`, followed by any `Tool.Detail` parts. Inside Strip go `Tool.Call`, then `Tool.Actions` when a call needs approval, then `Tool.Time`.

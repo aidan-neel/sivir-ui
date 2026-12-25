@@ -20,8 +20,9 @@
     role="toolbar"
     aria-label={ariaLabel}
     class={cn(
+        context.voice && 'hidden',
         className,
-        'flex w-full min-w-0 flex-wrap items-center justify-between gap-1 px-2 pb-2'
+        'flex w-full min-w-0 flex-wrap items-center justify-between gap-1 px-2 pb-2 transition-opacity [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] motion-reduce:transition-none starting:opacity-0'
     )}
 >
     {@render children?.()}

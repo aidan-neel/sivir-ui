@@ -77,8 +77,23 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
         Root: {
             Shelf: { ShelfHeader: {}, ShelfItem: {} },
             Menu: { MenuItem: {} },
-            Card: { Input: {}, Toolbar: { Actions: {}, Submit: {} } },
-            Footer: {}
+            Card: {
+                Input: {},
+                Toolbar: { Actions: {}, Submit: {} },
+                Voice: { VoiceCancel: {}, VoiceWave: {}, VoiceTime: {}, VoiceFinish: {} }
+            },
+            Footer: {
+                Context: {
+                    ContextTrigger: {},
+                    ContextContent: {
+                        ContextTotal: {},
+                        ContextBar: {},
+                        ContextLegend: {},
+                        ContextStatus: {},
+                        ContextCompact: {}
+                    }
+                }
+            }
         }
     },
     'context-menu': {

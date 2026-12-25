@@ -1,10 +1,8 @@
 <script lang="ts">
-    import Bird from '@lucide/svelte/icons/bird';
     import Bot from '@lucide/svelte/icons/bot';
     import ChevronDown from '@lucide/svelte/icons/chevron-down';
     import FileCode from '@lucide/svelte/icons/file-code';
     import GitBranch from '@lucide/svelte/icons/git-branch';
-    import Hexagon from '@lucide/svelte/icons/hexagon';
     import MessagesSquare from '@lucide/svelte/icons/messages-square';
     import Mic from '@lucide/svelte/icons/mic';
     import Monitor from '@lucide/svelte/icons/monitor';
@@ -15,27 +13,33 @@
     import Trash2 from '@lucide/svelte/icons/trash-2';
     import * as Attachment from '@sivir-ui/svelte/components/attachment';
     import { Button } from '@sivir-ui/svelte/components/button';
-    import type { ComposerMention, ComposerStatus } from '@sivir-ui/svelte/components/composer';
+    import type {
+        ComposerContextVariant,
+        ComposerMention,
+        ComposerStatus,
+        ComposerVoiceStatus
+    } from '@sivir-ui/svelte/components/composer';
     import * as Composer from '@sivir-ui/svelte/components/composer';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
-    import * as Gauge from '@sivir-ui/svelte/components/gauge';
-    import type { ModelSelectorOption } from '@sivir-ui/svelte/components/model-selector';
     import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
     import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
     import { onDestroy } from 'svelte';
+    import { demoModels as models } from '#lib/demo-models.js';
 
     let {
         generating = $bindable(false),
         status = 'idle',
         disabled = false,
         allowEmpty = false,
-        submitOnEnter = true
+        submitOnEnter = true,
+        contextVariant = 'ring'
     }: {
         generating?: boolean;
         status?: ComposerStatus;
         disabled?: boolean;
         allowEmpty?: boolean;
         submitOnEnter?: boolean;
+        contextVariant?: ComposerContextVariant;
     } = $props();
 
     const references = [
@@ -64,46 +68,12 @@
         { kind: 'Threads', icon: MessagesSquare },
         { kind: 'Files', icon: FileCode }
     ];
-    const efforts = [
-        { value: 'low', label: 'Low' },
-        { value: 'medium', label: 'Medium' },
-        { value: 'high', label: 'High' }
-    ];
-    const models: ModelSelectorOption[] = [
-        {
-            value: 'sivir-3.1',
-            name: 'Sivir 3.1',
-            provider: 'Sivir',
-            icon: Hexagon,
-            facts: [{ label: 'Context', value: '400k' }],
-            efforts
-        },
-        {
-            value: 'sivir-mini',
-            name: 'Sivir Mini',
-            provider: 'Sivir',
-            icon: Hexagon,
-            facts: [{ label: 'Context', value: '200k' }]
-        },
-        {
-            value: 'halcyon-large',
-            name: 'Halcyon Large',
-            provider: 'Halcyon',
-            icon: Bird,
-            facts: [{ label: 'Context', value: '1M' }],
-            efforts
-        },
-        {
-            value: 'halcyon-swift',
-            name: 'Halcyon Swift',
-            provider: 'Halcyon',
-            icon: Bird,
-            facts: [{ label: 'Context', value: '256k' }]
-        }
-    ];
     const environments = ['Local', 'Worktree'];
     const branches = ['fix/guest-discount', 'main'];
     const permissions = ['Ask first', 'Auto approve'];
+    const speech = 'Add a test for an expired code and show the reason in the cart summary.'.split(
+        ' '
+    );
 
     let value = $state('Keep the guest discount when carts merge in @cart.ts');
     let queue = $state<{ id: number; text: string }[]>([]);
@@ -111,14 +81,22 @@
     let environment = $state(environments[0]);
     let branch = $state(branches[0]);
     let permission = $state(permissions[0]);
-    let model = $state('sivir-3.1');
+    let model = $state('claude-opus-5.6');
     let effort = $state('high');
     let favorites = $state<string[]>([]);
     let attachments = $state<File[]>([]);
     let upload = $state<HTMLButtonElement | HTMLAnchorElement>();
     let kind = $state<string>();
+    let voice = $state<ComposerVoiceStatus>('idle');
+    let level = $state(0);
+    let interim = $state('');
+    let conversation = $state(246_000);
+    let compacting = $state(false);
     let nextId = 0;
+    let draft = '';
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let listener: ReturnType<typeof setInterval> | undefined;
+    let compactor: ReturnType<typeof setTimeout> | undefined;
 
     function respond() {
         clearTimeout(timer);
@@ -170,8 +148,61 @@
         }
     }
 
+    /** Stands in for a microphone and a transcription service. */
+    function dictate() {
+        let tick = 0;
+
+        draft = value.trimEnd();
+        voice = 'starting';
+        listener = setInterval(() => {
+            tick += 1;
+            if (tick < 8) {
+                return;
+            }
+
+            const heard = Math.min(Math.floor((tick - 8) / 3), speech.length);
+            const settled = heard === speech.length ? heard : heard - (heard % 4);
+
+            voice = 'listening';
+            level =
+                heard < speech.length
+                    ? 0.15 + Math.random() * 0.75 * Math.abs(Math.sin(tick / 4))
+                    : 0;
+            value = [draft, ...speech.slice(0, settled)].filter(Boolean).join(' ');
+            interim = speech.slice(settled, heard).join(' ');
+        }, 100);
+    }
+
+    function finishDictation() {
+        clearInterval(listener);
+        voice = 'finishing';
+        listener = setInterval(() => {
+            clearInterval(listener);
+            value = [value, interim].filter(Boolean).join(' ');
+            interim = '';
+            voice = 'idle';
+        }, 700);
+    }
+
+    function cancelDictation() {
+        clearInterval(listener);
+        value = draft;
+        interim = '';
+        voice = 'idle';
+    }
+
+    function compact() {
+        compacting = true;
+        compactor = setTimeout(() => {
+            conversation = 24_000;
+            compacting = false;
+        }, 2000);
+    }
+
     onDestroy(() => {
         clearTimeout(timer);
+        clearInterval(listener);
+        clearTimeout(compactor);
     });
 </script>
 
@@ -185,7 +216,7 @@
     </DropdownMenu.Content>
 {/snippet}
 
-<Attachment.Root bind:files={attachments} class="@container w-full max-w-2xl pt-28">
+<Attachment.Root bind:files={attachments} class="@container w-full max-w-2xl">
     <Composer.Root
         bind:value
         {generating}
@@ -300,12 +331,21 @@
                     variant="ghost"
                     size="icon"
                     aria-label="Dictate"
+                    {disabled}
+                    onclick={dictate}
                     class="text-foreground-muted hover:text-foreground"
                 >
                     <Mic size={17} aria-hidden="true" />
                 </Button>
                 <Composer.Submit />
             </Composer.Toolbar>
+            <Composer.Voice
+                status={voice}
+                {level}
+                {interim}
+                onFinish={finishDictation}
+                onCancel={cancelDictation}
+            />
         </Composer.Card>
 
         <Composer.Footer>
@@ -313,7 +353,7 @@
                 <DropdownMenu.Root>
                     <DropdownMenu.Trigger variant="ghost" aria-label="Environment">
                         <Monitor aria-hidden="true" />
-                        {environment}
+                        <span class="truncate">{environment}</span>
                     </DropdownMenu.Trigger>
                     {@render choices(environments, environment, (option) => { environment = option; })}
                 </DropdownMenu.Root>
@@ -321,7 +361,7 @@
             <DropdownMenu.Root>
                 <DropdownMenu.Trigger variant="ghost" aria-label="Branch">
                     <GitBranch aria-hidden="true" />
-                    <span class="truncate">{branch}</span>
+                    <span class="truncate @max-md:sr-only">{branch}</span>
                     <ChevronDown aria-hidden="true" />
                 </DropdownMenu.Trigger>
                 {@render choices(branches, branch, (option) => { branch = option; })}
@@ -345,7 +385,19 @@
                     <ModelSelector.Trigger variant="ghost" />
                     <ModelSelector.Content />
                 </ModelSelector.Root>
-                <Gauge.Root value={38} size="sm" tone="muted" label="Context used" class="mx-1.5" />
+                <Composer.Context
+                    variant={contextVariant}
+                    segments={[
+                        { label: 'Conversation', tokens: conversation },
+                        { label: 'Files', tokens: 92_000 },
+                        { label: 'Tools', tokens: 38_000 },
+                        { label: 'Instructions', tokens: 5_000 }
+                    ]}
+                    limit={1_000_000}
+                    compactAt={800_000}
+                    {compacting}
+                    onCompact={compact}
+                />
             </div>
         </Composer.Footer>
     </Composer.Root>

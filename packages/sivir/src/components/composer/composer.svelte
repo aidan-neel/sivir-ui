@@ -2,7 +2,12 @@
     import CircleAlert from '@lucide/svelte/icons/circle-alert';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { ComposerProps, ComposerStatus } from '.';
-    import { type ComposerMenuController, setComposerContext } from './context.svelte';
+    import {
+        type ComposerMenuController,
+        type ComposerUsageController,
+        type ComposerVoiceController,
+        setComposerContext
+    } from './context.svelte';
 
     let {
         value = $bindable(''),
@@ -23,6 +28,8 @@
     let input = $state.raw<HTMLTextAreaElement>();
     let card = $state.raw<HTMLElement>();
     let menu = $state.raw<ComposerMenuController>();
+    let voice = $state.raw<ComposerVoiceController>();
+    let usage = $state.raw<ComposerUsageController>();
     const effectiveStatus = $derived<ComposerStatus>(
         status === 'submitting' || pending ? 'submitting' : status
     );
@@ -74,8 +81,20 @@
         set menu(next: ComposerMenuController | undefined) {
             menu = next;
         },
+        get voice() {
+            return voice;
+        },
+        set voice(next: ComposerVoiceController | undefined) {
+            voice = next;
+        },
+        get usage() {
+            return usage;
+        },
+        set usage(next: ComposerUsageController | undefined) {
+            usage = next;
+        },
         submit() {
-            if (!disabled && !pending) {
+            if (!disabled && !pending && !voice) {
                 form?.requestSubmit();
             }
         },
@@ -94,6 +113,7 @@
         if (
             context.disabled ||
             context.pending ||
+            context.voice ||
             (!context.allowEmpty && context.value.trim() === '')
         ) {
             return;
@@ -113,6 +133,7 @@
     data-state={effectiveStatus}
     data-disabled={disabled || undefined}
     data-generating={generating || undefined}
+    data-voice={voice?.status}
     aria-busy={pending}
     class="group/composer w-full"
 >
