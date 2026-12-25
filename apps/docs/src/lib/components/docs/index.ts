@@ -1,6 +1,8 @@
 import Anatomy from './anatomy.svelte';
 import APIReference from './api-reference.svelte';
 import ComponentPreview from './component-preview.svelte';
+import DocsSection from './docs-section.svelte';
+import DocsSubsection from './docs-subsection.svelte';
 import InstallCommand from './install-command.svelte';
 import PreviewExamples from './preview-examples.svelte';
 import PreviewMorph from './preview-morph.svelte';
@@ -16,6 +18,8 @@ export {
     Anatomy,
     APIReference,
     ComponentPreview,
+    DocsSection,
+    DocsSubsection,
     InstallCommand,
     PreviewExamples,
     PreviewMorph,

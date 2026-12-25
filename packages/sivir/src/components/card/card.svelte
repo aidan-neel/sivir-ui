@@ -27,7 +27,7 @@
     >
         <div
             data-ui="card-surface"
-            class={cn('sivir-inset-surface flex min-h-0 flex-1 flex-col p-6')}
+            class="sivir-inset-surface flex min-h-0 flex-1 flex-col p-6 not-last:pb-4"
         >
             {@render children?.()}
         </div>
@@ -37,7 +37,7 @@
                 data-ui="card-footer"
                 class={cn(
                     card.footerSlot.className,
-                    'flex w-full flex-row items-center justify-end gap-2 px-1 py-1.5'
+                    'flex w-full flex-row items-center justify-end gap-2 px-6 pb-6'
                 )}
             >
                 {@render card.footerSlot.children?.()}
@@ -49,7 +49,7 @@
         data-ui="card"
         data-variant="panel"
         {...rest}
-        class={cn(classProp, 'sivir-card-frame flex flex-col')}
+        class={cn(classProp, 'sivir-card-frame flex flex-col shadow-[var(--elevation-1)]')}
     >
         <div
             data-ui="card-surface"

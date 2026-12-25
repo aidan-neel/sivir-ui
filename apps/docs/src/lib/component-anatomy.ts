@@ -156,11 +156,11 @@ export const componentAnatomy = {
         { name: 'Command.Group', description: 'Groups command items.' },
         {
             name: 'Command.Header',
-            description: 'Renders a row in the modal frame above the palette.'
+            description: 'Renders a row above the search field.'
         },
         {
             name: 'Command.Footer',
-            description: 'Renders a row in the modal frame below the results.'
+            description: 'Renders a row below the results.'
         }
     ],
     'context-menu': [
@@ -430,7 +430,7 @@ export const componentAnatomy = {
         { name: 'Source.Label', description: 'Renders the truncated site name.' },
         { name: 'Source.Count', description: 'Shows how many sources follow the first.' },
         { name: 'Source.Content', description: 'Opens a hover card of the cited pages.' },
-        { name: 'Source.Item', description: 'Links one cited page and lays out its parts.' },
+        { name: 'Source.Item', description: 'Links one cited page, with its own icon and label.' },
         { name: 'Source.Title', description: 'Renders the page title.' },
         { name: 'Source.Description', description: 'Renders a two-line excerpt.' }
     ],

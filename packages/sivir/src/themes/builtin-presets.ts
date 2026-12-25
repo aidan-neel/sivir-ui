@@ -94,8 +94,6 @@ export const magicTheme: Theme = {
         controlShadows: false,
         dialogShadows: true,
         travelingHighlight: false,
-        menuPaneling: false,
-        surfacePaneling: false,
         primaryStroke: false,
         interactiveCursor: 'default'
     }
@@ -193,8 +191,6 @@ export const profitableTheme: Theme = {
         surfaceShadows: false,
         controlShadows: false,
         dialogShadows: true,
-        menuPaneling: false,
-        surfacePaneling: false,
         primaryStroke: false,
         interactiveCursor: 'default'
     }
@@ -282,8 +278,6 @@ export const ravenTheme: Theme = {
         controlShadows: false,
         dialogShadows: true,
         travelingHighlight: false,
-        menuPaneling: false,
-        surfacePaneling: false,
         primaryStroke: false,
         interactiveCursor: 'pointer'
     }
@@ -385,8 +379,6 @@ export const sivirTheme: Theme = {
         controlShadows: true,
         dialogShadows: true,
         fancySwap: false,
-        menuPaneling: false,
-        surfacePaneling: false,
         primaryStroke: true,
         interactiveCursor: 'default'
     }
@@ -505,8 +497,6 @@ export const clawdTheme: Theme = {
         dialogShadows: true,
         travelingHighlight: false,
         fancySwap: false,
-        menuPaneling: false,
-        surfacePaneling: false,
         primaryStroke: false,
         interactiveCursor: 'default'
     }
@@ -589,8 +579,6 @@ export const inspirationTheme: Theme = {
         dialogShadows: true,
         travelingHighlight: false,
         fancySwap: false,
-        menuPaneling: false,
-        surfacePaneling: false,
         primaryStroke: true,
         interactiveCursor: 'pointer'
     }
@@ -680,8 +668,6 @@ export const governmentTheme: Theme = {
         controlShadows: false,
         dialogShadows: false,
         travelingHighlight: false,
-        menuPaneling: false,
-        surfacePaneling: false,
         primaryStroke: false,
         interactiveCursor: 'default'
     }

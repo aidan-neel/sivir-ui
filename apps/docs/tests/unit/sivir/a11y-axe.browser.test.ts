@@ -49,22 +49,50 @@ async function flush() {
 }
 
 /**
- * Waits out the collection-item transitions before sampling the DOM.
+ * Waits until a filtered list has collapsed before sampling the DOM.
  *
- * Filtering a combobox collapses non-matching items with a 120ms
- * `height`/`opacity` transition, which outlasts `flush()`'s 30ms sleep. Axe
- * sampled mid-collapse sees a list that still overflows its scrollport and
- * reports `scrollable-region-focusable`, even though the settled list fits.
- * Only CSS transitions are awaited, so an indefinite animation can never hang
- * the run.
+ * Filtering collapses the other items over 120ms, and the traveling highlight
+ * moves after them. Axe sampled before that sees a list that still overflows
+ * its scrollport and reports `scrollable-region-focusable`. On a busy machine
+ * the transitions can start later than any fixed delay, so this waits for the
+ * collapse itself. The highlight is re-measured a frame after the rows finish,
+ * so "no transitions" alone also matches the gap before it moves; it has to
+ * have reached the active row too. Only CSS transitions are awaited, so an
+ * indefinite animation can never hang the run.
  */
-async function settleCollectionTransitions() {
-    await flush();
-    const transitions = Array.from(document.querySelectorAll('[data-collection-item]'))
-        .flatMap((item) => item.getAnimations())
-        .filter((animation) => animation instanceof CSSTransition);
-    await Promise.allSettled(transitions.map((animation) => animation.finished));
-    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+async function settleFilteredList(visibleItems: number) {
+    const list = document.querySelector('[role="listbox"]');
+    const highlight = list?.querySelector('.sivir-item-highlight');
+
+    await expect
+        .poll(() => {
+            const items = Array.from(list?.querySelectorAll('[data-collection-item]') ?? []);
+            const visible = items.filter((item) => item.getBoundingClientRect().height > 0);
+            const transitions = (list?.getAnimations({ subtree: true }) ?? []).filter(
+                (animation) => animation instanceof CSSTransition
+            );
+            const activeRow = visible.find(
+                (item) => item.getAttribute('data-collection-active') === 'true'
+            );
+            const highlightOffset =
+                highlight && activeRow
+                    ? Math.abs(
+                          highlight.getBoundingClientRect().top -
+                              activeRow.getBoundingClientRect().top
+                      )
+                    : Number.POSITIVE_INFINITY;
+
+            return {
+                visible: visible.length,
+                transitions: transitions.length,
+                highlightOnActiveRow: highlightOffset < 1
+            };
+        })
+        .toEqual({
+            visible: visibleItems,
+            transitions: 0,
+            highlightOnActiveRow: true
+        });
 }
 
 async function runAxe(): Promise<{
@@ -209,7 +237,7 @@ describe('A11y -- floating components (axe, open state)', () => {
         expectNoViolations('combobox (open)', violationsFiltered);
 
         await page.getByPlaceholder('Search fruits').fill('cherry');
-        await settleCollectionTransitions();
+        await settleFilteredList(1);
         const filtered = await runAxe();
         expectNoViolations('combobox (filtered)', filtered.violationsFiltered);
     });

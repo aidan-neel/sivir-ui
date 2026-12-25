@@ -12,10 +12,10 @@
     />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
+<div data-docs-page class="flex flex-col gap-16">
     <header>
         <Typography.H1>Blocks</Typography.H1>
-        <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+        <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
             Complete interface patterns composed from Sivir components. Each block runs live, so you
             can watch every state it moves through.
         </Typography.Text>

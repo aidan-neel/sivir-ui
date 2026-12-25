@@ -2,6 +2,7 @@
     import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import DocsSection from '#lib/components/docs/docs-section.svelte';
     import { resolve } from '$app/paths';
     import Thread from './block/thread.svelte';
 
@@ -39,41 +40,42 @@
     />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1>Thread</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                A question, a live reasoning trace that searches and reads sources, and a streamed
-                answer with inline citations.
-            </Typography.Text>
-        </div>
-        <Button
-            variant="outline"
-            size="sm"
-            class="shrink-0"
-            onclick={() => {
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header class="flex items-start justify-between gap-4">
+            <div>
+                <Typography.H1>Thread</Typography.H1>
+                <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                    A question, a live reasoning trace that searches and reads sources, and a
+                    streamed answer with inline citations.
+                </Typography.Text>
+            </div>
+            <Button
+                variant="outline"
+                size="sm"
+                class="shrink-0"
+                onclick={() => {
                 run += 1;
             }}
+            >
+                <RotateCcw aria-hidden="true" />
+                Replay
+            </Button>
+        </header>
+
+        <section
+            aria-label="Thread demo"
+            class="flex min-h-[44rem] justify-center rounded-[var(--radius-xl)] border border-border bg-panel px-4 py-8 sm:px-8 sm:py-10"
         >
-            <RotateCcw aria-hidden="true" />
-            Replay
-        </Button>
-    </header>
+            <div class="w-full max-w-[40rem]">
+                {#key run}
+                    <Thread />
+                {/key}
+            </div>
+        </section>
+    </div>
 
-    <section
-        aria-label="Thread demo"
-        class="flex min-h-[44rem] justify-center rounded-[var(--radius-xl)] border border-border bg-panel px-4 py-8 sm:px-8 sm:py-10"
-    >
-        <div class="w-full max-w-[40rem]">
-            {#key run}
-                <Thread />
-            {/key}
-        </div>
-    </section>
-
-    <section id="built-with" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Built with</Typography.H2>
+    <DocsSection id="built-with" title="Built with">
         <ul class="m-0 flex list-none flex-col gap-3 p-0">
             {#each builtWith as item (item.slug)}
                 <li class="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
@@ -87,5 +89,5 @@
                 </li>
             {/each}
         </ul>
-    </section>
+    </DocsSection>
 </div>

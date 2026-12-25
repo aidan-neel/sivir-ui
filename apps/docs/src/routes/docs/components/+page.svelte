@@ -3,129 +3,24 @@
     import { Button } from '@sivir-ui/svelte/components/button';
     import { Input } from '@sivir-ui/svelte/components/input';
     import * as Typography from '@sivir-ui/svelte/components/typography';
+    import { onDestroy } from 'svelte';
     import type { ComponentSlug } from '#lib/component-anatomy.js';
     import { componentSummaries } from '#lib/component-summaries.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
+    import IndexPreview from '#lib/components/home/index-preview.svelte';
     import { components, sanitizeComponent } from '#lib/components.js';
+    import { componentGroups } from '#lib/docs-nav.js';
     import { goto } from '$app/navigation';
     import { resolve } from '$app/paths';
 
-    type Group = {
-        id: string;
-        heading: string;
-        items: ComponentSlug[];
-    };
-
-    const groups: Group[] = [
-        {
-            id: 'ai',
-            heading: 'AI',
-            items: [
-                'conversation',
-                'message',
-                'composer',
-                'attachment',
-                'question',
-                'reasoning',
-                'tool',
-                'response-stream',
-                'source'
-            ]
-        },
-        {
-            id: 'inputs',
-            heading: 'Inputs',
-            items: [
-                'button',
-                'checkbox',
-                'color-picker',
-                'combobox',
-                'input',
-                'label',
-                'radio-group',
-                'select',
-                'slider',
-                'switch',
-                'tag-input',
-                'textarea',
-                'toggle',
-                'toggle-group'
-            ]
-        },
-        {
-            id: 'overlays',
-            heading: 'Overlays',
-            items: [
-                'alert-dialog',
-                'command',
-                'context-menu',
-                'dropdown-menu',
-                'hover-card',
-                'modal',
-                'popover',
-                'sheet',
-                'tooltip'
-            ]
-        },
-        {
-            id: 'feedback',
-            heading: 'Feedback',
-            items: [
-                'alert',
-                'badge',
-                'gauge',
-                'progress',
-                'skeleton',
-                'spinner',
-                'task-steps',
-                'toast'
-            ]
-        },
-        {
-            id: 'navigation',
-            heading: 'Navigation',
-            items: [
-                'breadcrumb',
-                'fullscreen-nav',
-                'navigation-menu',
-                'pagination',
-                'sidebar',
-                'tabs'
-            ]
-        },
-        {
-            id: 'layout',
-            heading: 'Layout',
-            items: [
-                'accordion',
-                'avatar',
-                'card',
-                'collapsible',
-                'reorder-list',
-                'scroll-area',
-                'show-more'
-            ]
-        },
-        {
-            id: 'content',
-            heading: 'Content',
-            items: [
-                'chart',
-                'code-block',
-                'copy-button',
-                'file-diff',
-                'markdown',
-                'shortcut',
-                'typography'
-            ]
-        }
-    ];
+    const HOVER_DELAY = 70;
 
     let query = $state('');
+    let pointed = $state<ComponentSlug>();
+    let hoverTimer: ReturnType<typeof setTimeout> | undefined;
 
     const needle = $derived(query.trim().toLowerCase());
     const visibleGroups = $derived(
-        groups
+        componentGroups
             .map((group) => {
                 return {
                     ...group,
@@ -141,6 +36,7 @@
             return group.items;
         })
     );
+    const active = $derived(pointed && visibleItems.includes(pointed) ? pointed : visibleItems[0]);
     const countLabel = $derived(
         needle === ''
             ? `${components.length} components`
@@ -158,6 +54,28 @@
         return component.includes(needle) || name.includes(needle) || summary.includes(needle);
     }
 
+    function preview(component: ComponentSlug, delay = 0) {
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => {
+            pointed = component;
+        }, delay);
+    }
+
+    function handlePointerEnter(event: PointerEvent, component: ComponentSlug) {
+        if (event.pointerType === 'mouse') {
+            preview(component, HOVER_DELAY);
+        }
+    }
+
+    function resetPreview() {
+        clearTimeout(hoverTimer);
+        pointed = undefined;
+    }
+
+    onDestroy(() => {
+        clearTimeout(hoverTimer);
+    });
+
     function componentHref(component: ComponentSlug) {
         return resolve(`/docs/components/${component}` as '/docs/components/accordion');
     }
@@ -166,6 +84,7 @@
         if (event.key === 'Escape' && query !== '') {
             event.preventDefault();
             query = '';
+            resetPreview();
             return;
         }
 
@@ -187,15 +106,11 @@
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
-            <Typography.H1 class="m-0">Components</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Filter by name or purpose. Press Enter to open the first match, or Escape to clear
-                the filter.
-            </Typography.Text>
-        </div>
-        <DocsPager />
+    <header>
+        <Typography.H1 class="m-0">Components</Typography.H1>
+        <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+            Everything in Sivir, grouped by what you would use it for.
+        </Typography.Text>
     </header>
 
     <search class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
@@ -208,6 +123,7 @@
                 aria-describedby="component-count"
                 autocomplete="off"
                 spellcheck="false"
+                oninput={resetPreview}
                 onkeydown={handleSearchKeydown}
             >
                 {#snippet leading()}
@@ -240,39 +156,56 @@
             </Button>
         </section>
     {:else}
-        <section aria-label="Component list" class="flex flex-col">
-            {#each visibleGroups as group (group.id)}
-                <section
-                    aria-labelledby={`group-${group.id}`}
-                    class="flex flex-col gap-3 border-t-[length:var(--border-size)] border-border py-6 first:border-t-0 first:pt-0"
-                >
-                    <Typography.H2
-                        id={`group-${group.id}`}
-                        class="m-0 [font-size:var(--font-size-body)] [font-weight:var(--font-weight-header)]"
-                    >
-                        {group.heading}
-                    </Typography.H2>
-                    <ul class="m-0 grid list-none gap-x-8 gap-y-0.5 p-0 sm:grid-cols-2">
-                        {#each group.items as component (component)}
-                            <li>
-                                <a
-                                    href={componentHref(component)}
-                                    class="-mx-3 flex flex-col gap-0.5 rounded-[var(--radius-md)] px-3 py-2 no-underline outline-none transition-colors [transition-duration:var(--motion-duration-hover)] hover:bg-secondary/60 focus-visible:shadow-[var(--focus-ring)] motion-reduce:transition-none"
-                                >
-                                    <span
-                                        class="[font-weight:var(--font-weight-label)] text-foreground"
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
+            <section aria-label="Component list" class="flex flex-col gap-14">
+                {#each visibleGroups as group (group.id)}
+                    <section aria-labelledby={`group-${group.id}`} class="flex flex-col gap-3">
+                        <Typography.H2 id={`group-${group.id}`} class="m-0 scroll-mt-20">
+                            {group.heading}
+                        </Typography.H2>
+                        <ul
+                            class="m-0 grid list-none gap-x-8 gap-y-0.5 p-0 sm:grid-cols-2 lg:grid-cols-1"
+                        >
+                            {#each group.items as component (component)}
+                                <li>
+                                    <a
+                                        href={componentHref(component)}
+                                        onpointerenter={(event) => {
+                                            handlePointerEnter(event, component);
+                                        }}
+                                        onfocus={() => {
+                                            preview(component);
+                                        }}
+                                        class={[
+                                            '-mx-3 flex flex-col gap-0.5 rounded-[var(--radius-lg)] px-3 py-2 no-underline outline-none transition-colors [transition-duration:var(--motion-duration-hover)] hover:bg-secondary/60 focus-visible:shadow-[var(--focus-ring)] motion-reduce:transition-none',
+                                            component === active && 'lg:bg-secondary/60'
+                                        ]}
                                     >
-                                        {sanitizeComponent(component)}
-                                    </span>
-                                    <span class="text-sm text-foreground-muted">
-                                        {componentSummaries[component]}
-                                    </span>
-                                </a>
-                            </li>
-                        {/each}
-                    </ul>
-                </section>
-            {/each}
-        </section>
+                                        <span
+                                            class="[font-weight:var(--font-weight-label)] text-foreground"
+                                        >
+                                            {sanitizeComponent(component)}
+                                        </span>
+                                        <span class="text-sm text-foreground-muted">
+                                            {componentSummaries[component]}
+                                        </span>
+                                    </a>
+                                </li>
+                            {/each}
+                        </ul>
+                    </section>
+                {/each}
+            </section>
+            {#if active}
+                <aside
+                    aria-label={`${sanitizeComponent(active)} preview`}
+                    class="sticky top-20 hidden self-start rounded-[14px] bg-secondary/60 p-[7px] lg:block"
+                >
+                    {#key active}
+                        <IndexPreview slug={active} source="docs" copyTabindex={0} />
+                    {/key}
+                </aside>
+            {/if}
+        </div>
     {/if}
 </div>

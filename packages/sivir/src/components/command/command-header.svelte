@@ -11,7 +11,10 @@
         get children() {
             return children;
         },
-        className: cn(className, 'px-3 pt-1.5 pb-1 text-foreground-muted'),
+        className: cn(
+            className,
+            'border-b-[length:var(--border-size)] border-border px-4.5 py-3 text-foreground-muted'
+        ),
         rest
     }));
 </script>

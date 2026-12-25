@@ -121,7 +121,7 @@
                             modal.state.open = false;
                         }}
                         aria-label="Close"
-                        class="absolute top-[calc(var(--sivir-modal-inset)+var(--spacing)*3)] right-[calc(var(--sivir-modal-inset)+var(--spacing)*3)] z-[2] inline-flex size-8 items-center justify-center rounded-[var(--radius-md)] bg-card text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
+                        class="absolute top-3 right-3 z-[2] inline-flex size-8 items-center justify-center rounded-[var(--radius-md)] bg-card text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]"
                     >
                         <X size={16} />
                     </button>
@@ -133,7 +133,7 @@
                         data-orientation={modal.state.orientation}
                         class={cn(
                             modal.headerSlot.className,
-                            'flex w-full flex-row items-center gap-2'
+                            'flex w-full flex-row items-center gap-2 px-5 pt-5'
                         )}
                     >
                         {@render modal.headerSlot.children?.()}
@@ -142,7 +142,9 @@
                 <div
                     class={cn(
                         surfaceClass,
-                        'relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain p-5',
+                        'relative flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-5',
+                        modal.headerSlot ? 'pt-3' : 'pt-5',
+                        modal.footerSlot ? 'pb-4' : 'pb-5',
                         showClose && '[&_[data-ui=modal-header]]:pr-8'
                     )}
                     data-ui="modal-surface"
@@ -156,7 +158,7 @@
                         data-orientation={modal.state.orientation}
                         class={cn(
                             modal.footerSlot.className,
-                            'flex w-full flex-row items-center px-1 py-1.5'
+                            'flex w-full flex-row items-center px-5 pb-5'
                         )}
                     >
                         {@render modal.footerSlot.children?.()}

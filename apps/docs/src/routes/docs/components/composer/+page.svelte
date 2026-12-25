@@ -4,9 +4,10 @@
     import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -122,39 +123,36 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
 
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 The input grows with its text. While a response generates, the submit button becomes
                 a stop button, or a queue button once the user starts typing again.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <Hero
-                bind:generating={settings.generating}
-                status={settings.status}
-                disabled={settings.disabled}
-                allowEmpty={settings.allowEmpty}
-                submitOnEnter={settings.submitOnEnter}
-                toolbar={settings.toolbar}
-            />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <Hero
+                    bind:generating={settings.generating}
+                    status={settings.status}
+                    disabled={settings.disabled}
+                    allowEmpty={settings.allowEmpty}
+                    submitOnEnter={settings.submitOnEnter}
+                    toolbar={settings.toolbar}
+                />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>onSubmit</Typography.InlineCode>
             is required, and empty prompts are not submitted unless you set
@@ -175,24 +173,19 @@
             Input.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="idle" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Idle</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="idle" title="Idle">
             <Typography.Text variant="supporting">
                 A prompt ready to send with the default toolbar.
             </Typography.Text>
             <ComponentPreview code={IdleSrc}>
                 <Idle />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="submitting" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Submitting</Typography.H3>
+        <DocsSubsection id="submitting" title="Submitting">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>status="submitting"</Typography.InlineCode>
                 makes the input read-only and shows the pending state.
@@ -200,10 +193,9 @@
             <ComponentPreview code={SubmittingSrc}>
                 <Submitting />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="error" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Error</Typography.H3>
+        <DocsSubsection id="error" title="Error">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>status="error"</Typography.InlineCode>
                 shows “Message could not be sent.” above the form.
@@ -211,6 +203,6 @@
             <ComponentPreview code={ErrorSrc} refreshable>
                 <ErrorExample />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

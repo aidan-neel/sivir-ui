@@ -1,0 +1,4 @@
+- Menus, popovers, modals, sheets, cards, code blocks and file diffs now render as one surface with a single hairline border in every theme. The tinted gap and second edge inside the border are gone.
+- The theme flags `chrome.menuPaneling` and `chrome.surfacePaneling` no longer do anything, and the Studio switches for them are removed. Themes that set them still load.
+- `menuPanelingOffCss` and `surfacePanelingOffCss` are no longer exported from `@sivir-ui/svelte/themes/theme`.
+- Command opens as a wider palette near the top of the screen in every theme, with roomier rows.

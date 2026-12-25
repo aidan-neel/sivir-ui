@@ -11,8 +11,8 @@ import Trigger from './popover-trigger.svelte';
 export type PopoverContentProps = {
     children: Snippet;
     class?: string;
-    /** Classes for the inset surface (where children live) — padding, layout,
-     * background overrides. The `class` prop styles the outer Panel frame. */
+    /** Classes for the inner surface (where children live) — padding, layout,
+     * background overrides. The `class` prop styles the outer panel. */
     surfaceClass?: string;
     allowClickOutside?: boolean;
     /**

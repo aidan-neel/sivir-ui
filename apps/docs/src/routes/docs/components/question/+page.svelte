@@ -3,9 +3,10 @@
     import type { QuestionStatus } from '@sivir-ui/svelte/components/question';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewOptions,
         PropGroup,
@@ -178,37 +179,34 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 The question, its answer controls, and the cancel and submit buttons render inside a
                 Card. Ask one question, or step through several in the same card.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-            <div class="w-full max-w-xl">
-                <Hero
-                    variant={settings.variant}
-                    status={settings.status}
-                    disabled={settings.disabled}
-                />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
+                <div class="w-full max-w-xl">
+                    <Hero
+                        variant={settings.variant}
+                        status={settings.status}
+                        disabled={settings.disabled}
+                    />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>onSubmit</Typography.InlineCode>
             is required and receives the answer.
@@ -227,15 +225,14 @@
             async handlers are awaited, and keys 1 through 9 pick options.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <section id="composition" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Composition</Typography.H2>
+    <DocsSection id="composition" title="Composition">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>variant="inset"</Typography.InlineCode>
             on
             <Typography.InlineCode>Question.Root</Typography.InlineCode>
-            places the content on a recessed surface inside the Card frame. The default variant is a
+            uses the inset Card, with a larger radius and a soft shadow. The default variant is a
             plain Card. Place
             <Typography.InlineCode>Question.Actions</Typography.InlineCode>
             after
@@ -258,16 +255,10 @@
             <Typography.InlineCode>onCancel</Typography.InlineCode>
             does not run, and key the Root per question if you mix answer types.
         </Typography.Text>
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="multiple-choice" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Multiple choice</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="multiple-choice" title="Multiple choice">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>type="multiple"</Typography.InlineCode> to let the user
                 pick more than one option.
@@ -277,10 +268,9 @@
                     <MultipleChoice />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="free-text" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Free text</Typography.H3>
+        <DocsSubsection id="free-text" title="Free text">
             <Typography.Text variant="supporting">
                 Use <Typography.InlineCode>type="text"</Typography.InlineCode> with
                 <Typography.InlineCode>Question.Input</Typography.InlineCode>
@@ -291,10 +281,9 @@
                     <FreeText />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="composer-takeover" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Conversation takeover</Typography.H3>
+        <DocsSubsection id="composer-takeover" title="Conversation takeover">
             <Typography.Text variant="supporting">
                 Render the question in place of the composer, keeping the draft in the parent so it
                 survives the swap.
@@ -304,6 +293,6 @@
                     <ComposerTakeover />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

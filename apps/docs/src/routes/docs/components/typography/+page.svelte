@@ -2,8 +2,12 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
-    import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
+    import {
+        ComponentPreview,
+        DocsSection,
+        DocsSubsection,
+        InstallCommand
+    } from '#lib/components/docs/index.js';
     import HeadingLevels from './examples/heading-levels.svelte';
     import HeadingLevelsSrc from './examples/heading-levels.svelte?raw';
     import Hero from './examples/hero.svelte';
@@ -78,34 +82,31 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 H1 through H6 render their matching heading element at the document scale. Title
                 takes a level prop, so a component heading can use any h1 to h6 tag at one fixed
                 size.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={HeroSrc}>
-            <div class="w-full max-w-xl">
-                <Hero />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={HeroSrc}>
+                <div class="w-full max-w-xl">
+                    <Hero />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Text defaults to the supporting variant; set
             <Typography.InlineCode>variant</Typography.InlineCode>
@@ -115,13 +116,12 @@
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
 
-        <div id="roles" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Role reference</Typography.H3>
+        <DocsSubsection id="roles" title="Role reference">
             <Typography.Text variant="supporting">
                 Each part sets type and color only. None of them add margins, so spacing comes from
                 the parent layout.
             </Typography.Text>
-            <div class="divide-y divide-border border-y border-border">
+            <div class="divide-y divide-border">
                 {#each roles as role (role.name)}
                     <div
                         class="grid gap-2 py-4 sm:grid-cols-[7rem_5rem_1fr] sm:items-baseline sm:gap-6"
@@ -138,17 +138,11 @@
                     </div>
                 {/each}
             </div>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="heading-levels" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Heading levels</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="heading-levels" title="Heading levels">
             <Typography.Text variant="supporting">
                 Pick the level from the document outline; inside a component, use
                 <Typography.InlineCode>Typography.Title</Typography.InlineCode>
@@ -160,10 +154,9 @@
                     <HeadingLevels />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="text-roles" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Text roles</Typography.H3>
+        <DocsSubsection id="text-roles" title="Text roles">
             <Typography.Text variant="supporting">
                 Lead opens a section, body is long-form prose, and supporting is secondary context.
             </Typography.Text>
@@ -172,10 +165,9 @@
                     <TextRoles />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="numeric-metadata" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Numeric metadata</Typography.H3>
+        <DocsSubsection id="numeric-metadata" title="Numeric metadata">
             <Typography.Text variant="supporting">
                 Add <Typography.InlineCode>tabular-nums</Typography.InlineCode> when readers compare
                 values in a column.
@@ -185,6 +177,6 @@
                     <Metadata />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

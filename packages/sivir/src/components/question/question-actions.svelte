@@ -15,8 +15,7 @@
         data-state={context.status}
         class={cn(
             className,
-            'flex flex-wrap items-center justify-end gap-2',
-            context.variant === 'inset' ? 'px-2 py-1' : 'px-3 pb-3'
+            'flex flex-wrap items-center justify-end gap-2 px-3 pb-3'
         )}
     >
         {@render children?.()}

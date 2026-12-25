@@ -72,9 +72,10 @@ function apiMarkdown(part: ComponentApiSection): string[] {
             ''
         );
     }
-    if (part.props.length) {
+    const props = [...part.props, ...part.commonProps];
+    if (props.length) {
         lines.push('| Prop | Type | Default | Description |', '| --- | --- | --- | --- |');
-        for (const prop of part.props) {
+        for (const prop of props) {
             const flags = [prop.required && 'required', prop.bindable && 'bindable'].filter(
                 Boolean
             );
@@ -90,7 +91,7 @@ function apiMarkdown(part: ComponentApiSection): string[] {
     }
     if (part.accepts.length) {
         const accepted = part.accepts.map((name) => `\`${name}\``).join(', ');
-        lines.push(`${part.props.length ? 'Also accepts' : 'Accepts'} ${accepted}.`, '');
+        lines.push(`${props.length ? 'Also accepts' : 'Accepts'} ${accepted}.`, '');
     }
     return lines;
 }
@@ -262,7 +263,7 @@ Sivir components read CSS custom properties from \`ui.css\` (\`@sivir-ui/svelte/
 
 Dark mode applies when \`<html>\` has the \`.dark\` class; some components also read the class there. Sivir does not toggle it.
 
-Built-in presets: \`sivir\`, \`legacy\`, \`magic\`, \`profitable\`, \`raven\`, \`clawd\`, and \`inspiration\`. In a CLI project, \`sivir add theme <slug>\` writes \`theme.css\` next to \`ui.css\`; import it after \`ui.css\`.
+Built-in presets: \`sivir\`, \`legacy\`, \`magic\`, \`profitable\`, \`raven\`, \`clawd\`, \`inspiration\`, and \`government\`. In a CLI project, \`sivir add theme <slug>\` writes \`theme.css\` next to \`ui.css\`; import it after \`ui.css\`.
 
 See the rendered guide at [/docs/theming](/docs/theming) for the token list and theme JSON.
 `
