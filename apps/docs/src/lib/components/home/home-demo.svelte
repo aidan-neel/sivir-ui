@@ -323,6 +323,10 @@
     }
 </script>
 
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
 {#snippet searchIcon()}
     <Search />
 {/snippet}
@@ -508,14 +512,16 @@
                                     </Tool.Root>
                                     <Markdown content={summary} />
                                 </Message.Content>
-                                <Message.Actions aria-label="Assistant response actions">
-                                    <CopyButton
-                                        text={summary}
-                                        label="Copy"
-                                        copiedLabel="Copied"
-                                        tooltipDelay={500}
-                                    />
-                                </Message.Actions>
+                                <Message.Signature name="Ada" timestamp="2:31 PM" {avatar}>
+                                    <Message.Actions aria-label="Assistant response actions">
+                                        <CopyButton
+                                            text={summary}
+                                            label="Copy"
+                                            copiedLabel="Copied"
+                                            tooltipDelay={500}
+                                        />
+                                    </Message.Actions>
+                                </Message.Signature>
                             </Message.Root>
                         {:else}
                             <Message.Root from="user">
@@ -526,6 +532,7 @@
                                 <Message.Content>
                                     <Markdown content={active.reply} />
                                 </Message.Content>
+                                <Message.Signature name="Ada" timestamp="2:31 PM" {avatar} />
                             </Message.Root>
                         {/if}
 
@@ -558,6 +565,7 @@
                                         </p>
                                     {/if}
                                 </Message.Content>
+                                <Message.Signature name="Ada" {avatar} />
                             </Message.Root>
                         {/each}
                     </Conversation.Content>

@@ -179,9 +179,10 @@ export const componentAnatomy = {
         { name: 'Conversation.Content', description: 'Scrolls the list of messages.' },
         {
             name: 'Conversation.Empty',
-            description: 'Shows a title and prompt before any messages.'
+            description: 'Shows a title and an action before any messages.'
         },
-        { name: 'Conversation.ScrollButton', description: 'Scrolls to the latest message.' }
+        { name: 'Conversation.Rail', description: 'Marks each prompt and jumps back to it.' },
+        { name: 'Conversation.ScrollButton', description: 'Scrolls to the end of the chat.' }
     ],
     'copy-button': [{ name: 'CopyButton', description: 'Copies text to the clipboard.' }],
     'dropdown-menu': [
@@ -243,7 +244,10 @@ export const componentAnatomy = {
             name: 'Message.Content',
             description: 'Holds the message text, as a bubble for the user.'
         },
-        { name: 'Message.Actions', description: 'Holds buttons such as copy, shown on hover.' }
+        { name: 'Message.Signature', description: 'Ends the latest reply with who and when.' },
+        { name: 'Message.Actions', description: 'Holds buttons such as copy, shown on hover.' },
+        { name: 'Message.Editor', description: 'Edits a sent message in place.' },
+        { name: 'Message.Icon', description: 'Holds the icon of a system note.' }
     ],
     'model-selector': [
         {

@@ -1,113 +1,105 @@
-export type MessagePlaygroundStatus = 'idle' | 'error';
+import type { MessageStatus } from '@sivir-ui/svelte/components/message';
 
 export type MessageSettings = {
-    status: MessagePlaygroundStatus;
-    name: boolean;
+    status: MessageStatus;
     timestamp: boolean;
     avatar: boolean;
 };
 
-export type MessageEntry = {
-    from: 'assistant' | 'user';
-    name: string;
-    timestamp: string;
-    initials: string;
-    text: string;
-};
-
 export const messageDefaults: MessageSettings = {
     status: 'idle',
-    name: false,
-    timestamp: false,
-    avatar: false
+    timestamp: true,
+    avatar: true
 };
 
-export const messageEntries: MessageEntry[] = [
-    {
-        from: 'assistant',
-        name: 'Sivir',
-        timestamp: '9:41 AM',
-        initials: 'SV',
-        text: 'The deployment is healthy. Error rate and p95 latency are both below the rollback threshold.'
-    },
-    {
-        from: 'user',
-        name: 'Ada',
-        timestamp: '9:42 AM',
-        initials: 'AL',
-        text: 'Keep monitoring until the 30-minute mark.'
-    }
+export const messagePrompt = 'Is the new release safe to keep?';
+
+export const messageReply =
+    'Yes. The error rate is 0.02%, the same as before the release, and p95 latency is 28 ms lower.';
+
+const actionLines = [
+    '            <Message.Actions>',
+    '                <CopyButton text={reply} label="Copy reply" />',
+    '                <Button variant="ghost" size="icon" aria-label="Try again">',
+    '                    <RotateCcw />',
+    '                </Button>',
+    '                <Button variant="ghost" size="icon" aria-label="Good reply">',
+    '                    <ThumbsUp />',
+    '                </Button>',
+    '                <Button variant="ghost" size="icon" aria-label="Bad reply">',
+    '                    <ThumbsDown />',
+    '                </Button>',
+    '            </Message.Actions>'
 ];
 
-function rootProps(settings: MessageSettings, entry: MessageEntry) {
-    const props = [`from="${entry.from}"`];
+const resumeLines = [
+    '            {#snippet action()}',
+    '                <Button',
+    '                    size="sm"',
+    '                    class="bg-foreground text-background shadow-none hover:bg-foreground/85"',
+    '                >',
+    '                    Continue',
+    '                </Button>',
+    '            {/snippet}'
+];
 
-    if (entry.from === 'assistant' && settings.status !== messageDefaults.status) {
-        props.push(`status="${settings.status}"`);
-    }
-    if (settings.name) {
-        props.push(`name="${entry.name}"`);
-    }
-    if (settings.timestamp) {
-        props.push(`timestamp="${entry.timestamp}"`);
-    }
-    return props;
-}
+const avatarLines = [
+    '            {#snippet avatar()}',
+    '                <img src="/avatars/ada.svg" alt="" />',
+    '            {/snippet}'
+];
 
-function contentLines(entry: MessageEntry) {
-    if (entry.from === 'assistant') {
-        return [
-            '        <Message.Content>',
-            '            The deployment is healthy. Error rate and p95 latency are both below the rollback',
-            '            threshold.',
-            '        </Message.Content>'
-        ];
-    }
-    return [`        <Message.Content>${entry.text}</Message.Content>`];
-}
+const importLines: Record<MessageStatus, string[]> = {
+    idle: [
+        "    import RotateCcw from '@lucide/svelte/icons/rotate-ccw';",
+        "    import ThumbsDown from '@lucide/svelte/icons/thumbs-down';",
+        "    import ThumbsUp from '@lucide/svelte/icons/thumbs-up';",
+        "    import { Button } from '@sivir-ui/svelte/components/button';",
+        "    import { CopyButton } from '@sivir-ui/svelte/components/copy-button';"
+    ],
+    streaming: [],
+    error: ["    import { Button } from '@sivir-ui/svelte/components/button';"]
+};
 
-function avatarLines(entry: MessageEntry) {
+function signatureLines(settings: MessageSettings) {
+    const timestamp = settings.timestamp ? ' timestamp="2:31 PM"' : '';
+    const children = [
+        ...(settings.avatar ? avatarLines : []),
+        ...(settings.status === 'idle' ? actionLines : []),
+        ...(settings.status === 'error' ? resumeLines : [])
+    ];
+
+    if (children.length === 0) {
+        return [`        <Message.Signature name="Ada"${timestamp} />`];
+    }
     return [
-        '        {#snippet avatar()}',
-        '            <Avatar.Root size="sm">',
-        `                <Avatar.Fallback>${entry.initials}</Avatar.Fallback>`,
-        '            </Avatar.Root>',
-        '        {/snippet}'
+        `        <Message.Signature name="Ada"${timestamp}>`,
+        ...children,
+        '        </Message.Signature>'
     ];
 }
 
-function messageBlock(settings: MessageSettings, entry: MessageEntry) {
-    const lines = [`    <Message.Root ${rootProps(settings, entry).join(' ')}>`];
-
-    if (settings.avatar) {
-        lines.push(...avatarLines(entry));
-    }
-    lines.push(...contentLines(entry), '    </Message.Root>');
-
-    return lines.join('\n');
-}
-
 export function messageCode(settings: MessageSettings) {
-    const imports = settings.avatar
-        ? [
-              "    import * as Avatar from '@sivir-ui/svelte/components/avatar';",
-              "    import * as Message from '@sivir-ui/svelte/components/message';"
-          ]
-        : ["    import * as Message from '@sivir-ui/svelte/components/message';"];
-    const blocks = messageEntries
-        .map((entry) => {
-            return messageBlock(settings, entry);
-        })
-        .join('\n\n');
+    const status = settings.status === messageDefaults.status ? '' : ` status="${settings.status}"`;
 
     return `<script lang="ts">
-${imports.join('\n')}
+${importLines[settings.status].join('\n')}
+    import * as Message from '@sivir-ui/svelte/components/message';
+
+    const reply =
+        '${messageReply}';
 </script>
 
 <div class="space-y-7">
-${blocks}
+    <Message.Root from="user">
+        <Message.Content>${messagePrompt}</Message.Content>
+    </Message.Root>
+    <Message.Root from="assistant"${status}>
+        <Message.Content>{reply}</Message.Content>
+${signatureLines(settings).join('\n')}
+    </Message.Root>
 </div>
-`;
+`.replace('<script lang="ts">\n\n', '<script lang="ts">\n');
 }
 
 export function changedMessageProps(settings: MessageSettings) {

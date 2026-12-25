@@ -55,3 +55,17 @@ Put effort levels on each model as `efforts`, ordered from lowest to highest, an
 `favorites` is an array of model values. The component does not store it. Save it in `onFavoritesChange` and pass it back.
 
 Inside `Composer.Footer`, set `placement="top-end"` on Root and `variant="ghost"` on `ModelSelector.Trigger`. When you compose `Content` yourself, keep `Search` in the panel, because it holds focus and handles the arrow keys. `Providers`, `Detail` and everything inside Detail can be left out. Custom rows go in the `children` snippet of `ModelSelector.Item`, inside the `groups` that `ModelSelector.List` passes you.
+
+# Conversation and Message
+
+A reply is now signed at its end, not its start. Move `name`, `timestamp` and `avatar` from `Message.Root` to `<Message.Signature>`, placed after `Message.Content`. Put `Message.Actions` inside the signature for replies. For user messages keep `Message.Actions` directly in Root.
+
+Add a signature to every assistant message. Do not work out which one is last: earlier replies hide the name and keep the actions by themselves, as long as the `Message.Root` elements are siblings. If you wrap each message in its own element, pass `latest` instead.
+
+While `status="streaming"` the signature replaces the name with "Writing". Pass `status` on Signature for a real step such as "Reading cart.ts", and it rolls to each new text. Render the signature even before there is any content, so do not add a separate typing indicator. After `status="error"` it says "Stopped early". Put a Continue button in its `action` snippet. Without a Signature an error has no visible label.
+
+To edit a user message, render `Message.Editor` in place of `Message.Content`, with a copy of the text bound to `value`. Update the message in `onSubmit`, not while typing.
+
+Put `Conversation.Rail` and `Conversation.ScrollButton` next to `Conversation.Content` inside Root, never inside Content. The rail reads the user messages from the page, so it takes no data. It needs `Message.Root from="user"`, and shows from two prompts on screens wider than `sm`. Give ScrollButton a `reply` snippet with the agent's avatar and "Ada replied". Its `label` is now visible text, so keep it short.
+
+`Conversation.Empty` takes a Composer in `action`. Wrap it in an element with the width you want. Set your own `title`.

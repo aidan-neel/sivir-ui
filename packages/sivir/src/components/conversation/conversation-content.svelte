@@ -11,6 +11,7 @@
         transcriptClass,
         'aria-label': ariaLabel = 'Conversation',
         tabindex,
+        style,
         onscroll,
         onscrollend,
         onwheel,
@@ -19,9 +20,14 @@
         ...rest
     }: ConversationContentProps = $props();
 
+    const FADE_TOP = 48;
+    const FADE_BOTTOM = 64;
+
     const conversation = getConversationContext();
     let scrollable = $state(false);
     let viewport = $state<HTMLDivElement>();
+    let fadeTop = $state(0);
+    let fadeBottom = $state(0);
     let previousScrollTop = 0;
     let userScrollIntent = false;
 
@@ -31,14 +37,23 @@
     }
 
     function measure(viewport: HTMLDivElement) {
-        scrollable = viewport.scrollHeight - viewport.clientHeight > 1;
+        const hidden = viewport.scrollHeight - viewport.clientHeight;
+
+        scrollable = hidden > 1;
+        fadeTop = Math.min(FADE_TOP, Math.max(0, viewport.scrollTop));
+        fadeBottom = Math.min(FADE_BOTTOM, Math.max(0, hidden - viewport.scrollTop));
         const nearBottom = isNearBottom(viewport);
         conversation.atBottom = nearBottom;
-        if (nearBottom) {
+        if (nearBottom && !conversation.scrollingToPrompt) {
             conversation.follow = true;
             conversation.scrollingToBottom = false;
         }
         return nearBottom;
+    }
+
+    function startUserScroll() {
+        userScrollIntent = true;
+        conversation.scrollingToPrompt = false;
     }
 
     function handleScroll(viewport: HTMLDivElement) {
@@ -68,6 +83,11 @@
         const transcript = viewport.querySelector<HTMLElement>(
             '[data-ui="conversation-transcript"]'
         );
+        let frame = 0;
+        const mutations = new MutationObserver(() => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(conversation.readTranscript);
+        });
         const observer = new ResizeObserver(() => {
             if (conversation.follow) {
                 conversation.scrollToBottom('auto');
@@ -78,6 +98,15 @@
         observer.observe(viewport);
         if (transcript) {
             observer.observe(transcript);
+            mutations.observe(transcript, {
+                attributeFilter: ['data-from', 'data-state'],
+                childList: true,
+                subtree: true
+            });
+            untrack(() => {
+                conversation.transcript = transcript;
+                conversation.readTranscript();
+            });
         }
 
         $effect(() => {
@@ -88,8 +117,11 @@
 
         return () => {
             observer.disconnect();
+            mutations.disconnect();
+            cancelAnimationFrame(frame);
             if (conversation.viewport === viewport) {
                 conversation.viewport = undefined;
+                conversation.transcript = undefined;
             }
         };
     }
@@ -110,12 +142,13 @@
     data-state={conversation.follow ? 'following' : 'paused'}
     role="log"
     aria-label={ariaLabel}
+    style="{style ?? ''};--conversation-fade-top:{fadeTop}px;--conversation-fade-bottom:{fadeBottom}px"
     aria-live="polite"
     aria-relevant="additions text"
     tabindex={tabindex ?? (scrollable ? 0 : undefined)}
     class={cn(
         className,
-        'h-full min-h-0 [scrollbar-gutter:stable] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary/50'
+        'h-full min-h-0 [&>[data-ui=conversation-content]]:[scrollbar-gutter:stable] [&>[data-ui=conversation-content]]:[mask-image:linear-gradient(to_bottom,transparent,black_var(--conversation-fade-top,0px),black_calc(100%-var(--conversation-fade-bottom,0px)),transparent)] [&>[data-ui=conversation-content]:focus-visible]:outline-2 [&>[data-ui=conversation-content]:focus-visible]:-outline-offset-2 [&>[data-ui=conversation-content]:focus-visible]:outline-primary/50'
     )}
     onscroll={(event) => {
         handleScroll(event.currentTarget);
@@ -124,18 +157,19 @@
     onscrollend={(event) => {
         conversation.scrollingToBottom = false;
         measure(event.currentTarget);
+        conversation.scrollingToPrompt = false;
         onscrollend?.(event);
     }}
     onwheel={(event) => {
-        userScrollIntent = true;
+        startUserScroll();
         onwheel?.(event);
     }}
     ontouchstart={(event) => {
-        userScrollIntent = true;
+        startUserScroll();
         ontouchstart?.(event);
     }}
     onpointerdown={(event) => {
-        userScrollIntent = true;
+        startUserScroll();
         onpointerdown?.(event);
     }}
 >
@@ -143,7 +177,8 @@
         data-ui="conversation-transcript"
         class={cn(
             transcriptClass,
-            'mx-auto flex min-h-full w-full max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6'
+            'mx-auto flex min-h-full w-full max-w-3xl flex-col gap-8 px-4 py-6 sm:px-6',
+            'sm:group-has-data-[ui=conversation-rail]/conversation:px-[clamp(var(--spacing)*6,calc(var(--spacing)*15-(100%-var(--container-3xl,48rem))/2),var(--spacing)*15)]'
         )}
     >
         {@render children?.()}

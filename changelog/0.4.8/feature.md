@@ -15,3 +15,8 @@
 - `Composer.Voice` shows dictation in the composer: a live waveform, a timer, and the words as they are heard. Enter finishes and Escape cancels.
 - `Composer.Context` shows how full the model's context is and can compact it. It is a ring by default, and `variant="edge"` fills the card's bottom border instead.
 - Response Stream now reveals whole words and fades the newest ones in, with a soft bar before the first word. Its weight now follows the theme's body text, and `onComplete` fires as soon as the last word appears.
+- `Conversation.Rail` marks each of your prompts beside the transcript. Point at a mark to preview the prompt and its reply, and click to go there.
+- `Conversation.ScrollButton` now has a visible label, and its `reply` snippet can announce a reply that finishes while you are scrolled up.
+- The Conversation transcript fades at its top and bottom edges, and `Conversation.Empty` can hold a Composer.
+- `Message.Signature` ends the latest reply with who wrote it, when, and its actions. While the reply streams it shows the current step, and after an error it can offer a way to continue.
+- `Message.Editor` edits a sent message in place, and `Message.Icon` adds an icon to a system note.

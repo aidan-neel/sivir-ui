@@ -7,3 +7,6 @@
 - Tool is one strip of tiles. `Tool.Strip` and `Tool.Detail` replace `Tool.Trigger` and `Tool.Content`.
 - `Tool.Root` takes `value` and `onValueChange` for the selected call, in place of `open`, `onOpenChange` and `onOpenChangeComplete`.
 - `Tool.Input` and `Tool.Output` show a label only when you pass one.
+- `Message.Root` no longer takes `name`, `timestamp` or `avatar`. They moved to `Message.Signature`.
+- A failed message no longer shows a Failed label by itself. `Message.Signature` says that it stopped early.
+- `Conversation.Empty` has no default icon or description, and its default title changed.

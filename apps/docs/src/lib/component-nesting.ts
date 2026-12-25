@@ -107,7 +107,7 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
             }
         }
     },
-    conversation: { Root: { Content: { Empty: {} }, ScrollButton: {} } },
+    conversation: { Root: { Rail: {}, Content: { Empty: {} }, ScrollButton: {} } },
     'dropdown-menu': {
         Root: {
             Trigger: {},
@@ -130,7 +130,7 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
     'fullscreen-nav': { Root: { Trigger: {}, Content: { Close: {}, Group: { Link: {} } } } },
     gauge: { Root: { Track: {}, Indicator: {}, Value: {} } },
     'hover-card': { Root: { Trigger: {}, Content: { Title: {}, Description: {} } } },
-    message: { Root: { Content: {}, Actions: {} } },
+    message: { Root: { Icon: {}, Content: {}, Editor: {}, Signature: { Actions: {} } } },
     'model-selector': {
         Root: {
             Trigger: { Value: {} },

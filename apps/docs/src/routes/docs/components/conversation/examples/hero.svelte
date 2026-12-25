@@ -1,66 +1,68 @@
 <script lang="ts">
+    import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+    import { Button } from '@sivir-ui/svelte/components/button';
     import * as Conversation from '@sivir-ui/svelte/components/conversation';
+    import { CopyButton } from '@sivir-ui/svelte/components/copy-button';
     import { Markdown } from '@sivir-ui/svelte/components/markdown';
     import * as Message from '@sivir-ui/svelte/components/message';
-    import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
 
-    const finding = [
-        '### What changed',
-        '',
-        'The latency increase starts in `POST /checkout` immediately after release `web-2418`.',
-        '',
-        '- Address validation added **430 ms** at p95.',
-        '- The provider timed out for 8% of non-US requests.',
-        '- Database and inventory spans stayed within baseline.',
-        '',
-        '> Roll back the synchronous validation call, then keep the rule behind the existing review queue.'
-    ].join('\n');
-
-    const rollback = [
-        'Use the targeted flag first:',
-        '',
-        '```ts',
-        "await flags.disable('checkout.address-verification');",
-        'await metrics.waitForRecovery({ window: "10m" });',
-        '```',
-        '',
-        'This avoids reverting the unrelated tax fixes in the same release.'
-    ].join('\n');
+    const turns = [
+        {
+            prompt: 'Why did checkout get slower after 14:00?',
+            reply: [
+                'The slowdown starts with release `web-2418`.',
+                '',
+                '- Address validation added **430 ms** at p95.',
+                '- The provider timed out for 8% of requests outside the US.',
+                '- Database and inventory times did not change.'
+            ].join('\n')
+        },
+        {
+            prompt: 'What is the smallest rollback?',
+            reply: [
+                'Turn off the flag. It keeps the tax fixes from the same release.',
+                '',
+                '```ts',
+                "await flags.disable('checkout.address-check');",
+                '```'
+            ].join('\n')
+        },
+        {
+            prompt: 'Did any orders fail?',
+            reply: 'No orders were lost. 112 customers waited more than five seconds, and all of them finished paying.'
+        },
+        {
+            prompt: 'Turn it off and watch p95 for ten minutes.',
+            reply: 'The flag is off. p95 fell from 1.2 s to 610 ms and stayed there for ten minutes.'
+        }
+    ];
 </script>
+
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
 
 <Conversation.Root
     class="h-[30rem] w-full max-w-3xl rounded-[var(--radius-xl)] border border-border bg-panel"
 >
     <Conversation.Content aria-label="Checkout incident conversation">
-        <Message.Root from="user">
-            <Message.Content>
-                Investigate why checkout latency rose after 14:00 UTC. Focus on the latest release
-                and give me a safe mitigation.
-            </Message.Content>
-        </Message.Root>
-
-        <Message.Root from="assistant">
-            <Message.Content class="space-y-4">
-                <Reasoning.Root open>
-                    <Reasoning.Trigger summary="Compared traces with the release timeline" />
-                    <Reasoning.Content>
-                        <p>
-                            Separated provider, database, and inventory spans, then matched the
-                            first regression to the release boundary.
-                        </p>
-                    </Reasoning.Content>
-                </Reasoning.Root>
-                <Markdown content={finding} />
-            </Message.Content>
-        </Message.Root>
-
-        <Message.Root from="user">
-            <Message.Content>Show me the smallest rollback and how to verify it.</Message.Content>
-        </Message.Root>
-
-        <Message.Root from="assistant">
-            <Message.Content><Markdown content={rollback} /></Message.Content>
-        </Message.Root>
+        {#each turns as turn (turn.prompt)}
+            <Message.Root from="user">
+                <Message.Content>{turn.prompt}</Message.Content>
+            </Message.Root>
+            <Message.Root from="assistant">
+                <Message.Content><Markdown content={turn.reply} /></Message.Content>
+                <Message.Signature name="Ada" timestamp="2:31 PM" {avatar}>
+                    <Message.Actions>
+                        <CopyButton text={turn.reply} label="Copy reply" />
+                        <Button variant="ghost" size="icon" aria-label="Try again">
+                            <RotateCcw />
+                        </Button>
+                    </Message.Actions>
+                </Message.Signature>
+            </Message.Root>
+        {/each}
     </Conversation.Content>
+    <Conversation.Rail />
     <Conversation.ScrollButton />
 </Conversation.Root>

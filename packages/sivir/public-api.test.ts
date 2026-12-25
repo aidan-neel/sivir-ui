@@ -102,7 +102,7 @@ const NAMESPACED = {
         'Header',
         'Footer'
     ],
-    conversation: ['Root', 'Content', 'Empty', 'ScrollButton'],
+    conversation: ['Root', 'Content', 'Empty', 'Rail', 'ScrollButton'],
     'context-menu': [
         'Root',
         'Content',
@@ -129,7 +129,7 @@ const NAMESPACED = {
     'file-diff': ['Root', 'TopBar', 'Content', 'Row', 'LineNumber'],
     gauge: ['Root', 'Track', 'Indicator', 'Value'],
     'hover-card': ['Root', 'Trigger', 'Content', 'Title', 'Description'],
-    message: ['Root', 'Content', 'Actions'],
+    message: ['Root', 'Content', 'Actions', 'Editor', 'Icon', 'Signature'],
     modal: [
         'Root',
         'Trigger',

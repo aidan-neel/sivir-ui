@@ -3705,27 +3705,28 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "name": "icon",
                     "type": "Snippet",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "An avatar or icon above the title."
                 },
                 {
                     "name": "title",
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Start a conversation'"
+                    "default": "'What are we working on?'"
                 },
                 {
                     "name": "description",
                     "type": "string",
                     "required": false,
-                    "bindable": false,
-                    "default": "'Ask a question or share what you are working on.'"
+                    "bindable": false
                 },
                 {
                     "name": "action",
                     "type": "Snippet",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "Sits under the title and fills the width, so it can hold a Composer."
                 },
                 {
                     "name": "children",
@@ -3742,6 +3743,28 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ],
             "accepts": [
                 "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Conversation.Rail",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "children",
+                    "type": "Snippet<[ConversationPrompt]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the text in the card beside the pointed tick."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLElement>"
             ]
         },
         {
@@ -3790,7 +3813,15 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Scroll to latest message'"
+                    "default": "'Scroll to end'",
+                    "description": "Visible text of the button."
+                },
+                {
+                    "name": "reply",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the label when a reply finishes while the reader is scrolled up."
                 },
                 {
                     "name": "class",
@@ -4972,38 +5003,12 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
     ],
     "message": [
         {
-            "name": "Message.Root",
+            "name": "Message.Actions",
             "aliases": [],
             "props": [
                 {
-                    "name": "from",
-                    "type": "'assistant' | 'user' | 'system'",
-                    "required": false,
-                    "bindable": false,
-                    "default": "'assistant'"
-                },
-                {
-                    "name": "status",
-                    "type": "'idle' | 'streaming' | 'error'",
-                    "required": false,
-                    "bindable": false,
-                    "default": "'idle'"
-                },
-                {
-                    "name": "name",
+                    "name": "class",
                     "type": "string",
-                    "required": false,
-                    "bindable": false
-                },
-                {
-                    "name": "timestamp",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false
-                },
-                {
-                    "name": "avatar",
-                    "type": "Snippet",
                     "required": false,
                     "bindable": false
                 },
@@ -5012,16 +5017,10 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "Snippet",
                     "required": false,
                     "bindable": false
-                },
-                {
-                    "name": "class",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false
                 }
             ],
             "accepts": [
-                "HTMLAttributes<HTMLElement>"
+                "HTMLAttributes<HTMLDivElement>"
             ]
         },
         {
@@ -5046,7 +5045,64 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
-            "name": "Message.Actions",
+            "name": "Message.Editor",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": false,
+                    "bindable": true,
+                    "default": "''"
+                },
+                {
+                    "name": "onSubmit",
+                    "type": "(value: string) => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Receives the trimmed text. Enter and the submit button both call it."
+                },
+                {
+                    "name": "onCancel",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Escape and the cancel button both call it."
+                },
+                {
+                    "name": "submitLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Send'"
+                },
+                {
+                    "name": "cancelLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Cancel'"
+                },
+                {
+                    "name": "actions",
+                    "type": "Snippet<[MessageEditorActions]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the Cancel and Send buttons."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLFormAttributes"
+            ]
+        },
+        {
+            "name": "Message.Icon",
             "aliases": [],
             "props": [
                 {
@@ -5063,7 +5119,103 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 }
             ],
             "accepts": [
-                "HTMLAttributes<HTMLDivElement>"
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
+            "name": "Message.Root",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "from",
+                    "type": "'assistant' | 'user' | 'system'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'assistant'"
+                },
+                {
+                    "name": "status",
+                    "type": "'idle' | 'streaming' | 'error'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'idle'"
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLElement>"
+            ]
+        },
+        {
+            "name": "Message.Signature",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "timestamp",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "avatar",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "status",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Defaults to \"Writing\" while streaming and \"Stopped early\" after an error."
+                },
+                {
+                    "name": "latest",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Set this when messages are not siblings. By default only the last reply shows its signature."
+                },
+                {
+                    "name": "action",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Sits at the end of the row, for example a Continue button."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Message.Actions. They stay available on older replies."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLElement>"
             ]
         }
     ],

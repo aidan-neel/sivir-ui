@@ -201,6 +201,10 @@
     <Terminal />
 {/snippet}
 
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
 <div class="flex h-full min-h-0 flex-col gap-4">
     <Conversation.Root class="min-h-0 flex-1">
         <Conversation.Content aria-label="Agent conversation">
@@ -383,9 +387,11 @@
                     </FileDiff.Root>
                     <Markdown content={summary} />
                 </Message.Content>
-                <Message.Actions aria-label="Assistant response actions">
-                    <CopyButton text={summary} label="Copy" copiedLabel="Copied" />
-                </Message.Actions>
+                <Message.Signature name="Ada" timestamp="2:31 PM" {avatar}>
+                    <Message.Actions aria-label="Assistant response actions">
+                        <CopyButton text={summary} label="Copy" copiedLabel="Copied" />
+                    </Message.Actions>
+                </Message.Signature>
             </Message.Root>
 
             {#if shipChoice}
@@ -393,7 +399,7 @@
                     <Message.Content>{shipChoice.reply}</Message.Content>
                 </Message.Root>
 
-                <Message.Root from="assistant">
+                <Message.Root from="assistant" status={shipping ? 'streaming' : 'idle'}>
                     <Message.Content class="space-y-4">
                         <Tool.Root running={shipping}>
                             <Tool.Strip>
@@ -410,9 +416,11 @@
                             <p>{shipChoice.result}</p>
                         {/if}
                     </Message.Content>
+                    <Message.Signature name="Ada" {avatar} />
                 </Message.Root>
             {/if}
         </Conversation.Content>
+        <Conversation.Rail />
         <Conversation.ScrollButton />
     </Conversation.Root>
 
