@@ -389,7 +389,7 @@ export const componentAnatomy = {
         {
             name: 'ResponseStream',
             description:
-                'Reveals response text at a steady pace, with a dot indicator before the first chunk.'
+                'Fades response text in word by word, with a soft bar before the first chunk.'
         }
     ],
     'reorder-list': [

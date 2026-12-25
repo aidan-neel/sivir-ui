@@ -28,7 +28,8 @@ export function responseStreamCode(settings: ResponseStreamSettings) {
         return `<script lang="ts">
     import { ResponseStream } from '@sivir-ui/svelte/components/response-stream';
 
-    const text = 'This is a streaming response that appears word by word as it arrives.';
+    const text =
+        'The guest code moves over when the saved cart has none. If both have one, the merge keeps the code that saves the shopper more, and a tie goes to the guest code because that is the one they typed last.';
 </script>
 
 <ResponseStream textStream={text}${speed} />
@@ -38,7 +39,8 @@ export function responseStreamCode(settings: ResponseStreamSettings) {
     return `<script lang="ts">
     import { ResponseStream } from '@sivir-ui/svelte/components/response-stream';
 
-    const text = 'This is a streaming response that appears word by word as it arrives.';
+    const text =
+        'The guest code moves over when the saved cart has none. If both have one, the merge keeps the code that saves the shopper more, and a tie goes to the guest code because that is the one they typed last.';
 
     function wait(ms: number) {
         return new Promise<void>((resolve) => {

@@ -7052,7 +7052,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "number",
                     "required": false,
                     "bindable": false,
-                    "description": "Minimum characters revealed per step."
+                    "description": "Minimum characters revealed per step, rounded up to a whole word."
                 },
                 {
                     "name": "onComplete",

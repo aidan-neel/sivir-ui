@@ -40,7 +40,7 @@ export const componentSummaries = {
     'radio-group': 'Picks exactly one option from a short list.',
     reasoning: 'A live, collapsible trace of the model’s steps.',
     'reorder-list': 'Reorders items by dragging or with the keyboard.',
-    'response-stream': 'Reveals streamed text at a steady pace.',
+    'response-stream': 'Fades streamed text in at a steady pace.',
     'scroll-area': 'A scroll container with a themed scrollbar.',
     select: 'Picks one option from a known list.',
     sheet: 'A panel that slides in from the left or right edge.',

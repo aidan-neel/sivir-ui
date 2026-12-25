@@ -14,3 +14,4 @@
 - Model Selector is a new component for choosing an AI model. It has search, provider filters, and favorites, and a card beside the list shows the highlighted model's details and sets its effort.
 - `Composer.Voice` shows dictation in the composer: a live waveform, a timer, and the words as they are heard. Enter finishes and Escape cancels.
 - `Composer.Context` shows how full the model's context is and can compact it. It is a ring by default, and `variant="edge"` fills the card's bottom border instead.
+- Response Stream now reveals whole words and fades the newest ones in, with a soft bar before the first word. Its weight now follows the theme's body text, and `onComplete` fires as soon as the last word appears.

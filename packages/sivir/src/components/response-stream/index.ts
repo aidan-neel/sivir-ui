@@ -9,7 +9,7 @@ export type ResponseStreamProps = {
     streaming?: boolean;
     /** Baseline reveal pace from 1 (slowest) to 100 (fastest). Live text speeds up with its backlog so it trails arrivals by about a third of a second. */
     speed?: number;
-    /** Minimum characters revealed per step. */
+    /** Minimum characters revealed per step, rounded up to a whole word. */
     characterChunkSize?: number;
     onComplete?: () => void;
     onError?: (error: unknown) => void;

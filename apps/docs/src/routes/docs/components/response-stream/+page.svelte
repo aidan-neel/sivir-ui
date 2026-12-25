@@ -12,11 +12,15 @@
         PropSegmented
     } from '#lib/components/docs/index.js';
 
+    import Code from './examples/code.svelte';
+    import CodeSrc from './examples/code.svelte?raw';
     import Cumulative from './examples/cumulative.svelte';
     import CumulativeSrc from './examples/cumulative.svelte?raw';
     import Hero from './examples/hero.svelte';
     import Speed from './examples/speed.svelte';
     import SpeedSrc from './examples/speed.svelte?raw';
+    import Stopped from './examples/stopped.svelte';
+    import StoppedSrc from './examples/stopped.svelte?raw';
     import {
         changedResponseStreamProps,
         type ResponseStreamSettings,
@@ -131,9 +135,9 @@
         <header>
             <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
-                Text appears character by character instead of in network-sized chunks. When chunks
-                arrive faster than the reveal, it speeds up to stay about a third of a second behind
-                the model.
+                Streamed text appears word by word instead of in network-sized chunks, and the
+                newest words fade in at the end of the line. When chunks arrive faster than the
+                reveal, it speeds up to keep pace with the model.
             </Typography.Text>
         </header>
 
@@ -157,10 +161,11 @@
                 <Typography.InlineCode>textStream</Typography.InlineCode>, or pass the cumulative
                 string and set
                 <Typography.InlineCode>streaming</Typography.InlineCode>
-                until it is final. A pulsing dot grid shows until the first chunk arrives. Text that
-                has already arrived keeps revealing after the stream ends, then
+                until it is final. A soft bar shows until the first chunk arrives. Text that has
+                already arrived keeps revealing after the stream ends, and
                 <Typography.InlineCode>onComplete</Typography.InlineCode>
-                fires. With reduced motion, text appears without the reveal.
+                fires when the last word appears. With reduced motion, text appears without the
+                reveal.
             </Typography.Text>
             <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
         </DocsSubsection>
@@ -186,6 +191,32 @@
             <ComponentPreview code={CumulativeSrc} refreshable>
                 <div class="w-full max-w-xl">
                     <Cumulative />
+                </div>
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="code" title="Code">
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>as="code"</Typography.InlineCode> inside a
+                <Typography.InlineCode>pre</Typography.InlineCode>
+                to fade code in the same way. Line breaks and indentation are kept.
+            </Typography.Text>
+            <ComponentPreview code={CodeSrc} refreshable>
+                <div class="w-full max-w-xl">
+                    <Code />
+                </div>
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="stopped" title="Stop and continue">
+            <Typography.Text variant="supporting">
+                Turn off <Typography.InlineCode>streaming</Typography.InlineCode> to stop early. The
+                text stays as it is, and turning it back on with a longer string carries on from the
+                same word.
+            </Typography.Text>
+            <ComponentPreview code={StoppedSrc} refreshable>
+                <div class="w-full max-w-xl">
+                    <Stopped />
                 </div>
             </ComponentPreview>
         </DocsSubsection>
