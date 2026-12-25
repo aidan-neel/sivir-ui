@@ -11,6 +11,7 @@ Use this guide to narrow candidates, then read each candidate's current Markdown
 | Choose one visible option | Radio Group | Use when the reader benefits from seeing every choice in a small set. |
 | Choose from a compact list | Select | Use for a bounded single-select list that does not need search. |
 | Search and choose an option | Combobox | Use for larger or searchable option sets. |
+| Choose an AI model | Model Selector | Pass `models` with a `provider`, `facts`, and `efforts`. Put it in `Composer.Footer` with a `ghost` trigger. Use Select for two or three models with nothing to compare. |
 | Run or discover commands | Command | Use for an application command palette, not form selection. |
 | Show contextual actions | Dropdown Menu or Context Menu | Dropdown Menu has an explicit trigger. Context Menu opens on right-click, long-press, or Shift+F10; most users never find it, so expose the same actions elsewhere. |
 | Collect short or long text | Input or Textarea | Use the `label` and `description` props instead of a separate Label. |

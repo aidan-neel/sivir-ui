@@ -41,3 +41,13 @@ Children of `Tool.Call` are now a short result beside the target, such as `+5 âˆ
 Group repeated steps yourself: render one call with `count={3}` and list the targets in `target`. Tool does not merge calls.
 
 Do not use Tool for steps whose notes must stay visible. Use `Reasoning.Steps` for that.
+
+# Model Selector
+
+Use `ModelSelector` instead of a `Select` wherever the options are AI models. `ModelSelector.Root` takes `models` and renders the trigger, list and detail card by itself. Each model needs `value`, `name` and `provider`. Do not group or sort the models yourself: the list groups them by `provider` in the order given, and moves `favorites` to the top.
+
+Put effort levels on each model as `efforts`, ordered from lowest to highest, and bind one shared `effort`. Do not add a separate effort Select beside it. When someone picks a model without the current level, `effort` changes to that model's middle level, so read `effort` after `value` changes. Models with fewer than two levels show no effort slider. For a model without `efforts`, `effort` keeps its last value, so do not send it with the request.
+
+`favorites` is an array of model values. The component does not store it. Save it in `onFavoritesChange` and pass it back.
+
+Inside `Composer.Footer`, set `placement="top-end"` on Root and `variant="ghost"` on `ModelSelector.Trigger`. When you compose `Content` yourself, keep `Search` in the panel, because it holds focus and handles the arrow keys. `Providers`, `Detail` and everything inside Detail can be left out. Custom rows go in the `children` snippet of `ModelSelector.Item`, inside the `groups` that `ModelSelector.List` passes you.

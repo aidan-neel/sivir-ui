@@ -4910,6 +4910,377 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         }
     ],
+    "model-selector": [
+        {
+            "name": "ModelSelector.Content",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Choose a model'"
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Detail",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "children",
+                    "type": "Snippet< [ { model: ModelSelectorOption; } ] >",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Effort",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Effort'"
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Empty",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Facts",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "providerLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Provider'",
+                    "description": "Label of the row that names the provider."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDListElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Favorite",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Favorite'"
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Group",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "heading",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Visible heading. Without it, set `aria-label`."
+                },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Item",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "The `value` of a model passed to Root."
+                },
+                {
+                    "name": "showProvider",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false",
+                    "description": "Names the provider beside the model."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet< [ { model: ModelSelectorOption; selected: boolean; } ] >",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.List",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "favoritesLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Favorites'",
+                    "description": "Heading of the group that holds favorite models."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet< [ { groups: ModelSelectorGroup[]; } ] >",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Panel",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Providers",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "allLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'All'",
+                    "description": "Label of the filter that shows every provider."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Root",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "models",
+                    "type": "ModelSelectorOption[]",
+                    "required": true,
+                    "bindable": false
+                },
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": false,
+                    "bindable": true
+                },
+                {
+                    "name": "onValueChange",
+                    "type": "(value: string) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "effort",
+                    "type": "string",
+                    "required": false,
+                    "bindable": true,
+                    "description": "The effort level in use. A model that lacks it falls back to its middle level."
+                },
+                {
+                    "name": "onEffortChange",
+                    "type": "(effort: string) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "favorites",
+                    "type": "string[]",
+                    "required": false,
+                    "bindable": true,
+                    "default": "[]",
+                    "description": "Values of the models listed first."
+                },
+                {
+                    "name": "onFavoritesChange",
+                    "type": "(favorites: string[]) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": true,
+                    "default": "false"
+                },
+                {
+                    "name": "onOpenChange",
+                    "type": "(open: boolean) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "placement",
+                    "type": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'bottom-start'"
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Search",
+            "aliases": [],
+            "props": [],
+            "accepts": [
+                "HTMLInputAttributes"
+            ]
+        },
+        {
+            "name": "ModelSelector.Title",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Trigger",
+            "aliases": [],
+            "props": [],
+            "accepts": [
+                "PopoverTriggerProps"
+            ]
+        },
+        {
+            "name": "ModelSelector.Value",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "placeholder",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Select a model'"
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet< [ { model: ModelSelectorOption; effort: ModelSelectorEffort; } ] >",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        }
+    ],
     "navigation-menu": [
         {
             "name": "NavigationMenu.Content",

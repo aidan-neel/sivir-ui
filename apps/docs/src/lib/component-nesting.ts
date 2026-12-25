@@ -116,6 +116,19 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
     gauge: { Root: { Track: {}, Indicator: {}, Value: {} } },
     'hover-card': { Root: { Trigger: {}, Content: { Title: {}, Description: {} } } },
     message: { Root: { Content: {}, Actions: {} } },
+    'model-selector': {
+        Root: {
+            Trigger: { Value: {} },
+            Content: {
+                Panel: {
+                    Search: {},
+                    Providers: {},
+                    List: { Group: { Item: {} }, Empty: {} }
+                },
+                Detail: { Title: { Favorite: {} }, Facts: {}, Effort: {} }
+            }
+        }
+    },
     modal: {
         Root: {
             Trigger: {},

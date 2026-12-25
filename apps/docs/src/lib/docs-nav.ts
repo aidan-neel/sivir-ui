@@ -29,6 +29,7 @@ export const componentGroups: ComponentGroup[] = [
             'conversation',
             'message',
             'composer',
+            'model-selector',
             'attachment',
             'question',
             'reasoning',

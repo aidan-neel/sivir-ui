@@ -167,8 +167,14 @@
             Card is the bordered input and holds Input and Toolbar. Shelf and Menu go before it, and
             Footer goes after it. Footer gives every
             <Typography.InlineCode>ghost</Typography.InlineCode>
-            button, Select, and Dropdown Menu trigger the same quiet style. Leave out any part you
-            do not need.
+            button, Select, Dropdown Menu, and Model Selector trigger the same quiet style. Leave
+            out any part you do not need.
+        </Typography.Text>
+        <Typography.Text variant="supporting">
+            The + button in the example above is a Dropdown Menu. Upload opens the file picker, and
+            the other items type <Typography.InlineCode>/</Typography.InlineCode> or
+            <Typography.InlineCode>@</Typography.InlineCode>
+            into the prompt, which opens the matching Menu.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </DocsSection>

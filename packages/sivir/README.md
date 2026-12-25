@@ -113,7 +113,7 @@ import * as AlertDialog from '@sivir-ui/svelte/components/alert-dialog';
 - **Namespaced:** `Accordion`, `Alert`, `AlertDialog`, `Attachment`, `Avatar`,
   `Breadcrumb`, `Card` (includes `variant="panel"`), `Chart`, `Collapsible`, `ColorPicker`,
   `Combobox`, `Command`, `Composer`, `ContextMenu`, `Conversation`, `DropdownMenu`,
-  `FileDiff`, `FullscreenNav`, `Gauge`, `HoverCard`, `Message`, `Modal`, `NavigationMenu`, `Popover`,
+  `FileDiff`, `FullscreenNav`, `Gauge`, `HoverCard`, `Message`, `Modal`, `ModelSelector`, `NavigationMenu`, `Popover`,
   `Question`, `RadioGroup`, `Reasoning`, `Select`, `Sheet`, `Sidebar`, `Source`, `Tabs`, `TagInput`, `ToggleGroup`, `Tool`, `Tooltip`, `Typography`.
 
 ## License

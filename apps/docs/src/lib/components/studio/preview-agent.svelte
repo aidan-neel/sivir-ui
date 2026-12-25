@@ -13,13 +13,14 @@
     import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
     import { Markdown } from '@sivir-ui/svelte/components/markdown';
     import * as Message from '@sivir-ui/svelte/components/message';
+    import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
     import type { QuestionAnswer } from '@sivir-ui/svelte/components/question';
     import * as Question from '@sivir-ui/svelte/components/question';
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
-    import * as Select from '@sivir-ui/svelte/components/select';
     import { type TaskStep, TaskSteps } from '@sivir-ui/svelte/components/task-steps';
     import * as Tool from '@sivir-ui/svelte/components/tool';
     import { onDestroy } from 'svelte';
+    import { demoModels } from '#lib/demo-models.js';
 
     type ShipOption = {
         value: string;
@@ -118,13 +119,13 @@
             result: 'Committed to fix/defer-address-check. Nothing was pushed.'
         }
     ];
-    const models = ['Sivir 3.1', 'Sivir Mini'];
 
     let shipAnswer = $state<QuestionAnswer>('');
     let shipChoice = $state<ShipOption | null>(null);
     let shipping = $state(false);
     let prompt = $state('');
-    let model = $state(models[0]);
+    let model = $state('sivir-3.1');
+    let effort = $state('high');
     let generating = $state(false);
     let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -449,16 +450,15 @@
                     </Composer.Toolbar>
                 </Composer.Card>
                 <Composer.Footer class="justify-end">
-                    <Select.Root bind:value={model}>
-                        <Select.Trigger variant="ghost" class="w-auto" aria-label="Model">
-                            {model}
-                        </Select.Trigger>
-                        <Select.Content dynamic>
-                            {#each models as option (option)}
-                                <Select.Item value={option}>{option}</Select.Item>
-                            {/each}
-                        </Select.Content>
-                    </Select.Root>
+                    <ModelSelector.Root
+                        models={demoModels}
+                        bind:value={model}
+                        bind:effort
+                        placement="top-end"
+                    >
+                        <ModelSelector.Trigger variant="ghost" />
+                        <ModelSelector.Content />
+                    </ModelSelector.Root>
                 </Composer.Footer>
             </Composer.Root>
         {:else}

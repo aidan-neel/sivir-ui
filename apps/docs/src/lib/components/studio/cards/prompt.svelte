@@ -2,12 +2,12 @@
     import Plus from '@lucide/svelte/icons/plus';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Composer from '@sivir-ui/svelte/components/composer';
-    import * as Select from '@sivir-ui/svelte/components/select';
-
-    const models = ['Sivir 3.1', 'Sivir Mini'];
+    import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
+    import { demoModels } from '#lib/demo-models.js';
 
     let prompt = $state('Turn the onboarding notes into a checklist.');
-    let model = $state('Sivir 3.1');
+    let model = $state('sivir-3.1');
+    let effort = $state('high');
 
     function clearPrompt() {
         prompt = '';
@@ -33,16 +33,15 @@
             </Composer.Toolbar>
         </Composer.Card>
         <Composer.Footer class="justify-end">
-            <Select.Root bind:value={model}>
-                <Select.Trigger variant="ghost" class="w-auto" aria-label="Model">
-                    {model}
-                </Select.Trigger>
-                <Select.Content dynamic>
-                    {#each models as option (option)}
-                        <Select.Item value={option}>{option}</Select.Item>
-                    {/each}
-                </Select.Content>
-            </Select.Root>
+            <ModelSelector.Root
+                models={demoModels}
+                bind:value={model}
+                bind:effort
+                placement="top-end"
+            >
+                <ModelSelector.Trigger variant="ghost" />
+                <ModelSelector.Content />
+            </ModelSelector.Root>
         </Composer.Footer>
     </Composer.Root>
 </div>

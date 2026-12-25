@@ -1,7 +1,7 @@
 /**
  * Phase 2 §1 — lock the public API.
  *
- * Frozen catalog: 60 components. Named exports hang off the package root as
+ * Frozen catalog: 61 components. Named exports hang off the package root as
  * identifiers; namespace exports hang off a PascalCase object (AlertDialog.Root).
  * Every public component is also reachable at @sivir-ui/svelte/components/<slug>.
  */
@@ -142,6 +142,24 @@ const NAMESPACED = {
         'Footer',
         'Confirm'
     ],
+    'model-selector': [
+        'Root',
+        'Trigger',
+        'Value',
+        'Content',
+        'Panel',
+        'Search',
+        'Providers',
+        'List',
+        'Group',
+        'Item',
+        'Empty',
+        'Detail',
+        'Title',
+        'Facts',
+        'Effort',
+        'Favorite'
+    ],
     popover: ['Root', 'Trigger', 'Content', 'Title'],
     composer: [
         'Root',
@@ -272,9 +290,9 @@ function parseExportedNames(source: string): string[] {
 }
 
 describe('public API contract (v1 freeze)', () => {
-    test('frozen catalog is exactly 60 components with no overlap', () => {
-        expect(FROZEN).toHaveLength(60);
-        expect(new Set(FROZEN).size).toBe(60);
+    test('frozen catalog is exactly 61 components with no overlap', () => {
+        expect(FROZEN).toHaveLength(61);
+        expect(new Set(FROZEN).size).toBe(61);
         for (const slug of Object.keys(NAMED)) {
             expect(NAMESPACED).not.toHaveProperty(slug);
         }

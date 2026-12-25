@@ -245,6 +245,27 @@ export const componentAnatomy = {
         },
         { name: 'Message.Actions', description: 'Holds buttons such as copy, shown on hover.' }
     ],
+    'model-selector': [
+        {
+            name: 'ModelSelector.Root',
+            description: 'Holds the models, the choice, and the effort.'
+        },
+        { name: 'ModelSelector.Trigger', description: 'Opens the picker.' },
+        { name: 'ModelSelector.Value', description: 'Shows the chosen model and its effort.' },
+        { name: 'ModelSelector.Content', description: 'Floats Panel and Detail side by side.' },
+        { name: 'ModelSelector.Panel', description: 'The surface around the search and list.' },
+        { name: 'ModelSelector.Search', description: 'Filters the list as you type.' },
+        { name: 'ModelSelector.Providers', description: 'Narrows the list to one provider.' },
+        { name: 'ModelSelector.List', description: 'Lists favorites, then models by provider.' },
+        { name: 'ModelSelector.Group', description: 'Labels a set of models.' },
+        { name: 'ModelSelector.Item', description: 'One model, with a check when chosen.' },
+        { name: 'ModelSelector.Empty', description: 'Shows when no model matches.' },
+        { name: 'ModelSelector.Detail', description: 'Describes the highlighted model.' },
+        { name: 'ModelSelector.Title', description: 'Names the highlighted model.' },
+        { name: 'ModelSelector.Facts', description: 'Lists its provider and facts.' },
+        { name: 'ModelSelector.Effort', description: 'Sets how hard the model thinks.' },
+        { name: 'ModelSelector.Favorite', description: 'Moves the model to the top of the list.' }
+    ],
     modal: [
         { name: 'Modal.Root', description: 'Controls modal state.' },
         { name: 'Modal.Trigger', description: 'Opens the modal.' },

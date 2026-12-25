@@ -259,6 +259,29 @@ export type {
 } from './components/modal';
 export * as Modal from './components/modal';
 export type {
+    ModelSelectorContentProps,
+    ModelSelectorDetailProps,
+    ModelSelectorEffort,
+    ModelSelectorEffortProps,
+    ModelSelectorEmptyProps,
+    ModelSelectorFact,
+    ModelSelectorFactsProps,
+    ModelSelectorFavoriteProps,
+    ModelSelectorGroup,
+    ModelSelectorGroupProps,
+    ModelSelectorItemProps,
+    ModelSelectorListProps,
+    ModelSelectorOption,
+    ModelSelectorPanelProps,
+    ModelSelectorProps,
+    ModelSelectorProvidersProps,
+    ModelSelectorSearchProps,
+    ModelSelectorTitleProps,
+    ModelSelectorTriggerProps,
+    ModelSelectorValueProps
+} from './components/model-selector';
+export * as ModelSelector from './components/model-selector';
+export type {
     NavigationMenuContentProps,
     NavigationMenuItemProps,
     NavigationMenuLinkDescriptionProps,

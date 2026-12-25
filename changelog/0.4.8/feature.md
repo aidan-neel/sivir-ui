@@ -10,3 +10,4 @@
 - `Composer.Input` takes a `mentions` list and shows matching text as tinted chips.
 - Tool is redesigned. Each finished step is an icon tile that names itself on hover and widens when selected, with its diff or output opening below.
 - `Tool.Call` has an `approval` state and a `count` for repeated steps. `Tool.Actions` holds the Allow and Deny buttons, and `Tool.Time` shows the elapsed time.
+- Model Selector is a new component for choosing an AI model. It has search, provider filters, and favorites, and a card beside the list shows the highlighted model's details and sets its effort.
