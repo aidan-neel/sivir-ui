@@ -20,6 +20,7 @@ export function modelSelectorCode(settings: ModelSelectorSettings) {
         settings.variant === modelSelectorDefaults.variant ? '' : ` variant="${settings.variant}"`;
 
     return heroSource
+        .replace('#lib/logos/index.js', './logos')
         .replace(PLAYGROUND_IMPORT, '')
         .replace(SETTINGS_PROPS, '')
         .replace(' {variant}', variant);

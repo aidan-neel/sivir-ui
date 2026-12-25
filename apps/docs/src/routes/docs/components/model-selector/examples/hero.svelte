@@ -1,10 +1,7 @@
 <script lang="ts">
-    import Bird from '@lucide/svelte/icons/bird';
-    import Hexagon from '@lucide/svelte/icons/hexagon';
-    import Laptop from '@lucide/svelte/icons/laptop';
-    import Mountain from '@lucide/svelte/icons/mountain';
     import type { ModelSelectorOption } from '@sivir-ui/svelte/components/model-selector';
     import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
+    import { ClaudeLogo, GeminiLogo, OpenAILogo } from '#lib/logos/index.js';
     import type { ModelSelectorVariant } from '../playground/playground';
 
     let {
@@ -13,70 +10,108 @@
         variant?: ModelSelectorVariant;
     } = $props();
 
+    const minimal = { value: 'minimal', label: 'Minimal' };
     const low = { value: 'low', label: 'Low' };
     const medium = { value: 'medium', label: 'Medium' };
     const high = { value: 'high', label: 'High' };
+    const xhigh = { value: 'xhigh', label: 'Extra high' };
     const max = { value: 'max', label: 'Max' };
+    const allEfforts = [low, medium, high, xhigh, max];
 
     const models: ModelSelectorOption[] = [
         {
-            value: 'sivir-3.1',
-            name: 'Sivir 3.1',
-            provider: 'Sivir',
-            icon: Hexagon,
-            facts: [{ label: 'Context', value: '400k' }],
-            efforts: [low, medium, high, max]
+            value: 'claude-opus-5.6',
+            name: 'Claude Opus 5.6',
+            provider: 'Anthropic',
+            icon: ClaudeLogo,
+            facts: [{ label: 'Context', value: '1M' }],
+            efforts: allEfforts
         },
         {
-            value: 'sivir-mini',
-            name: 'Sivir Mini',
-            provider: 'Sivir',
-            icon: Hexagon,
-            facts: [{ label: 'Context', value: '200k' }],
-            efforts: [low, medium]
+            value: 'claude-fable-5.2',
+            name: 'Claude Fable 5.2',
+            provider: 'Anthropic',
+            icon: ClaudeLogo,
+            facts: [{ label: 'Context', value: '1M' }],
+            efforts: allEfforts
         },
         {
-            value: 'halcyon-large',
-            name: 'Halcyon Large',
-            provider: 'Halcyon',
-            icon: Bird,
+            value: 'claude-sonnet-5.6',
+            name: 'Claude Sonnet 5.6',
+            provider: 'Anthropic',
+            icon: ClaudeLogo,
+            facts: [{ label: 'Context', value: '1M' }],
+            efforts: allEfforts
+        },
+        {
+            value: 'claude-haiku-5.5',
+            name: 'Claude Haiku 5.5',
+            provider: 'Anthropic',
+            icon: ClaudeLogo,
+            facts: [{ label: 'Context', value: '1M' }],
+            efforts: allEfforts
+        },
+        {
+            value: 'gpt-6.3-astra',
+            name: 'GPT 6.3 Astra',
+            provider: 'OpenAI',
+            icon: OpenAILogo,
+            facts: [{ label: 'Context', value: '1.05M' }],
+            efforts: allEfforts
+        },
+        {
+            value: 'gpt-6.2-sol',
+            name: 'GPT 6.2 Sol',
+            provider: 'OpenAI',
+            icon: OpenAILogo,
+            facts: [{ label: 'Context', value: '1.05M' }],
+            efforts: allEfforts
+        },
+        {
+            value: 'gpt-6.1-terra',
+            name: 'GPT 6.1 Terra',
+            provider: 'OpenAI',
+            icon: OpenAILogo,
+            facts: [{ label: 'Context', value: '1.05M' }],
+            efforts: allEfforts
+        },
+        {
+            value: 'gpt-6-luna',
+            name: 'GPT 6 Luna',
+            provider: 'OpenAI',
+            icon: OpenAILogo,
+            facts: [{ label: 'Context', value: '1.05M' }],
+            efforts: allEfforts
+        },
+        {
+            value: 'gemini-neon',
+            name: 'Gemini Neon',
+            provider: 'Google',
+            icon: GeminiLogo,
+            facts: [{ label: 'Context', value: '1M' }],
+            efforts: [low, medium, high, xhigh]
+        },
+        {
+            value: 'gemini-helium',
+            name: 'Gemini Helium',
+            provider: 'Google',
+            icon: GeminiLogo,
+            facts: [{ label: 'Context', value: '1M' }],
+            efforts: [minimal, low, medium, high, xhigh]
+        },
+        {
+            value: 'gemini-carbon',
+            name: 'Gemini Carbon',
+            provider: 'Google',
+            icon: GeminiLogo,
             facts: [{ label: 'Context', value: '1M' }],
             efforts: [low, medium, high]
-        },
-        {
-            value: 'halcyon-swift',
-            name: 'Halcyon Swift',
-            provider: 'Halcyon',
-            icon: Bird,
-            facts: [{ label: 'Context', value: '256k' }]
-        },
-        {
-            value: 'northlight-4',
-            name: 'Northlight 4',
-            provider: 'Northlight',
-            icon: Mountain,
-            facts: [{ label: 'Context', value: '200k' }],
-            efforts: [medium, high]
-        },
-        {
-            value: 'northlight-flash',
-            name: 'Northlight Flash',
-            provider: 'Northlight',
-            icon: Mountain,
-            facts: [{ label: 'Context', value: '128k' }]
-        },
-        {
-            value: 'coder-32b',
-            name: 'Coder 32B',
-            provider: 'Local',
-            icon: Laptop,
-            facts: [{ label: 'Context', value: '64k' }]
         }
     ];
 
-    let value = $state('sivir-3.1');
+    let value = $state('claude-opus-5.6');
     let effort = $state('high');
-    let favorites = $state(['sivir-3.1', 'halcyon-swift']);
+    let favorites = $state(['claude-opus-5.6', 'gemini-helium']);
 </script>
 
 <ModelSelector.Root {models} bind:value bind:effort bind:favorites>

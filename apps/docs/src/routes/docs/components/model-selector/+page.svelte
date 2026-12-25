@@ -53,22 +53,24 @@
     // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
     const usageCode = `<script lang="ts">
     import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
+    import { ClaudeLogo, GeminiLogo } from './logos';
 
     const models = [
         {
-            value: 'sivir-3.1',
-            name: 'Sivir 3.1',
-            provider: 'Sivir',
-            facts: [{ label: 'Context', value: '400k' }],
+            value: 'claude-opus-5.6',
+            name: 'Claude Opus 5.6',
+            provider: 'Anthropic',
+            icon: ClaudeLogo,
+            facts: [{ label: 'Context', value: '1M' }],
             efforts: [
                 { value: 'low', label: 'Low' },
                 { value: 'high', label: 'High' }
             ]
         },
-        { value: 'halcyon-swift', name: 'Halcyon Swift', provider: 'Halcyon' }
+        { value: 'gemini-helium', name: 'Gemini Helium', provider: 'Google', icon: GeminiLogo }
     ];
 
-    let value = $state('sivir-3.1');
+    let value = $state('claude-opus-5.6');
     let effort = $state('high');
     let favorites = $state([]);
 <\/script>
@@ -116,7 +118,8 @@
             <Typography.InlineCode>provider</Typography.InlineCode>, which groups the list. Choosing
             a model closes the picker; moving the effort slider keeps it open, and also chooses the
             highlighted model. When a model lacks the current effort level, its middle level is
-            used.
+            used. <Typography.InlineCode>icon</Typography.InlineCode> takes any component, so bring
+            your providers’ logos.
         </Typography.Text>
         <Typography.Text variant="supporting">
             Focus stays in the search field. <Shortcut shortcut="up" /> and
@@ -139,7 +142,7 @@
                 Composer.Footer and open upward with
                 <Typography.InlineCode>placement="top-end"</Typography.InlineCode>.
             </Typography.Text>
-            <ComponentPreview code={ComposerFooterSrc}>
+            <ComponentPreview code={ComposerFooterSrc.replace('#lib/logos/index.js', './logos')}>
                 <ComposerFooter />
             </ComponentPreview>
         </DocsSubsection>

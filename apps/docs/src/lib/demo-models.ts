@@ -1,51 +1,102 @@
-import Bird from '@lucide/svelte/icons/bird';
-import Hexagon from '@lucide/svelte/icons/hexagon';
 import type { ModelSelectorOption } from '@sivir-ui/svelte/components/model-selector';
+import { ClaudeLogo, GeminiLogo, OpenAILogo } from '#lib/logos/index.js';
 
-const low = {
-    value: 'low',
-    label: 'Low'
-};
-const medium = {
-    value: 'medium',
-    label: 'Medium'
-};
-const high = {
-    value: 'high',
-    label: 'High'
-};
+const minimal = { value: 'minimal', label: 'Minimal' };
+const low = { value: 'low', label: 'Low' };
+const medium = { value: 'medium', label: 'Medium' };
+const high = { value: 'high', label: 'High' };
+const xhigh = { value: 'xhigh', label: 'Extra high' };
+const max = { value: 'max', label: 'Max' };
+const allEfforts = [low, medium, high, xhigh, max];
 
-/** Fictional models for the composers in the Studio and Themes previews. */
+/** The models that the docs, Studio, and Themes composers offer. */
 export const demoModels: ModelSelectorOption[] = [
     {
-        value: 'sivir-3.1',
-        name: 'Sivir 3.1',
-        provider: 'Sivir',
-        icon: Hexagon,
-        facts: [{ label: 'Context', value: '400k' }],
-        efforts: [low, medium, high]
+        value: 'claude-opus-5.6',
+        name: 'Claude Opus 5.6',
+        provider: 'Anthropic',
+        icon: ClaudeLogo,
+        facts: [{ label: 'Context', value: '1M' }],
+        efforts: allEfforts
     },
     {
-        value: 'sivir-mini',
-        name: 'Sivir Mini',
-        provider: 'Sivir',
-        icon: Hexagon,
-        facts: [{ label: 'Context', value: '200k' }],
-        efforts: [low, medium]
+        value: 'claude-fable-5.2',
+        name: 'Claude Fable 5.2',
+        provider: 'Anthropic',
+        icon: ClaudeLogo,
+        facts: [{ label: 'Context', value: '1M' }],
+        efforts: allEfforts
     },
     {
-        value: 'halcyon-large',
-        name: 'Halcyon Large',
-        provider: 'Halcyon',
-        icon: Bird,
+        value: 'claude-sonnet-5.6',
+        name: 'Claude Sonnet 5.6',
+        provider: 'Anthropic',
+        icon: ClaudeLogo,
+        facts: [{ label: 'Context', value: '1M' }],
+        efforts: allEfforts
+    },
+    {
+        value: 'claude-haiku-5.5',
+        name: 'Claude Haiku 5.5',
+        provider: 'Anthropic',
+        icon: ClaudeLogo,
+        facts: [{ label: 'Context', value: '1M' }],
+        efforts: allEfforts
+    },
+    {
+        value: 'gpt-6.3-astra',
+        name: 'GPT 6.3 Astra',
+        provider: 'OpenAI',
+        icon: OpenAILogo,
+        facts: [{ label: 'Context', value: '1.05M' }],
+        efforts: allEfforts
+    },
+    {
+        value: 'gpt-6.2-sol',
+        name: 'GPT 6.2 Sol',
+        provider: 'OpenAI',
+        icon: OpenAILogo,
+        facts: [{ label: 'Context', value: '1.05M' }],
+        efforts: allEfforts
+    },
+    {
+        value: 'gpt-6.1-terra',
+        name: 'GPT 6.1 Terra',
+        provider: 'OpenAI',
+        icon: OpenAILogo,
+        facts: [{ label: 'Context', value: '1.05M' }],
+        efforts: allEfforts
+    },
+    {
+        value: 'gpt-6-luna',
+        name: 'GPT 6 Luna',
+        provider: 'OpenAI',
+        icon: OpenAILogo,
+        facts: [{ label: 'Context', value: '1.05M' }],
+        efforts: allEfforts
+    },
+    {
+        value: 'gemini-neon',
+        name: 'Gemini Neon',
+        provider: 'Google',
+        icon: GeminiLogo,
+        facts: [{ label: 'Context', value: '1M' }],
+        efforts: [low, medium, high, xhigh]
+    },
+    {
+        value: 'gemini-helium',
+        name: 'Gemini Helium',
+        provider: 'Google',
+        icon: GeminiLogo,
+        facts: [{ label: 'Context', value: '1M' }],
+        efforts: [minimal, low, medium, high, xhigh]
+    },
+    {
+        value: 'gemini-carbon',
+        name: 'Gemini Carbon',
+        provider: 'Google',
+        icon: GeminiLogo,
         facts: [{ label: 'Context', value: '1M' }],
         efforts: [low, medium, high]
-    },
-    {
-        value: 'halcyon-swift',
-        name: 'Halcyon Swift',
-        provider: 'Halcyon',
-        icon: Bird,
-        facts: [{ label: 'Context', value: '256k' }]
     }
 ];

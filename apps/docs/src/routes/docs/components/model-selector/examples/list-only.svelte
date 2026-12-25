@@ -3,13 +3,13 @@
     import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
 
     const models: ModelSelectorOption[] = [
-        { value: 'sivir-3.1', name: 'Sivir 3.1', provider: 'Sivir' },
-        { value: 'sivir-mini', name: 'Sivir Mini', provider: 'Sivir' },
-        { value: 'halcyon-large', name: 'Halcyon Large', provider: 'Halcyon' },
-        { value: 'halcyon-swift', name: 'Halcyon Swift', provider: 'Halcyon' }
+        { value: 'claude-opus-5.6', name: 'Claude Opus 5.6', provider: 'Anthropic' },
+        { value: 'claude-sonnet-5.6', name: 'Claude Sonnet 5.6', provider: 'Anthropic' },
+        { value: 'gpt-6.3-astra', name: 'GPT 6.3 Astra', provider: 'OpenAI' },
+        { value: 'gemini-helium', name: 'Gemini Helium', provider: 'Google' }
     ];
 
-    let value = $state('sivir-mini');
+    let value = $state('claude-sonnet-5.6');
 </script>
 
 <ModelSelector.Root {models} bind:value>

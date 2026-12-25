@@ -3,19 +3,19 @@
     import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
 
     const models: ModelSelectorOption[] = [
-        { value: 'sivir-3.1', name: 'Sivir 3.1', provider: 'Sivir' },
-        { value: 'sivir-mini', name: 'Sivir Mini', provider: 'Sivir' },
-        { value: 'halcyon-large', name: 'Halcyon Large', provider: 'Halcyon', disabled: true },
-        { value: 'halcyon-swift', name: 'Halcyon Swift', provider: 'Halcyon' }
+        { value: 'claude-opus-5.6', name: 'Claude Opus 5.6', provider: 'Anthropic' },
+        { value: 'claude-sonnet-5.6', name: 'Claude Sonnet 5.6', provider: 'Anthropic' },
+        { value: 'gpt-6.3-astra', name: 'GPT 6.3 Astra', provider: 'OpenAI', disabled: true },
+        { value: 'gpt-6-luna', name: 'GPT 6 Luna', provider: 'OpenAI' }
     ];
-    const prices: Record<string, string> = {
-        'sivir-3.1': '$3.00',
-        'sivir-mini': '$0.40',
-        'halcyon-large': 'Team plan',
-        'halcyon-swift': '$0.25'
+    const rates: Record<string, string> = {
+        'claude-opus-5.6': '4 credits',
+        'claude-sonnet-5.6': '2 credits',
+        'gpt-6.3-astra': 'Team plan',
+        'gpt-6-luna': '1 credit'
     };
 
-    let value = $state('sivir-3.1');
+    let value = $state('claude-opus-5.6');
 </script>
 
 <ModelSelector.Root {models} bind:value>
@@ -34,7 +34,7 @@
                                             {model.name}
                                         </span>
                                         <span class="ml-auto text-foreground-muted tabular-nums">
-                                            {prices[model.value]}
+                                            {rates[model.value]}
                                         </span>
                                     {/snippet}
                                 </ModelSelector.Item>

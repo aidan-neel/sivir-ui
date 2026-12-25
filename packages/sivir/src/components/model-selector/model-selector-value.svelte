@@ -29,7 +29,7 @@
         {/if}
         <span class="truncate">{model.name}</span>
         {#if effort}
-            <span class="shrink-0 text-foreground-muted">{effort.label}</span>
+            <span class="shrink-0 truncate text-foreground-muted">{effort.label}</span>
         {/if}
     {:else}
         <span class="truncate text-foreground-muted">{placeholder}</span>

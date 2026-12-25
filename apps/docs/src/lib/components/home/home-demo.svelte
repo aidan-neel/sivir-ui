@@ -211,7 +211,7 @@
     let appliedSlug: string | undefined = 'sivir';
     let activeId = $state('rate-limit');
     let prompt = $state('');
-    let model = $state('sivir-3.1');
+    let model = $state('claude-opus-5.6');
     let effort = $state('high');
     let baseBranch = $state(branches[0]);
     let autoMerge = $state(true);

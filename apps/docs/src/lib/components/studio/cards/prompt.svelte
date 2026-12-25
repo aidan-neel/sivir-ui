@@ -6,7 +6,7 @@
     import { demoModels } from '#lib/demo-models.js';
 
     let prompt = $state('Turn the onboarding notes into a checklist.');
-    let model = $state('sivir-3.1');
+    let model = $state('claude-opus-5.6');
     let effort = $state('high');
 
     function clearPrompt() {

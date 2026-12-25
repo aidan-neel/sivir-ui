@@ -1,9 +1,8 @@
 <script lang="ts">
-    import Bird from '@lucide/svelte/icons/bird';
-    import Hexagon from '@lucide/svelte/icons/hexagon';
     import * as Composer from '@sivir-ui/svelte/components/composer';
     import type { ModelSelectorOption } from '@sivir-ui/svelte/components/model-selector';
     import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
+    import { ClaudeLogo, GeminiLogo, OpenAILogo } from '#lib/logos/index.js';
 
     const efforts = [
         { value: 'low', label: 'Low' },
@@ -11,14 +10,38 @@
         { value: 'high', label: 'High' }
     ];
     const models: ModelSelectorOption[] = [
-        { value: 'sivir-3.1', name: 'Sivir 3.1', provider: 'Sivir', icon: Hexagon, efforts },
-        { value: 'sivir-mini', name: 'Sivir Mini', provider: 'Sivir', icon: Hexagon },
-        { value: 'halcyon-large', name: 'Halcyon Large', provider: 'Halcyon', icon: Bird, efforts },
-        { value: 'halcyon-swift', name: 'Halcyon Swift', provider: 'Halcyon', icon: Bird }
+        {
+            value: 'claude-opus-5.6',
+            name: 'Claude Opus 5.6',
+            provider: 'Anthropic',
+            icon: ClaudeLogo,
+            efforts
+        },
+        {
+            value: 'claude-sonnet-5.6',
+            name: 'Claude Sonnet 5.6',
+            provider: 'Anthropic',
+            icon: ClaudeLogo,
+            efforts
+        },
+        {
+            value: 'gpt-6.3-astra',
+            name: 'GPT 6.3 Astra',
+            provider: 'OpenAI',
+            icon: OpenAILogo,
+            efforts
+        },
+        {
+            value: 'gemini-helium',
+            name: 'Gemini Helium',
+            provider: 'Google',
+            icon: GeminiLogo,
+            efforts
+        }
     ];
 
     let prompt = $state('');
-    let model = $state('sivir-3.1');
+    let model = $state('claude-opus-5.6');
     let effort = $state('medium');
 
     function sendPrompt() {
