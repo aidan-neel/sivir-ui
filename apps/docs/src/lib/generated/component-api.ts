@@ -6499,6 +6499,34 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Question.Answers",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "items",
+                    "type": "QuestionAnswersItem[]",
+                    "required": true,
+                    "bindable": false
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet<[item: QuestionAnswersItem]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces how each answer is shown."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDListElement>"
+            ]
+        },
+        {
             "name": "Question.Cancel",
             "aliases": [],
             "props": [
@@ -6569,6 +6597,28 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Question.Error",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet<[message: string]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the text and receives the current message."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
             "name": "Question.Input",
             "aliases": [],
             "props": [
@@ -6591,7 +6641,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Type your answer...'"
+                    "default": "'Type your answer'"
                 },
                 {
                     "name": "aria-label",
@@ -6706,16 +6756,85 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
-            "name": "Question.Root",
+            "name": "Question.Other",
             "aliases": [],
             "props": [
                 {
-                    "name": "variant",
-                    "type": "'default' | 'inset'",
+                    "name": "placeholder",
+                    "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'default'"
+                    "default": "'Something else'"
                 },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false"
+                },
+                {
+                    "name": "element",
+                    "type": "HTMLInputElement",
+                    "required": false,
+                    "bindable": true
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLInputAttributes"
+            ]
+        },
+        {
+            "name": "Question.Progress",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "value",
+                    "type": "number",
+                    "required": true,
+                    "bindable": false,
+                    "description": "The current question, counted from 1."
+                },
+                {
+                    "name": "max",
+                    "type": "number",
+                    "required": true,
+                    "bindable": false
+                },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Questions'"
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Question.Root",
+            "aliases": [],
+            "props": [
                 {
                     "name": "type",
                     "type": "'single' | 'multiple' | 'text'",
@@ -6769,7 +6888,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Answer could not be submitted.'"
+                    "default": "'Your answer didn’t send.'"
                 },
                 {
                     "name": "onSubmit",
@@ -6809,14 +6928,22 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Submit answer'"
+                    "default": "'Send'"
+                },
+                {
+                    "name": "retryLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Try again'",
+                    "description": "Replaces the label after the answer failed to send."
                 },
                 {
                     "name": "loadingLabel",
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Submitting...'",
+                    "default": "'Sending'",
                     "description": "Accessible name while submitting. The button shows only a spinner."
                 },
                 {

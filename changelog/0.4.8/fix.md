@@ -1,1 +1,2 @@
 - In Command, the highlight stays on the selected row when the arrow keys scroll the list.
+- Moving between Question steps no longer makes the card's height jump when the steps differ in length.

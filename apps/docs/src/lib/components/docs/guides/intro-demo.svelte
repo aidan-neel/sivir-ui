@@ -69,7 +69,7 @@
         </Message.Root>
         <Button variant="outline" class="self-start" onclick={reset}>Change the range</Button>
     {:else}
-        <Question.Root variant="inset" bind:value={answer} required onSubmit={submit}>
+        <Question.Root bind:value={answer} required onSubmit={submit}>
             <Question.Content>
                 <Question.Title>Which orders should it include?</Question.Title>
                 <Question.Options>

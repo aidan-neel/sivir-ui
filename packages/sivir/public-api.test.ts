@@ -181,7 +181,11 @@ const NAMESPACED = {
         'Description',
         'Options',
         'Option',
+        'Other',
         'Input',
+        'Progress',
+        'Error',
+        'Answers',
         'Actions',
         'Cancel',
         'Submit'

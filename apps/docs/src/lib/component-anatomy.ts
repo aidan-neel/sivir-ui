@@ -363,10 +363,26 @@ export const componentAnatomy = {
         { name: 'Question.Title', description: 'Shows the question.' },
         { name: 'Question.Description', description: 'Adds context below the question.' },
         { name: 'Question.Options', description: 'Lists the answer choices.' },
-        { name: 'Question.Option', description: 'One choice, with an optional description.' },
+        { name: 'Question.Option', description: 'One choice, with an optional hint beside it.' },
+        {
+            name: 'Question.Other',
+            description: 'A row for an answer that is not in the list.'
+        },
         { name: 'Question.Input', description: 'Collects a written answer.' },
+        {
+            name: 'Question.Progress',
+            description: 'Marks the current question when there are several.'
+        },
+        {
+            name: 'Question.Error',
+            description: 'Says why the answer was not accepted. Actions adds it if you do not.'
+        },
+        {
+            name: 'Question.Answers',
+            description: 'Lists the answers in the user message. It needs no Root.'
+        },
         { name: 'Question.Actions', description: 'Holds the cancel and submit buttons.' },
-        { name: 'Question.Cancel', description: 'Calls onCancel.' },
+        { name: 'Question.Cancel', description: 'Calls onCancel. Escape presses it.' },
         { name: 'Question.Submit', description: 'Submits the answer.' }
     ],
     'radio-group': [

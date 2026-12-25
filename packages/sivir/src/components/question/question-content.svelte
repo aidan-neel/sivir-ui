@@ -2,7 +2,7 @@
     import { cn } from '@sivir-ui/svelte/utils';
     import { untrack } from 'svelte';
     import type { QuestionContentProps } from '.';
-    import { getStepInDuration, type StepDirection, stepIn, stepOut } from './step-transition';
+    import { getResizeDuration, type StepDirection, stepIn, stepOut } from './step-transition';
 
     let { step, class: className, children, ...rest }: QuestionContentProps = $props();
 
@@ -46,6 +46,20 @@
         return stepOut(node, direction);
     }
 
+    function moveFocus(node: HTMLElement) {
+        if (!stepped || !node.closest('form')?.contains(document.activeElement)) {
+            return;
+        }
+
+        const control =
+            node.querySelector<HTMLElement>('[data-question-control]:checked') ??
+            node.querySelector<HTMLElement>('[data-question-control]:not(:disabled)');
+
+        control?.focus({
+            preventScroll: true
+        });
+    }
+
     function settleHeight(node: HTMLElement) {
         const from = startHeight;
         startHeight = undefined;
@@ -55,7 +69,7 @@
         }
 
         const to = node.offsetHeight;
-        const duration = getStepInDuration(frame);
+        const duration = getResizeDuration(frame);
 
         resize?.cancel();
         if (Math.abs(from - to) < 1 || duration === 0) {
@@ -87,6 +101,7 @@
             <fieldset
                 {...rest}
                 use:settleHeight
+                use:moveFocus
                 in:enter
                 out:leave
                 data-ui="question-content"

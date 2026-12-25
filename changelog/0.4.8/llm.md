@@ -79,3 +79,19 @@ There is no drop overlay any more. `Attachment.List` adds a tile while files are
 `variant` decides where the List goes. With `tiles`, the default, put it inside `Composer.Card` before `Composer.Input`. With `tuck`, put it directly before `Composer.Card`, not inside, because the cards slide behind the card's top edge. The same applies in a message: the List goes directly before `Message.Content`.
 
 For a sent message, pass `files` to `Attachment.List`. It needs no Root, and nothing can be removed. If you only have a URL, fetch it into a `File` first, because the preview reads the file itself.
+
+# Question
+
+Render a question where the composer was, not in the transcript. Keep `Composer.Root` mounted, leave out `Composer.Card` while asking, and place `Question.Root` directly before `Composer.Root` so `Composer.Footer` stays put. Both are forms, so never nest one in the other. Keep the draft in your own state and it returns with the card.
+
+Delete `variant` from `Question.Root`. Do not wrap the question in a Card.
+
+`Question.Cancel` means skip. Escape presses it, so do not use it for Back. Use `<Button variant="quiet" size="sm">` for Back, between Cancel and Submit.
+
+For several questions use one Root. Change `step` on `Question.Content`, bind `value` to the current answer, such as `answers[step]`, and set `type` for each step. Put `<Question.Progress value={step + 1} max={3} />` directly in Root, before `Question.Content`, so it stays still while the steps change. Going back shows the earlier answer again.
+
+`Question.Other` goes last inside `Question.Options`. Its text arrives in the same `value` as the options: the string itself for `single`, or one more entry for `multiple`. Check whether the answer matches one of your option values to tell them apart. Do not add an option called Other.
+
+A failed submission shows `errorMessage` above the buttons by itself. Place `Question.Error` only to move it.
+
+After the answer, remove the question and add a user message with `<Question.Answers items={…} />` in `Message.Content`. Pass labels people can read, not option values.

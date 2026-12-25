@@ -36,7 +36,7 @@ export const componentSummaries = {
     pagination: 'Moves between pages of a long list.',
     popover: 'A floating panel anchored to a trigger.',
     progress: 'How far along a task is, or that it is running.',
-    question: 'Asks the user a choice or free-text question inline.',
+    question: 'Asks the user a question in place of the composer.',
     'radio-group': 'Picks exactly one option from a short list.',
     reasoning: 'A live, collapsible trace of the model’s steps.',
     'reorder-list': 'Reorders items by dragging or with the keyboard.',

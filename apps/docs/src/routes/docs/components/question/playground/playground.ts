@@ -1,26 +1,17 @@
 import type { QuestionStatus } from '@sivir-ui/svelte/components/question';
 
-export type QuestionVariant = 'default' | 'inset';
-
 export type QuestionSettings = {
-    variant: QuestionVariant;
     status: QuestionStatus;
     disabled: boolean;
 };
 
 export const questionDefaults: QuestionSettings = {
-    variant: 'inset',
     status: 'idle',
     disabled: false
 };
 
 function rootProps(settings: QuestionSettings) {
-    const props: string[] = [];
-
-    if (settings.variant !== 'default') {
-        props.push(`variant="${settings.variant}"`);
-    }
-    props.push('bind:value={answers[step]}', 'required={!complete}');
+    const props = ['type={types[step]}', 'bind:value={answers[step]}'];
 
     if (settings.status !== 'idle') {
         props.push(`status="${settings.status}"`);
@@ -28,11 +19,11 @@ function rootProps(settings: QuestionSettings) {
     if (settings.disabled) {
         props.push('disabled');
     }
-    props.push('onSubmit={next}');
+    props.push('onSubmit={next}', 'onCancel={skip}');
 
     return props
         .map((prop) => {
-            return `    ${prop}`;
+            return `        ${prop}`;
         })
         .join('\n');
 }
@@ -40,144 +31,119 @@ function rootProps(settings: QuestionSettings) {
 export function questionCode(settings: QuestionSettings) {
     return `<script lang="ts">
     import { Button } from '@sivir-ui/svelte/components/button';
+    import * as Message from '@sivir-ui/svelte/components/message';
     import type { QuestionAnswer } from '@sivir-ui/svelte/components/question';
     import * as Question from '@sivir-ui/svelte/components/question';
-    import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 
-    const questions = [
+    const labels = ['Two codes', 'Shown in', 'Message'];
+
+    let step = $state(0);
+    let answers = $state<QuestionAnswer[]>(['more', [], '']);
+    let sent = $state(false);
+
+    const options = [
         {
-            title: 'Which orders should the export include?',
-            description: 'The orders table has 184,000 rows.',
-            options: [
-                {
-                    value: 'last-30-days',
-                    label: 'Last 30 days',
-                    description: 'About 12,400 orders.'
-                },
-                {
-                    value: 'quarter',
-                    label: 'This quarter',
-                    description: 'About 41,000 orders, including refunds.'
-                },
-                {
-                    value: 'all',
-                    label: 'All orders',
-                    description: 'Every row. The export runs in the background.'
-                }
-            ]
+            value: 'more',
+            label: 'The one that saves more',
+            description: 'Best for shoppers'
         },
         {
-            title: 'How should amounts be formatted?',
-            description: 'Finance opens this file in a spreadsheet.',
-            options: [
-                {
-                    value: 'cents',
-                    label: 'Integer cents',
-                    description: 'Matches the database, such as 129900.'
-                },
-                {
-                    value: 'decimal',
-                    label: 'Decimal dollars',
-                    description: 'Two decimal places, such as 1299.00.'
-                },
-                {
-                    value: 'currency',
-                    label: 'Formatted currency',
-                    description: 'With symbol and separators, such as $1,299.00.'
-                }
-            ]
+            value: 'guest',
+            label: 'The guest code',
+            description: 'It was typed last'
         },
         {
-            title: 'Where should the file go?',
-            description: 'Download links expire after seven days.',
-            options: [
-                {
-                    value: 'link',
-                    label: 'Download link',
-                    description: 'Post a link in this chat when the file is ready.'
-                },
-                {
-                    value: 'bucket',
-                    label: 'Shared bucket',
-                    description: 'Upload to s3://finance-exports/orders/.'
-                },
-                {
-                    value: 'email',
-                    label: 'Email to finance',
-                    description: 'Send the file to finance@example.com.'
-                }
-            ]
+            value: 'saved',
+            label: 'The saved code',
+            description: 'Nothing changes for them'
         }
     ];
-    let step = $state(0);
-    let answers = $state<QuestionAnswer[]>(['', '', '']);
-    const complete = $derived(step === questions.length);
-    const question = $derived(questions[Math.min(step, questions.length - 1)]);
+    const places = ['Cart summary', 'Checkout', 'Order email'];
+    const types = ['single', 'multiple', 'text'] as const;
+
+    const items = $derived(
+        answers
+            .map((answer, index) => {
+                const option = options.find((candidate) => {
+                    return candidate.value === answer;
+                });
+
+                return {
+                    label: labels[index],
+                    answer: option?.label ?? answer
+                };
+            })
+            .filter(({ answer }) => {
+                return answer.length > 0;
+            })
+    );
 
     function next() {
-        if (!complete) {
-            step += 1;
+        if (step === types.length - 1) {
+            sent = true;
+            return;
         }
+
+        step += 1;
+    }
+
+    function skip() {
+        answers[step] = types[step] === 'multiple' ? [] : '';
+        next();
     }
 
     function restart() {
-        answers = ['', '', ''];
         step = 0;
+        sent = false;
     }
 </script>
 
-<Question.Root
+{#if sent}
+    <div class="flex flex-col items-end gap-1">
+        <Message.Root from="user">
+            <Message.Content>
+                <Question.Answers {items} />
+            </Message.Content>
+        </Message.Root>
+        <Button variant="quiet" size="sm" onclick={restart}>Ask again</Button>
+    </div>
+{:else}
+    <Question.Root
 ${rootProps(settings)}
->
-    <Question.Content {step}>
-        {#if complete}
-            <Question.Title>Ready to export</Question.Title>
-            <Question.Description>
-                Check your choices before the export starts. Go back to change one.
-            </Question.Description>
-            <dl class="grid gap-3 px-3 pt-3 pb-3">
-                {#each questions as item, index (item.title)}
-                    <div class="grid gap-1">
-                        <dt class="text-xs text-foreground-muted">{item.title}</dt>
-                        <dd class="m-0 text-sm font-medium">
-                            {item.options.find((option) => option.value === answers[index])?.label}
-                        </dd>
-                    </div>
-                {/each}
-            </dl>
-        {:else}
-            <Question.Title>{question.title}</Question.Title>
-            <Question.Description>{question.description}</Question.Description>
-            <Question.Options>
-                {#each question.options as option (option.value)}
-                    <Question.Option {...option} />
-                {/each}
-            </Question.Options>
-        {/if}
-    </Question.Content>
-    <Question.Actions>
-        <span class="me-auto text-xs tabular-nums text-foreground-muted" role="status">
-            {complete ? 'All questions answered' : \`Question \${step + 1} of \${questions.length}\`}
-        </span>
-        <Question.Cancel
-            disabled={step === 0}
-            onclick={(event) => {
-                event.preventDefault();
-                step -= 1;
-            }}
-        >
-            <ArrowLeft size={14} aria-hidden="true" />
-            Back
-        </Question.Cancel>
-        {#if complete}
-            <Button type="button" variant="primary" size="md" onclick={restart}>
-                Start again
-            </Button>
-        {:else}
-            <Question.Submit label={step === questions.length - 1 ? 'Finish' : 'Next'} />
-        {/if}
-    </Question.Actions>
-</Question.Root>
+    >
+        <Question.Progress value={step + 1} max={types.length} />
+        <Question.Content {step}>
+            {#if step === 0}
+                <Question.Title>
+                    Which code should win when the saved cart already has one?
+                </Question.Title>
+                <Question.Options>
+                    {#each options as option (option.value)}
+                        <Question.Option {...option} />
+                    {/each}
+                    <Question.Other />
+                </Question.Options>
+            {:else if step === 1}
+                <Question.Title>Where should shoppers see which code was kept?</Question.Title>
+                <Question.Options>
+                    {#each places as place (place)}
+                        <Question.Option value={place} label={place} />
+                    {/each}
+                </Question.Options>
+            {:else}
+                <Question.Title>What should the message say?</Question.Title>
+                <Question.Input placeholder="We kept WELCOME15 because it saves you more." />
+            {/if}
+        </Question.Content>
+        <Question.Actions>
+            <Question.Cancel />
+            {#if step > 0}
+                <Button variant="quiet" size="sm" onclick={() => (step -= 1)}>Back</Button>
+            {/if}
+            <Question.Submit label={step === types.length - 1 ? 'Send' : 'Next'} />
+        </Question.Actions>
+    </Question.Root>
+{/if}
 `;
 }
 

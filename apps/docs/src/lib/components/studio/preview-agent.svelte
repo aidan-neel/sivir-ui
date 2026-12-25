@@ -470,7 +470,7 @@
                 </Composer.Footer>
             </Composer.Root>
         {:else}
-            <Question.Root variant="inset" bind:value={shipAnswer} required onSubmit={ship}>
+            <Question.Root bind:value={shipAnswer} required onSubmit={ship}>
                 <Question.Content>
                     <Question.Title>The fix is ready. How should I ship it?</Question.Title>
                     <Question.Description>

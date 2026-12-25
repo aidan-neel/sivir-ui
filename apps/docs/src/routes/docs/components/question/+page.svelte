@@ -8,7 +8,6 @@
         DocsSection,
         DocsSubsection,
         InstallCommand,
-        PreviewOptions,
         PropGroup,
         PropRow,
         PropSegmented,
@@ -21,29 +20,16 @@
     import Hero from './examples/hero.svelte';
     import MultipleChoice from './examples/multiple-choice.svelte';
     import MultipleChoiceSrc from './examples/multiple-choice.svelte?raw';
+    import Retry from './examples/retry.svelte';
+    import RetrySrc from './examples/retry.svelte?raw';
     import {
         changedQuestionProps,
         type QuestionSettings,
-        type QuestionVariant,
         questionCode,
         questionDefaults
     } from './playground/playground';
 
     const meta = getComponentDocMeta('question');
-
-    const variantOptions: {
-        value: QuestionVariant;
-        label: string;
-    }[] = [
-        {
-            value: 'default',
-            label: 'Default'
-        },
-        {
-            value: 'inset',
-            label: 'Inset'
-        }
-    ];
 
     const statusOptions: {
         value: QuestionStatus;
@@ -75,90 +61,95 @@
     import * as Question from '@sivir-ui/svelte/components/question';
 
     let answer = $state<Question.QuestionAnswer>('');
-    let outcome = $state('Waiting for an answer');
 
-    function deploy(environment: Question.QuestionAnswer) {
-        outcome = \`Deploying to \${environment}\`;
+    async function send(value: Question.QuestionAnswer) {
+        await fetch('/api/answers', { method: 'POST', body: JSON.stringify(value) });
     }
 
     function skip() {
-        outcome = 'Question skipped';
+        answer = '';
     }
 <\/script>
 
-<Question.Root variant="inset" bind:value={answer} onSubmit={deploy} onCancel={skip}>
+<Question.Root bind:value={answer} onSubmit={send} onCancel={skip}>
     <Question.Content>
-        <Question.Title>Which environment should I deploy to?</Question.Title>
-        <Question.Description>Production deploys need a second reviewer.</Question.Description>
+        <Question.Title>Where should I deploy this?</Question.Title>
+        <Question.Description>Production needs a second reviewer.</Question.Description>
         <Question.Options>
-            <Question.Option value="preview" label="Preview" />
+            <Question.Option value="preview" label="Preview" description="Only your team sees it" />
             <Question.Option value="production" label="Production" />
+            <Question.Other />
         </Question.Options>
     </Question.Content>
+    <Question.Error />
     <Question.Actions>
-        <Question.Cancel>Skip question</Question.Cancel>
+        <Question.Cancel />
         <Question.Submit />
     </Question.Actions>
-</Question.Root>
-
-<p role="status">{outcome}</p>`;
+</Question.Root>`;
 
     const compositionCode = `<script lang="ts">
+    import { Button } from '@sivir-ui/svelte/components/button';
+    import * as Message from '@sivir-ui/svelte/components/message';
     import * as Question from '@sivir-ui/svelte/components/question';
 
-    const questions = [
-        {
-            title: 'Which framework does the project use?',
-            options: [
-                { value: 'svelte', label: 'Svelte' },
-                { value: 'react', label: 'React' }
-            ]
-        },
-        {
-            title: 'Which package manager should I use?',
-            options: [
-                { value: 'bun', label: 'Bun' },
-                { value: 'pnpm', label: 'pnpm' }
-            ]
-        }
-    ];
-
-    let index = $state(0);
-    let answers = $state<Question.QuestionAnswer[]>(['', '']);
-    const question = $derived(questions[index]);
+    let step = $state(0);
+    let answers = $state<Question.QuestionAnswer[]>(['', []]);
+    let sent = $state(false);
 
     function next() {
-        if (index < questions.length - 1) {
-            index += 1;
+        if (step === 0) {
+            step = 1;
+        } else {
+            sent = true;
         }
-    }
-
-    function back(event: MouseEvent) {
-        event.preventDefault();
-        index -= 1;
     }
 <\/script>
 
-<Question.Root variant="inset" bind:value={answers[index]} onSubmit={next}>
-    <Question.Content step={index}>
-        <Question.Title>{question.title}</Question.Title>
-        <Question.Options>
-            {#each question.options as option (option.value)}
-                <Question.Option {...option} />
-            {/each}
-        </Question.Options>
-    </Question.Content>
-    <Question.Actions class="justify-between">
-        <Question.Cancel disabled={index === 0} onclick={back}>Back</Question.Cancel>
-        <Question.Submit label={index === questions.length - 1 ? 'Finish' : 'Next'} />
-    </Question.Actions>
-</Question.Root>`;
+{#if sent}
+    <Message.Root from="user">
+        <Message.Content>
+            <Question.Answers
+                items={[
+                    { label: 'Framework', answer: answers[0] },
+                    { label: 'Checks', answer: answers[1] }
+                ]}
+            />
+        </Message.Content>
+    </Message.Root>
+{:else}
+    <Question.Root
+        type={step === 0 ? 'single' : 'multiple'}
+        bind:value={answers[step]}
+        onSubmit={next}
+    >
+        <Question.Progress value={step + 1} max={2} />
+        <Question.Content {step}>
+            {#if step === 0}
+                <Question.Title>Which framework does the project use?</Question.Title>
+                <Question.Options>
+                    <Question.Option value="Svelte" label="Svelte" />
+                    <Question.Option value="React" label="React" />
+                    <Question.Other />
+                </Question.Options>
+            {:else}
+                <Question.Title>What should run before each commit?</Question.Title>
+                <Question.Options>
+                    <Question.Option value="Lint" label="Lint" />
+                    <Question.Option value="Types" label="Types" />
+                </Question.Options>
+            {/if}
+        </Question.Content>
+        <Question.Actions>
+            {#if step > 0}
+                <Button variant="quiet" size="sm" onclick={() => (step -= 1)}>Back</Button>
+            {/if}
+            <Question.Submit label={step === 0 ? 'Next' : 'Send'} />
+        </Question.Actions>
+    </Question.Root>
+{/if}`;
     // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
-
-{#snippet heroControls()}
-    <PreviewOptions label="Variant" options={variantOptions} bind:value={settings.variant} />
-{/snippet}
 
 {#snippet heroProps()}
     <PropGroup title="State">
@@ -184,19 +175,15 @@
         <header>
             <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
-                The question, its answer controls, and the cancel and submit buttons render inside a
-                Card. Ask one question, or step through several in the same card.
+                A question from the agent takes the place of the composer until it is answered. Ask
+                one, or step through several in the same card.
             </Typography.Text>
         </header>
 
         <section id="hero" class="scroll-mt-20">
-            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-                <div class="w-full max-w-xl">
-                    <Hero
-                        variant={settings.variant}
-                        status={settings.status}
-                        disabled={settings.disabled}
-                    />
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <div class="w-full max-w-2xl">
+                    <Hero status={settings.status} disabled={settings.disabled} />
                 </div>
             </ComponentPreview>
         </section>
@@ -209,51 +196,44 @@
     <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>onSubmit</Typography.InlineCode>
-            is required and receives the answer.
-            <Typography.InlineCode>onCancel</Typography.InlineCode>
-            runs when
-            <Typography.InlineCode>Question.Cancel</Typography.InlineCode>
-            is pressed. <Typography.InlineCode>type</Typography.InlineCode> defaults to
+            receives the answer. <Typography.InlineCode>type</Typography.InlineCode> is
             <Typography.InlineCode>"single"</Typography.InlineCode>
-            and answers with a string; use
+            by default and gives a string. Use
             <Typography.InlineCode>"multiple"</Typography.InlineCode>
-            for a string array or
-            <Typography.InlineCode>"text"</Typography.InlineCode>
-            with
-            <Typography.InlineCode>Question.Input</Typography.InlineCode>. An answer is required
-            unless you pass <Typography.InlineCode>{'required={false}'}</Typography.InlineCode>,
-            async handlers are awaited, and keys 1 through 9 pick options.
+            for a list, or <Typography.InlineCode>"text"</Typography.InlineCode> with
+            <Typography.InlineCode>Question.Input</Typography.InlineCode>
+            for a written answer. <Typography.InlineCode>Question.Other</Typography.InlineCode> adds
+            a row for an answer that is not in the list, and its text arrives like any other answer.
+        </Typography.Text>
+        <Typography.Text variant="supporting">
+            Keys 1 to 9 pick a row, and Escape presses
+            <Typography.InlineCode>Question.Cancel</Typography.InlineCode>, which calls
+            <Typography.InlineCode>onCancel</Typography.InlineCode>. An answer is required unless
+            you pass
+            <Typography.InlineCode>{'required={false}'}</Typography.InlineCode>. If sending fails,
+            set <Typography.InlineCode>status="error"</Typography.InlineCode>. The message shows
+            above the buttons and Submit changes to “Try again”.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </DocsSection>
 
     <DocsSection id="composition" title="Composition">
         <Typography.Text variant="supporting">
-            <Typography.InlineCode>variant="inset"</Typography.InlineCode>
-            on
-            <Typography.InlineCode>Question.Root</Typography.InlineCode>
-            uses the inset Card, with a larger radius and a soft shadow. The default variant is a
-            plain Card. Place
-            <Typography.InlineCode>Question.Actions</Typography.InlineCode>
-            after
+            Pass the current index as <Typography.InlineCode>step</Typography.InlineCode> on
             <Typography.InlineCode>Question.Content</Typography.InlineCode>
-            to keep the buttons in the footer.
-            <Typography.InlineCode>Question.Description</Typography.InlineCode>
-            and
-            <Typography.InlineCode>Question.Actions</Typography.InlineCode>
-            are optional.
+            and the card slides to the next question. Keep the index and each answer in the parent,
+            so Back restores what was chosen.
+            <Typography.InlineCode>Question.Progress</Typography.InlineCode>
+            marks the current question, and
+            <Typography.InlineCode>Question.Answers</Typography.InlineCode>
+            lists the answers inside the user's message.
         </Typography.Text>
         <CodeBlock code={compositionCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
-            Pass the current index as <Typography.InlineCode>step</Typography.InlineCode> on
-            <Typography.InlineCode>Question.Content</Typography.InlineCode>
-            to slide between questions in the direction of travel; the motion follows the theme's
-            step tokens and turns off under reduced motion. Content does not store answers, so keep
-            the index and each answer in the parent. When Cancel acts as Back, call
-            <Typography.InlineCode>event.preventDefault()</Typography.InlineCode>
-            so the Root's
-            <Typography.InlineCode>onCancel</Typography.InlineCode>
-            does not run, and key the Root per question if you mix answer types.
+            The error message sits above
+            <Typography.InlineCode>Question.Actions</Typography.InlineCode>. Place
+            <Typography.InlineCode>Question.Error</Typography.InlineCode>
+            yourself, before Actions, to move it or change its text.
         </Typography.Text>
     </DocsSection>
 
@@ -261,7 +241,7 @@
         <DocsSubsection id="multiple-choice" title="Multiple choice">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>type="multiple"</Typography.InlineCode> to let the user
-                pick more than one option.
+                pick more than one. Chosen numbers turn into checks.
             </Typography.Text>
             <ComponentPreview code={MultipleChoiceSrc}>
                 <div class="w-full max-w-2xl">
@@ -283,10 +263,24 @@
             </ComponentPreview>
         </DocsSubsection>
 
+        <DocsSubsection id="retry" title="Failed to send">
+            <Typography.Text variant="supporting">
+                The answer stays selected, so trying again takes one press.
+            </Typography.Text>
+            <ComponentPreview code={RetrySrc}>
+                <div class="w-full max-w-2xl">
+                    <Retry />
+                </div>
+            </ComponentPreview>
+        </DocsSubsection>
+
         <DocsSubsection id="composer-takeover" title="Conversation takeover">
             <Typography.Text variant="supporting">
-                Render the question in place of the composer, keeping the draft in the parent so it
-                survives the swap.
+                Render the question in place of
+                <Typography.InlineCode>Composer.Card</Typography.InlineCode>
+                and keep
+                <Typography.InlineCode>Composer.Footer</Typography.InlineCode>
+                where it is. The draft lives in the parent, so it survives the swap.
             </Typography.Text>
             <ComponentPreview code={ComposerTakeoverSrc}>
                 <div class="w-full max-w-3xl">

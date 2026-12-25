@@ -6,7 +6,7 @@
 
     let {
         submitOnEnter = true,
-        placeholder = 'Type your answer...',
+        placeholder = 'Type your answer',
         'aria-label': ariaLabel = 'Answer',
         rows = 2,
         disabled = false,
@@ -26,7 +26,7 @@
 </script>
 
 {#if context.type === 'text'}
-    <div data-ui="question-input-wrap" class="px-3 pt-3 pb-3">
+    <div data-ui="question-input-wrap" class="px-4.5 pt-2.5 pb-3">
         <Textarea
             bind:element
             {...rest}
@@ -72,7 +72,7 @@
                 composing = false;
                 oncompositionend?.(event);
             }}
-            class={cn(className, 'max-h-40 overflow-y-auto')}
+            class={cn(className, 'max-h-40 min-h-12 overflow-y-auto rounded-none border-0 bg-transparent p-0 leading-6 focus-visible:shadow-none')}
         />
     </div>
 {/if}

@@ -1,7 +1,6 @@
 <script lang="ts">
     import type {
         QuestionAnswer,
-        QuestionProps,
         QuestionStatus,
         QuestionType
     } from '@sivir-ui/svelte/components/question';
@@ -9,7 +8,6 @@
     import { untrack } from 'svelte';
 
     let {
-        variant = 'default',
         type = 'single',
         value = $bindable(),
         status = 'idle',
@@ -18,9 +16,9 @@
         disabled = false,
         delayed = false,
         showActions = true,
+        other = false,
         asyncSubmit = false
     }: {
-        variant?: QuestionProps['variant'];
         type?: QuestionType;
         value?: QuestionAnswer;
         status?: QuestionStatus;
@@ -29,6 +27,7 @@
         disabled?: boolean;
         delayed?: boolean;
         showActions?: boolean;
+        other?: boolean;
         asyncSubmit?: boolean;
     } = $props();
 
@@ -62,7 +61,6 @@
 <Question.Root
     bind:value
     {type}
-    {variant}
     {status}
     {required}
     {autofocus}
@@ -89,6 +87,9 @@
                     description="Deploy to every instance at once."
                 />
                 <Question.Option value="manual" label="Manual handoff" />
+                {#if other}
+                    <Question.Other />
+                {/if}
             </Question.Options>
         {/if}
     {/if}

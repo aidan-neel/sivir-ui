@@ -1,8 +1,7 @@
 import { createContext } from '@sivir-ui/svelte/utils';
-import type { QuestionAnswer, QuestionProps, QuestionStatus, QuestionType } from '.';
+import type { QuestionAnswer, QuestionStatus, QuestionType } from '.';
 
 export type QuestionContext = {
-    readonly variant: NonNullable<QuestionProps['variant']>;
     readonly type: QuestionType;
     readonly answer: QuestionAnswer;
     readonly status: QuestionStatus;
@@ -11,10 +10,17 @@ export type QuestionContext = {
     readonly required: boolean;
     readonly canSubmit: boolean;
     readonly validationMessage: string;
+    readonly errorMessage: string;
+    /** The answer text that matches none of the options. */
+    readonly other: string;
     readonly name: string;
+    errorPlaced: boolean;
+    register: (value: () => string) => () => void;
+    registerCancel: (cancel: () => void) => () => void;
     isSelected: (value: string) => boolean;
     select: (value: string) => void;
     setText: (value: string) => void;
+    setOther: (value: string) => void;
     submit: () => void;
     cancel: (event: MouseEvent) => void;
 };

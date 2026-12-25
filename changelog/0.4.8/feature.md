@@ -24,3 +24,7 @@
 - `variant="tuck"` on `Attachment.Root` or `Attachment.List` slides the files behind the top edge of the composer or the sent message, like papers in a folder.
 - `Attachment.Item` takes `onRetry`, which adds a retry button to a failed file. Dragging files over the page shows a tile where they will land.
 - `Attachment.List` takes `files` directly, so a sent message can show its files without an `Attachment.Root`.
+- Question is redesigned to take the composer's place while the agent waits. Options are full-width rows with number keys, and the question, its answers and its buttons share one card.
+- `Question.Other` adds a row for typing a different answer, and `Question.Progress` shows how many questions are left.
+- `Question.Answers` lists what was chosen, for the message that replaces the question.
+- Escape presses `Question.Cancel`, and focus follows to the next question when the step changes.

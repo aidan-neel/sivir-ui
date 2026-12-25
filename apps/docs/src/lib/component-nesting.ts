@@ -174,11 +174,14 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
             Content: {
                 Title: {},
                 Description: {},
-                Options: { Option: {} },
+                Options: { Option: {}, Other: {} },
                 Input: {}
             },
+            Progress: {},
+            Error: {},
             Actions: { Cancel: {}, Submit: {} }
-        }
+        },
+        Answers: {}
     },
     'radio-group': { Root: { Item: {} } },
     reasoning: { Root: { Trigger: { Orb: {} }, Content: { Steps: { Step: {} } } } },

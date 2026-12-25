@@ -22,7 +22,7 @@
             </Question.Options>
         </Question.Content>
         <Question.Actions>
-            <Question.Cancel>Skip</Question.Cancel>
+            <Question.Cancel />
             <Question.Submit label="Export" />
         </Question.Actions>
     </Question.Root>
