@@ -26,6 +26,7 @@
     const isShellPage = $derived(isHome || page.url.pathname.startsWith('/themes'));
     const isDocs = $derived(page.url.pathname.startsWith('/docs'));
     const isThemeStudio = $derived(page.url.pathname.startsWith('/studio'));
+    const isBlockPreview = $derived(page.route.id === '/blocks/[block]');
 
     // `--font-header` defaults to `var(--font-sans)`, so one custom property re-skins every page.
     $effect(() => {
@@ -43,6 +44,11 @@
 
     onMount(() => {
         hydrateLiveThemeCss();
+
+        if (isBlockPreview) {
+            return;
+        }
+
         observability = startVercelObservability({
             isDevelopment: dev,
             route: page.route.id
@@ -54,6 +60,10 @@
     afterNavigate(({ shallow, type }) => {
         // SvelteKit 3 runs this for shallow routing too, which only updates query parameters.
         if (shallow && type === 'goto') {
+            return;
+        }
+
+        if (isBlockPreview) {
             return;
         }
 
@@ -97,7 +107,9 @@
 <ModeWatcher />
 <Toaster />
 
-{#if isDocs}
+{#if isBlockPreview}
+    {@render children?.()}
+{:else if isDocs}
     <DocsShell starCount={data?.starCount ?? null} bind:scroller={docsScrollEl}>
         {@render children?.()}
     </DocsShell>

@@ -31,8 +31,8 @@ program
 
 program
     .command('add')
-    .description('add components (or `add theme <slug>`) to your project')
-    .argument('<names...>', 'component names, or `theme <slug>`')
+    .description('add components and blocks (or `add theme <slug>`) to your project')
+    .argument('<names...>', 'component or block names, or `theme <slug>`')
     .option('-y, --yes', 'skip prompts; auto-install missing peer dependencies', false)
     .option('-o, --overwrite', 'replace files that already exist', false)
     .action(async (names: string[], options: { yes: boolean; overwrite: boolean }) => {
@@ -49,7 +49,7 @@ program
 
 program
     .command('list')
-    .description('list every installable component and built-in theme')
+    .description('list every installable component, block, and built-in theme')
     .action(async () => {
         banner(pkg.version);
         await list();

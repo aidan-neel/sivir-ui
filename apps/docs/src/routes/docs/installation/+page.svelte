@@ -8,6 +8,7 @@
     import InstallCommand from '#lib/components/install-command.svelte';
     import { packageManager, packageManagers } from '#lib/package-manager.svelte.js';
     import { afterNavigate } from '$app/navigation';
+    import { resolve } from '$app/paths';
     import { cliCss, cliUse, commands, packageCss, packageUse } from './samples';
 
     const methodByHash: Record<string, string> = {
@@ -139,7 +140,13 @@
                                 <Typography.InlineCode>'*'</Typography.InlineCode>, with the quotes,
                                 to add everything, or
                                 <Typography.InlineCode>list</Typography.InlineCode>
-                                to see what’s available.
+                                to see what’s available. Blocks such as a
+                                <a
+                                    href={resolve('/docs/blocks/login')}
+                                    class="text-foreground underline underline-offset-2"
+                                    >login page</a
+                                >
+                                install the same way.
                             </Typography.Text>
                         </InstallStep>
                         <InstallStep number={4} title="Use it">

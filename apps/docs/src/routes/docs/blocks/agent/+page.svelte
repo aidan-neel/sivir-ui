@@ -1,98 +1,77 @@
 <script lang="ts">
-    import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
-    import { Button } from '@sivir-ui/svelte/components/button';
+    import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
-    import DocsSection from '#lib/components/docs/docs-section.svelte';
-    import { resolve } from '$app/paths';
-    import Agent from './block/agent.svelte';
+    import { blockUsage } from '#lib/block-usage.js';
+    import BlockPage from '#lib/components/docs/block-page.svelte';
+    import type { PageProps } from './$types';
 
-    const builtWith = [
+    const { data }: PageProps = $props();
+</script>
+
+<BlockPage
+    block={data.block}
+    files={data.files}
+    builtWith={[
         {
             slug: 'message',
-            title: 'Message',
-            role: 'The request and the agent’s turn.'
+            role: 'The request, the report, and the signature under it.'
         },
         {
             slug: 'reasoning',
-            title: 'Reasoning',
-            role: 'The opening thought, which folds away once the agent starts working.'
+            role: 'The opening plan, which folds away when the work starts.'
         },
         {
             slug: 'tool',
-            title: 'Tool',
-            role: 'The live status, the timer, and each search, read, edit, and test run on the rail.'
+            role: 'A tile for each call, its diff or output, and the timer.'
         },
         {
             slug: 'file-diff',
-            title: 'File Diff',
-            role: 'The inline edits inside each Edited call, and the changed-files summary.'
+            role: 'The diff of the selected edit, and the changed files at the end.'
         },
         {
             slug: 'response-stream',
-            title: 'Response Stream',
-            role: 'The paced reveal of the thought and the final report.'
+            role: 'The paced reveal of the plan and the report.'
+        },
+        {
+            slug: 'button',
+            role: 'Try again, after an error.'
         }
-    ] as const;
+    ]}
+>
+    {#snippet hint()}
+        The preview plays a scripted run. Select an edit or a command to open its diff or output.
+    {/snippet}
 
-    let run = $state(0);
-</script>
-
-<svelte:head>
-    <title>Sivir · Agent</title>
-    <meta
-        name="description"
-        content="A coding agent that thinks, reads the code, edits a file, reruns failing tests until they pass, and reports what changed."
-    />
-</svelte:head>
-
-<div data-docs-page class="flex flex-col gap-16">
-    <div class="flex flex-col gap-8">
-        <header class="flex items-start justify-between gap-4">
-            <div>
-                <Typography.H1>Agent</Typography.H1>
-                <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
-                    A coding agent that thinks, reads the code, edits a file, reruns failing tests
-                    until they pass, and reports what changed.
-                </Typography.Text>
-            </div>
-            <Button
-                variant="outline"
-                size="sm"
-                class="shrink-0"
-                onclick={() => {
-                run += 1;
-            }}
-            >
-                <RotateCcw aria-hidden="true" />
-                Replay
-            </Button>
-        </header>
-
-        <section
-            aria-label="Agent demo"
-            class="flex min-h-[44rem] justify-center rounded-[var(--radius-xl)] border border-border bg-panel px-4 py-8 sm:px-8 sm:py-10"
-        >
-            <div class="w-full max-w-[40rem]">
-                {#key run}
-                    <Agent />
-                {/key}
-            </div>
-        </section>
-    </div>
-
-    <DocsSection id="built-with" title="Built with">
-        <ul class="m-0 flex list-none flex-col gap-3 p-0">
-            {#each builtWith as item (item.slug)}
-                <li class="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
-                    <a
-                        href={resolve(`/docs/components/${item.slug}`)}
-                        class="w-40 shrink-0 text-sm font-label text-foreground underline-offset-4 hover:underline"
-                    >
-                        {item.title}
-                    </a>
-                    <Typography.Text variant="supporting">{item.role}</Typography.Text>
-                </li>
-            {/each}
-        </ul>
-    </DocsSection>
-</div>
+    {#snippet usage()}
+        <Typography.Text variant="supporting">
+            Render one <Typography.InlineCode>Agent</Typography.InlineCode> for each request, inside
+            your own scroll area or
+            <Typography.InlineCode>Conversation</Typography.InlineCode>. Keep the run in state, add
+            to
+            <Typography.InlineCode>calls</Typography.InlineCode>
+            as tools start, and update each call when it returns. Move
+            <Typography.InlineCode>status</Typography.InlineCode>
+            from
+            <Typography.InlineCode>thinking</Typography.InlineCode>
+            to
+            <Typography.InlineCode>working</Typography.InlineCode>
+            to
+            <Typography.InlineCode>answering</Typography.InlineCode>
+            to
+            <Typography.InlineCode>complete</Typography.InlineCode>.
+        </Typography.Text>
+        <CodeBlock code={blockUsage.agent} lang="svelte" copy="overlay" />
+        <Typography.Text variant="supporting">
+            Each call is a
+            <Typography.InlineCode>search</Typography.InlineCode>,
+            <Typography.InlineCode>read</Typography.InlineCode>,
+            <Typography.InlineCode>edit</Typography.InlineCode>, or
+            <Typography.InlineCode>run</Typography.InlineCode>. A finished call shrinks to its icon
+            and names itself on hover. While the run works, the newest diff or failed output opens
+            below the strip, until the reader selects a call. Pass
+            <Typography.InlineCode>{'latest={false}'}</Typography.InlineCode>
+            on earlier runs, so only the last report is signed. To name other tools, edit the copied
+            <Typography.InlineCode>labels.ts</Typography.InlineCode>.
+        </Typography.Text>
+    {/snippet}
+</BlockPage>

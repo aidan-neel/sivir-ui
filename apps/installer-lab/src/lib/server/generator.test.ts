@@ -24,6 +24,7 @@ const registry: RegistryIndex = {
     components: [
         { name: 'button', version: '1', visibility: 'public', description: 'Pressable action.' },
         { name: 'toast', version: '1', visibility: 'public', description: 'Transient notice.' },
+        { name: 'login', kind: 'block', version: '1', visibility: 'public' },
         { name: '_overlay', version: '1', visibility: 'internal' }
     ]
 };

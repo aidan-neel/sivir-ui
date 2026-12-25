@@ -396,12 +396,13 @@ const CHECKS: Check[] = [
         }
     },
     {
-        label: 'list shows components and themes',
+        label: 'list shows components, blocks, and themes',
         run: () => {
             const f: string[] = [];
             const r = sivir(['list']);
             if (r.status !== 0) f.push(`list exited ${r.status}`);
             if (!r.out.includes('button')) f.push('list missing "button"');
+            if (!r.out.includes('login')) f.push('list missing "login" block');
             if (!r.out.includes('legacy')) f.push('list missing "legacy" theme');
             return f;
         }

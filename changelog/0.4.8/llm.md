@@ -119,3 +119,21 @@ While an answer streams, put the streaming text inside `Source.Claim` and add th
 Outside prose, such as in a `Reasoning.Step`, use Root with an Icon and a Label and no Claim. Space a row of them with `gap-x-4`, because they have no background.
 
 Delete `Source.Count`, `count` and `fallback`.
+
+# Blocks
+
+A block is a screen or section that ships through the CLI only. `sivir add login` copies the source to `blocks/login` inside the Sivir directory (`$lib/sivir/blocks/login` by default) and installs the components it uses. Do not import `@sivir-ui/svelte/blocks/login`: the package has no such export. `sivir add '*'` still means every component, so name each block you want. In `registry.json`, every entry now has a `kind` of `component` or `block`.
+
+`Login` renders the whole page, including its own `<main>`, so make it the only content of its route and keep it out of an app shell. It takes a `brand` snippet, `signUpHref`, `forgotPasswordHref`, `onSignIn({ email, password })`, and `onProviderSignIn('google' | 'github')`. Both handlers return a `LoginResult`: `{ ok: true }` once the user is signed in or on the way to the provider, or `{ ok: false, message }` with text written for the user. The page stays locked after `ok: true`, so navigate from the handler. Do not add your own validation, spinner, or focus handling around it.
+
+To drop a method, render `LoginForm` or `LoginProviders` alone, or edit the copied `login.svelte`. When you compose both yourself, bind the same `pending` value to each so one sign-in locks the other. Keep the Google logo in its original colors, as Google's branding rules require.
+
+`Thread` and `Agent` are sections, not pages. Render one per turn inside your own scroll area or `Conversation`, and drive them with data. Both need a `name`, take an `avatar` snippet, and sign the reply themselves, so do not add a `Message.Signature`, spinners, timers, typing effects, or fake delays around them. Pass `latest={false}` on every turn except the last.
+
+`Thread` takes `question`, `steps`, `answer`, and `status`. A step is `{ id, kind: 'search', query, sources, status }` or `{ id, kind: 'thought', title, text, status }`, where a step's `status` is `active` or `complete`. `answer` is an array of paragraphs, each an array of `{ text, sources? }`. A part with `sources` is underlined as a claim, so give it only the words those pages support, full stop included, and put the rest in parts of their own. Set `sources` when you add the part; adding them halfway through its text starts the reveal again. A source is `{ href, domain, title, icon?, quotes?, description? }`: `quotes` holds the page's exact words, `description` your summary. Append raw deltas to the last part while `status` is `answering`. `status` moves from `thinking` to `answering` to `complete`, or to `error`.
+
+`Agent` takes `request`, `thought`, `calls`, `answer`, `changedFiles`, and `status`. A call is `{ id, kind, target, status, diff?, lang?, output? }`, where `kind` is `search`, `read`, `edit`, or `run`, and `status` is `running`, `complete`, or `error`. The verb and icon come from `kind`; do not pass your own. While the run works, the newest diff or failed output opens by itself until the reader selects a call. `answer` is an array of paragraph strings. `status` moves from `thinking` to `working` to `answering` to `complete`, or to `error`.
+
+After an error the signature says "Stopped early" and holds the Try again button. Set `errorMessage` only when you can say why.
+
+Both keep state you mutate, so hold a turn in `$state`. For `onRetry`, empty the turn's arrays before setting `status` back to `thinking`. For history, mount with `status: 'complete'`: the text appears at once, and `duration` (`thoughtDuration` on `Agent`) restores the thinking time. Text is plain, so render Markdown by editing the copied `thread-text.svelte` or `agent-text.svelte`.

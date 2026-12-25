@@ -144,26 +144,27 @@ export const blockLinkGroup: DocsLinkGroup = {
     id: 'blocks',
     heading: 'Blocks',
     href: '/docs/blocks',
-    links: blocks.map((block) => {
-        return {
-            href: `/docs/blocks/${block.slug}`,
-            label: block.title
-        };
-    })
+    links: [
+        { href: '/docs/blocks', label: 'All blocks' },
+        ...blocks.map((block) => {
+            return {
+                href: `/docs/blocks/${block.slug}`,
+                label: block.title
+            };
+        })
+    ]
 };
 
-const standaloneLinks = [
-    ...guideLinks,
-    changelogLink,
-    { href: blockLinkGroup.href, label: blockLinkGroup.heading }
-];
+const standaloneLinks = [...guideLinks, changelogLink];
 
-const linkGroups = [...componentLinkGroups, blockLinkGroup];
+/** The groups in the sidebar and search, below the main links. */
+export const linkGroups: DocsLinkGroup[] = [blockLinkGroup, ...componentLinkGroups];
 
-/** Reading order for previous and next: guides, then components, then the changelog. */
+/** Reading order for previous and next: guides, components, blocks, then the changelog. */
 export const docsSequence: DocsLink[] = [
     ...guideLinks,
     ...componentLinkGroups.flatMap((group) => group.links),
+    ...blockLinkGroup.links,
     changelogLink
 ];
 
@@ -172,6 +173,10 @@ export function findLinkGroup(pathname: string): DocsLinkGroup | undefined {
 }
 
 export function docsBreadcrumb(pathname: string): DocsLink[] {
+    if (pathname === blockLinkGroup.href) {
+        return [{ href: blockLinkGroup.href, label: blockLinkGroup.heading }];
+    }
+
     const group = findLinkGroup(pathname);
     const links = group?.links ?? standaloneLinks;
     const current = links.find((link) => link.href === pathname);
@@ -183,7 +188,7 @@ export function docsBreadcrumb(pathname: string): DocsLink[] {
     return group ? [{ href: group.href, label: group.heading }, current] : [current];
 }
 
-/** Every published docs page has a Markdown twin; the dev-only blocks do not. */
+/** Every page in the docs sequence has a Markdown twin. */
 export function docsMarkdownHref(pathname: string): string | undefined {
     const published = docsSequence.some((link) => link.href === pathname);
     return published ? `${pathname}.md` : undefined;

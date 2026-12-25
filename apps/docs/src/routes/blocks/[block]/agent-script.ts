@@ -1,68 +1,41 @@
-import type { FileDiffLine } from '@sivir-ui/svelte/components/file-diff';
-
-export type AgentCallKind = 'search' | 'read' | 'edit' | 'run';
-
-export type AgentCall = {
-    id: string;
-    kind: AgentCallKind;
-    liveAction: string;
-    doneAction: string;
-    target: string;
-    ms: number;
-    diff?: FileDiffLine[];
-    output?: string;
-    failed?: boolean;
-    open?: boolean;
-};
-
-export type AgentChangedFile = {
-    file: string;
-    additions: number;
-    deletions: number;
-};
+import type { AgentCall, AgentChangedFile } from '@sivir-ui/svelte/blocks/agent';
 
 const limiterFile = 'src/lib/rate-limit.ts';
 const testCommand = 'bun test rate-limit';
 
-export const question =
+export const request =
     'Our API lets a sixth request through even though the limit is 5 a minute. Can you fix it?';
 
 export const thought =
     'Five requests a minute means the sixth should get a 429, so the limiter is probably off by one. I’ll find where it counts hits in the window and check the tests before changing anything.';
 
+export const thoughtDuration = 2;
+
 export const calls: AgentCall[] = [
     {
         id: 'search',
         kind: 'search',
-        liveAction: 'Searching',
-        doneAction: 'Searched',
         target: 'rateLimit(',
-        ms: 900
+        status: 'complete'
     },
     {
         id: 'read-limiter',
         kind: 'read',
-        liveAction: 'Reading',
-        doneAction: 'Read',
         target: limiterFile,
-        ms: 800
+        status: 'complete'
     },
     {
         id: 'read-tests',
         kind: 'read',
-        liveAction: 'Reading',
-        doneAction: 'Read',
         target: 'src/lib/rate-limit.test.ts',
-        ms: 700
+        status: 'complete'
     },
     {
         id: 'edit-limit',
         kind: 'edit',
-        liveAction: 'Editing',
-        doneAction: 'Edited',
         target: limiterFile,
-        ms: 900,
-        open: true,
+        status: 'complete',
+        lang: 'ts',
         diff: [
             {
                 type: 'context',
@@ -97,12 +70,8 @@ export const calls: AgentCall[] = [
     {
         id: 'test-failed',
         kind: 'run',
-        liveAction: 'Running',
-        doneAction: 'Ran',
         target: testCommand,
-        ms: 1600,
-        failed: true,
-        open: true,
+        status: 'error',
         output: [
             '✓ allows 5 requests a minute',
             '✓ rejects the 6th request',
@@ -115,11 +84,9 @@ export const calls: AgentCall[] = [
     {
         id: 'edit-prune',
         kind: 'edit',
-        liveAction: 'Editing',
-        doneAction: 'Edited',
         target: limiterFile,
-        ms: 900,
-        open: true,
+        status: 'complete',
+        lang: 'ts',
         diff: [
             {
                 type: 'context',
@@ -148,10 +115,8 @@ export const calls: AgentCall[] = [
     {
         id: 'test-passed',
         kind: 'run',
-        liveAction: 'Running',
-        doneAction: 'Ran',
         target: testCommand,
-        ms: 1400,
+        status: 'complete',
         output: [
             '✓ allows 5 requests a minute',
             '✓ rejects the 6th request',

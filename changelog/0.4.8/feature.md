@@ -33,3 +33,8 @@
 - `stopped` on `Reasoning.Root` marks thinking that was cut short. The label then says how long it ran.
 - Source underlines the words a page supports with `Source.Claim`, followed by the site's icon. Pointing at the claim opens a card with the page and the passages it came from.
 - `Source.Quote` highlights a passage in the card, and `Source.Pager` steps through several pages for one claim. The arrow keys do the same from the keyboard.
+- New Blocks section in the docs: screens and sections you add with the CLI and edit as source, each with a live preview at desktop and mobile widths.
+- New Login block: `sivir add login` copies a sign-in page with Google and GitHub, email and password, field errors, and a pending state.
+- New Thread block: `sivir add thread` copies a question and answer with a live reasoning trace, sources, streamed text whose claims link to the quoted passages, and an error state.
+- New Agent block: `sivir add agent` copies a coding agent's run, with its plan, each search, read, edit and command, diffs and output, a streamed report, and the changed files.
+- `sivir list` shows blocks in their own section.

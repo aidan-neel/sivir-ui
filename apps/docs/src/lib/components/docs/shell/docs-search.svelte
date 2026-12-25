@@ -1,12 +1,9 @@
 <script lang="ts">
     import * as Command from '@sivir-ui/svelte/components/command';
-    import { blockLinkGroup, componentLinkGroups, mainLinks } from '#lib/docs-nav.js';
-    import { dev } from '$app/env';
+    import { linkGroups, mainLinks } from '#lib/docs-nav.js';
     import { page } from '$app/state';
 
     let { open = $bindable(false) }: { open?: boolean } = $props();
-
-    const groups = dev ? [...componentLinkGroups, blockLinkGroup] : componentLinkGroups;
 
     function openFromKeyboard(event: KeyboardEvent) {
         if (event.key.toLowerCase() !== 'k' || !(event.metaKey || event.ctrlKey)) {
@@ -48,7 +45,7 @@
                     </Command.Item>
                 {/each}
             </Command.Group>
-            {#each groups as group (group.id)}
+            {#each linkGroups as group (group.id)}
                 <Command.Group heading={group.heading}>
                     {#each group.links as link (link.href)}
                         <Command.Item name={link.label} href={link.href}>

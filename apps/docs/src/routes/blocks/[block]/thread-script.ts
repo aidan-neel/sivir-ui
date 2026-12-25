@@ -1,20 +1,4 @@
-export type ThreadSource = {
-    domain: string;
-    href: string;
-    icon: string;
-    title: string;
-    quotes: string[];
-};
-
-export type ThreadSegment = {
-    text: string;
-    sources?: ThreadSource[];
-};
-
-export type ThreadThought = {
-    title: string;
-    body: string;
-};
+import type { ThreadPart, ThreadSource, ThreadStep } from '@sivir-ui/svelte/blocks/thread';
 
 const nngroup: ThreadSource = {
     domain: 'nngroup.com',
@@ -59,32 +43,39 @@ const ariaBusy: ThreadSource = {
 
 export const question = 'How should a chat UI show that a model is still thinking?';
 
-export const searchQuery = 'thinking indicator chat UI response time';
+export const duration = 8;
 
-export const searchedSources: ThreadSource[] = [nngroup, animationFrame, interactionToNextPaint];
-
-export const thoughts: ThreadThought[] = [
+export const steps: ThreadStep[] = [
     {
-        title: 'Framing the question',
-        body: 'They want a pattern for the wait itself, not the final answer. The useful part is what to show while the model works.'
+        id: 'search',
+        kind: 'search',
+        query: 'thinking indicator response time',
+        sources: [nngroup, animationFrame, interactionToNextPaint],
+        status: 'complete'
     },
     {
+        id: 'limits',
+        kind: 'thought',
         title: 'Checking response-time limits',
-        body: 'People notice a delay after about a second and drift after ten, so several seconds of reasoning needs feedback that changes, not a spinner.'
+        text: 'People notice a delay after about a second and drift after ten, so several seconds of reasoning needs feedback that changes, not a spinner.',
+        status: 'complete'
     },
     {
+        id: 'layout',
+        kind: 'thought',
         title: 'Planning the layout',
-        body: 'Name each step as it happens, keep the reasoning one tap away, and fold it into a short summary once the answer starts. Motion runs on the frame loop, and the answer stays aria-busy until it settles.'
+        text: 'Name each step as it happens, keep the reasoning one tap away, and settle it into a short summary once the answer starts.',
+        status: 'complete'
     }
 ];
 
-export const answer: ThreadSegment[][] = [
+export const answer: ThreadPart[][] = [
     [
         {
             text: 'Show progress, not just activity.'
         },
         {
-            text: 'People notice a delay after about a second and lose focus after ten',
+            text: 'People notice a delay after about a second and lose focus after ten.',
             sources: [nngroup]
         },
         {
@@ -93,16 +84,16 @@ export const answer: ThreadSegment[][] = [
     ],
     [
         {
-            text: 'Keep the reasoning one tap away. Let the label follow the work in a single line, and leave a short summary like “Thought for 6s” once the answer starts, with the full trail behind it.'
+            text: 'Keep the reasoning one tap away. Let the label follow the work in a single line, and leave a short summary like “Thought for 8s” once the answer starts, with the full trail behind it.'
         }
     ],
     [
         {
-            text: 'Drive the motion from the browser’s frame loop so it stays smooth without blocking input',
+            text: 'Drive the motion from the browser’s frame loop so it stays smooth without blocking input.',
             sources: [animationFrame, interactionToNextPaint]
         },
         {
-            text: 'Mark the answer as busy until it settles so screen readers announce it once',
+            text: 'Mark the answer as busy until it settles so screen readers announce it once.',
             sources: [ariaBusy]
         }
     ]
