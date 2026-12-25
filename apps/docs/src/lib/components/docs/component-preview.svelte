@@ -445,7 +445,7 @@
                                               : 'p-6 sm:p-10'
                                       ]
                                     : 'min-h-0 flex-1 overflow-auto p-6 sm:p-10'
-                                : 'min-h-[16rem] overflow-hidden p-6 pt-16 sm:p-10 sm:pt-16',
+                                : 'min-h-[16rem] overflow-hidden px-6 py-16 sm:px-10',
                             'flex w-full items-center justify-center transition-[padding] [transition-timing-function:cubic-bezier(0.32,0.72,0,1)] focus:outline-none motion-reduce:transition-none'
                         )}
                     >
