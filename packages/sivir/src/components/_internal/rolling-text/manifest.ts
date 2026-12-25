@@ -16,7 +16,7 @@ export const manifest: Manifest = {
         'components/_internal/rolling-text/manifest.ts'
     ],
     components: [],
-    shared: ['transition.getCssDuration', 'utils.cn'],
+    shared: ['utils.cn', 'transition'],
     peerDependencies: {
         cnfast: '^0.0.8',
         svelte: '^5.0.0',
