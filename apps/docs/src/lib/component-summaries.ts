@@ -4,7 +4,7 @@ export const componentSummaries = {
     accordion: 'Stacked sections that open one or many at a time.',
     alert: 'Inline callouts for info, success, warnings, and errors.',
     'alert-dialog': 'Confirms a consequential action before it runs.',
-    attachment: 'Picks, drops, and pastes files with upload states.',
+    attachment: 'Picks, drops, and pastes files, and previews what is in them.',
     avatar: 'A profile image that falls back to initials.',
     badge: 'Small tags for status and metadata.',
     breadcrumb: 'Shows where a page sits in a hierarchy.',

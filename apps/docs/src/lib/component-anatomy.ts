@@ -38,10 +38,15 @@ export const componentAnatomy = {
         { name: 'Attachment.Trigger', description: 'Opens the file picker.' },
         { name: 'Attachment.List', description: 'Lists selected files.' },
         { name: 'Attachment.Item', description: 'Holds one file and its upload state.' },
-        { name: 'Attachment.Preview', description: 'Shows an image thumbnail or file icon.' },
+        {
+            name: 'Attachment.Preview',
+            description: 'Shows the image, the first lines, or a file icon.'
+        },
         { name: 'Attachment.Name', description: 'Shows the file name.' },
-        { name: 'Attachment.Status', description: 'Shows size, progress, or the outcome.' },
-        { name: 'Attachment.Remove', description: 'Removes the file.' }
+        { name: 'Attachment.Status', description: 'Shows progress or what went wrong.' },
+        { name: 'Attachment.Retry', description: 'Starts a failed upload again.' },
+        { name: 'Attachment.Remove', description: 'Removes the file.' },
+        { name: 'Attachment.Drop', description: 'Marks where dragged files will land.' }
     ],
     avatar: [
         { name: 'Avatar.Root', description: 'Sets the size and shape.' },

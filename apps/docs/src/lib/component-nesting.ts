@@ -19,7 +19,10 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
     },
     attachment: {
         Root: {
-            List: { Item: { Preview: {}, Name: {}, Status: {}, Remove: {} } },
+            List: {
+                Item: { Preview: {}, Name: {}, Status: {}, Retry: {}, Remove: {} },
+                Drop: {}
+            },
             Trigger: {}
         }
     },

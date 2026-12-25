@@ -30,8 +30,6 @@
 
     const context = getComposerContext();
     let composing = false;
-    let stacked = $state(false);
-    let field = $state<HTMLElement>();
     let mirror = $state<HTMLElement>();
 
     const voice = $derived(context.voice);
@@ -65,41 +63,15 @@
     const textClass = $derived(
         cn(
             className,
-            'min-h-14 max-h-60 w-full bg-transparent px-4 pt-3.5 pb-2.5 [font-size:var(--font-size-body)] leading-relaxed [[data-ui=attachment-list]:not([hidden])+[data-ui=composer-field]:not([data-stacked])>&]:ps-2'
+            'min-h-14 max-h-60 w-full bg-transparent px-4 pt-3.5 pb-2.5 [font-size:var(--font-size-body)] leading-relaxed'
         )
     );
-
-    function wrapsBesideAttachments(target: HTMLTextAreaElement) {
-        const beside = field?.previousElementSibling?.matches(
-            '[data-ui="attachment-list"]:not([hidden])'
-        );
-
-        if (!beside) {
-            return false;
-        }
-
-        const style = getComputedStyle(target);
-        const lineHeight = Number.parseFloat(style.lineHeight);
-        const padding =
-            Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom);
-
-        target.style.minHeight = '0px';
-        const contentHeight = target.scrollHeight - padding;
-        target.style.minHeight = '';
-
-        return contentHeight > lineHeight * 1.5;
-    }
 
     function resize(target = element) {
         if (!target) {
             return;
         }
         target.style.height = 'auto';
-        if (target.value === '') {
-            stacked = false;
-        } else if (!stacked && wrapsBesideAttachments(target)) {
-            stacked = true;
-        }
         const maxHeight = Number.parseFloat(getComputedStyle(target).maxHeight);
         const height = Number.isFinite(maxHeight)
             ? Math.min(target.scrollHeight, maxHeight)
@@ -209,12 +181,7 @@
     });
 </script>
 
-<div
-    bind:this={field}
-    data-ui="composer-field"
-    data-stacked={stacked || undefined}
-    class="relative w-full min-w-0 [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:w-auto [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:min-w-48 [[data-ui=attachment-list]:not([hidden])+&:not([data-stacked])]:flex-1"
->
+<div data-ui="composer-field" class="relative w-full min-w-0">
     {#if mirrored}
         <div
             bind:this={mirror}

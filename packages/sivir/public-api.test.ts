@@ -58,7 +58,7 @@ const NAMESPACED = {
         'Footer',
         'Confirm'
     ],
-    attachment: ['Root', 'Trigger', 'List', 'Item'],
+    attachment: ['Root', 'Trigger', 'List', 'Item', 'Drop', 'Retry'],
     avatar: ['Root', 'Image', 'Fallback'],
     breadcrumb: ['Root', 'Item', 'Separator'],
     card: ['Root', 'Title', 'Header', 'Footer', 'Description', 'Content'],

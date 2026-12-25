@@ -2,7 +2,7 @@ import type { Manifest } from '@sivir-ui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'attachment',
-    version: '1.1.0',
+    version: '2.0.0',
     visibility: 'public',
     description:
         'Local file picker that accepts drops and pastes, validates each file, and lists files with upload status.',
@@ -15,6 +15,8 @@ export const manifest: Manifest = {
         'components/attachment/attachment-name.svelte',
         'components/attachment/attachment-status.svelte',
         'components/attachment/attachment-remove.svelte',
+        'components/attachment/attachment-retry.svelte',
+        'components/attachment/attachment-drop.svelte',
         'components/attachment/format.ts',
         'components/attachment/context.svelte.ts',
         'components/attachment/index.ts',

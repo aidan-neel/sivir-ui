@@ -10,3 +10,5 @@
 - `Message.Root` no longer takes `name`, `timestamp` or `avatar`. They moved to `Message.Signature`.
 - A failed message no longer shows a Failed label by itself. `Message.Signature` says that it stopped early.
 - `Conversation.Empty` has no default icon or description, and its default title changed.
+- `Attachment.List` is a row of square tiles in place of rows with a file icon and size. The file size is no longer shown.
+- `Attachment.Root` no longer covers its content with a dashed overlay while files are dragged over it. The tile in `Attachment.List` shows the drop, and `data-state` on Root lets you style your own target.

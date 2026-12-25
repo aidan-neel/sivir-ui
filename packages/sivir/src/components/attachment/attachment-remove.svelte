@@ -59,9 +59,10 @@
         onclick={handleClick}
         class={cn(
             className,
-            "relative row-span-2 row-start-1 size-7 min-w-7 shrink-0 rounded-full text-foreground-muted after:absolute after:-inset-1 after:content-[''] hover:text-foreground in-data-[ui=composer-card]:size-5 in-data-[ui=composer-card]:min-w-5 in-data-[ui=composer-card]:[&_svg]:size-3"
+            'relative z-1 size-5 min-w-5 self-start justify-self-end rounded-full bg-foreground/80 text-background opacity-0 transition-opacity [grid-area:1/1] [transition-duration:var(--motion-duration-hover)] after:absolute after:-inset-1.5 motion-reduce:transition-none hover:bg-foreground hover:text-background focus-visible:opacity-100 group-hover/attachment:opacity-100 dark:bg-background/80 dark:text-foreground dark:hover:bg-background dark:hover:text-foreground [@media(hover:none)]:opacity-100',
+            item.variant === 'tuck' ? 'm-2 [@media(hover:none)]:justify-self-start' : 'm-1.5'
         )}
     >
-        <X size={14} strokeWidth={2} aria-hidden="true" />
+        <X size={12} strokeWidth={2.5} aria-hidden="true" />
     </Button>
 {/if}

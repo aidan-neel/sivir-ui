@@ -69,3 +69,13 @@ To edit a user message, render `Message.Editor` in place of `Message.Content`, w
 Put `Conversation.Rail` and `Conversation.ScrollButton` next to `Conversation.Content` inside Root, never inside Content. The rail reads the user messages from the page, so it takes no data. It needs `Message.Root from="user"`, and shows from two prompts on screens wider than `sm`. Give ScrollButton a `reply` snippet with the agent's avatar and "Ada replied". Its `label` is now visible text, so keep it short.
 
 `Conversation.Empty` takes a Composer in `action`. Wrap it in an element with the width you want. Set your own `title`.
+
+# Attachment
+
+Files are square tiles that show their content. Do not add an icon, a size, or a status badge beside them. `Attachment.Item` handles all of its states: pass `status`, `progress` and `onRetry`, and leave the default parts in place. Without `onRetry` a failed file shows its error but no button.
+
+There is no drop overlay any more. `Attachment.List` adds a tile while files are dragged over `Attachment.Root`, so render the List even when `files` is empty. For a full drop zone, style your own element from `data-state="dragging"` and `data-invalid` on Root.
+
+`variant` decides where the List goes. With `tiles`, the default, put it inside `Composer.Card` before `Composer.Input`. With `tuck`, put it directly before `Composer.Card`, not inside, because the cards slide behind the card's top edge. The same applies in a message: the List goes directly before `Message.Content`.
+
+For a sent message, pass `files` to `Attachment.List`. It needs no Root, and nothing can be removed. If you only have a URL, fetch it into a `File` first, because the preview reads the file itself.

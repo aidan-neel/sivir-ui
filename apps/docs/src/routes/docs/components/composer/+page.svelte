@@ -192,7 +192,8 @@
             on Input. To accept files, wrap Root in
             <Typography.InlineCode>Attachment.Root</Typography.InlineCode>
             and place <Typography.InlineCode>Attachment.List</Typography.InlineCode> directly before
-            Input.
+            Input, or directly before Card with
+            <Typography.InlineCode>variant="tuck"</Typography.InlineCode>.
         </Typography.Text>
         <Typography.Text variant="supporting">
             Card is the bordered input and holds Input and Toolbar. Shelf and Menu go before it, and

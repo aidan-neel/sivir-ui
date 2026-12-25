@@ -28,7 +28,25 @@ const codeExtensions = new Set([
     'xml'
 ]);
 const sheetExtensions = new Set(['csv', 'tsv', 'xls', 'xlsx', 'ods', 'numbers']);
-const textExtensions = new Set(['txt', 'md', 'pdf', 'doc', 'docx', 'rtf', 'odt', 'pages']);
+const textExtensions = new Set(['txt', 'md', 'log', 'pdf', 'doc', 'docx', 'rtf', 'odt', 'pages']);
+const documentExtensions = new Set(['pdf', 'doc', 'docx', 'rtf', 'odt', 'pages']);
+const tableDelimiters: Record<string, string> = {
+    csv: ',',
+    tsv: '\t'
+};
+const PREVIEW_BYTES = 2048;
+const PREVIEW_LINES = 16;
+const PREVIEW_COLUMNS = 4;
+
+export type FileExcerpt =
+    | {
+          kind: 'text';
+          text: string;
+      }
+    | {
+          kind: 'table';
+          rows: string[][];
+      };
 
 export function formatBytes(bytes: number) {
     if (bytes < 1024) {
@@ -63,14 +81,18 @@ export function splitFileName(name: string) {
     };
 }
 
+function fileExtension(file: File) {
+    return splitFileName(file.name).extension.slice(1).toLowerCase();
+}
+
 export function fileKind(file: File): FileKind {
     const type = file.type.toLowerCase();
-    const extension = splitFileName(file.name).extension.slice(1).toLowerCase();
+    const extension = fileExtension(file);
 
     if (type.startsWith('image/')) {
         return 'image';
     }
-    if (type.startsWith('video/')) {
+    if (type.startsWith('video/') && !codeExtensions.has(extension)) {
         return 'video';
     }
     if (type.startsWith('audio/')) {
@@ -90,4 +112,50 @@ export function fileKind(file: File): FileKind {
     }
 
     return 'other';
+}
+
+function splitRow(line: string, delimiter: string) {
+    return line
+        .split(delimiter)
+        .slice(0, PREVIEW_COLUMNS)
+        .map((cell) => {
+            return cell.trim().replace(/^"|"$/g, '');
+        });
+}
+
+/** Reads the start of a text file. Resolves to undefined for anything else, including binary data. */
+export async function readExcerpt(file: File): Promise<FileExcerpt | undefined> {
+    const kind = fileKind(file);
+    const extension = fileExtension(file);
+    const delimiter = tableDelimiters[extension];
+    const readable =
+        delimiter !== undefined ||
+        kind === 'code' ||
+        (kind === 'text' && !documentExtensions.has(extension) && file.type !== 'application/pdf');
+
+    if (!readable) {
+        return undefined;
+    }
+
+    const text = await file.slice(0, PREVIEW_BYTES).text();
+
+    if (text.trim() === '' || text.includes('\0')) {
+        return undefined;
+    }
+
+    const lines = text.split(/\r?\n/).slice(0, PREVIEW_LINES);
+
+    if (delimiter === undefined) {
+        return {
+            kind: 'text',
+            text: lines.join('\n')
+        };
+    }
+
+    return {
+        kind: 'table',
+        rows: lines.filter(Boolean).map((line) => {
+            return splitRow(line, delimiter);
+        })
+    };
 }

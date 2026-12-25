@@ -425,6 +425,21 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
     ],
     "attachment": [
         {
+            "name": "Attachment.Drop",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
             "name": "Attachment.Item",
             "aliases": [],
             "props": [
@@ -460,6 +475,13 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "bindable": false
                 },
                 {
+                    "name": "onRetry",
+                    "type": "(file: File) => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Shows a retry button when the upload fails."
+                },
+                {
                     "name": "removable",
                     "type": "boolean",
                     "required": false,
@@ -487,6 +509,20 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "name": "Attachment.List",
             "aliases": [],
             "props": [
+                {
+                    "name": "files",
+                    "type": "File[]",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Shows these files instead of the Root's. Needs no Root, and nothing can be removed."
+                },
+                {
+                    "name": "variant",
+                    "type": "'tiles' | 'tuck'",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Defaults to the Root's variant."
+                },
                 {
                     "name": "label",
                     "type": "string",
@@ -535,6 +571,13 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the image, text, or icon taken from the file."
                 }
             ],
             "accepts": [
@@ -543,6 +586,27 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
         },
         {
             "name": "Attachment.Remove",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "onclick",
+                    "type": "(event: MouseEvent) => void",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLButtonAttributes"
+            ]
+        },
+        {
+            "name": "Attachment.Retry",
             "aliases": [],
             "props": [
                 {
@@ -572,6 +636,14 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": true,
                     "default": "[]"
+                },
+                {
+                    "name": "variant",
+                    "type": "'tiles' | 'tuck'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'tiles'",
+                    "description": "Tiles sit inside the composer card. Tuck slides the files behind the edge below them."
                 },
                 {
                     "name": "accept",

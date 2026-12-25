@@ -20,3 +20,7 @@
 - The Conversation transcript fades at its top and bottom edges, and `Conversation.Empty` can hold a Composer.
 - `Message.Signature` ends the latest reply with who wrote it, when, and its actions. While the reply streams it shows the current step, and after an error it can offer a way to continue.
 - `Message.Editor` edits a sent message in place, and `Message.Icon` adds an icon to a system note.
+- Attachment shows each file as a tile with its real content: the image, the first lines of a text file, or the rows of a CSV. While a file uploads, a cover lifts off the tile and the percentage takes the place of the name.
+- `variant="tuck"` on `Attachment.Root` or `Attachment.List` slides the files behind the top edge of the composer or the sent message, like papers in a folder.
+- `Attachment.Item` takes `onRetry`, which adds a retry button to a failed file. Dragging files over the page shows a tile where they will land.
+- `Attachment.List` takes `files` directly, so a sent message can show its files without an `Attachment.Root`.
