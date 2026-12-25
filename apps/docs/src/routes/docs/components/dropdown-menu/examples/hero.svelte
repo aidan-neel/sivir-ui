@@ -6,20 +6,23 @@
     import Settings from '@lucide/svelte/icons/settings';
     import User from '@lucide/svelte/icons/user';
     import * as DropdownMenu from '@sivir-ui/svelte/components/dropdown-menu';
+    import type { Placement } from '@sivir-ui/svelte/components/popover';
     import { Shortcut } from '@sivir-ui/svelte/components/shortcut';
 
     let {
         variant = 'outline',
         size = 'md',
-        disabled = false
+        disabled = false,
+        placement = 'bottom-start'
     }: {
         variant?: 'outline' | 'secondary' | 'ghost';
         size?: 'sm' | 'md' | 'lg';
         disabled?: boolean;
+        placement?: Placement;
     } = $props();
 </script>
 
-<DropdownMenu.Root>
+<DropdownMenu.Root {placement}>
     <DropdownMenu.Trigger {variant} {size} {disabled}>
         My account
         <ChevronDown size={16} class="text-foreground-muted" />

@@ -185,7 +185,7 @@ export const componentAnatomy = {
     ],
     'copy-button': [{ name: 'CopyButton', description: 'Copies text to the clipboard.' }],
     'dropdown-menu': [
-        { name: 'DropdownMenu.Root', description: 'Provides dropdown menu state.' },
+        { name: 'DropdownMenu.Root', description: 'Provides dropdown menu state and placement.' },
         { name: 'DropdownMenu.Trigger', description: 'Opens the dropdown menu.' },
         { name: 'DropdownMenu.Content', description: 'Renders the menu surface.' },
         { name: 'DropdownMenu.Label', description: 'Labels a menu section.' },

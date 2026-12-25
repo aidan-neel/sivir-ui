@@ -21,6 +21,8 @@
     import DynamicWidth from './examples/dynamic-width.svelte';
     import DynamicWidthSrc from './examples/dynamic-width.svelte?raw';
     import Hero from './examples/hero.svelte';
+    import PlacementExample from './examples/placement.svelte';
+    import PlacementSrc from './examples/placement.svelte?raw';
     import RowActions from './examples/row-actions.svelte';
     import RowActionsSrc from './examples/row-actions.svelte?raw';
     import ShareMenu from './examples/share-menu.svelte';
@@ -31,11 +33,14 @@
     import UserMenuSrc from './examples/user-menu.svelte?raw';
     import {
         changedDropdownMenuProps,
+        type DropdownMenuAlign,
         type DropdownMenuSettings,
+        type DropdownMenuSide,
         type DropdownMenuTriggerSize,
         type DropdownMenuTriggerVariant,
         dropdownMenuCode,
-        dropdownMenuDefaults
+        dropdownMenuDefaults,
+        dropdownMenuPlacement
     } from './playground/playground';
 
     type Option<T extends string> = {
@@ -97,6 +102,32 @@
         }
     ];
 
+    const sideOptions: Option<DropdownMenuSide>[] = [
+        {
+            value: 'bottom',
+            label: 'Bottom'
+        },
+        {
+            value: 'top',
+            label: 'Top'
+        }
+    ];
+
+    const alignOptions: Option<DropdownMenuAlign>[] = [
+        {
+            value: 'start',
+            label: 'Start'
+        },
+        {
+            value: 'center',
+            label: 'Center'
+        },
+        {
+            value: 'end',
+            label: 'End'
+        }
+    ];
+
     let settings = $state<DropdownMenuSettings>({
         ...dropdownMenuDefaults
     });
@@ -117,6 +148,14 @@
         </PropRow>
         <PropSwitch label="Disabled" bind:checked={settings.disabled} />
     </PropGroup>
+    <PropGroup title="Placement">
+        <PropRow label="Side">
+            <PropSegmented label="Side" options={sideOptions} bind:value={settings.side} />
+        </PropRow>
+        <PropRow label="Align">
+            <PropSegmented label="Align" options={alignOptions} bind:value={settings.align} />
+        </PropRow>
+    </PropGroup>
 {/snippet}
 
 <svelte:head>
@@ -129,8 +168,10 @@
         <header>
             <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
-                Opens below the trigger, aligned to its start edge, and closes when you pick an
-                item. Escape closes the deepest open submenu first.
+                Opens below the trigger, or wherever
+                <Typography.InlineCode>placement</Typography.InlineCode>
+                says, and closes when you pick an item. Escape closes the deepest open submenu
+                first.
             </Typography.Text>
         </header>
 
@@ -141,6 +182,7 @@
                         variant={settings.variant}
                         size={settings.size}
                         disabled={settings.disabled}
+                        placement={dropdownMenuPlacement(settings)}
                     />
                 </PreviewMorph>
             </ComponentPreview>
@@ -224,6 +266,17 @@
             </Typography.Text>
             <ComponentPreview code={ConfigurationSrc}>
                 <Configuration />
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="placement" title="Placement">
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>placement="top-start"</Typography.InlineCode> on Root for
+                a trigger near the bottom of the screen. The menu flips to the other side when it
+                runs out of room.
+            </Typography.Text>
+            <ComponentPreview code={PlacementSrc}>
+                <PlacementExample />
             </ComponentPreview>
         </DocsSubsection>
 

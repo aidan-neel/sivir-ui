@@ -4069,6 +4069,14 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "bindable": false
                 },
                 {
+                    "name": "placement",
+                    "type": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'bottom-start'",
+                    "description": "The side and alignment to open on. Flips when there is no room."
+                },
+                {
                     "name": "children",
                     "type": "Snippet",
                     "required": false,

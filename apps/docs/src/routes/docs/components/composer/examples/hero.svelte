@@ -289,7 +289,7 @@
             <Composer.Toolbar>
                 <Composer.Actions>
                     <Attachment.Trigger bind:element={upload} class="hidden" />
-                    <DropdownMenu.Root>
+                    <DropdownMenu.Root placement="top-start">
                         <DropdownMenu.Trigger
                             variant="ghost"
                             size="icon"
@@ -350,7 +350,7 @@
 
         <Composer.Footer>
             <div class="contents @max-md:hidden">
-                <DropdownMenu.Root>
+                <DropdownMenu.Root placement="top-start">
                     <DropdownMenu.Trigger variant="ghost" aria-label="Environment">
                         <Monitor aria-hidden="true" />
                         <span class="truncate">{environment}</span>
@@ -358,7 +358,7 @@
                     {@render choices(environments, environment, (option) => { environment = option; })}
                 </DropdownMenu.Root>
             </div>
-            <DropdownMenu.Root>
+            <DropdownMenu.Root placement="top-start">
                 <DropdownMenu.Trigger variant="ghost" aria-label="Branch">
                     <GitBranch aria-hidden="true" />
                     <span class="truncate @max-md:sr-only">{branch}</span>
@@ -368,7 +368,7 @@
             </DropdownMenu.Root>
 
             <div class="ml-auto flex shrink-0 items-center gap-0.5">
-                <DropdownMenu.Root>
+                <DropdownMenu.Root placement="top-end">
                     <DropdownMenu.Trigger variant="ghost" aria-label="Permission">
                         <Shield aria-hidden="true" />
                         <span class="truncate @max-md:sr-only">{permission}</span>

@@ -10,6 +10,7 @@
 - `Composer.Input` takes a `mentions` list and shows matching text as tinted chips.
 - Tool is redesigned. Each finished step is an icon tile that names itself on hover and widens when selected, with its diff or output opening below.
 - `Tool.Call` has an `approval` state and a `count` for repeated steps. `Tool.Actions` holds the Allow and Deny buttons, and `Tool.Time` shows the elapsed time.
+- `DropdownMenu.Root` takes a `placement`, so a menu can open upward or align to either edge of its trigger.
 - Model Selector is a new component for choosing an AI model. It has search, provider filters, and favorites, and a card beside the list shows the highlighted model's details and sets its effort.
 - `Composer.Voice` shows dictation in the composer: a live waveform, a timer, and the words as they are heard. Enter finishes and Escape cancels.
 - `Composer.Context` shows how full the model's context is and can compact it. It is a ring by default, and `variant="edge"` fills the card's bottom border instead.

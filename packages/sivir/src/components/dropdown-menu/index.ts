@@ -1,4 +1,5 @@
 import type { ButtonProps } from '@sivir-ui/svelte/components/button';
+import type { Placement } from '@sivir-ui/svelte/components/popover';
 import type { DefaultProps } from '@sivir-ui/svelte/utils';
 import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
@@ -18,6 +19,8 @@ import Trigger from './dropdown-menu-trigger.svelte';
 export type DropdownMenuProps = {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
+    /** The side and alignment to open on. Flips when there is no room. */
+    placement?: Placement;
     children?: Snippet;
 };
 
