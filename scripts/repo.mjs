@@ -10,7 +10,7 @@ const DEFAULT_BASE = 'origin/main';
 const OUTPUT_TAIL_LINES = 80;
 const TURBO = './node_modules/.bin/turbo';
 
-const BIOME_FILE = /\.(js|mjs|cjs|ts|svelte|json|jsonc|css|md|html|ya?ml)$/;
+const BIOME_FILE = /\.(js|mjs|cjs|ts|svelte|json|jsonc|css|md|html|svg|ya?ml)$/;
 const RELEASED_SOURCE = /^(packages\/sivir\/(src|cli)|apps\/docs\/src)\//;
 const COMPONENT_SOURCE = /^(packages\/sivir\/src|apps\/docs\/src)\//;
 
