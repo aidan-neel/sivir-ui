@@ -44,6 +44,7 @@ export type {
 } from './components/alert-dialog';
 export * as AlertDialog from './components/alert-dialog';
 export type {
+    AttachmentDropProps,
     AttachmentItemProps,
     AttachmentListProps,
     AttachmentNameProps,
@@ -52,9 +53,11 @@ export type {
     AttachmentRejection,
     AttachmentRejectionCode,
     AttachmentRemoveProps,
+    AttachmentRetryProps,
     AttachmentStatus,
     AttachmentStatusProps,
-    AttachmentTriggerProps
+    AttachmentTriggerProps,
+    AttachmentVariant
 } from './components/attachment';
 export * as Attachment from './components/attachment';
 export type { AvatarFallbackProps, AvatarImageProps, AvatarProps } from './components/avatar';
@@ -145,13 +148,38 @@ export type { CommandItem, CommandItemProps, CommandProps } from './components/c
 export * as Command from './components/command';
 export type {
     ComposerActionsProps,
+    ComposerCardProps,
+    ComposerContextBarProps,
+    ComposerContextCompactProps,
+    ComposerContextContentProps,
+    ComposerContextLegendProps,
+    ComposerContextProps,
+    ComposerContextSegment,
+    ComposerContextStatusProps,
+    ComposerContextTotalProps,
+    ComposerContextTriggerProps,
+    ComposerContextVariant,
+    ComposerFooterProps,
     ComposerInputProps,
+    ComposerMention,
+    ComposerMentionTone,
+    ComposerMenuItemProps,
+    ComposerMenuProps,
     ComposerProps,
+    ComposerShelfHeaderProps,
+    ComposerShelfItemProps,
+    ComposerShelfProps,
     ComposerStatus,
     ComposerSubmitAction,
     ComposerSubmitProps,
     ComposerSubmitState,
-    ComposerToolbarProps
+    ComposerToolbarProps,
+    ComposerVoiceCancelProps,
+    ComposerVoiceFinishProps,
+    ComposerVoiceProps,
+    ComposerVoiceStatus,
+    ComposerVoiceTimeProps,
+    ComposerVoiceWaveProps
 } from './components/composer';
 export * as Composer from './components/composer';
 export type {
@@ -169,6 +197,8 @@ export * as ContextMenu from './components/context-menu';
 export type {
     ConversationContentProps,
     ConversationEmptyProps,
+    ConversationPrompt,
+    ConversationRailProps,
     ConversationRootProps,
     ConversationScrollButtonProps
 } from './components/conversation';
@@ -229,8 +259,12 @@ export { Markdown } from './components/markdown';
 export type {
     MessageActionsProps,
     MessageContentProps,
+    MessageEditorActions,
+    MessageEditorProps,
     MessageFrom,
+    MessageIconProps,
     MessageRootProps,
+    MessageSignatureProps,
     MessageStatus
 } from './components/message';
 export * as Message from './components/message';
@@ -249,6 +283,29 @@ export type {
     ModalTriggerProps
 } from './components/modal';
 export * as Modal from './components/modal';
+export type {
+    ModelSelectorContentProps,
+    ModelSelectorDetailProps,
+    ModelSelectorEffort,
+    ModelSelectorEffortProps,
+    ModelSelectorEmptyProps,
+    ModelSelectorFact,
+    ModelSelectorFactsProps,
+    ModelSelectorFavoriteProps,
+    ModelSelectorGroup,
+    ModelSelectorGroupProps,
+    ModelSelectorItemProps,
+    ModelSelectorListProps,
+    ModelSelectorOption,
+    ModelSelectorPanelProps,
+    ModelSelectorProps,
+    ModelSelectorProvidersProps,
+    ModelSelectorSearchProps,
+    ModelSelectorTitleProps,
+    ModelSelectorTriggerProps,
+    ModelSelectorValueProps
+} from './components/model-selector';
+export * as ModelSelector from './components/model-selector';
 export type {
     NavigationMenuContentProps,
     NavigationMenuItemProps,
@@ -277,10 +334,16 @@ export type {
     QuestionActionProps,
     QuestionActionsProps,
     QuestionAnswer,
+    QuestionAnswersItem,
+    QuestionAnswersProps,
+    QuestionContentProps,
     QuestionDescriptionProps,
+    QuestionErrorProps,
     QuestionInputProps,
     QuestionOptionProps,
     QuestionOptionsProps,
+    QuestionOtherProps,
+    QuestionProgressProps,
     QuestionProps,
     QuestionStatus,
     QuestionSubmitProps,
@@ -354,12 +417,14 @@ export type {
 } from './components/slider';
 export { Slider } from './components/slider';
 export type {
+    SourceClaimProps,
     SourceContentProps,
-    SourceCountProps,
     SourceDescriptionProps,
     SourceIconProps,
     SourceItemProps,
     SourceLabelProps,
+    SourcePagerProps,
+    SourceQuoteProps,
     SourceRootProps,
     SourceTitleProps
 } from './components/source';
@@ -404,14 +469,15 @@ export { Toggle } from './components/toggle';
 export type { ToggleGroupItemProps, ToggleGroupProps } from './components/toggle-group';
 export * as ToggleGroup from './components/toggle-group';
 export type {
+    ToolActionsProps,
     ToolCallProps,
-    ToolContentProps,
+    ToolDetailProps,
     ToolInputProps,
     ToolOutputProps,
     ToolRootProps,
     ToolState,
-    ToolTriggerProps,
-    ToolTriggerState
+    ToolStripProps,
+    ToolTimeProps
 } from './components/tool';
 export * as Tool from './components/tool';
 export type {

@@ -5,6 +5,8 @@ import type { InstallPath } from '#lib/run-types.js';
 
 export type RegistryComponent = {
     name: string;
+    /** Missing from registries published before blocks existed. */
+    kind?: 'component' | 'block';
     version: string;
     visibility: 'public' | 'internal';
     description?: string;
@@ -23,6 +25,13 @@ export type GeneratedExample = {
     route: string;
     toaster: boolean;
 };
+
+/** Blocks have no component fixture and `add '*'` skips them, so the lab covers components only. */
+export function publicComponentsOf(registry: RegistryIndex) {
+    return registry.components.filter(
+        (entry) => entry.kind !== 'block' && entry.visibility === 'public'
+    );
+}
 
 function titleCase(value: string) {
     return value
@@ -196,9 +205,9 @@ export async function generateShowcase(options: {
     installPath: InstallPath;
 }) {
     const { consumerRoot, docsComponentsRoot, registry, installPath } = options;
-    const publicComponents = registry.components
-        .filter((component) => component.visibility === 'public')
-        .sort((a, b) => a.name.localeCompare(b.name));
+    const publicComponents = publicComponentsOf(registry).sort((a, b) =>
+        a.name.localeCompare(b.name)
+    );
     if (publicComponents.length === 0)
         throw new Error('The staged registry has no public components');
 

@@ -2,9 +2,10 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PropGroup,
@@ -119,38 +120,35 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 A rotating loader icon, 16px by default. Set size in pixels to match the text next
                 to it.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <PreviewMorph key={settings.size}>
-                <Hero
-                    size={Number(settings.size)}
-                    speed={Number(settings.speed)}
-                    curved={settings.curved}
-                    ready={settings.ready}
-                />
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <PreviewMorph key={settings.size}>
+                    <Hero
+                        size={Number(settings.size)}
+                        speed={Number(settings.speed)}
+                        curved={settings.curved}
+                        ready={settings.ready}
+                    />
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Spinner has no role or live region. Put text next to it that describes the work, and set
             <Typography.InlineCode>aria-hidden</Typography.InlineCode>
@@ -159,15 +157,10 @@
             when the work finishes. Set it back to false to show the spinner again.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="pace" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Speed and curved rotation</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="pace" title="Speed and curved rotation">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>speed</Typography.InlineCode>
                 multiplies the 850ms turn rate, and
@@ -177,10 +170,9 @@
             <ComponentPreview code={PaceSrc}>
                 <Pace />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="ready-state" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Completion state</Typography.H3>
+        <DocsSubsection id="ready-state" title="Completion state">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>ready</Typography.InlineCode> to swap in a checkmark that
                 holds for two seconds, then collapses.
@@ -190,6 +182,6 @@
                     <ReadyState />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

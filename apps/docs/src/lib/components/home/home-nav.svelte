@@ -1,22 +1,26 @@
 <script lang="ts">
-    import ArrowRight from '@lucide/svelte/icons/arrow-right';
     import Moon from '@lucide/svelte/icons/moon';
     import Sun from '@lucide/svelte/icons/sun';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as FullscreenNav from '@sivir-ui/svelte/components/fullscreen-nav';
     import { cn } from '@sivir-ui/svelte/utils';
-    import { mode, toggleMode } from 'mode-watcher';
+    import { mode } from 'mode-watcher';
+    import type { Snippet } from 'svelte';
     import GitHubBlack from '#lib/assets/GitHub_Invertocat_Black.svg';
     import GitHubWhite from '#lib/assets/GitHub_Invertocat_White.svg';
     import Logo from '#lib/components/logo.svelte';
+    import { switchMode } from '#lib/switch-mode.js';
     import { resolve } from '$app/paths';
     import { page } from '$app/state';
 
     let {
         starCount,
+        tools,
         class: className
     }: {
         starCount: number | null;
+        /** Replaces the mode switch and the GitHub link. */
+        tools?: Snippet;
         class?: string;
     } = $props();
 
@@ -33,6 +37,10 @@
         {
             href: resolve('/docs/components'),
             title: 'Components'
+        },
+        {
+            href: resolve('/docs/blocks'),
+            title: 'Blocks'
         },
         {
             href: resolve('/studio'),
@@ -96,26 +104,14 @@
         };
         highlightVisible = true;
     }
-
-    function switchTheme() {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (reduceMotion || !document.startViewTransition) {
-            toggleMode();
-            return;
-        }
-
-        document.startViewTransition(() => {
-            toggleMode();
-        });
-    }
 </script>
 
 <FullscreenNav.Root bind:open={menuOpen}>
     <header
         class={cn(
             className,
-            'relative flex h-16 w-full shrink-0 items-center justify-between gap-4 px-4 sm:px-6'
+            'relative flex w-full shrink-0 items-center justify-between gap-4 px-4 sm:px-6',
+            tools ? 'h-13' : 'h-16'
         )}
     >
         <div class="flex min-w-0 items-center gap-2">
@@ -123,10 +119,7 @@
             <Logo />
         </div>
 
-        <nav
-            aria-label="Site"
-            class="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block"
-        >
+        <nav aria-label="Site" class="me-auto hidden md:ms-4 md:block">
             <div
                 bind:this={list}
                 role="presentation"
@@ -161,55 +154,51 @@
             </div>
         </nav>
 
-        <div class="flex shrink-0 items-center gap-1.5">
-            <Button
-                variant="ghost"
-                size="icon"
-                aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-                onclick={switchTheme}
-            >
-                <span class="relative size-4" aria-hidden="true">
-                    <Sun
-                        size={16}
-                        class={cn(
-                            iconMorphClass,
-                            dark
-                                ? '-rotate-90 scale-[0.25] opacity-0 blur-[4px]'
-                                : 'rotate-0 scale-100 opacity-100 blur-[0px]'
-                        )}
-                    />
-                    <Moon
-                        size={16}
-                        class={cn(
-                            iconMorphClass,
-                            dark
-                                ? 'rotate-0 scale-100 opacity-100 blur-[0px]'
-                                : 'rotate-90 scale-[0.25] opacity-0 blur-[4px]'
-                        )}
-                    />
-                </span>
-            </Button>
-            <Button
-                href="https://github.com/aidan-neel/sivir-ui"
-                target="_blank"
-                rel="noreferrer"
-                variant="ghost"
-                class="gap-2 px-2.5"
-                aria-label={stars ? `Sivir UI on GitHub, ${stars} stars` : 'Sivir UI on GitHub'}
-            >
-                <img src={GitHubBlack} alt="" class="size-4 dark:hidden" />
-                <img src={GitHubWhite} alt="" class="hidden size-4 dark:block" />
-                <span class="tabular-nums">{stars ?? 'Star'}</span>
-            </Button>
-            <Button href={resolve('/docs/introduction')} class="group ms-1 max-sm:hidden">
-                Get started
-                <ArrowRight
-                    size={14}
-                    aria-hidden="true"
-                    class="transition-[translate] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] group-hover:translate-x-0.5 motion-reduce:transition-none"
-                />
-            </Button>
-        </div>
+        {#if tools}
+            {@render tools()}
+        {:else}
+            <div class="-me-2.5 flex shrink-0 items-center gap-1.5">
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+                    onclick={switchMode}
+                >
+                    <span class="relative size-4" aria-hidden="true">
+                        <Sun
+                            size={16}
+                            class={cn(
+                                iconMorphClass,
+                                dark
+                                    ? '-rotate-90 scale-[0.25] opacity-0 blur-[4px]'
+                                    : 'rotate-0 scale-100 opacity-100 blur-[0px]'
+                            )}
+                        />
+                        <Moon
+                            size={16}
+                            class={cn(
+                                iconMorphClass,
+                                dark
+                                    ? 'rotate-0 scale-100 opacity-100 blur-[0px]'
+                                    : 'rotate-90 scale-[0.25] opacity-0 blur-[4px]'
+                            )}
+                        />
+                    </span>
+                </Button>
+                <Button
+                    href="https://github.com/aidan-neel/sivir-ui"
+                    target="_blank"
+                    rel="noreferrer"
+                    variant="ghost"
+                    class="gap-2 px-2.5"
+                    aria-label={stars ? `Sivir UI on GitHub, ${stars} stars` : 'Sivir UI on GitHub'}
+                >
+                    <img src={GitHubBlack} alt="" class="size-4 dark:hidden" />
+                    <img src={GitHubWhite} alt="" class="hidden size-4 dark:block" />
+                    <span class="tabular-nums">{stars ?? 'Star'}</span>
+                </Button>
+            </div>
+        {/if}
     </header>
 
     <FullscreenNav.Content label="Browse Sivir UI" class="p-0 md:hidden">

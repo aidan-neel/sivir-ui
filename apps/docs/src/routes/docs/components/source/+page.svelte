@@ -2,16 +2,20 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
-    import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
-    import Citation from './examples/citation.svelte';
-    import CitationSrc from './examples/citation.svelte?raw';
-    import Fallback from './examples/fallback.svelte';
-    import FallbackSrc from './examples/fallback.svelte?raw';
+    import {
+        ComponentPreview,
+        DocsSection,
+        DocsSubsection,
+        InstallCommand
+    } from '#lib/components/docs/index.js';
     import Hero from './examples/hero.svelte';
     import HeroSrc from './examples/hero.svelte?raw';
     import Multiple from './examples/multiple.svelte';
     import MultipleSrc from './examples/multiple.svelte?raw';
+    import NoIcon from './examples/no-icon.svelte';
+    import NoIconSrc from './examples/no-icon.svelte?raw';
+    import Sites from './examples/sites.svelte';
+    import SitesSrc from './examples/sites.svelte?raw';
 
     const meta = getComponentDocMeta('source');
 
@@ -20,27 +24,19 @@
     import * as Source from '@sivir-ui/svelte/components/source';
 <\/script>
 
-<Source.Root href="https://web.dev/articles/optimize-inp">
-    <Source.Icon src="/favicons/web.dev.png" fallback="web.dev" />
-    <Source.Label>web.dev</Source.Label>
-</Source.Root>`;
-
-    const citationCode = `<script lang="ts">
-    import * as Source from '@sivir-ui/svelte/components/source';
-
-<\/script>
-
 <p>
-    Keep the main thread free so input stays responsive.
-    <Source.Root href="https://web.dev/articles/optimize-inp">
-        <Source.Icon src="/favicons/web.dev.png" fallback="web.dev" />
-        <Source.Label>web.dev</Source.Label>
+    If you build one,
+    <Source.Root href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">
+        <Source.Claim>focus has to move into it when it opens</Source.Claim>.
+        <Source.Icon src="/favicons/w3.org.png" />
         <Source.Content>
-            <Source.Item href="https://web.dev/articles/optimize-inp">
-                <Source.Icon src="/favicons/web.dev.png" fallback="web.dev" />
-                <Source.Label>web.dev</Source.Label>
-                <Source.Title>Optimize Interaction to Next Paint</Source.Title>
-                <Source.Description>Keeping the main thread free.</Source.Description>
+            <Source.Item href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">
+                <Source.Icon src="/favicons/w3.org.png" />
+                <Source.Label>w3.org</Source.Label>
+                <Source.Title>Dialog (Modal) Pattern</Source.Title>
+                <Source.Quote>
+                    When a dialog opens, focus moves to an element inside the dialog.
+                </Source.Quote>
             </Source.Item>
         </Source.Content>
     </Source.Root>
@@ -53,114 +49,90 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                A small link chip with a favicon and a label for a page the model searched, read, or
-                cited. Use it in a reasoning step to show what was read, or inline after a claim
-                with a card that previews the cited pages.
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Underlines the words a page supports, followed by the site’s icon. Point at them to
+                read the passages the model used.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={HeroSrc}>
-            <div class="max-w-xl">
-                <Hero />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={HeroSrc}>
+                <div class="max-w-xl">
+                    <Hero />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
-            <Typography.InlineCode>Root</Typography.InlineCode>
-            is a link, so <Typography.InlineCode>href</Typography.InlineCode> is required. Absolute
-            http and https links open in a new tab unless you set
+            Put <Typography.InlineCode>Root</Typography.InlineCode> in the paragraph, around the
+            claim. It is a link, so <Typography.InlineCode>href</Typography.InlineCode> is required,
+            and web addresses open in a new tab unless you set
             <Typography.InlineCode>target</Typography.InlineCode>.
-            <Typography.InlineCode>Icon</Typography.InlineCode>
-            shows the favicon from
-            <Typography.InlineCode>src</Typography.InlineCode>, which can be any image URL, such as
-            one your search backend returns, and
-            <Typography.InlineCode>Label</Typography.InlineCode>
-            truncates long names.
+            <Typography.InlineCode>Claim</Typography.InlineCode>
+            underlines the supported words. Leave the full stop outside it, then add an
+            <Typography.InlineCode>Icon</Typography.InlineCode>.
+        </Typography.Text>
+        <Typography.Text variant="supporting">
+            Hovering or focusing the claim opens
+            <Typography.InlineCode>Content</Typography.InlineCode>. Give it an
+            <Typography.InlineCode>Item</Typography.InlineCode>
+            for the page, with each passage you relied on in its own
+            <Typography.InlineCode>Quote</Typography.InlineCode>. Quote the page word for word. When
+            you only have a summary, use
+            <Typography.InlineCode>Description</Typography.InlineCode>
+            instead.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
+    </DocsSection>
 
-        <div id="citations" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Citations</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="several-pages" title="Several pages for one claim">
             <Typography.Text variant="supporting">
-                Place <Typography.InlineCode>Root</Typography.InlineCode> inside the paragraph,
-                right after the sentence it supports. There the chip tightens to sit on the text
-                line. Add a
-                <Typography.InlineCode>Content</Typography.InlineCode>
-                and the chip opens it on hover and focus. Put one
-                <Typography.InlineCode>Item</Typography.InlineCode>
-                in it per cited page, each with an
-                <Typography.InlineCode>Icon</Typography.InlineCode>,
-                <Typography.InlineCode>Label</Typography.InlineCode>,
-                <Typography.InlineCode>Title</Typography.InlineCode>, and an optional
-                <Typography.InlineCode>Description</Typography.InlineCode>. Content renders only in
-                the browser, so it is safe inside a
-                <Typography.InlineCode>&lt;p&gt;</Typography.InlineCode>.
-            </Typography.Text>
-            <CodeBlock code={citationCode} lang="svelte" copy="overlay" />
-        </div>
-    </section>
-
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="missing-icons" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Missing icons</Typography.H3>
-            <Typography.Text variant="supporting">
-                When <Typography.InlineCode>src</Typography.InlineCode> is missing or fails to load,
-                the icon shows the first letter of
-                <Typography.InlineCode>fallback</Typography.InlineCode>, or a globe without one.
-            </Typography.Text>
-            <ComponentPreview code={FallbackSrc}>
-                <div class="max-w-xl">
-                    <Fallback />
-                </div>
-            </ComponentPreview>
-        </div>
-
-        <div id="inline-citation" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Inline citation</Typography.H3>
-            <Typography.Text variant="supporting">
-                Hover or focus the chip to preview the cited page.
-            </Typography.Text>
-            <ComponentPreview code={CitationSrc}>
-                <div class="max-w-xl">
-                    <Citation />
-                </div>
-            </ComponentPreview>
-        </div>
-
-        <div id="multiple-sources" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Multiple sources</Typography.H3>
-            <Typography.Text variant="supporting">
-                Set <Typography.InlineCode>count</Typography.InlineCode> on
-                <Typography.InlineCode>Root</Typography.InlineCode>
-                to the number of cited pages, and
-                <Typography.InlineCode>Count</Typography.InlineCode>
-                shows how many follow the first.
+                Add an icon for each page and a
+                <Typography.InlineCode>Pager</Typography.InlineCode>
+                to the card. The arrow keys also change the page while the claim has focus, and the
+                claim links to the page on show. Without a Pager the card lists every page.
             </Typography.Text>
             <ComponentPreview code={MultipleSrc}>
                 <div class="max-w-xl">
                     <Multiple />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+
+        <DocsSubsection id="no-icon" title="Without an icon">
+            <Typography.Text variant="supporting">
+                A globe shows when <Typography.InlineCode>src</Typography.InlineCode> is missing or
+                does not load.
+            </Typography.Text>
+            <ComponentPreview code={NoIconSrc}>
+                <div class="max-w-xl">
+                    <NoIcon />
+                </div>
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="sites" title="Pages that were read">
+            <Typography.Text variant="supporting">
+                Without a <Typography.InlineCode>Claim</Typography.InlineCode>, a source is its icon
+                and a <Typography.InlineCode>Label</Typography.InlineCode>. Use it to list what was
+                read, such as in a <Typography.InlineCode>Reasoning.Step</Typography.InlineCode>.
+            </Typography.Text>
+            <ComponentPreview code={SitesSrc}>
+                <div class="max-w-xl">
+                    <Sites />
+                </div>
+            </ComponentPreview>
+        </DocsSubsection>
+    </DocsSection>
 </div>

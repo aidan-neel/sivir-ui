@@ -1,9 +1,10 @@
 import { changelogDocsMarkdown } from '#lib/changelog.js';
 import { markdownResponse } from '#lib/markdown-response.js';
+import { loadPublishedReleases } from '#lib/server/published-releases.js';
 import type { RequestHandler } from './$types';
 
-export const prerender = true;
+export const GET: RequestHandler = async ({ fetch }) => {
+    const content = changelogDocsMarkdown(await loadPublishedReleases(fetch));
 
-export const GET: RequestHandler = () => {
-    return markdownResponse(`# Changelog\n\n${changelogDocsMarkdown()}\n`);
+    return markdownResponse(`# Changelog\n\n${content}\n`);
 };

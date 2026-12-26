@@ -38,10 +38,15 @@ export const componentAnatomy = {
         { name: 'Attachment.Trigger', description: 'Opens the file picker.' },
         { name: 'Attachment.List', description: 'Lists selected files.' },
         { name: 'Attachment.Item', description: 'Holds one file and its upload state.' },
-        { name: 'Attachment.Preview', description: 'Shows an image thumbnail or file icon.' },
+        {
+            name: 'Attachment.Preview',
+            description: 'Shows the image, the first lines, or a file icon.'
+        },
         { name: 'Attachment.Name', description: 'Shows the file name.' },
-        { name: 'Attachment.Status', description: 'Shows size, progress, or the outcome.' },
-        { name: 'Attachment.Remove', description: 'Removes the file.' }
+        { name: 'Attachment.Status', description: 'Shows progress or what went wrong.' },
+        { name: 'Attachment.Retry', description: 'Starts a failed upload again.' },
+        { name: 'Attachment.Remove', description: 'Removes the file.' },
+        { name: 'Attachment.Drop', description: 'Marks where dragged files will land.' }
     ],
     avatar: [
         { name: 'Avatar.Root', description: 'Sets the size and shape.' },
@@ -156,11 +161,11 @@ export const componentAnatomy = {
         { name: 'Command.Group', description: 'Groups command items.' },
         {
             name: 'Command.Header',
-            description: 'Renders a row in the modal frame above the palette.'
+            description: 'Renders a row above the search field.'
         },
         {
             name: 'Command.Footer',
-            description: 'Renders a row in the modal frame below the results.'
+            description: 'Renders a row below the results.'
         }
     ],
     'context-menu': [
@@ -179,13 +184,14 @@ export const componentAnatomy = {
         { name: 'Conversation.Content', description: 'Scrolls the list of messages.' },
         {
             name: 'Conversation.Empty',
-            description: 'Shows a title and prompt before any messages.'
+            description: 'Shows a title and an action before any messages.'
         },
-        { name: 'Conversation.ScrollButton', description: 'Scrolls to the latest message.' }
+        { name: 'Conversation.Rail', description: 'Marks each prompt and jumps back to it.' },
+        { name: 'Conversation.ScrollButton', description: 'Scrolls to the end of the chat.' }
     ],
     'copy-button': [{ name: 'CopyButton', description: 'Copies text to the clipboard.' }],
     'dropdown-menu': [
-        { name: 'DropdownMenu.Root', description: 'Provides dropdown menu state.' },
+        { name: 'DropdownMenu.Root', description: 'Provides dropdown menu state and placement.' },
         { name: 'DropdownMenu.Trigger', description: 'Opens the dropdown menu.' },
         { name: 'DropdownMenu.Content', description: 'Renders the menu surface.' },
         { name: 'DropdownMenu.Label', description: 'Labels a menu section.' },
@@ -243,7 +249,31 @@ export const componentAnatomy = {
             name: 'Message.Content',
             description: 'Holds the message text, as a bubble for the user.'
         },
-        { name: 'Message.Actions', description: 'Holds buttons such as copy, shown on hover.' }
+        { name: 'Message.Signature', description: 'Ends the latest reply with who and when.' },
+        { name: 'Message.Actions', description: 'Holds buttons such as copy, shown on hover.' },
+        { name: 'Message.Editor', description: 'Edits a sent message in place.' },
+        { name: 'Message.Icon', description: 'Holds the icon of a system note.' }
+    ],
+    'model-selector': [
+        {
+            name: 'ModelSelector.Root',
+            description: 'Holds the models, the choice, and the effort.'
+        },
+        { name: 'ModelSelector.Trigger', description: 'Opens the picker.' },
+        { name: 'ModelSelector.Value', description: 'Shows the chosen model and its effort.' },
+        { name: 'ModelSelector.Content', description: 'Floats Panel and Detail side by side.' },
+        { name: 'ModelSelector.Panel', description: 'The surface around the search and list.' },
+        { name: 'ModelSelector.Search', description: 'Filters the list as you type.' },
+        { name: 'ModelSelector.Providers', description: 'Narrows the list to one provider.' },
+        { name: 'ModelSelector.List', description: 'Lists favorites, then models by provider.' },
+        { name: 'ModelSelector.Group', description: 'Labels a set of models.' },
+        { name: 'ModelSelector.Item', description: 'One model, with a check when chosen.' },
+        { name: 'ModelSelector.Empty', description: 'Shows when no model matches.' },
+        { name: 'ModelSelector.Detail', description: 'Describes the highlighted model.' },
+        { name: 'ModelSelector.Title', description: 'Names the highlighted model.' },
+        { name: 'ModelSelector.Facts', description: 'Lists its provider and facts.' },
+        { name: 'ModelSelector.Effort', description: 'Sets how hard the model thinks.' },
+        { name: 'ModelSelector.Favorite', description: 'Moves the model to the top of the list.' }
     ],
     modal: [
         { name: 'Modal.Root', description: 'Controls modal state.' },
@@ -287,13 +317,42 @@ export const componentAnatomy = {
     progress: [{ name: 'Progress', description: 'Fills to value out of max, or loops.' }],
     composer: [
         { name: 'Composer.Root', description: 'Submits the prompt and tracks its status.' },
-        { name: 'Composer.Input', description: 'Grows with the prompt text.' },
+        {
+            name: 'Composer.Shelf',
+            description: 'Sits on top of the card, for queued messages or notices.'
+        },
+        { name: 'Composer.ShelfHeader', description: 'Labels a shelf or a menu.' },
+        { name: 'Composer.ShelfItem', description: 'One row, with controls shown on hover.' },
+        { name: 'Composer.Menu', description: 'Suggests items after a trigger such as @.' },
+        { name: 'Composer.MenuItem', description: 'Adds its value to the prompt.' },
+        { name: 'Composer.Card', description: 'The bordered surface around the input.' },
+        { name: 'Composer.Input', description: 'Grows with the prompt and highlights mentions.' },
         { name: 'Composer.Toolbar', description: 'Holds the actions and submit button.' },
         {
             name: 'Composer.Actions',
-            description: 'Holds controls such as attach or model pickers.'
+            description: 'Holds controls such as attach or add context.'
         },
-        { name: 'Composer.Submit', description: 'Sends, queues, or stops the prompt.' }
+        { name: 'Composer.Submit', description: 'Sends, queues, or stops the prompt.' },
+        { name: 'Composer.Voice', description: 'Replaces the toolbar during dictation.' },
+        { name: 'Composer.VoiceCancel', description: 'Discards the dictation.' },
+        { name: 'Composer.VoiceWave', description: 'Draws the microphone level over time.' },
+        { name: 'Composer.VoiceTime', description: 'Shows how long it has listened.' },
+        { name: 'Composer.VoiceFinish', description: 'Keeps the text, or tries again.' },
+        {
+            name: 'Composer.Footer',
+            description: 'A quiet row under the card for settings such as the model.'
+        },
+        {
+            name: 'Composer.Context',
+            description: 'Shows how full the context window is, as a ring or along the card.'
+        },
+        { name: 'Composer.ContextTrigger', description: 'The ring that opens the breakdown.' },
+        { name: 'Composer.ContextContent', description: 'The card with the breakdown.' },
+        { name: 'Composer.ContextTotal', description: 'Shows the tokens used and the limit.' },
+        { name: 'Composer.ContextBar', description: 'Splits the used tokens by segment.' },
+        { name: 'Composer.ContextLegend', description: 'Lists each segment and its tokens.' },
+        { name: 'Composer.ContextStatus', description: 'Says when the context compacts.' },
+        { name: 'Composer.ContextCompact', description: 'Calls onCompact.' }
     ],
     question: [
         { name: 'Question.Root', description: 'Holds the answer and validates it on submit.' },
@@ -304,10 +363,26 @@ export const componentAnatomy = {
         { name: 'Question.Title', description: 'Shows the question.' },
         { name: 'Question.Description', description: 'Adds context below the question.' },
         { name: 'Question.Options', description: 'Lists the answer choices.' },
-        { name: 'Question.Option', description: 'One choice, with an optional description.' },
+        { name: 'Question.Option', description: 'One choice, with an optional hint beside it.' },
+        {
+            name: 'Question.Other',
+            description: 'A row for an answer that is not in the list.'
+        },
         { name: 'Question.Input', description: 'Collects a written answer.' },
+        {
+            name: 'Question.Progress',
+            description: 'Marks the current question when there are several.'
+        },
+        {
+            name: 'Question.Error',
+            description: 'Says why the answer was not accepted. Actions adds it if you do not.'
+        },
+        {
+            name: 'Question.Answers',
+            description: 'Lists the answers in the user message. It needs no Root.'
+        },
         { name: 'Question.Actions', description: 'Holds the cancel and submit buttons.' },
-        { name: 'Question.Cancel', description: 'Calls onCancel.' },
+        { name: 'Question.Cancel', description: 'Calls onCancel. Escape presses it.' },
         { name: 'Question.Submit', description: 'Submits the answer.' }
     ],
     'radio-group': [
@@ -322,7 +397,7 @@ export const componentAnatomy = {
         {
             name: 'Reasoning.Trigger',
             description:
-                'Shows an optional icon, the live status, and timer, then the settled summary.'
+                'Shows the name, the current thought, and the elapsed time, then the summary and an action.'
         },
         {
             name: 'Reasoning.Orb',
@@ -339,7 +414,7 @@ export const componentAnatomy = {
         {
             name: 'ResponseStream',
             description:
-                'Reveals response text at a steady pace, with a dot indicator before the first chunk.'
+                'Fades response text in word by word, with a soft bar before the first chunk.'
         }
     ],
     'reorder-list': [
@@ -422,17 +497,16 @@ export const componentAnatomy = {
         { name: 'Slider', description: 'Renders the default labeled slider.' }
     ],
     source: [
-        {
-            name: 'Source.Root',
-            description: 'Links to the page as a compact chip and holds the hover state and count.'
-        },
-        { name: 'Source.Icon', description: 'Shows the favicon or a fallback.' },
-        { name: 'Source.Label', description: 'Renders the truncated site name.' },
-        { name: 'Source.Count', description: 'Shows how many sources follow the first.' },
-        { name: 'Source.Content', description: 'Opens a hover card of the cited pages.' },
-        { name: 'Source.Item', description: 'Links one cited page and lays out its parts.' },
-        { name: 'Source.Title', description: 'Renders the page title.' },
-        { name: 'Source.Description', description: 'Renders a two-line excerpt.' }
+        { name: 'Source.Root', description: 'Links to the page and opens the card.' },
+        { name: 'Source.Claim', description: 'Underlines the words the page supports.' },
+        { name: 'Source.Icon', description: 'Shows the site icon, or a globe.' },
+        { name: 'Source.Label', description: 'Shows the site name.' },
+        { name: 'Source.Content', description: 'Holds the cited pages in a card.' },
+        { name: 'Source.Pager', description: 'Steps through several pages, one at a time.' },
+        { name: 'Source.Item', description: 'Links one cited page.' },
+        { name: 'Source.Title', description: 'Shows the page title.' },
+        { name: 'Source.Quote', description: 'Highlights a passage from the page.' },
+        { name: 'Source.Description', description: 'Shows a two-line summary of the page.' }
     ],
     spinner: [{ name: 'Spinner', description: 'Spins while loading and resolves to a checkmark.' }],
     switch: [{ name: 'Switch', description: 'Toggles a boolean value.' }],
@@ -465,16 +539,15 @@ export const componentAnatomy = {
         { name: 'ToggleGroup.Item', description: 'Defines a toggle group option.' }
     ],
     tool: [
+        { name: 'Tool.Root', description: 'Times the run and tracks which call is selected.' },
+        { name: 'Tool.Strip', description: 'Lays the calls out on one line that wraps.' },
         {
-            name: 'Tool.Root',
-            description: 'Times the group while running and controls visibility.'
+            name: 'Tool.Call',
+            description: 'Shows one step as an icon, and as a label while it runs or is selected.'
         },
-        {
-            name: 'Tool.Trigger',
-            description: 'Shows an optional icon, the live status, and timer, then the summary.'
-        },
-        { name: 'Tool.Content', description: 'Lists the calls on a rail.' },
-        { name: 'Tool.Call', description: 'Shows one call with its icon, action, and target.' },
+        { name: 'Tool.Actions', description: 'Holds the buttons for a call that needs approval.' },
+        { name: 'Tool.Time', description: 'Shows how long the run has taken.' },
+        { name: 'Tool.Detail', description: 'Opens under the strip when its call is selected.' },
         { name: 'Tool.Input', description: 'Shows the arguments a call was made with.' },
         { name: 'Tool.Output', description: 'Shows what a call returned.' }
     ],

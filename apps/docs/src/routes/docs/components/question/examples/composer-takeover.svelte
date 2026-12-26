@@ -1,4 +1,7 @@
 <script lang="ts">
+    import GitBranch from '@lucide/svelte/icons/git-branch';
+    import Monitor from '@lucide/svelte/icons/monitor';
+    import Shield from '@lucide/svelte/icons/shield';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Composer from '@sivir-ui/svelte/components/composer';
     import * as Conversation from '@sivir-ui/svelte/components/conversation';
@@ -6,51 +9,77 @@
     import type { QuestionAnswer } from '@sivir-ui/svelte/components/question';
     import * as Question from '@sivir-ui/svelte/components/question';
 
-    let asking = $state(true);
-    let answer = $state<QuestionAnswer>();
-    let draft = $state('Keep the migration reversible.');
-    let sentPrompt = $state('');
-    let shouldFocusQuestion = $state(false);
+    const options = [
+        {
+            value: 'more',
+            label: 'The one that saves more',
+            description: 'Best for shoppers'
+        },
+        {
+            value: 'guest',
+            label: 'The guest code',
+            description: 'It was typed last'
+        },
+        {
+            value: 'saved',
+            label: 'The saved code',
+            description: 'Nothing changes for them'
+        }
+    ];
 
-    function answerQuestion(value: QuestionAnswer) {
-        answer = value;
+    let asking = $state(true);
+    let answer = $state<QuestionAnswer>('more');
+    let answered = $state('');
+    let draft = $state('Add a test for it too');
+    let prompts = $state<string[]>([]);
+
+    function send(value: QuestionAnswer) {
+        const option = options.find((candidate) => {
+            return candidate.value === value;
+        });
+
+        answered = option?.label ?? String(value);
         asking = false;
     }
 
-    function sendPrompt(value: string) {
-        sentPrompt = value;
+    function prompt(value: string) {
+        prompts.push(value);
         draft = '';
     }
 </script>
 
-<div
-    class="flex h-[34rem] flex-col gap-3 rounded-[var(--radius-xl)] border border-border bg-panel p-3"
->
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
+<div class="flex h-[32rem] flex-col gap-3">
     <Conversation.Root class="min-h-0 flex-1">
-        <Conversation.Content aria-label="Migration planning conversation">
+        <Conversation.Content aria-label="Discount code fix">
             <Message.Root from="user">
                 <Message.Content>
-                    Write the migration that renames account_id to customer_id. Don't run it in
-                    production yet.
+                    Guests lose their discount code when they sign in at checkout. Find out why and
+                    fix it.
                 </Message.Content>
             </Message.Root>
             <Message.Root from="assistant">
                 <Message.Content>
-                    The migration and its rollback are ready. Which environment should run it first?
+                    The fix is simple, but it raises a question. Some shoppers will arrive with two
+                    codes, and only one can apply.
                 </Message.Content>
+                <Message.Signature name="Ada" {avatar} />
             </Message.Root>
-            {#if answer}
+            {#if answered}
                 <Message.Root from="user">
                     <Message.Content>
-                        Use {Array.isArray(answer) ? answer.join(', ') : answer}.
+                        <Question.Answers items={[{ label: 'Two codes', answer: answered }]} />
                     </Message.Content>
                 </Message.Root>
             {/if}
-            {#if sentPrompt}
+            {#each prompts as text, index (index)}
                 <Message.Root from="user">
-                    <Message.Content>{sentPrompt}</Message.Content>
+                    <Message.Content>{text}</Message.Content>
                 </Message.Root>
-            {/if}
+            {/each}
         </Conversation.Content>
         <Conversation.ScrollButton />
     </Conversation.Root>
@@ -58,55 +87,55 @@
     <div>
         {#if asking}
             <Question.Root
-                variant="inset"
                 bind:value={answer}
-                autofocus={shouldFocusQuestion}
-                onSubmit={answerQuestion}
+                onSubmit={send}
+                onCancel={() => {
+                    asking = false;
+                }}
             >
                 <Question.Content>
-                    <Question.Title>Where should I run the migration first?</Question.Title>
-                    <Question.Description>
-                        I'll stop after the first run and report the row counts.
-                    </Question.Description>
+                    <Question.Title>
+                        Which code should win when the saved cart already has one?
+                    </Question.Title>
                     <Question.Options>
-                        <Question.Option
-                            value="preview"
-                            label="Preview environment"
-                            description="A disposable database copy that resets nightly."
-                        />
-                        <Question.Option
-                            value="staging"
-                            label="Staging environment"
-                            description="Shared with QA and seeded weekly from production."
-                        />
+                        {#each options as option (option.value)}
+                            <Question.Option {...option} />
+                        {/each}
+                        <Question.Other />
                     </Question.Options>
                 </Question.Content>
                 <Question.Actions>
-                    <Question.Cancel onclick={() => (asking = false)}
-                        >Skip question</Question.Cancel
-                    >
+                    <Question.Cancel />
                     <Question.Submit />
                 </Question.Actions>
             </Question.Root>
-        {:else}
-            <Composer.Root bind:value={draft} onSubmit={sendPrompt}>
-                <Composer.Input aria-label="Message the agent" />
-                <Composer.Toolbar>
-                    <Composer.Actions>
+        {/if}
+        <Composer.Root bind:value={draft} onSubmit={prompt}>
+            {#if !asking}
+                <Composer.Card>
+                    <Composer.Input aria-label="Message Ada" placeholder="Message Ada" />
+                    <Composer.Toolbar>
                         <Button
                             variant="quiet"
-                            size="md"
+                            size="sm"
                             onclick={() => {
-                                shouldFocusQuestion = true;
                                 asking = true;
+                                answered = '';
                             }}
                         >
                             Ask again
                         </Button>
-                    </Composer.Actions>
-                    <Composer.Submit />
-                </Composer.Toolbar>
-            </Composer.Root>
-        {/if}
+                        <Composer.Submit />
+                    </Composer.Toolbar>
+                </Composer.Card>
+            {/if}
+            <Composer.Footer>
+                <Button variant="ghost"><Monitor aria-hidden="true" />Local</Button>
+                <Button variant="ghost"><GitBranch aria-hidden="true" />fix/guest-discount</Button>
+                <Button variant="ghost" class="ms-auto">
+                    <Shield aria-hidden="true" />Ask first
+                </Button>
+            </Composer.Footer>
+        </Composer.Root>
     </div>
 </div>

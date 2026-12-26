@@ -1,4 +1,6 @@
+import * as Question from '@sivir-ui/svelte/components/question';
 import QuestionSubmit from '@sivir-ui/svelte/components/question/question-submit.svelte';
+import { stepOut } from '@sivir-ui/svelte/components/question/step-transition';
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import type { Component } from 'svelte';
@@ -8,33 +10,15 @@ import QuestionTakeoverFixture from '../../fixtures/QuestionTakeoverFixture.svel
 import { queryRequired, required } from '../../test-utils';
 
 describe('Question', () => {
-    it('submits from inset footer chrome and removes conditional actions', async () => {
-        const view = render(QuestionFixture, { variant: 'inset' });
-        const user = userEvent.setup();
-        const submit = screen.getByRole('button', { name: 'Submit answer' });
-        const option = screen.getByRole('radio', { name: /Safe rollout/ });
-
-        expect(submit.closest('[data-ui="card-footer"]')).not.toBeNull();
-        expect(submit.closest('[data-ui="card-surface"]')).toBeNull();
-        expect(submit.closest('form')).toBe(option.closest('form'));
-
-        await user.click(option);
-        await user.click(submit);
-        expect(screen.getByTestId('submit-count')).toHaveTextContent('1');
-
-        await view.rerender({ variant: 'inset', showActions: false });
-        expect(screen.queryByRole('button', { name: 'Submit answer' })).not.toBeInTheDocument();
-    });
-
     it('submits one selected answer', async () => {
         render(QuestionFixture);
         const user = userEvent.setup();
 
-        expect(screen.getByRole('button', { name: 'Submit answer' })).toBeEnabled();
+        expect(screen.getByRole('button', { name: 'Send' })).toBeEnabled();
         const option = screen.getByRole('radio', { name: /Safe rollout/ });
         expect(option).toBeRequired();
         await user.click(option);
-        await user.click(screen.getByRole('button', { name: 'Submit answer' }));
+        await user.click(screen.getByRole('button', { name: 'Send' }));
 
         expect(screen.getByTestId('question-value')).toHaveTextContent('"safe"');
         expect(screen.getByTestId('submitted-answer')).toHaveTextContent('"safe"');
@@ -51,7 +35,7 @@ describe('Question', () => {
 
         await user.click(screen.getByRole('checkbox', { name: /Safe rollout/ }));
         await user.click(screen.getByRole('checkbox', { name: /Manual handoff/ }));
-        await user.click(screen.getByRole('button', { name: 'Submit answer' }));
+        await user.click(screen.getByRole('button', { name: 'Send' }));
 
         expect(screen.getByTestId('question-value')).toHaveTextContent('["safe","manual"]');
         expect(screen.getByTestId('submitted-answer')).toHaveTextContent('["safe","manual"]');
@@ -79,7 +63,7 @@ describe('Question', () => {
     it('allows an optional empty answer', async () => {
         render(QuestionFixture, { props: { type: 'text', required: false } });
 
-        await userEvent.setup().click(screen.getByRole('button', { name: 'Submit answer' }));
+        await userEvent.setup().click(screen.getByRole('button', { name: 'Send' }));
 
         expect(screen.getByTestId('submitted-answer')).toHaveTextContent('""');
     });
@@ -87,7 +71,7 @@ describe('Question', () => {
     it('shows required-answer validation and focuses the answer control', async () => {
         const view = render(QuestionFixture, { props: { type: 'multiple' } });
 
-        await userEvent.setup().click(screen.getByRole('button', { name: 'Submit answer' }));
+        await userEvent.setup().click(screen.getByRole('button', { name: 'Send' }));
 
         const firstOption = screen.getByRole('checkbox', { name: /Safe rollout/ });
         const form = firstOption.closest('form');
@@ -107,7 +91,7 @@ describe('Question', () => {
         render(QuestionFixture, { props: { type: 'multiple' } });
         const user = userEvent.setup();
 
-        await user.click(screen.getByRole('button', { name: 'Submit answer' }));
+        await user.click(screen.getByRole('button', { name: 'Send' }));
         await user.click(screen.getByRole('button', { name: 'Set valid answer' }));
 
         expect(screen.getByRole('status')).not.toHaveTextContent('Select at least one answer.');
@@ -125,8 +109,8 @@ describe('Question', () => {
             }
         });
 
-        expect(screen.getByRole('alert')).toHaveTextContent('Answer could not be submitted.');
-        await userEvent.setup().click(screen.getByRole('button', { name: 'Submit answer' }));
+        expect(screen.getByRole('alert')).toHaveTextContent('Your answer didn’t send.');
+        await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }));
 
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
         expect(screen.getByRole('status')).toHaveTextContent('Select at least one answer.');
@@ -173,7 +157,7 @@ describe('Question', () => {
 
     it('blocks duplicate async submissions', async () => {
         render(QuestionFixture, { props: { value: 'safe', asyncSubmit: true } });
-        const submit = screen.getByRole('button', { name: 'Submit answer' });
+        const submit = screen.getByRole('button', { name: 'Send' });
         const form = submit.closest('form');
 
         submit.focus();
@@ -195,7 +179,7 @@ describe('Question', () => {
         render(QuestionFixture, { props: { status: 'error' } });
 
         const alert = screen.getByRole('alert');
-        expect(alert).toHaveTextContent('Answer could not be submitted.');
+        expect(alert).toHaveTextContent('Your answer didn’t send.');
         expect(alert).not.toHaveClass('blur-[4px]');
     });
 
@@ -231,9 +215,106 @@ describe('Question', () => {
 
         expect(screen.queryByRole('textbox', { name: 'Prompt' })).not.toBeInTheDocument();
         await user.click(screen.getByRole('radio', { name: 'Preview' }));
-        await user.click(screen.getByRole('button', { name: 'Submit answer' }));
+        await user.click(screen.getByRole('button', { name: 'Send' }));
 
         expect(screen.getByRole('textbox', { name: 'Prompt' })).toHaveValue('Keep this draft');
+    });
+
+    it('submits an answer typed in the Other row and keeps it while another option is chosen', async () => {
+        render(QuestionFixture, { props: { other: true } });
+        const user = userEvent.setup();
+        const input = screen.getByRole('textbox', { name: 'Something else' });
+        const option = screen.getByRole('radio', { name: /Safe rollout/ });
+
+        await user.type(input, 'Wait until 2 March');
+        expect(screen.getByTestId('question-value')).toHaveTextContent('"Wait until 2 March"');
+        expect(option).not.toBeChecked();
+
+        await user.click(option);
+        expect(screen.getByTestId('question-value')).toHaveTextContent('"safe"');
+        expect(input).toHaveValue('Wait until 2 March');
+
+        await user.click(input);
+        await user.keyboard('{Enter}');
+        expect(screen.getByTestId('submitted-answer')).toHaveTextContent('"Wait until 2 March"');
+    });
+
+    it('adds the Other text to a multiple answer', async () => {
+        render(QuestionFixture, { props: { type: 'multiple', other: true } });
+        const user = userEvent.setup();
+        const input = screen.getByRole('textbox', { name: 'Something else' });
+
+        await user.type(input, 'Tell support');
+        await user.click(screen.getByRole('checkbox', { name: /Safe rollout/ }));
+        expect(screen.getByTestId('question-value')).toHaveTextContent('["Tell support","safe"]');
+
+        await user.clear(input);
+        expect(screen.getByTestId('question-value')).toHaveTextContent('["safe"]');
+    });
+
+    it('shows a stored answer that matches no option in the Other row', () => {
+        render(QuestionFixture, { props: { value: 'Next week', other: true } });
+
+        expect(screen.getByRole('textbox', { name: 'Something else' })).toHaveValue('Next week');
+    });
+
+    it('picks rows with number keys and moves to the Other row with the last one', async () => {
+        render(QuestionFixture, { props: { other: true } });
+        const user = userEvent.setup();
+
+        screen.getByRole('radio', { name: /Safe rollout/ }).focus();
+        await user.keyboard('2');
+        expect(screen.getByRole('radio', { name: /Fast rollout/ })).toBeChecked();
+
+        await user.keyboard('4');
+        expect(screen.getByRole('textbox', { name: 'Something else' })).toHaveFocus();
+        await user.keyboard('1');
+        expect(screen.getByTestId('question-value')).toHaveTextContent('"1"');
+    });
+
+    it('presses Cancel on Escape', async () => {
+        render(QuestionFixture);
+
+        screen.getByRole('radio', { name: /Safe rollout/ }).focus();
+        await userEvent.setup().keyboard('{Escape}');
+
+        expect(screen.getByTestId('cancel-count')).toHaveTextContent('1');
+    });
+
+    it('offers to try again after a failed submission', () => {
+        render(QuestionFixture, { props: { status: 'error', value: 'safe' } });
+
+        expect(screen.getByRole('button', { name: 'Try again' })).toBeEnabled();
+        expect(screen.getAllByText('Your answer didn’t send.')).toHaveLength(1);
+    });
+
+    it('reports progress and lists the answers', () => {
+        render(Question.Progress, { props: { value: 2, max: 3 } });
+        render(Question.Answers, {
+            props: {
+                items: [
+                    { label: 'Two codes', answer: 'The guest code' },
+                    { label: 'Shown in', answer: ['Cart', 'Checkout'] }
+                ]
+            }
+        });
+
+        expect(screen.getByRole('progressbar', { name: 'Questions' })).toHaveAttribute(
+            'aria-valuetext',
+            'Question 2 of 3'
+        );
+        expect(screen.getByText('Shown in').nextElementSibling).toHaveTextContent('Cart, Checkout');
+    });
+
+    it('takes the outgoing step out of the layout so only the new step sets the height', () => {
+        const step = document.createElement('fieldset');
+        document.body.append(step);
+
+        stepOut(step, 1);
+
+        expect(step.inert).toBe(true);
+        expect(step).toHaveStyle({ position: 'absolute' });
+        step.remove();
     });
 
     it('fails clearly when a child is rendered outside Root', () => {

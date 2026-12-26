@@ -3,8 +3,7 @@
     import { getStoredLiveThemeCss, hydrateLiveThemeCss } from '@sivir-ui/svelte/themes/live';
     import { ModeWatcher } from 'mode-watcher';
     import DocsToolbar from '#lib/components/docs/docs-toolbar.svelte';
-    import SideNavbar from '#lib/components/docs/side-navbar.svelte';
-    import HomeNav from '#lib/components/home/home-nav.svelte';
+    import DocsShell from '#lib/components/docs/shell/docs-shell.svelte';
     import '@sivir-ui/svelte/ui.css';
     import '../app.css';
     import '../sivir-theme.css';
@@ -27,6 +26,7 @@
     const isShellPage = $derived(isHome || page.url.pathname.startsWith('/themes'));
     const isDocs = $derived(page.url.pathname.startsWith('/docs'));
     const isThemeStudio = $derived(page.url.pathname.startsWith('/studio'));
+    const isBlockPreview = $derived(page.route.id === '/blocks/[block]');
 
     // `--font-header` defaults to `var(--font-sans)`, so one custom property re-skins every page.
     $effect(() => {
@@ -44,13 +44,18 @@
 
     onMount(() => {
         hydrateLiveThemeCss();
+
+        if (isBlockPreview) {
+            return;
+        }
+
         observability = startVercelObservability({
             isDevelopment: dev,
             route: page.route.id
         });
     });
 
-    let docsScrollEl = $state<HTMLDivElement>();
+    let docsScrollEl = $state<HTMLElement>();
 
     afterNavigate(({ shallow, type }) => {
         // SvelteKit 3 runs this for shallow routing too, which only updates query parameters.
@@ -58,8 +63,17 @@
             return;
         }
 
+        if (isBlockPreview) {
+            return;
+        }
+
         trackPageView(page.url.pathname);
         observability?.recordPageView(page.route.id, page.url.pathname);
+
+        if (page.url.hash && document.getElementById(page.url.hash.slice(1))) {
+            return;
+        }
+
         docsScrollEl?.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     });
@@ -93,46 +107,32 @@
 <ModeWatcher />
 <Toaster />
 
-<main
-    class={`w-screen bg-background ${isDocs ? 'h-[100svh] overflow-hidden p-0 sm:p-3' : isThemeStudio ? 'h-[100svh] overflow-hidden' : isHome ? 'flex min-h-dvh flex-col [@media(min-height:35rem)]:h-dvh [@media(min-height:35rem)]:overflow-hidden' : isShellPage ? 'min-h-[100svh]' : 'min-h-screen p-3'}`}
->
-    {#if isShellPage}
+{#if isBlockPreview}
+    {@render children?.()}
+{:else if isDocs}
+    <DocsShell starCount={data?.starCount ?? null} bind:scroller={docsScrollEl}>
         {@render children?.()}
-    {:else if isDocs}
-        <div class="flex h-full sm:h-[calc(100svh-1.5rem)] w-full gap-3">
-            <SideNavbar
-                starCount={data?.starCount ?? null}
-                class="hidden h-full w-[17.5rem] shrink-0 px-3 pt-5 lg:flex"
-            />
-            <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
-                <DocsToolbar sidebar starCount={data?.starCount ?? null} />
-                <div bind:this={docsScrollEl} class="min-h-0 flex-1 overflow-y-auto">
-                    {@render children?.()}
-                </div>
-            </div>
-        </div>
-    {:else if isThemeStudio}
-        <div class="flex h-[100svh] w-full flex-col overflow-hidden bg-background">
-            <div class="shrink-0">
-                <HomeNav starCount={data?.starCount ?? null} />
-            </div>
-            <div class="flex min-h-0 flex-1">
+    </DocsShell>
+{:else if isThemeStudio}
+    <main class="flex h-[100svh] w-full flex-col overflow-hidden bg-background">
+        {@render children?.()}
+    </main>
+{:else if isShellPage}
+    <main class="min-h-[100svh] w-full bg-background">
+        {@render children?.()}
+    </main>
+{:else}
+    <main class="flex min-h-screen w-full bg-background p-3">
+        <div
+            class="flex min-w-0 flex-1 flex-col overflow-clip rounded-[calc(var(--radius-lg)+0.5rem)] border border-border bg-background"
+        >
+            <DocsToolbar starCount={data?.starCount ?? null} />
+            <div
+                bind:this={docsScrollEl}
+                class="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-5 px-4 md:px-6 lg:flex-row lg:gap-0"
+            >
                 {@render children?.()}
             </div>
         </div>
-    {:else}
-        <div class="flex min-h-[calc(100svh-1.5rem)] w-full gap-3">
-            <div
-                class="flex min-w-0 flex-1 flex-col overflow-clip rounded-[calc(var(--radius-lg)+0.5rem)] border border-border bg-background"
-            >
-                <DocsToolbar starCount={data?.starCount ?? null} />
-                <div
-                    bind:this={docsScrollEl}
-                    class="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-5 px-4 md:px-6 lg:flex-row lg:gap-0"
-                >
-                    {@render children?.()}
-                </div>
-            </div>
-        </div>
-    {/if}
-</main>
+    </main>
+{/if}

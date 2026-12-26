@@ -116,19 +116,17 @@ function splitPage(source: string) {
 }
 
 function headingBefore(markup: string, index: number): string | undefined {
-    const headings = [
-        ...markup.slice(0, index).matchAll(/<Typography\.H3\b[^>]*>([\s\S]*?)<\/Typography\.H3>/g)
-    ];
-    const last = headings.at(-1);
+    const last = [
+        ...markup.slice(0, index).matchAll(/<DocsSubsection\b[^>]*\btitle="([^"]+)"/g)
+    ].at(-1);
     if (!last || index - (last.index + last[0].length) > nearbyHeading) return undefined;
-    const text = last[1]?.replace(/\s+/g, ' ').trim();
-    return text && !text.includes('{') ? text : undefined;
+    return last[1];
 }
 
-/** Code blocks shown in a page's `#usage` section, in page order. */
+/** Code blocks shown in a page's Usage section, in page order. */
 export function usageSnippets(slug: ComponentSlug): SourceSnippet[] {
     const { script, markup } = splitPage(pageSource(slug));
-    const section = /<section id="usage"[\s\S]*?<\/section>/.exec(markup)?.[0] ?? '';
+    const section = /<DocsSection id="usage"[\s\S]*?<\/DocsSection>/.exec(markup)?.[0] ?? '';
     const snippets: SourceSnippet[] = [];
 
     for (const { attributes, inlineCode } of codeBlockTags(section)) {

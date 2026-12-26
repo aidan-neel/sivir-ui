@@ -3,9 +3,10 @@
     import type { TagInputVariant } from '@sivir-ui/svelte/components/tag-input';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewExamples,
         PreviewMorph,
@@ -151,46 +152,39 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 Enter or a comma adds the draft as a tag, and Backspace in an empty field removes
                 the last one. Pasting text separated by commas, semicolons, or new lines adds each
                 part.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview
-            code={heroCode}
-            {changed}
-            controls={heroControls}
-            props={heroProps}
-            swapKey="playground"
-        >
-            <PreviewMorph key={morphKey}>
-                <div class="w-[min(28rem,calc(100vw-5rem))]">
-                    <Hero {settings} bind:tags={tagsByExample[settings.example]} />
-                </div>
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview
+                code={heroCode}
+                {changed}
+                controls={heroControls}
+                props={heroProps}
+                swapKey="playground"
+            >
+                <PreviewMorph key={morphKey}>
+                    <div class="w-[min(28rem,calc(100vw-5rem))]">
+                        <Hero {settings} bind:tags={tagsByExample[settings.example]} />
+                    </div>
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>tags</Typography.InlineCode> on
             <Typography.InlineCode>Root</Typography.InlineCode>, and place
@@ -202,16 +196,10 @@
             to submit each tag with a form.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="controlled" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Responding to changes</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="controlled" title="Responding to changes">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>onAdd</Typography.InlineCode>
                 and
@@ -225,10 +213,9 @@
                     <Controlled />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="validation" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Validation</Typography.H3>
+        <DocsSubsection id="validation" title="Validation">
             <Typography.Text variant="supporting">
                 Return <Typography.InlineCode>false</Typography.InlineCode> or an error message from
                 <Typography.InlineCode>validate</Typography.InlineCode>
@@ -243,10 +230,9 @@
                     <Validation />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="max-tags" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Limiting tags</Typography.H3>
+        <DocsSubsection id="max-tags" title="Limiting tags">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>max</Typography.InlineCode>
                 caps the list. Extra tags are rejected with the code
@@ -257,6 +243,6 @@
                     <MaxTags />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

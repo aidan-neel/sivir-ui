@@ -1,39 +1,13 @@
-import type { Theme } from '@sivir-ui/svelte/themes/theme';
-import { DEFAULT_FOUNDATION_COLORS } from './theme-draft';
-
 export type StudioMode = 'light' | 'dark';
 
-export type PresetSwatch = {
-    brand: string;
-    onBrand: string;
-    background: string;
-    base: string;
-    foreground: string;
-    border: string;
-};
+export type PreviewView = 'cards' | 'crm' | 'agent';
 
-export type CssChangeSummary = {
+type CssChangeSummary = {
     count: number;
     css: string;
 };
 
 const DECLARATION_PATTERN = /^\s*(--[\w-]+)\s*:\s*(.+?);?\s*$/;
-
-export function presetSwatch(theme: Theme, mode: StudioMode): PresetSwatch {
-    const fallback = DEFAULT_FOUNDATION_COLORS[mode];
-    const foundation = theme.foundation?.[mode];
-    const tokenBrand =
-        theme.tokens?.[mode]?.['--color-primary'] ?? theme.tokens?.shared?.['--color-primary'];
-
-    return {
-        brand: tokenBrand ?? theme.brand,
-        onBrand: foundation?.onPrimary ?? fallback.onPrimary,
-        background: foundation?.background ?? fallback.background,
-        base: foundation?.base ?? fallback.base,
-        foreground: foundation?.foreground ?? fallback.foreground,
-        border: foundation?.border ?? fallback.border
-    };
-}
 
 function declarationsBySelector(css: string): Map<string, Map<string, string>> {
     const blocks = new Map<string, Map<string, string>>();
@@ -89,26 +63,11 @@ export function cssChanges(css: string, baseCss: string): CssChangeSummary {
     };
 }
 
-export type SurfaceTransitionParams = {
+type SurfaceTransitionParams = {
     y?: number;
     delay?: number;
     direction?: 'in' | 'out';
 };
-
-function motionToken(name: string, fallback: number) {
-    if (typeof window === 'undefined') {
-        return fallback;
-    }
-
-    const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    const amount = Number.parseFloat(raw);
-
-    if (!Number.isFinite(amount)) {
-        return fallback;
-    }
-
-    return raw.endsWith('ms') ? amount : amount * 1000;
-}
 
 function easeOutQuint(t: number) {
     return 1 - (1 - t) ** 5;
@@ -119,10 +78,7 @@ export function surfaceTransition(
     { y = -6, delay = 0, direction = 'in' }: SurfaceTransitionParams = {}
 ) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration =
-        direction === 'in'
-            ? motionToken('--motion-duration-modal-in', 180) * 1.2
-            : motionToken('--motion-duration-modal-out', 110);
+    const duration = direction === 'in' ? 180 : 110;
 
     return {
         delay,
@@ -137,9 +93,3 @@ export function surfaceTransition(
         }
     };
 }
-
-export type NamedTokenRow = {
-    definition: {
-        name: string;
-    };
-};

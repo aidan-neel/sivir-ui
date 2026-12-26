@@ -1,59 +1,79 @@
+export type ReasoningState = 'thinking' | 'done' | 'stopped';
+
 export type ReasoningSettings = {
-    streaming: boolean;
+    state: ReasoningState;
+    identity: boolean;
     summary: boolean;
-    orb: boolean;
 };
 
 export const reasoningDefaults: ReasoningSettings = {
-    streaming: false,
-    summary: false,
-    orb: false
+    state: 'thinking',
+    identity: true,
+    summary: false
 };
 
-export const reasoningSummary = 'Traced the payment errors to a new verification rule';
+export const reasoningThoughts = [
+    'Reading how the two carts are merged',
+    'Checking whether codes can stack',
+    'Comparing what each code saves',
+    'Looking for a test that covers sign-in'
+];
+
+export const reasoningSummary = 'Compared how the two carts are merged';
+
+const rootProps: Record<ReasoningState, string> = {
+    thinking: ' streaming',
+    done: ' duration={12}',
+    stopped: ' stopped duration={6}'
+};
 
 export function reasoningCode(settings: ReasoningSettings) {
-    const rootProps: string[] = [];
-    const triggerProps = ['status="Matching the first failing request"'];
-    const activeStatus = settings.streaming ? ' status="active"' : '';
+    const triggerProps: string[] = [];
+    const imports = ["    import * as Reasoning from '@sivir-ui/svelte/components/reasoning';"];
 
-    if (settings.streaming) {
-        rootProps.push('streaming');
-    } else {
-        rootProps.push('duration={6}');
+    if (settings.identity) {
+        triggerProps.push('name="Ada"', '{avatar}');
     }
-    rootProps.push('open');
-
+    if (settings.state === 'thinking') {
+        triggerProps.push('status={thought}');
+        imports.push('', `    let thought = $state('${reasoningThoughts[0]}');`);
+    }
     if (settings.summary) {
         triggerProps.push(`summary="${reasoningSummary}"`);
     }
 
-    const trigger = settings.orb
-        ? `<Reasoning.Trigger ${triggerProps.join(' ')}>
-        {#snippet icon({ streaming })}
-            <Reasoning.Orb active={streaming} />
+    const props = triggerProps.map((prop) => ` ${prop}`).join('');
+    let trigger = `<Reasoning.Trigger${props} />`;
+
+    if (settings.state === 'stopped') {
+        imports.unshift("    import { Button } from '@sivir-ui/svelte/components/button';");
+        trigger = `<Reasoning.Trigger${props}>
+        {#snippet action()}
+            <Button variant="secondary" size="sm">Try again</Button>
         {/snippet}
-    </Reasoning.Trigger>`
-        : `<Reasoning.Trigger ${triggerProps.join(' ')} />`;
+    </Reasoning.Trigger>`;
+    }
+
+    const avatar = settings.identity
+        ? `{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
+`
+        : '';
 
     return `<script lang="ts">
-    import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
+${imports.join('\n')}
 </script>
 
-<Reasoning.Root ${rootProps.join(' ')}>
+${avatar}<Reasoning.Root${rootProps[settings.state]}>
     ${trigger}
     <Reasoning.Content>
-        <Reasoning.Steps>
-            <Reasoning.Step title="Compared the incident with recent deployments">
-                The errors start two minutes after the last production deploy.
-            </Reasoning.Step>
-            <Reasoning.Step title="Filtered payment errors by issuer country">
-                Only non-US cards fail, so the regression sits in address verification.
-            </Reasoning.Step>
-            <Reasoning.Step title="Matching the first failing request"${activeStatus}>
-                The first failure lines up with the provider’s new verification rule.
-            </Reasoning.Step>
-        </Reasoning.Steps>
+        <p>
+            Codes can’t stack at checkout, so moving the guest code over has to replace the saved
+            one or lose to it.
+        </p>
+        <p>Savings decide it. On a tie, the code typed most recently wins.</p>
     </Reasoning.Content>
 </Reasoning.Root>
 `;

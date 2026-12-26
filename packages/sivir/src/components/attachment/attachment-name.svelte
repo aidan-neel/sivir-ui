@@ -13,10 +13,13 @@
 <span
     {...rest}
     data-ui="attachment-name"
-    title={item.file.name}
+    data-state={item.status}
     class={cn(
         className,
-        'col-start-2 row-start-1 me-2 flex min-w-0 text-sm leading-5 font-label text-foreground in-data-[ui=composer-form]:me-0 in-data-[ui=composer-form]:max-w-48'
+        'flex min-w-0 text-[length:var(--font-size-label)] leading-tight',
+        item.variant === 'tuck'
+            ? 'pointer-events-none absolute start-2 bottom-full max-w-48 pb-2 text-foreground opacity-0 transition-opacity [transition-duration:var(--motion-duration-hover)] motion-reduce:transition-none group-focus-within/attachment:opacity-100 group-hover/attachment:opacity-100'
+            : 'text-foreground-muted [grid-area:2/1] group-has-data-[state=error]/attachment:sr-only group-has-data-[state=uploading]/attachment:sr-only in-data-[ui=message]:sr-only'
     )}
 >
     <span class="truncate">{parts.base}</span><span class="shrink-0">{parts.extension}</span>

@@ -1,11 +1,23 @@
 import type { Manifest } from '@sivir-ui/svelte/_manifest/types';
+import { isCommonProp, withoutRepeatedDefault } from './api-text';
 import { type ComponentPart, type ComponentSlug, componentAnatomy } from './component-anatomy';
+import { componentNesting, type PartNesting } from './component-nesting';
 import { componentSummaries } from './component-summaries';
 import { components, sanitizeComponent } from './components';
-import type { ComponentApiPart } from './components/docs/api-reference-types';
+import type { ComponentApiPart, ComponentApiProp } from './components/docs/api-reference-types';
 import { componentApi } from './generated/component-api';
 
-export type ComponentApiSection = ComponentApiPart & { summary?: string };
+export type ComponentApiSection = ComponentApiPart & {
+    summary?: string;
+    /** Plain `class` and `children` props, listed apart from the ones worth looking up. */
+    commonProps: ComponentApiProp[];
+};
+
+export type AnatomyNode = ComponentPart & {
+    /** The part's entry in the API reference. */
+    apiId: string;
+    children: AnatomyNode[];
+};
 
 export type ComponentInstall = {
     /** `bunx @sivir-ui/svelte add <slug>`; copies the source into `$lib/sivir/components/<slug>`. */
@@ -33,7 +45,7 @@ export type ComponentDocMeta = {
     /** Shared utilities the CLI installs alongside this one. */
     shared: string[];
     install: ComponentInstall;
-    anatomy: readonly ComponentPart[];
+    anatomy: AnatomyNode[];
     /** Generated props per exported part, in anatomy order. */
     api: ComponentApiSection[];
     href: string;
@@ -65,13 +77,56 @@ function manifestFor(slug: ComponentSlug): Manifest {
     return entry.manifest;
 }
 
-function orderedApi(slug: ComponentSlug): ComponentApiSection[] {
-    const anatomy: readonly ComponentPart[] = componentAnatomy[slug];
+export function apiPartId(partName: string): string {
+    return `api-${partName.replace('.', '-').toLowerCase()}`;
+}
+
+/** Nests a component's parts the way they compose; parts without a place stay at the top level. */
+export function anatomyTree(slug: ComponentSlug): AnatomyNode[] {
+    const parts: readonly ComponentPart[] = componentAnatomy[slug];
+    const namespace = parts[0]?.name.split('.')[0];
+    const placed = new Set<string>();
+
+    function node(part: ComponentPart, children: AnatomyNode[]): AnatomyNode {
+        const owner = componentApi[slug].find(({ aliases }) => aliases.includes(part.name));
+
+        return {
+            ...part,
+            apiId: apiPartId(owner?.name ?? part.name),
+            children
+        };
+    }
+
+    function branch(nesting: PartNesting): AnatomyNode[] {
+        return Object.entries(nesting).map(([shortName, children]) => {
+            const name = `${namespace}.${shortName}`;
+            const part = parts.find((entry) => entry.name === name);
+
+            if (!part || placed.has(name)) {
+                throw new Error(`${slug}: ${name} must appear once in the component anatomy.`);
+            }
+
+            placed.add(name);
+
+            return node(part, branch(children));
+        });
+    }
+
+    const nested = branch(componentNesting[slug] ?? {});
+    const rest = parts.filter((part) => !placed.has(part.name)).map((part) => node(part, []));
+
+    return [...nested, ...rest];
+}
+
+function flatten(nodes: readonly AnatomyNode[]): AnatomyNode[] {
+    return nodes.flatMap((node) => [node, ...flatten(node.children)]);
+}
+
+function orderedApi(slug: ComponentSlug, anatomy: readonly AnatomyNode[]): ComponentApiSection[] {
+    const order = flatten(anatomy);
     const position = (part: ComponentApiPart) => {
-        const index = anatomy.findIndex(
-            (entry) => entry.name === part.name || part.aliases.includes(entry.name)
-        );
-        return index === -1 ? anatomy.length : index;
+        const index = order.findIndex((entry) => entry.name === part.name);
+        return index === -1 ? order.length : index;
     };
 
     return componentApi[slug]
@@ -81,13 +136,23 @@ function orderedApi(slug: ComponentSlug): ComponentApiSection[] {
         )
         .map(({ part }) => ({
             ...part,
-            summary: anatomy.find((entry) => entry.name === part.name)?.description
+            summary: order.find((entry) => entry.name === part.name)?.description,
+            props: part.props
+                .filter((prop) => !isCommonProp(prop))
+                .map((prop) => ({
+                    ...prop,
+                    description: withoutRepeatedDefault(prop.description, prop.default)
+                })),
+            commonProps: part.props
+                .filter(isCommonProp)
+                .toSorted((a, b) => b.name.localeCompare(a.name))
         }));
 }
 
 export function getComponentDocMeta(slug: ComponentSlug): ComponentDocMeta {
     const manifest = manifestFor(slug);
     const title = sanitizeComponent(slug);
+    const anatomy = anatomyTree(slug);
 
     return {
         slug,
@@ -105,8 +170,8 @@ export function getComponentDocMeta(slug: ComponentSlug): ComponentDocMeta {
             package: 'bun add @sivir-ui/svelte',
             packageImport: `@sivir-ui/svelte/components/${slug}`
         },
-        anatomy: componentAnatomy[slug],
-        api: orderedApi(slug),
+        anatomy,
+        api: orderedApi(slug, anatomy),
         href: `/docs/components/${slug}`,
         markdownHref: `/docs/components/${slug}.md`
     };

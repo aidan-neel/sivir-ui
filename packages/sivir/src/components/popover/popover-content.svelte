@@ -351,7 +351,7 @@
             class={cn(
                 classProp,
                 'mx-auto flex origin-(--motion-menu-origin) flex-col overflow-hidden text-sm text-[var(--color-foreground)]',
-                'sivir-modal-frame shadow-[var(--elevation-float)] [--sivir-modal-inset:calc(var(--spacing)*0.5)]',
+                'sivir-modal-frame shadow-[var(--elevation-float)]',
                 'max-w-[min(var(--popover-available-width,100vw),calc(100vw-var(--overlay-gutter)))] max-h-[min(var(--popover-available-height,100dvh),calc(var(--sivir-viewport-height,100dvh)-var(--overlay-gutter)),var(--sivir-popover-max-height,100dvh))]'
             )}
         >

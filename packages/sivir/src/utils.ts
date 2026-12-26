@@ -765,6 +765,7 @@ export function travelingHighlight(node: HTMLElement, options: TravelingHighligh
     node.prepend(highlight);
 
     let current: HTMLElement | undefined;
+    let pending: HTMLElement | undefined;
     let frame = 0;
     let readyFrame = 0;
     let ready = false;
@@ -822,6 +823,7 @@ export function travelingHighlight(node: HTMLElement, options: TravelingHighligh
 
     function measure(target: HTMLElement | undefined, instant = false) {
         cancelAnimationFrame(frame);
+        pending = undefined;
         current = target;
         if (!traveling) {
             mark(target?.isConnected && !target.hidden ? target : undefined);
@@ -874,6 +876,7 @@ export function travelingHighlight(node: HTMLElement, options: TravelingHighligh
 
     function schedule(target: HTMLElement | undefined, instant = false) {
         cancelAnimationFrame(frame);
+        pending = target;
         frame = requestAnimationFrame(() => measure(target, instant));
     }
 
@@ -923,7 +926,7 @@ export function travelingHighlight(node: HTMLElement, options: TravelingHighligh
             schedule(hovered);
             return;
         }
-        schedule(current ?? restingTarget(), true);
+        schedule(pending ?? current ?? restingTarget(), true);
     }
 
     function onFocusIn(event: FocusEvent) {

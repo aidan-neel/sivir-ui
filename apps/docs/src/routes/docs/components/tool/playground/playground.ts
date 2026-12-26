@@ -1,139 +1,261 @@
-import type { ToolState } from '@sivir-ui/svelte/components/tool';
+import type { FileDiffLine } from '@sivir-ui/svelte/components/file-diff';
+
+export type ToolStage = 'finished' | 'running' | 'approval' | 'failed';
 
 export type ToolSettings = {
-    running: boolean;
-    failed: boolean;
+    stage: ToolStage;
     icons: boolean;
 };
 
-export type ToolContent = {
-    summary: string;
-    action: string;
-    state: ToolState;
-    output: string[];
-};
-
 export const toolDefaults: ToolSettings = {
-    running: false,
-    failed: false,
+    stage: 'finished',
     icons: true
 };
 
-export const toolStatus = 'Running tests';
-
-export const toolInput = JSON.stringify(
+export const toolStages: {
+    value: ToolStage;
+    label: string;
+}[] = [
     {
-        command: 'bun test preferences',
-        cwd: 'apps/web'
+        value: 'finished',
+        label: 'Done'
     },
-    null,
-    2
-);
-
-export function toolContent(settings: ToolSettings): ToolContent {
-    if (settings.running) {
-        return {
-            summary: 'Searched once, read 2 files, ran tests',
-            action: 'Running',
-            state: 'running',
-            output: ['✓ saves the theme preference']
-        };
+    {
+        value: 'running',
+        label: 'Working'
+    },
+    {
+        value: 'approval',
+        label: 'Approval'
+    },
+    {
+        value: 'failed',
+        label: 'Failed'
     }
-    if (settings.failed) {
-        return {
-            summary: 'Searched once, read 2 files, tests failed',
-            action: 'Ran',
-            state: 'error',
-            output: [
-                '✓ saves the theme preference',
-                '✗ restores preferences after sign-in',
-                '1 passed, 1 failed in 3.08s'
-            ]
-        };
+];
+
+export const toolDiff: FileDiffLine[] = [
+    {
+        type: 'context',
+        oldLineNumber: 18,
+        newLineNumber: 18,
+        content: 'export function mergeCarts(guest, saved) {'
+    },
+    {
+        type: 'remove',
+        oldLineNumber: 19,
+        content: '  return { ...saved, items: join(guest, saved) };'
+    },
+    {
+        type: 'add',
+        newLineNumber: 19,
+        content: '  return {'
+    },
+    {
+        type: 'add',
+        newLineNumber: 20,
+        content: '    ...saved,'
+    },
+    {
+        type: 'add',
+        newLineNumber: 21,
+        content: '    items: join(guest, saved),'
+    },
+    {
+        type: 'add',
+        newLineNumber: 22,
+        content: '    code: guest.code ?? saved.code'
+    },
+    {
+        type: 'add',
+        newLineNumber: 23,
+        content: '  };'
+    },
+    {
+        type: 'context',
+        oldLineNumber: 20,
+        newLineNumber: 24,
+        content: '}'
+    }
+];
+
+export const toolFailure = [
+    '✓ keeps the guest code after sign-in',
+    '✗ applies the code to the merged total',
+    '  expected 5400, received 6000'
+].join('\n');
+
+/** The call a stage starts with open, so its detail is visible. */
+export function toolSelection(stage: ToolStage) {
+    if (stage === 'finished') {
+        return 'edit';
+    }
+    if (stage === 'failed') {
+        return 'test';
     }
 
-    return {
-        summary: 'Searched once, read 2 files, ran tests',
-        action: 'Ran',
-        state: 'complete',
-        output: [
-            '✓ saves the theme preference',
-            '✓ restores preferences after sign-in',
-            '2 passed in 3.08s'
-        ]
-    };
+    return undefined;
 }
 
-function iconSnippet(settings: ToolSettings, icon: string, indent: string) {
-    if (!settings.icons) {
-        return '';
+const iconNames = {
+    search: 'Search',
+    file: 'FileText',
+    pencil: 'Pencil',
+    terminal: 'Terminal',
+    shield: 'Shield'
+};
+
+type IconName = keyof typeof iconNames;
+
+const iconPaths: Record<IconName, string> = {
+    search: 'search',
+    file: 'file-text',
+    pencil: 'pencil',
+    terminal: 'terminal',
+    shield: 'shield'
+};
+
+function call(settings: ToolSettings, props: string, icon: IconName, body = '') {
+    const iconProp = settings.icons ? ` icon={${icon}}` : '';
+
+    if (!body) {
+        return `        <Tool.Call ${props}${iconProp} />`;
     }
 
-    return `
-${indent}    {#snippet icon()}<${icon} />{/snippet}`;
-}
-
-function staticCall(settings: ToolSettings, action: string, target: string, icon: string) {
-    const props = `action="${action}" target="${target}"`;
-
-    if (!settings.icons) {
-        return `<Tool.Call ${props} />`;
-    }
-
-    return `<Tool.Call ${props}>${iconSnippet(settings, icon, '        ')}
+    return `        <Tool.Call ${props}${iconProp}>
+            ${body}
         </Tool.Call>`;
 }
 
-function iconImports(settings: ToolSettings) {
-    if (!settings.icons) {
-        return '';
+function stageCalls(settings: ToolSettings) {
+    const test = 'target="bun test checkout"';
+
+    if (settings.stage === 'running') {
+        return [call(settings, `action="Running" ${test} state="running"`, 'terminal')];
+    }
+    if (settings.stage === 'failed') {
+        return [call(settings, `value="test" action="Ran" ${test} state="error"`, 'terminal')];
+    }
+    if (settings.stage === 'approval') {
+        return [
+            call(settings, `action="Ran" ${test}`, 'terminal'),
+            call(settings, 'action="Push" target="fix/guest-discount" state="approval"', 'shield'),
+            `        <Tool.Actions>
+            <Button>Allow</Button>
+            <Button variant="ghost">Deny</Button>
+        </Tool.Actions>`
+        ];
     }
 
-    return `    import FileText from '@lucide/svelte/icons/file-text';
-    import Search from '@lucide/svelte/icons/search';
-    import Terminal from '@lucide/svelte/icons/terminal';
-`;
+    return [call(settings, `action="Ran" ${test}`, 'terminal')];
+}
+
+function stageDetails(settings: ToolSettings) {
+    const edit = `    <Tool.Detail value="edit">
+        <FileDiff.Root lang="ts">
+            <FileDiff.Content>
+                {#each diff as line, index (index)}
+                    <FileDiff.Row
+                        type={line.type}
+                        oldLine={line.oldLineNumber}
+                        newLine={line.newLineNumber}
+                        code={line.content}
+                    />
+                {/each}
+            </FileDiff.Content>
+        </FileDiff.Root>
+    </Tool.Detail>`;
+
+    if (settings.stage !== 'failed') {
+        return edit;
+    }
+
+    return `${edit}
+    <Tool.Detail value="test">
+        <Tool.Output>
+            <pre class="font-mono text-xs leading-5">{output}</pre>
+        </Tool.Output>
+    </Tool.Detail>`;
+}
+
+function iconSetup(settings: ToolSettings) {
+    if (!settings.icons) {
+        return {
+            imports: '',
+            snippets: ''
+        };
+    }
+
+    const names = (Object.keys(iconNames) as IconName[]).filter((name) => {
+        return name !== 'shield' || settings.stage === 'approval';
+    });
+    const imports = names
+        .map((name) => {
+            return `    import ${iconNames[name]} from '@lucide/svelte/icons/${iconPaths[name]}';\n`;
+        })
+        .sort()
+        .join('');
+    const snippets = names
+        .map((name) => {
+            return `{#snippet ${name}()}<${iconNames[name]} />{/snippet}`;
+        })
+        .join('\n');
+
+    return {
+        imports,
+        snippets: `${snippets}\n\n`
+    };
 }
 
 export function toolCode(settings: ToolSettings) {
-    const content = toolContent(settings);
-    const output = content.output
-        .map((line) => {
-            return `        '${line}'`;
-        })
-        .join(',\n');
-    const rootProps = settings.running ? 'running' : 'duration={4} open';
-    const callState = content.state === 'complete' ? '' : ` state="${content.state}"`;
+    const { imports, snippets } = iconSetup(settings);
+    const selection = toolSelection(settings.stage);
+    const rootProps = [
+        settings.stage === 'running' ? 'running' : 'duration={48}',
+        'bind:value={selected}',
+        'class="w-full max-w-2xl"'
+    ].join(' ');
+    const buttonImport =
+        settings.stage === 'approval'
+            ? "    import { Button } from '@sivir-ui/svelte/components/button';\n"
+            : '';
+    const output =
+        settings.stage === 'failed'
+            ? `
+    const output = [
+${toolFailure
+    .split('\n')
+    .map((line) => {
+        return `        '${line}'`;
+    })
+    .join(',\n')}
+    ].join('\\n');`
+            : '';
+    const calls = [
+        call(settings, 'action="Searched" target="mergeCarts("', 'search'),
+        call(settings, 'action="Read" target="cart.ts, merge-carts.ts" count={2}', 'file'),
+        call(
+            settings,
+            'value="edit" action="Edited" target="merge-carts.ts"',
+            'pencil',
+            '<FileDiff.PlusMinus additions={5} deletions={1} />'
+        ),
+        ...stageCalls(settings)
+    ].join('\n');
 
     return `<script lang="ts">
-${iconImports(settings)}    import * as Tool from '@sivir-ui/svelte/components/tool';
+${imports}${buttonImport}    import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
+    import * as Tool from '@sivir-ui/svelte/components/tool';
+    import { diff } from './merge-carts-diff';
 
-    const input = JSON.stringify(
-        {
-            command: 'bun test preferences',
-            cwd: 'apps/web'
-        },
-        null,
-        2
-    );
-    const output = [
-${output}
-    ].join('\\n');
+    let selected = $state<string | undefined>(${selection ? `'${selection}'` : ''});${output}
 </script>
 
-<Tool.Root ${rootProps} class="w-full max-w-xl">
-    <Tool.Trigger status="${toolStatus}" summary="${content.summary}" />
-    <Tool.Content>
-        ${staticCall(settings, 'Searched', 'usePreferences', 'Search')}
-        ${staticCall(settings, 'Read', 'src/lib/preferences.ts', 'FileText')}
-        ${staticCall(settings, 'Read', 'src/routes/settings/+page.svelte', 'FileText')}
-        <Tool.Call action="${content.action}" target="bun test preferences"${callState} open>${iconSnippet(settings, 'Terminal', '        ')}
-            <Tool.Output>
-                <pre class="font-mono text-xs leading-5">{output}</pre>
-            </Tool.Output>
-            <Tool.Input>{input}</Tool.Input>
-        </Tool.Call>
-    </Tool.Content>
+${snippets}<Tool.Root ${rootProps}>
+    <Tool.Strip>
+${calls}${settings.stage === 'approval' ? '' : '\n        <Tool.Time />'}
+    </Tool.Strip>
+${stageDetails(settings)}
 </Tool.Root>
 `;
 }

@@ -60,8 +60,6 @@ export type StudioChrome = {
     dialogShadows: boolean;
     travelingHighlight: boolean;
     fancySwap: boolean;
-    menuPaneling: boolean;
-    surfacePaneling: boolean;
     primaryStroke: boolean;
     interactiveCursor: InteractiveCursor;
     triggerDistance: number;
@@ -205,16 +203,6 @@ function toChrome(chrome: StudioChrome): ThemeChrome {
             : {
                   fancySwap: false as const
               }),
-        ...(chrome.menuPaneling
-            ? {}
-            : {
-                  menuPaneling: false
-              }),
-        ...(chrome.surfacePaneling
-            ? {}
-            : {
-                  surfacePaneling: false
-              }),
         primaryStroke: chrome.primaryStroke,
         interactiveCursor: chrome.interactiveCursor,
         ...(chrome.triggerDistance === DEFAULT_TRIGGER_DISTANCE
@@ -234,8 +222,6 @@ function fromChrome(chrome: ThemeChrome | undefined): StudioChrome {
         dialogShadows: shadows && chrome?.dialogShadows !== false,
         travelingHighlight: chrome?.travelingHighlight !== false,
         fancySwap: chrome?.fancySwap !== false,
-        menuPaneling: chrome?.menuPaneling !== false,
-        surfacePaneling: chrome?.surfacePaneling !== false,
         primaryStroke: chrome?.primaryStroke === true,
         interactiveCursor: chrome?.interactiveCursor ?? 'default',
         triggerDistance: chrome?.triggerDistance ?? DEFAULT_TRIGGER_DISTANCE

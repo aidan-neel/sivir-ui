@@ -1,16 +1,57 @@
 <script lang="ts">
-    import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
+    import DocsSection from '#lib/components/docs/docs-section.svelte';
+    import IntroDemo from '#lib/components/docs/guides/intro-demo.svelte';
+    import InstallCommand from '#lib/components/install-command.svelte';
     import { components } from '#lib/components.js';
     import { resolve } from '$app/paths';
 
-    const packageQuick = `bun add @sivir-ui/svelte
-# then in your CSS:
-# @import '@sivir-ui/svelte/ui.css';`;
+    const demoParts = [
+        {
+            label: 'Message',
+            slug: 'message'
+        },
+        {
+            label: 'Tool',
+            slug: 'tool'
+        },
+        {
+            label: 'Question',
+            slug: 'question'
+        }
+    ] as const;
 
-    const cliQuick = `bunx @sivir-ui/svelte init -y
-bunx @sivir-ui/svelte add button`;
+    const comparison = [
+        {
+            label: 'Components live in',
+            package: 'node_modules',
+            cli: 'src/lib/sivir',
+            code: true
+        },
+        {
+            label: 'You import from',
+            package: '@sivir-ui/svelte',
+            cli: '$lib/sivir',
+            code: true
+        },
+        {
+            label: 'You change them with',
+            package: 'Tokens, classes and data-ui selectors',
+            cli: 'The same, or by editing the file',
+            code: false
+        },
+        {
+            label: 'You update by',
+            package: 'Upgrading the package',
+            cli: 'Adding again with --overwrite',
+            code: false
+        }
+    ];
+
+    const installHref = resolve('/docs/installation');
+    const linkClass =
+        'rounded-[var(--radius-sm)] text-foreground underline decoration-border-strong underline-offset-4 outline-none transition-colors [transition-duration:var(--motion-duration-hover)] hover:decoration-foreground focus-visible:shadow-[var(--focus-ring)]';
+    const cellClass = 'py-3 pe-4 align-top text-[14px] leading-[22px] last:pe-0 sm:pe-6';
 </script>
 
 <svelte:head>
@@ -19,78 +60,109 @@ bunx @sivir-ui/svelte add button`;
 </svelte:head>
 
 <div data-docs-page class="flex flex-col gap-16">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1 class="m-0">Introduction</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Sivir UI has
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 {components.length}
-                Svelte 5 components that share one Tailwind CSS v4 token sheet. Import them from the
-                package, or copy their source into your project with the sivir CLI.
+                Svelte 5 components that share one Tailwind CSS v4 token sheet, from buttons and
+                menus to the parts of an agent chat.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="two-ways" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Two ways to use it</Typography.H2>
-        <Typography.Text variant="body" class="m-0 max-w-2xl">
-            <strong>Package import.</strong>
-            Install
-            <Typography.InlineCode>@sivir-ui/svelte</Typography.InlineCode>
-            and import components from the package. Updates arrive as package upgrades.
-        </Typography.Text>
-        <Typography.Text variant="body" class="m-0 max-w-2xl">
-            <strong>CLI source copy.</strong>
-            Run the
-            <Typography.InlineCode>sivir</Typography.InlineCode>
-            CLI to copy component files into your repo and edit them like your own code.
-            <Typography.InlineCode>sivir add</Typography.InlineCode>
-            does not overwrite existing files unless you pass
-            <Typography.InlineCode>--overwrite</Typography.InlineCode>.
-        </Typography.Text>
-    </section>
+        <figure class="m-0">
+            <div class="rounded-[18px] bg-secondary/60 px-4 py-7 sm:px-8 sm:py-10">
+                <div class="mx-auto max-w-[500px]">
+                    <IntroDemo />
+                </div>
+            </div>
+            <figcaption class="mt-3 text-[14px] leading-[22px] text-foreground-muted">
+                A working example, built with
+                {#each demoParts as part, index (part.slug)}
+                    <a class={linkClass} href={resolve(`/docs/components/${part.slug}`)}
+                        >{part.label}</a
+                    >{index === 0 ? ', ' : index === 1 ? ' and ' : '.'}
+                {/each}
+            </figcaption>
+        </figure>
+    </div>
 
-    <section id="requirements" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Requirements</Typography.H2>
-        <ul
-            class="m-0 flex list-disc flex-col gap-1.5 pl-5 [font-size:var(--font-size-body)] text-foreground leading-relaxed"
+    <DocsSection id="two-ways" title="Package or source">
+        <Typography.Text variant="supporting">
+            Import the components as a dependency, or have the CLI copy their source into your
+            project. Both use the same components and tokens.
+        </Typography.Text>
+        <table class="w-full table-fixed border-collapse text-left">
+            <colgroup>
+                <col class="w-[29%] sm:w-[27%]" />
+                <col />
+                <col />
+            </colgroup>
+            <thead>
+                <tr class="border-b border-border">
+                    <td class={cellClass}></td>
+                    <th scope="col" class={`${cellClass} [font-weight:600]`}>
+                        <a class={linkClass} href={`${installHref}#package-import`}>Package</a>
+                    </th>
+                    <th scope="col" class={`${cellClass} [font-weight:600]`}>
+                        <a class={linkClass} href={`${installHref}#cli-source-copy`}>CLI</a>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                {#each comparison as row (row.label)}
+                    <tr>
+                        <th
+                            scope="row"
+                            class={`${cellClass} [font-weight:400] text-foreground-muted`}
+                        >
+                            {row.label}
+                        </th>
+                        {#each [row.package, row.cli] as value (value)}
+                            <td class={cellClass}>
+                                {#if row.code}
+                                    <code class="font-mono text-[13px] [overflow-wrap:anywhere]"
+                                        >{value}</code
+                                    >
+                                {:else}
+                                    {value}
+                                {/if}
+                            </td>
+                        {/each}
+                    </tr>
+                {/each}
+            </tbody>
+        </table>
+    </DocsSection>
+
+    <DocsSection id="quick-start" title="Quick start">
+        <Typography.Text variant="supporting">
+            You need Svelte 5 and Tailwind CSS v4. The docs show Bun commands, but any package
+            manager works.
+        </Typography.Text>
+        <dl
+            class="m-0 grid gap-x-6 gap-y-2 sm:grid-cols-[88px_minmax(0,1fr)] sm:items-center sm:gap-y-3"
         >
-            <li>Svelte 5 (the CLI defaults assume SvelteKit)</li>
-            <li>Tailwind CSS v4</li>
-        </ul>
-        <Typography.Text variant="body" class="m-0 max-w-2xl">
-            Any package manager works. The docs show Bun commands; use the npm or pnpm equivalent if
-            you prefer.
+            <dt class="text-[14px] text-foreground-muted">Package</dt>
+            <dd class="m-0 max-sm:mb-3">
+                <InstallCommand
+                    command="bun add @sivir-ui/svelte"
+                    source="docs"
+                    class="bg-secondary/60"
+                />
+            </dd>
+            <dt class="text-[14px] text-foreground-muted">CLI</dt>
+            <dd class="m-0">
+                <InstallCommand
+                    command="bunx @sivir-ui/svelte init -y"
+                    source="docs"
+                    class="bg-secondary/60"
+                />
+            </dd>
+        </dl>
+        <Typography.Text variant="supporting">
+            Then import the stylesheet and your first component, as shown in
+            <a class={linkClass} href={installHref}>Installation</a>.
         </Typography.Text>
-    </section>
-
-    <section id="quick-start" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Quick start</Typography.H2>
-        <Typography.Text variant="body" class="m-0 max-w-2xl">Package import:</Typography.Text>
-        <CodeBlock code={packageQuick} lang="shell" copy="overlay" />
-        <Typography.Text variant="body" class="m-0 max-w-2xl">CLI source copy:</Typography.Text>
-        <CodeBlock code={cliQuick} lang="shell" copy="overlay" />
-    </section>
-
-    <section id="next" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Next</Typography.H2>
-        <Typography.Text variant="body" class="m-0">
-            <a
-                class="text-foreground underline underline-offset-2"
-                href={resolve('/docs/installation')}
-                >Installation</a
-            >
-            ·
-            <a class="text-foreground underline underline-offset-2" href={resolve('/docs/theming')}
-                >Theming</a
-            >
-            ·
-            <a
-                class="text-foreground underline underline-offset-2"
-                href={resolve('/docs/components')}
-                >Components</a
-            >
-        </Typography.Text>
-    </section>
+    </DocsSection>
 </div>

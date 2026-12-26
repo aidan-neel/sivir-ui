@@ -86,14 +86,18 @@ blockquote {
     background-color: color-mix(in srgb, var(--color-primary) 32%, transparent);
 }
 
-/* Docs page headers set slightly smaller, with a firmer and larger lead. */
+/* Docs page headers set one large title over a lighter lead. */
 [data-docs-page] header h1 {
-    font-size: 28px;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
 }
 
 [data-docs-page] header p {
-    font-size: 15px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 25px;
 }
 
 pre {

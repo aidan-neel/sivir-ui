@@ -3,11 +3,10 @@
     import { cn } from '@sivir-ui/svelte/utils';
     import type { SourceIconProps } from '.';
 
-    let { src, fallback, class: className, ...rest }: SourceIconProps = $props();
+    let { src, class: className, ...rest }: SourceIconProps = $props();
 
     let failedSrc = $state<string>();
     const showImage = $derived(Boolean(src) && failedSrc !== src);
-    const initial = $derived(fallback?.trim().charAt(0).toUpperCase());
 </script>
 
 <span
@@ -16,7 +15,8 @@
     data-ui="source-icon"
     class={cn(
         className,
-        'inline-flex size-3.5 shrink-0 items-center justify-center overflow-hidden rounded-full in-[p]:size-3'
+        !showImage && 'bg-foreground/8 text-foreground-muted',
+        'inline-flex size-4 shrink-0 items-center justify-center overflow-hidden outline outline-foreground/10 -outline-offset-1 rounded-[calc(var(--radius-sm)/2)] group-has-[[data-ui=source-claim]]/source:align-[calc(var(--spacing)*-0.6)]'
     )}
 >
     {#if showImage}
@@ -30,13 +30,7 @@
                 failedSrc = src;
             }}
         />
-    {:else if initial}
-        <span
-            class="flex size-full items-center justify-center bg-foreground/10 text-[calc(var(--spacing)*2.25)] leading-none font-[var(--font-weight-label)] text-foreground"
-        >
-            {initial}
-        </span>
     {:else}
-        <Globe class="size-full" />
+        <Globe class="size-[70%]" />
     {/if}
 </span>

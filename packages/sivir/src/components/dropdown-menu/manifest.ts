@@ -10,7 +10,7 @@ import type { Manifest } from '@sivir-ui/svelte/_manifest/types';
  */
 export const manifest: Manifest = {
     name: 'dropdown-menu',
-    version: '2.2.0',
+    version: '2.3.0',
     visibility: 'public',
     description:
         'Click-triggered menu popover with items, checkbox and radio items, labels, separators, and nested submenus.',

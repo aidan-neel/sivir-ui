@@ -1,5 +1,9 @@
 <script lang="ts">
-    import type { AttachmentRejection } from '@sivir-ui/svelte/components/attachment';
+    import type {
+        AttachmentRejection,
+        AttachmentStatus,
+        AttachmentVariant
+    } from '@sivir-ui/svelte/components/attachment';
     import * as Attachment from '@sivir-ui/svelte/components/attachment';
 
     let {
@@ -7,13 +11,19 @@
         maxFiles = 2,
         maxSize = 1024,
         addOnPaste = true,
-        composed = false
+        composed = false,
+        status = 'uploading',
+        variant = 'tiles',
+        onRetry
     }: {
         accept?: string;
         maxFiles?: number;
         maxSize?: number;
         addOnPaste?: boolean;
         composed?: boolean;
+        status?: AttachmentStatus;
+        variant?: AttachmentVariant;
+        onRetry?: (file: File) => void;
     } = $props();
 
     let files = $state<File[]>([]);
@@ -26,6 +36,7 @@
     {maxFiles}
     {maxSize}
     {addOnPaste}
+    {variant}
     onReject={(next) => (rejections = next)}
 >
     <Attachment.Trigger>Choose files</Attachment.Trigger>
@@ -33,9 +44,10 @@
     {#if composed}
         <Attachment.List>
             {#snippet children(file)}
-                <Attachment.Item {file} status="uploading" progress={40}>
+                <Attachment.Item {file} {status} progress={40} {onRetry}>
                     <Attachment.Name />
                     <Attachment.Status />
+                    <Attachment.Retry />
                 </Attachment.Item>
             {/snippet}
         </Attachment.List>

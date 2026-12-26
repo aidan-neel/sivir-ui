@@ -2,15 +2,18 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
         PropSegmented,
         PropSwitch
     } from '#lib/components/docs/index.js';
+    import CommandRow from '#lib/components/install-command.svelte';
+    import { addCommand } from '#lib/package-manager.svelte.js';
     import CopyInline from './examples/copy-inline.svelte';
     import CopyInlineSrc from './examples/copy-inline.svelte?raw';
     import CopyOverlay from './examples/copy-overlay.svelte';
@@ -105,42 +108,35 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 Use the shorthand with <Typography.InlineCode>code</Typography.InlineCode> or
                 <Typography.InlineCode>tabs</Typography.InlineCode>, or compose Header, List,
                 Actions, and Content yourself. Copy copies the raw source of the active tab.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <Hero showLineNumbers={settings.showLineNumbers} copy={settings.copy} />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <Hero showLineNumbers={settings.showLineNumbers} copy={settings.copy} />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
         <Typography.Text variant="supporting">
             The component depends on
             <Typography.InlineCode>highlight.js</Typography.InlineCode>. Install it if your project
             doesn't have it yet:
         </Typography.Text>
-        <InstallCommand command="bun add highlight.js" />
-    </section>
+        <CommandRow command={addCommand('highlight.js')} source="docs" class="bg-secondary/60" />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Import <Typography.InlineCode>{'{ CodeBlock }'}</Typography.InlineCode> for the single
             component: pass <Typography.InlineCode>code</Typography.InlineCode> and
@@ -177,24 +173,19 @@
             and load its stylesheet. The component then skips its own token colors.
         </Typography.Text>
         <CodeBlock code={customThemeCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="single" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Single snippet</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="single" title="Single snippet">
             <Typography.Text variant="supporting">
                 Compose Root and Content for one snippet with the default header.
             </Typography.Text>
             <ComponentPreview code={SingleSrc}>
                 <Single />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="multi-language" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Multiple languages</Typography.H3>
+        <DocsSubsection id="multi-language" title="Multiple languages">
             <Typography.Text variant="supporting">
                 Pass a <Typography.InlineCode>tabs</Typography.InlineCode> array to switch between
                 languages.
@@ -202,10 +193,9 @@
             <ComponentPreview code={MultiLanguageSrc}>
                 <MultiLanguage />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="line-numbers" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Line numbers</Typography.H3>
+        <DocsSubsection id="line-numbers" title="Line numbers">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>showLineNumbers</Typography.InlineCode> on Content to
                 number each line.
@@ -213,20 +203,18 @@
             <ComponentPreview code={LineNumbersSrc}>
                 <LineNumbers />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="custom-actions" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Custom actions</Typography.H3>
+        <DocsSubsection id="custom-actions" title="Custom actions">
             <Typography.Text variant="supporting">
                 Put your own buttons in Header's Actions next to the copy button.
             </Typography.Text>
             <ComponentPreview code={CustomActionsSrc}>
                 <CustomActions />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="copy-overlay" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Copy placement: overlay</Typography.H3>
+        <DocsSubsection id="copy-overlay" title="Copy placement: overlay">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>copyPlacement="overlay"</Typography.InlineCode>
                 pins the copy button to the top-right of the body, without a header.
@@ -234,10 +222,9 @@
             <ComponentPreview code={CopyOverlaySrc}>
                 <CopyOverlay />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="copy-inline" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Copy placement: inline</Typography.H3>
+        <DocsSubsection id="copy-inline" title="Copy placement: inline">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>copyPlacement="inline"</Typography.InlineCode>
                 centers the copy button at the end of a single-line body.
@@ -245,6 +232,6 @@
             <ComponentPreview code={CopyInlineSrc}>
                 <CopyInline />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

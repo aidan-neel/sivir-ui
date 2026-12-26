@@ -2,9 +2,10 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -154,34 +155,31 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 Composable charts with line, area, bar, and pie marks. Pointer and keyboard
                 inspection share one active index across charts, and every plot keeps a tabular
                 fallback for screen readers.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <div class="w-full max-w-2xl">
-                <Hero {settings} />
-            </div>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <div class="w-full max-w-2xl">
+                    <Hero {settings} />
+                </div>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Pass <Typography.InlineCode>data</Typography.InlineCode> and a
             <Typography.InlineCode>label</Typography.InlineCode>, then define one or more
@@ -195,15 +193,10 @@
             to sync several charts.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="area-and-line" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Area and line comparison</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="area-and-line" title="Area and line comparison">
             <Typography.Text variant="supporting">
                 Combine a smooth area with a line series, format values as currency, and toggle
                 either series from the legend.
@@ -213,12 +206,9 @@
                     <AreaAndLine />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="stacked-combo" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading"
-                >Stacked combo with selection</Typography.H3
-            >
+        <DocsSubsection id="stacked-combo" title="Stacked combo with selection">
             <Typography.Text variant="supporting">
                 Stack bars with a negative refunds series beside a dashed target line. Click a month
                 to pin its readout, and press Esc to clear it.
@@ -228,10 +218,9 @@
                     <StackedCombo />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="horizontal-bars" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Horizontal bars</Typography.H3>
+        <DocsSubsection id="horizontal-bars" title="Horizontal bars">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>orientation="horizontal"</Typography.InlineCode>
                 to grow bars from the axis and keep category labels on the left.
@@ -241,10 +230,9 @@
                     <HorizontalBars />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="donut" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Donut with center readout</Typography.H3>
+        <DocsSubsection id="donut" title="Donut with center readout">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>inner</Typography.InlineCode> on Pie and place
                 <Typography.InlineCode>Chart.Value</Typography.InlineCode>
@@ -256,10 +244,9 @@
                     <Donut />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="synced-charts" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Synced charts</Typography.H3>
+        <DocsSubsection id="synced-charts" title="Synced charts">
             <Typography.Text variant="supporting">
                 Bind the same <Typography.InlineCode>activeIndex</Typography.InlineCode> to two
                 charts: scrubbing either one moves both crosshairs and updates both headers while
@@ -270,10 +257,9 @@
                     <SyncedCharts />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="sparklines" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Sparklines</Typography.H3>
+        <DocsSubsection id="sparklines" title="Sparklines">
             <Typography.Text variant="supporting">
                 Pass plain <Typography.InlineCode>number[]</Typography.InlineCode> data and a
                 compact Canvas for inline trends. Null values skip gaps while isolated points stay
@@ -284,10 +270,9 @@
                     <Sparklines />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="live-updates" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Live updates</Typography.H3>
+        <DocsSubsection id="live-updates" title="Live updates">
             <Typography.Text variant="supporting">
                 Append samples and shuffle the series to see the domain, curves, and anchored
                 markers morph in place without dropping hover state.
@@ -297,6 +282,6 @@
                     <LiveUpdates />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

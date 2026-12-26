@@ -2,14 +2,17 @@ import type { Manifest } from '@sivir-ui/svelte/_manifest/types';
 
 export const manifest: Manifest = {
     name: 'conversation',
-    version: '1.1.1',
+    version: '2.0.0',
     visibility: 'public',
-    description: 'Auto-following conversation transcript with empty and jump-to-latest states.',
+    description:
+        'Auto-following conversation transcript with a prompt rail, empty state and scroll button.',
     files: [
         'components/conversation/conversation.svelte',
         'components/conversation/conversation-content.svelte',
         'components/conversation/conversation-empty.svelte',
+        'components/conversation/conversation-rail.svelte',
         'components/conversation/conversation-scroll-button.svelte',
+        'components/conversation/transcript.ts',
         'components/conversation/context.svelte.ts',
         'components/conversation/index.ts',
         'components/conversation/manifest.ts'

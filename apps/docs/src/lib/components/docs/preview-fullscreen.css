@@ -1,0 +1,56 @@
+::view-transition-group(preview-surface),
+::view-transition-group(preview-demo) {
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::view-transition-image-pair(preview-surface),
+::view-transition-image-pair(preview-demo) {
+    overflow: clip;
+    background-color: var(--color-background);
+}
+
+::view-transition-old(preview-surface),
+::view-transition-new(preview-surface),
+::view-transition-old(preview-demo),
+::view-transition-new(preview-demo) {
+    height: 100%;
+    object-fit: none;
+    mix-blend-mode: normal;
+    animation: none;
+}
+
+::view-transition-old(preview-demo),
+::view-transition-new(preview-demo) {
+    object-position: left top;
+}
+
+::view-transition-old(preview-surface),
+::view-transition-old(preview-demo) {
+    z-index: 1;
+    animation: preview-morph-hide 160ms ease-out both;
+}
+
+::view-transition-old(preview-chrome),
+::view-transition-old(preview-close) {
+    animation: preview-morph-hide 70ms ease-out both;
+}
+
+::view-transition-new(preview-chrome) {
+    animation: preview-morph-show 160ms ease-out 140ms both;
+}
+
+::view-transition-new(preview-close) {
+    animation: preview-morph-show 160ms ease-out 240ms both;
+}
+
+@keyframes preview-morph-hide {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes preview-morph-show {
+    from {
+        opacity: 0;
+    }
+}

@@ -2,8 +2,12 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
-    import { ComponentPreview, InstallCommand } from '#lib/components/docs/index.js';
+    import {
+        ComponentPreview,
+        DocsSection,
+        DocsSubsection,
+        InstallCommand
+    } from '#lib/components/docs/index.js';
     import EmptyState from './examples/empty-state.svelte';
     import EmptyStateSrc from './examples/empty-state.svelte?raw';
     import FollowOutput from './examples/follow-output.svelte';
@@ -26,6 +30,7 @@
             <Message.Content>I found the failed request.</Message.Content>
         </Message.Root>
     </Conversation.Content>
+    <Conversation.Rail />
     <Conversation.ScrollButton />
 </Conversation.Root>`;
     // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
@@ -36,31 +41,28 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                The transcript stays pinned to the latest message as output arrives. Scrolling up
-                pauses following, and the scroll button jumps back to the bottom.
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                The transcript stays at the latest message until you scroll up. Marks on the left
+                take you back to any earlier prompt.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={HeroSrc}>
-            <Hero />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={HeroSrc}>
+                <Hero />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Give <Typography.InlineCode>Root</Typography.InlineCode> a fixed height so
             <Typography.InlineCode>Content</Typography.InlineCode>
@@ -72,36 +74,45 @@
             pixels of the bottom (80 by default).
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="empty-state" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Empty state</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="prompts" title="Move between prompts">
             <Typography.Text variant="supporting">
-                Conversation.Empty takes an <Typography.InlineCode>icon</Typography.InlineCode>, a
-                <Typography.InlineCode>title</Typography.InlineCode>, and an
-                <Typography.InlineCode>action</Typography.InlineCode>
-                for a conversation with no messages.
+                <Typography.InlineCode>Rail</Typography.InlineCode>
+                draws one mark for each user message. Point at a mark to read the prompt and the
+                start of its reply, and click to go there. It finds
+                <Typography.InlineCode>Message</Typography.InlineCode>
+                elements itself, shows from the second prompt, and hides on small screens. Pass a
+                <Typography.InlineCode>children</Typography.InlineCode>
+                snippet to change the card. The preview at the top of this page uses it.
+            </Typography.Text>
+        </DocsSubsection>
+
+        <DocsSubsection id="empty-state" title="Empty state">
+            <Typography.Text variant="supporting">
+                The <Typography.InlineCode>action</Typography.InlineCode> of
+                <Typography.InlineCode>Empty</Typography.InlineCode>
+                fills the width, so the composer can start in the middle of the page.
             </Typography.Text>
             <ComponentPreview code={EmptyStateSrc}>
                 <EmptyState />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="follow-output" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Follow live output</Typography.H3>
+        <DocsSubsection id="follow-output" title="Reply while reading">
             <Typography.Text variant="supporting">
-                Bind <Typography.InlineCode>follow</Typography.InlineCode> to show whether new
-                output keeps the view pinned to the bottom.
+                Send the message, then scroll up before the reply arrives. The
+                <Typography.InlineCode>reply</Typography.InlineCode>
+                snippet of
+                <Typography.InlineCode>ScrollButton</Typography.InlineCode>
+                replaces its label when a reply finishes out of view.
             </Typography.Text>
             <ComponentPreview code={FollowOutputSrc}>
                 <div class="w-full max-w-2xl">
                     <FollowOutput />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

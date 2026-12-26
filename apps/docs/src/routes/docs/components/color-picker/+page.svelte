@@ -3,9 +3,10 @@
     import type { ColorFormat } from '@sivir-ui/svelte/components/color-picker';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewMorph,
         PreviewOptions,
@@ -109,43 +110,36 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 The trigger opens a popover with a color area, hue strip, hex field, and channel
                 sliders. Edits come back as a lowercase hex string.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-            <PreviewMorph key={`${settings.variant}-${settings.label}`}>
-                <Hero
-                    bind:color
-                    variant={settings.variant}
-                    format={settings.format}
-                    label={settings.label}
-                    presets={settings.presets}
-                />
-            </PreviewMorph>
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
+                <PreviewMorph key={`${settings.variant}-${settings.label}`}>
+                    <Hero
+                        bind:color
+                        variant={settings.variant}
+                        format={settings.format}
+                        label={settings.label}
+                        presets={settings.presets}
+                    />
+                </PreviewMorph>
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>value</Typography.InlineCode> on Root, or pass
             <Typography.InlineCode>value</Typography.InlineCode>
@@ -161,14 +155,10 @@
             the pipette in the hex field picks a color from anywhere on screen.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="default" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Default</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="default" title="Default">
             <Typography.Text variant="supporting">
                 Pass <Typography.InlineCode>value</Typography.InlineCode> with
                 <Typography.InlineCode>onValueChange</Typography.InlineCode>, and a
@@ -180,10 +170,9 @@
                     <Default />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="formats" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Channel formats</Typography.H3>
+        <DocsSubsection id="formats" title="Channel formats">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>format</Typography.InlineCode>
                 picks HSL, RGB, or HSV sliders.
@@ -191,10 +180,9 @@
             <ComponentPreview code={FormatsSrc}>
                 <Formats />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="with-presets" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">With preset swatches</Typography.H3>
+        <DocsSubsection id="with-presets" title="With preset swatches">
             <Typography.Text variant="supporting">
                 Pass <Typography.InlineCode>options</Typography.InlineCode> to offer preset
                 swatches.
@@ -202,6 +190,6 @@
             <ComponentPreview code={WithPresetsSrc}>
                 <WithPresets />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

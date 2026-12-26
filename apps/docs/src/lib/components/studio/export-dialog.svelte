@@ -5,6 +5,7 @@
     import * as Sheet from '@sivir-ui/svelte/components/sheet';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { trackEvent } from '#lib/analytics.js';
+    import { CHROME_SCOPE } from '#lib/studio/chrome-theme.js';
     import { cssChanges } from '#lib/studio/studio-chrome.js';
 
     type Props = {
@@ -46,6 +47,11 @@
     let tab = $state('changes');
 
     const changes = $derived(cssChanges(css, baseCss));
+    const changesTitle = $derived.by(() => {
+        const count = `${changes.count} ${changes.count === 1 ? 'change' : 'changes'}`;
+
+        return name === baseName ? `${count} to ${name}` : `${name}: ${count} from ${baseName}`;
+    });
     const cliCommand = $derived(`bunx sivir add theme ${baseSlug}`);
     const tabs = $derived.by(() => {
         const list: CodeBlockTab[] = [];
@@ -54,7 +60,7 @@
                 label: 'Changes',
                 lang: 'css',
                 value: 'changes',
-                code: `/* ${name} · ${changes.count} ${changes.count === 1 ? 'change' : 'changes'} from ${baseName} */\n${changes.css}`
+                code: `/* ${changesTitle} */\n${changes.css}`
             });
         }
         list.push(
@@ -89,7 +95,7 @@
 </script>
 
 <Sheet.Root bind:open>
-    <Sheet.Content side="right" class="max-w-[42rem]">
+    <Sheet.Content side="right" class={`${CHROME_SCOPE} max-w-[42rem] font-sans text-foreground`}>
         <Sheet.Header>
             <Sheet.Title>Export {name}</Sheet.Title>
             <Sheet.Description>

@@ -1,26 +1,36 @@
 import pc from 'picocolors';
 import { loadRegistryIndex, loadRegistryThemes } from '../registry';
+import type { RegistryComponent } from '../types';
 
 function truncate(text: string, width: number) {
     return text.length <= width ? text : `${text.slice(0, Math.max(width - 1, 0))}…`;
 }
 
-export async function list() {
-    const index = await loadRegistryIndex();
-    const components = index.components
-        .filter((component) => component.visibility === 'public')
-        .sort((a, b) => a.name.localeCompare(b.name));
-
-    const nameWidth = Math.max(...components.map((c) => c.name.length));
+function printEntries(heading: string, entries: RegistryComponent[], nameWidth: number) {
     const descriptionWidth = Math.max((process.stdout.columns || 100) - nameWidth - 14, 20);
 
     console.log();
-    console.log(`  ${pc.bold(`${components.length} components`)}`);
+    console.log(`  ${pc.bold(heading)}`);
     console.log();
-    for (const component of components) {
+    for (const entry of entries) {
         console.log(
-            `  ${pc.cyan(component.name.padEnd(nameWidth))}  ${pc.dim(`v${component.version}`.padEnd(7))} ${pc.dim(truncate(component.description ?? '', descriptionWidth))}`
+            `  ${pc.cyan(entry.name.padEnd(nameWidth))}  ${pc.dim(`v${entry.version}`.padEnd(7))} ${pc.dim(truncate(entry.description ?? '', descriptionWidth))}`
         );
+    }
+}
+
+export async function list() {
+    const index = await loadRegistryIndex();
+    const installable = index.components
+        .filter((entry) => entry.visibility === 'public')
+        .sort((a, b) => a.name.localeCompare(b.name));
+    const components = installable.filter((entry) => entry.kind === 'component');
+    const blocks = installable.filter((entry) => entry.kind === 'block');
+    const nameWidth = Math.max(...installable.map((entry) => entry.name.length));
+
+    printEntries(`${components.length} components`, components, nameWidth);
+    if (blocks.length > 0) {
+        printEntries(`${blocks.length} block(s)`, blocks, nameWidth);
     }
 
     const themes = await loadRegistryThemes();
@@ -34,6 +44,6 @@ export async function list() {
     }
 
     console.log();
-    console.log(`  ${pc.dim('install with')} ${pc.cyan('sivir add <component>')}`);
+    console.log(`  ${pc.dim('install with')} ${pc.cyan('sivir add <name>')}`);
     console.log();
 }

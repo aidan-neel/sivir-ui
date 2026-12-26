@@ -1,6 +1,9 @@
+import type { AttachmentVariant } from '@sivir-ui/svelte/components/attachment';
+
 export type AttachmentMaxFiles = 'none' | '3' | '5';
 
 export type AttachmentSettings = {
+    variant: AttachmentVariant;
     multiple: boolean;
     maxFiles: AttachmentMaxFiles;
     disabled: boolean;
@@ -8,50 +11,31 @@ export type AttachmentSettings = {
 };
 
 export const attachmentDefaults: AttachmentSettings = {
+    variant: 'tiles',
     multiple: true,
-    maxFiles: '3',
+    maxFiles: '5',
     disabled: false,
     addOnPaste: true
 };
 
-const LIMIT_SENTENCES: Record<AttachmentMaxFiles, string> = {
-    none: '',
-    '3': ' Three files at most.',
-    '5': ' Five files at most.'
-};
-
 export function attachmentMaxFiles(settings: AttachmentSettings) {
     if (settings.maxFiles === 'none') {
-        return null;
+        return undefined;
     }
     return Number(settings.maxFiles);
 }
 
-function attachmentCopy(settings: AttachmentSettings) {
-    const sources = settings.addOnPaste ? 'Drop, paste, or choose' : 'Drop or choose';
-
-    if (!settings.multiple) {
-        return {
-            heading: `${sources} a file`,
-            hint: 'PNG, JPG, or PDF up to 5 MB.',
-            trigger: 'Choose a file'
-        };
-    }
-    return {
-        heading: `${sources} files`,
-        hint: `PNG, JPG, or PDF up to 5 MB.${LIMIT_SENTENCES[settings.maxFiles]}`,
-        trigger: 'Choose files'
-    };
-}
-
 function rootProps(settings: AttachmentSettings) {
-    const props = ['bind:files', 'accept="image/png,image/jpeg,.pdf"'];
+    const props = ['bind:files'];
     const maxFiles = attachmentMaxFiles(settings);
 
+    if (settings.variant !== attachmentDefaults.variant) {
+        props.push(`variant="${settings.variant}"`);
+    }
     if (!settings.multiple) {
         props.push('multiple={false}');
     }
-    if (settings.multiple && maxFiles !== null) {
+    if (settings.multiple && maxFiles !== undefined) {
         props.push(`maxFiles={${maxFiles}}`);
     }
     props.push('maxSize={5 * 1024 * 1024}');
@@ -62,7 +46,7 @@ function rootProps(settings: AttachmentSettings) {
     if (settings.disabled) {
         props.push('disabled');
     }
-    props.push('class="flex w-full max-w-xl flex-col gap-3"');
+    props.push('class="w-full max-w-2xl"');
 
     return props
         .map((prop) => {
@@ -72,33 +56,44 @@ function rootProps(settings: AttachmentSettings) {
 }
 
 export function attachmentCode(settings: AttachmentSettings) {
-    const copy = attachmentCopy(settings);
+    const tucked = settings.variant === 'tuck';
+    const behind = tucked ? '        <Attachment.List />\n' : '';
+    const inside = tucked ? '' : '            <Attachment.List />\n';
 
     return `<script lang="ts">
     import * as Attachment from '@sivir-ui/svelte/components/attachment';
+    import * as Composer from '@sivir-ui/svelte/components/composer';
 
     let files = $state<File[]>([]);
+    let value = $state('');
+
+    function send() {
+        value = '';
+        files = [];
+    }
 </script>
 
 <Attachment.Root
 ${rootProps(settings)}
 >
-    <div
-        class="flex flex-col items-center gap-3 rounded-[var(--radius-lg)] border-[length:var(--border-size)] border-dashed border-border px-6 py-8 text-center"
-    >
-        <div class="flex flex-col gap-1">
-            <p class="text-sm font-label text-foreground">${copy.heading}</p>
-            <p class="text-xs text-foreground-muted">${copy.hint}</p>
-        </div>
-        <Attachment.Trigger variant="outline">${copy.trigger}</Attachment.Trigger>
-    </div>
-    <Attachment.List class="grid-cols-1" />
+    <Composer.Root bind:value onSubmit={send}>
+${behind}        <Composer.Card>
+${inside}            <Composer.Input aria-label="Prompt" placeholder="Message Ada" />
+            <Composer.Toolbar>
+                <Composer.Actions>
+                    <Attachment.Trigger />
+                </Composer.Actions>
+                <Composer.Submit />
+            </Composer.Toolbar>
+        </Composer.Card>
+    </Composer.Root>
 </Attachment.Root>
 `;
 }
 
 export function changedAttachmentProps(settings: AttachmentSettings) {
     const changes = [
+        settings.variant !== attachmentDefaults.variant,
         settings.multiple !== attachmentDefaults.multiple,
         settings.multiple && settings.maxFiles !== attachmentDefaults.maxFiles,
         settings.disabled !== attachmentDefaults.disabled,

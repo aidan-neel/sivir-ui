@@ -1,59 +1,54 @@
 <script lang="ts">
     import * as Attachment from '@sivir-ui/svelte/components/attachment';
+    import * as Composer from '@sivir-ui/svelte/components/composer';
+    import { onMount } from 'svelte';
+    import { loadDemoAttachments } from '#lib/demo-attachments.js';
+    import { type AttachmentSettings, attachmentMaxFiles } from '../playground/playground';
 
     let {
-        multiple = true,
-        maxFiles = 3,
-        disabled = false,
-        addOnPaste = true
+        settings
     }: {
-        multiple?: boolean;
-        maxFiles?: number | null;
-        disabled?: boolean;
-        addOnPaste?: boolean;
+        settings: AttachmentSettings;
     } = $props();
 
-    const COUNTS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five'];
-
     let files = $state<File[]>([]);
+    let value = $state('Here is what a guest sees before and after signing in.');
 
-    const sources = $derived(addOnPaste ? 'Drop, paste, or choose' : 'Drop or choose');
-    const limit = $derived.by(() => {
-        if (!multiple || maxFiles === null) {
-            return '';
-        }
-        const count = COUNTS[maxFiles] ?? String(maxFiles);
+    function send() {
+        value = '';
+        files = [];
+    }
 
-        if (maxFiles === 1) {
-            return ` ${count} file at most.`;
-        }
-        return ` ${count} files at most.`;
+    onMount(async () => {
+        files = await loadDemoAttachments(['Guest.webp', 'Signed in.webp', 'orders.csv']);
     });
 </script>
 
 <Attachment.Root
     bind:files
-    accept="image/png,image/jpeg,.pdf"
-    {multiple}
-    maxFiles={maxFiles ?? undefined}
+    variant={settings.variant}
+    multiple={settings.multiple}
+    maxFiles={attachmentMaxFiles(settings)}
     maxSize={5 * 1024 * 1024}
-    {addOnPaste}
-    {disabled}
-    class="flex w-full max-w-xl flex-col gap-3"
+    addOnPaste={settings.addOnPaste}
+    disabled={settings.disabled}
+    class="w-full max-w-2xl"
 >
-    <div
-        class="flex flex-col items-center gap-3 rounded-[var(--radius-lg)] border-[length:var(--border-size)] border-dashed border-border px-6 py-8 text-center"
-    >
-        <div class="flex flex-col gap-1">
-            <p class="text-sm font-label text-foreground">
-                {sources}
-                {multiple ? 'files' : 'a file'}
-            </p>
-            <p class="text-xs text-foreground-muted">PNG, JPG, or PDF up to 5 MB.{limit}</p>
-        </div>
-        <Attachment.Trigger variant="outline">
-            {multiple ? 'Choose files' : 'Choose a file'}
-        </Attachment.Trigger>
-    </div>
-    <Attachment.List class="grid-cols-1" />
+    <Composer.Root bind:value onSubmit={send}>
+        {#if settings.variant === 'tuck'}
+            <Attachment.List />
+        {/if}
+        <Composer.Card>
+            {#if settings.variant === 'tiles'}
+                <Attachment.List />
+            {/if}
+            <Composer.Input aria-label="Prompt" placeholder="Message Ada" />
+            <Composer.Toolbar>
+                <Composer.Actions>
+                    <Attachment.Trigger />
+                </Composer.Actions>
+                <Composer.Submit />
+            </Composer.Toolbar>
+        </Composer.Card>
+    </Composer.Root>
 </Attachment.Root>

@@ -1,10 +1,12 @@
 <script lang="ts">
+    import type { AttachmentVariant } from '@sivir-ui/svelte/components/attachment';
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -12,13 +14,15 @@
         PropSwitch
     } from '#lib/components/docs/index.js';
 
-    import ComposerExample from './examples/composer.svelte';
-    import ComposerExampleSrc from './examples/composer.svelte?raw';
+    import DropZone from './examples/drop-zone.svelte';
+    import DropZoneSrc from './examples/drop-zone.svelte?raw';
     import Hero from './examples/hero.svelte';
     import Rejections from './examples/rejections.svelte';
     import RejectionsSrc from './examples/rejections.svelte?raw';
-    import StatusVariants from './examples/status-variants.svelte';
-    import StatusVariantsSrc from './examples/status-variants.svelte?raw';
+    import Sent from './examples/sent.svelte';
+    import SentSrc from './examples/sent.svelte?raw';
+    import Tuck from './examples/tuck.svelte';
+    import TuckSrc from './examples/tuck.svelte?raw';
     import UploadProgress from './examples/upload-progress.svelte';
     import UploadProgressSrc from './examples/upload-progress.svelte?raw';
     import {
@@ -26,7 +30,6 @@
         type AttachmentSettings,
         attachmentCode,
         attachmentDefaults,
-        attachmentMaxFiles,
         changedAttachmentProps
     } from './playground/playground';
 
@@ -47,6 +50,20 @@
         {
             value: 'none',
             label: 'None'
+        }
+    ];
+
+    const variantOptions: {
+        value: AttachmentVariant;
+        label: string;
+    }[] = [
+        {
+            value: 'tiles',
+            label: 'Tiles'
+        },
+        {
+            value: 'tuck',
+            label: 'Tuck'
         }
     ];
 
@@ -88,6 +105,10 @@
 
     // Your upload code writes each file's status and progress here.
     const uploads = new SvelteMap<File, { status: AttachmentStatus; progress?: number }>();
+
+    function startUpload(file: File) {
+        uploads.set(file, { status: 'uploading', progress: 0 });
+    }
 <\/script>
 
 <Attachment.Root bind:files>
@@ -98,10 +119,12 @@
                 {file}
                 status={uploads.get(file)?.status}
                 progress={uploads.get(file)?.progress}
+                onRetry={startUpload}
             >
                 <Attachment.Preview />
                 <Attachment.Name />
                 <Attachment.Status />
+                <Attachment.Retry />
                 <Attachment.Remove />
             </Attachment.Item>
         {/snippet}
@@ -111,6 +134,16 @@
 </script>
 
 {#snippet heroProps()}
+    <PropGroup title="Look">
+        <PropRow label="Variant">
+            <PropSegmented
+                label="Variant"
+                size="sm"
+                options={variantOptions}
+                bind:value={settings.variant}
+            />
+        </PropRow>
+    </PropGroup>
     <PropGroup title="Limits">
         <PropSwitch label="Multiple" bind:checked={settings.multiple} />
         {#if settings.multiple}
@@ -135,36 +168,28 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
-                Users choose, drop, or paste files, and each accepted file appears as a card with a
-                preview and a remove button. Attachment does not upload; your app sends the files.
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
+                Choose, drop, or paste files, and see what is in them before you send. Images, text,
+                and tables show their content. Attachment does not upload; your app does.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={heroProps} {changed}>
-            <Hero
-                multiple={settings.multiple}
-                maxFiles={attachmentMaxFiles(settings)}
-                disabled={settings.disabled}
-                addOnPaste={settings.addOnPaste}
-            />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={heroProps} {changed}>
+                <Hero {settings} />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>files</Typography.InlineCode> on Root to read the selected
             <Typography.InlineCode>File</Typography.InlineCode>
@@ -177,14 +202,13 @@
             <Typography.InlineCode>maxFiles</Typography.InlineCode>
             go to
             <Typography.InlineCode>onReject</Typography.InlineCode>
-            instead, and the drag overlay explains a rule the browser can check before the drop.
-            Your app owns uploading.
+            instead. While files are dragged over Root, the list shows where they will land, or why
+            they can't. Your app owns uploading.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <section id="composition" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Composition</Typography.H2>
+    <DocsSection id="composition" title="Composition">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>List</Typography.InlineCode>
             renders a default
@@ -196,9 +220,11 @@
             without children renders
             <Typography.InlineCode>Preview</Typography.InlineCode>,
             <Typography.InlineCode>Name</Typography.InlineCode>,
-            <Typography.InlineCode>Status</Typography.InlineCode>, and
-            <Typography.InlineCode>Remove</Typography.InlineCode>. Compose them yourself to omit,
-            reorder, or add controls; extra children sit beside the remove button.
+            <Typography.InlineCode>Status</Typography.InlineCode>,
+            <Typography.InlineCode>Retry</Typography.InlineCode>, and
+            <Typography.InlineCode>Remove</Typography.InlineCode>. Compose them yourself to omit or
+            replace one. <Typography.InlineCode>Preview</Typography.InlineCode> takes children when
+            you have your own thumbnail.
         </Typography.Text>
         <CodeBlock code={compositionCode} lang="svelte" copy="overlay" />
         <Typography.Text variant="supporting">
@@ -211,64 +237,75 @@
             using the theme's motion tokens. Reduced motion turns the animation off.
         </Typography.Text>
         <Typography.Text variant="supporting">
-            The list is a grid that fits as many columns of at least 14rem as the space allows and
-            falls back to one column on narrow screens. Add
-            <Typography.InlineCode>grid-cols-1</Typography.InlineCode>
-            to its class for full-width rows.
+            Without a root, pass <Typography.InlineCode>files</Typography.InlineCode> to
+            <Typography.InlineCode>List</Typography.InlineCode>
+            to show files that were already sent. While you drag, the list renders
+            <Typography.InlineCode>Drop</Typography.InlineCode>
+            where the files will land. A root without a list has
+            <Typography.InlineCode>data-state="dragging"</Typography.InlineCode>
+            for your own drop target.
         </Typography.Text>
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="upload-progress" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Upload progress</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="upload-progress" title="Upload progress">
             <Typography.Text variant="supporting">
-                Keep upload state in a map keyed by file and pass each item its
-                <Typography.InlineCode>status</Typography.InlineCode>
-                and
-                <Typography.InlineCode>progress</Typography.InlineCode>.
+                Pass each item its <Typography.InlineCode>status</Typography.InlineCode> and
+                <Typography.InlineCode>progress</Typography.InlineCode>. The cover on the preview
+                lifts as the file uploads.
+                <Typography.InlineCode>onRetry</Typography.InlineCode>
+                adds a retry button to a failed file.
             </Typography.Text>
             <ComponentPreview code={UploadProgressSrc}>
                 <UploadProgress />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="rejections" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Rejections</Typography.H3>
+        <DocsSubsection id="sent" title="Sent files">
             <Typography.Text variant="supporting">
-                Each rejection carries a typed
-                <Typography.InlineCode>code</Typography.InlineCode>
-                and a readable
-                <Typography.InlineCode>reason</Typography.InlineCode>
+                Place a list with <Typography.InlineCode>files</Typography.InlineCode> before
+                <Typography.InlineCode>Message.Content</Typography.InlineCode>. The previews grow,
+                and nothing can be removed.
+            </Typography.Text>
+            <ComponentPreview code={SentSrc}>
+                <Sent />
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="tuck" title="Tuck">
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>variant="tuck"</Typography.InlineCode>
+                slides the files behind the edge below them. Place the list directly before
+                <Typography.InlineCode>Composer.Card</Typography.InlineCode>
+                or
+                <Typography.InlineCode>Message.Content</Typography.InlineCode>, not inside it. A
+                card rises as its file uploads, and pointing at one shows its name.
+            </Typography.Text>
+            <ComponentPreview code={TuckSrc}>
+                <Tuck />
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="drop-zone" title="Drop zone">
+            <Typography.Text variant="supporting">
+                Style your own target from the
+                <Typography.InlineCode>data-state</Typography.InlineCode>
+                on Root.
+            </Typography.Text>
+            <ComponentPreview code={DropZoneSrc}>
+                <DropZone />
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="rejections" title="Rejections">
+            <Typography.Text variant="supporting">
+                Each rejection carries a typed <Typography.InlineCode>code</Typography.InlineCode>
+                and a readable <Typography.InlineCode>reason</Typography.InlineCode>
                 to show next to the trigger.
             </Typography.Text>
             <ComponentPreview code={RejectionsSrc}>
                 <Rejections />
             </ComponentPreview>
-        </div>
-
-        <div id="composer" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">In a composer</Typography.H3>
-            <Typography.Text variant="supporting">
-                Place Attachment.List directly before Composer.Input to show files as chips on the
-                prompt's first line.
-            </Typography.Text>
-            <ComponentPreview code={ComposerExampleSrc}>
-                <ComposerExample />
-            </ComponentPreview>
-        </div>
-
-        <div id="status-variants" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Upload status</Typography.H3>
-            <Typography.Text variant="supporting">
-                Render standalone items outside a root when another part of your interface owns the
-                file list.
-            </Typography.Text>
-            <ComponentPreview code={StatusVariantsSrc}>
-                <StatusVariants />
-            </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

@@ -29,6 +29,7 @@ export const components = [
     'markdown',
     'message',
     'modal',
+    'model-selector',
     'navigation-menu',
     'pagination',
     'popover',

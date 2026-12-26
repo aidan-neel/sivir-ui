@@ -30,11 +30,13 @@
 </script>
 
 <Composer.Root bind:value {status} onSubmit={submit} onStop={() => (stopCount += 1)}>
-    <Composer.Input aria-label="Prompt" />
-    <Composer.Toolbar>
-        <Composer.Actions />
-        <Composer.Submit />
-    </Composer.Toolbar>
+    <Composer.Card>
+        <Composer.Input aria-label="Prompt" />
+        <Composer.Toolbar>
+            <Composer.Actions />
+            <Composer.Submit />
+        </Composer.Toolbar>
+    </Composer.Card>
 </Composer.Root>
 
 <p data-testid="composer-value">{value}</p>

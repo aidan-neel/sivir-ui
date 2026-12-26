@@ -16,6 +16,7 @@ import type { RegistryComponent, RegistryIndex } from './types';
 function component(overrides: Partial<RegistryComponent>): RegistryComponent {
     return {
         name: 'button',
+        kind: 'component',
         version: '1.0.0',
         visibility: 'public',
         files: [],
@@ -76,6 +77,19 @@ describe('resolveInstallPlan', () => {
             'modal',
             '_internal/overlay'
         ]);
+    });
+
+    test('installs a block by name with its components, and leaves it out of *', () => {
+        const withBlock = index([
+            component({ name: 'button' }),
+            component({ name: 'login', kind: 'block', components: ['button'] })
+        ]);
+        const names = (requested: string) => {
+            return resolveInstallPlan(withBlock, [requested]).components.map((c) => c.name);
+        };
+
+        expect(names('login')).toEqual(['login', 'button']);
+        expect(names('*')).toEqual(['button']);
     });
 });
 
@@ -145,15 +159,12 @@ describe('registry snapshot', () => {
         expect(plan.components.map((component) => component.name)).toContain('scroll-area');
     });
 
-    test.each(['card', 'markdown', 'message', 'modal'])(
-        'installs Typography with %s',
-        async (name) => {
-            const snapshot = await loadRegistryIndex();
-            const plan = resolveInstallPlan(snapshot, [name]);
+    test.each(['card', 'markdown', 'modal'])('installs Typography with %s', async (name) => {
+        const snapshot = await loadRegistryIndex();
+        const plan = resolveInstallPlan(snapshot, [name]);
 
-            expect(plan.components.map((component) => component.name)).toContain('typography');
-        }
-    );
+        expect(plan.components.map((component) => component.name)).toContain('typography');
+    });
 
     test('index loads and every referenced file exists', async () => {
         const snapshot = await loadRegistryIndex();

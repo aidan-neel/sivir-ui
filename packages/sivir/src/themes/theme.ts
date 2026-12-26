@@ -67,9 +67,9 @@ export type ThemeChrome = {
     travelingHighlight?: false;
     /** Set `false` to swap icons and labels with a plain crossfade, dropping the blur, scale, rotation, and slide. */
     fancySwap?: false;
-    /** Set `false` for plain 1px-border menus: drops the inset frame around dropdown, context, select, and combobox menus. */
+    /** @deprecated Ignored. Menus always render as one bordered surface. */
     menuPaneling?: boolean;
-    /** Set `false` to make modals, sheets, popovers, cards, and code blocks a single continuous container instead of an inset surface inside a frame. */
+    /** @deprecated Ignored. Modals, sheets, popovers, cards, and code blocks always render as one bordered surface. */
     surfacePaneling?: boolean;
     primaryStroke?: boolean;
     interactiveCursor?: InteractiveCursor;
@@ -389,155 +389,6 @@ function typographyDeclarations(typography: ThemeTypography | undefined): string
     return declarations;
 }
 
-/** Stylesheet that flattens menu frames into a single bordered container. */
-export function menuPanelingOffCss(): string {
-    return block(".sivir-menu-panel[data-ui='popover-content']", [
-        '--sivir-modal-inset: 0px;',
-        'background-color: var(--color-card);'
-    ]);
-}
-
-/** Stylesheet that flattens modal, sheet, popover, card, and code block frames into one container. */
-export function surfacePanelingOffCss(): string {
-    return (
-        block('.sivir-modal-frame,\n.sivir-inset-frame', [
-            '--sivir-modal-inset: 0px;',
-            'background-color: var(--color-card);'
-        ]) +
-        block(".sivir-modal-frame > [data-ui='modal-frame-header']", [
-            'padding: calc(var(--spacing) * 5) calc(var(--spacing) * 5) 0;'
-        ]) +
-        block(".sivir-modal-frame > [data-ui='modal-frame-header'] + [data-ui='modal-surface']", [
-            'padding-top: calc(var(--spacing) * 3);'
-        ]) +
-        block(
-            ".sivir-modal-frame > [data-ui='modal-footer'],\n.sivir-modal-frame > [data-ui='card-footer']",
-            ['padding: 0 calc(var(--spacing) * 5) calc(var(--spacing) * 5);']
-        ) +
-        block(
-            ".sivir-modal-frame > [data-ui='modal-surface']:has(+ [data-ui='modal-footer']),\n.sivir-modal-frame > [data-ui='card-surface']:has(+ [data-ui='card-footer'])",
-            ['padding-bottom: calc(var(--spacing) * 4);']
-        ) +
-        block(
-            ".sivir-modal-frame > [data-ui='card-surface']:has(+ [data-ui='card-footer'] > [data-ui='question-actions'])",
-            ['padding-bottom: 0;']
-        ) +
-        block(".sivir-modal-frame > [data-ui='card-footer']:has(> [data-ui='question-actions'])", [
-            'padding: 0 calc(var(--spacing) * 3) calc(var(--spacing) * 3);'
-        ]) +
-        block(".sivir-modal-frame > [data-ui='card-footer'] > [data-ui='question-actions']", [
-            'padding: 0;'
-        ]) +
-        block(".sivir-inset-frame [data-ui='code-block-header']", [
-            'padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);'
-        ]) +
-        block(
-            ".sivir-inset-frame [data-ui='code-block-header'],\n.sivir-inset-frame > [data-ui='file-diff-top-bar']",
-            [
-                'border-bottom: var(--border-size) solid var(--color-border);',
-                'background-color: color-mix(in oklab, var(--color-foreground) 3%, var(--color-card));'
-            ]
-        ) +
-        block(".sivir-inset-frame > [data-ui='file-diff-top-bar']:last-child", [
-            'border-bottom: 0;'
-        ]) +
-        block(".sivir-inset-frame:where([data-ui='code-block'])", ['position: relative;']) +
-        block(".sivir-inset-frame [data-ui='code-block-header']:not(:has([role='tablist']))", [
-            'position: absolute;',
-            'top: calc(var(--spacing) * 1.5);',
-            'right: calc(var(--spacing) * 1.5);',
-            'z-index: 1;',
-            'width: auto;',
-            'padding: 0;',
-            'border-bottom: 0;',
-            'background-color: transparent;'
-        ]) +
-        block('.sivir-inset-frame .sivir-inset-surface', ['border-radius: 0;']) +
-        block('.sivir-card-frame', ['padding: 0;', 'background-color: var(--color-card);']) +
-        block('.sivir-card-surface', ['box-shadow: var(--elevation-1);']) +
-        commandPanelingOffCss()
-    );
-}
-
-/** Flat command palette: top-anchored, wider, with a roomier search row and taller items. */
-function commandPanelingOffCss(): string {
-    const top = 'min(7.5rem, 14vh)';
-
-    return (
-        block(".sivir-modal-frame[data-ui='command-content']", [
-            `top: calc(var(--sivir-viewport-top) + ${top});`,
-            'translate: -50% 0;',
-            'max-width: 41.25rem;',
-            `max-height: min(32rem, calc(var(--sivir-viewport-height) - ${top} - var(--overlay-gutter)));`
-        ]) +
-        block("[data-ui='command-search']", [
-            'height: calc(var(--spacing) * 13.5);',
-            'gap: calc(var(--spacing) * 3);',
-            'padding-inline: calc(var(--spacing) * 4.5);'
-        ]) +
-        block("[data-ui='command-search'] > svg", [
-            'width: calc(var(--spacing) * 4);',
-            'height: calc(var(--spacing) * 4);'
-        ]) +
-        block("[data-ui='command-search'] > input", [
-            'font-size: calc(var(--font-size-body) * 1.1);'
-        ]) +
-        block("[data-ui='command-search'] > input::placeholder", [
-            'color: color-mix(in oklab, var(--color-foreground-muted) 70%, transparent);'
-        ]) +
-        block("[data-ui='command-results']", [
-            'padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 1.5);',
-            'scrollbar-gutter: auto;'
-        ]) +
-        block("[data-ui='command-group']", ['gap: 0;']) +
-        block("[data-ui='command-group']:not(:has([role='option']:not([hidden])))", [
-            'display: none;'
-        ]) +
-        block("[data-ui='command-group'] > .sivir-menu-label", [
-            'display: block;',
-            'padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2.5) calc(var(--spacing) * 1.5);'
-        ]) +
-        block("[data-ui='command-content'] .sivir-menu-item", [
-            'height: auto;',
-            'min-height: calc(var(--spacing) * 9.5);',
-            'padding-inline: calc(var(--spacing) * 2.5);',
-            'font-size: var(--font-size-body);',
-            'font-weight: var(--font-weight-label);'
-        ]) +
-        block("[data-ui='command-content'] .sivir-menu-item > div", [
-            'gap: calc(var(--spacing) * 3);'
-        ]) +
-        block("[data-ui='command-content'] .sivir-menu-item svg", [
-            'color: var(--color-foreground-muted);'
-        ]) +
-        block("[data-ui='command-content'] .sivir-menu-separator", [
-            'margin-inline: calc(var(--spacing) * 2.5);'
-        ]) +
-        block("[data-ui='command-content'] .sivir-menu-item kbd", [
-            'border-color: transparent;',
-            'background-color: transparent;',
-            'font-size: var(--font-size-body);',
-            'font-weight: var(--font-weight-body);'
-        ]) +
-        block(".sivir-modal-frame[data-ui='command-content'] > [data-ui='modal-surface']", [
-            'padding-bottom: 0;'
-        ]) +
-        block(".sivir-modal-frame[data-ui='command-content'] > [data-ui='modal-frame-header']", [
-            'padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4.5);',
-            'border-bottom: var(--border-size) solid var(--color-border);'
-        ]) +
-        block(".sivir-modal-frame[data-ui='command-content'] > [data-ui='modal-footer']", [
-            'gap: calc(var(--spacing) * 4);',
-            'padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 4.5);',
-            'border-top: var(--border-size) solid var(--color-border);'
-        ]) +
-        block("[data-ui='command-content'] > [data-ui='modal-footer'] kbd", [
-            'border-color: transparent;',
-            'background-color: color-mix(in oklab, var(--color-foreground) 7%, transparent);'
-        ])
-    );
-}
-
 function chromeBlocks(chrome: ThemeChrome | undefined): string {
     if (!chrome) {
         return '';
@@ -594,17 +445,13 @@ function chromeBlocks(chrome: ThemeChrome | undefined): string {
         !dialogShadows ||
         chrome.travelingHighlight === false ||
         chrome.fancySwap === false ||
-        chrome.menuPaneling === false ||
-        chrome.surfacePaneling === false ||
         chrome.primaryStroke === true ||
         chrome.interactiveCursor === 'pointer' ||
         chrome.triggerDistance !== undefined;
     if (!hasChromeWork) {
         return '';
     }
-    const menuPaneling = chrome.menuPaneling === false ? menuPanelingOffCss() : '';
-    const surfacePaneling = chrome.surfacePaneling === false ? surfacePanelingOffCss() : '';
-    return block(':root:not(.dark)', light) + block('.dark', dark) + menuPaneling + surfacePaneling;
+    return block(':root:not(.dark)', light) + block('.dark', dark);
 }
 
 /** Generates complete, acyclic overrides for every public theme axis. */
@@ -886,18 +733,6 @@ function optionalChrome(value: unknown): ThemeChrome | undefined {
             );
         }
         chrome.fancySwap = false;
-    }
-    if (value.menuPaneling !== undefined) {
-        if (typeof value.menuPaneling !== 'boolean') {
-            throw new TypeError('Invalid theme: chrome.menuPaneling must be a boolean.');
-        }
-        chrome.menuPaneling = value.menuPaneling;
-    }
-    if (value.surfacePaneling !== undefined) {
-        if (typeof value.surfacePaneling !== 'boolean') {
-            throw new TypeError('Invalid theme: chrome.surfacePaneling must be a boolean.');
-        }
-        chrome.surfacePaneling = value.surfacePaneling;
     }
     if (value.primaryStroke !== undefined) {
         if (typeof value.primaryStroke !== 'boolean') {

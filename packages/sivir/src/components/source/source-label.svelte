@@ -5,6 +5,13 @@
     let { class: className, children, ...rest }: SourceLabelProps = $props();
 </script>
 
-<span {...rest} data-ui="source-label" class={cn(className, 'min-w-0 truncate')}>
+<span
+    {...rest}
+    data-ui="source-label"
+    class={cn(
+        className,
+        'min-w-0 truncate text-[length:var(--font-size-label)] group-has-[[data-ui=source-pager]]/source-content:pe-28'
+    )}
+>
     {@render children?.()}
 </span>

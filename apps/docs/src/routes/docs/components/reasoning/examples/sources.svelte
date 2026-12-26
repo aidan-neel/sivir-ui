@@ -31,10 +31,10 @@
                 {#snippet icon()}
                     <Globe />
                 {/snippet}
-                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <div class="flex flex-wrap gap-x-4 gap-y-1 pt-0.5">
                     {#each sources as source (source.href)}
                         <Source.Root href={source.href}>
-                            <Source.Icon src={source.icon} fallback={source.domain} />
+                            <Source.Icon src={source.icon} />
                             <Source.Label>{source.domain}</Source.Label>
                         </Source.Root>
                     {/each}

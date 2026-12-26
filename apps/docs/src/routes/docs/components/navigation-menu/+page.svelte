@@ -2,9 +2,10 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PropGroup,
         PropRow,
@@ -129,31 +130,28 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 A site header menu. Triggers open panels of links, and one viewport resizes and
                 slides between them as the pointer moves across the row.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} props={navigationMenuProps} {changed}>
-            <Hero {settings} />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} props={navigationMenuProps} {changed}>
+                <Hero {settings} />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Each
             <Typography.InlineCode>NavigationMenu.Item</Typography.InlineCode>
@@ -172,26 +170,19 @@
             (200ms); clicking a trigger pins its panel open.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="simple" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Simple links</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="simple" title="Simple links">
             <Typography.Text variant="supporting">
                 Plain-text links render as single rows that share one traveling highlight.
             </Typography.Text>
             <ComponentPreview code={SimpleSrc}>
                 <Simple />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="active-link" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Active link</Typography.H3>
+        <DocsSubsection id="active-link" title="Active link">
             <Typography.Text variant="supporting">
                 Pass <Typography.InlineCode>active</Typography.InlineCode> to mark the current page
                 with <Typography.InlineCode>aria-current="page"</Typography.InlineCode>.
@@ -199,10 +190,9 @@
             <ComponentPreview code={ActiveLinkSrc}>
                 <ActiveLink />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="controlled" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Controlled</Typography.H3>
+        <DocsSubsection id="controlled" title="Controlled">
             <Typography.Text variant="supporting">
                 Bind <Typography.InlineCode>value</Typography.InlineCode> to read or set the open
                 item; it is an empty string when the menu is closed.
@@ -210,10 +200,9 @@
             <ComponentPreview code={ControlledSrc}>
                 <Controlled />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="responsive" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Small screens</Typography.H3>
+        <DocsSubsection id="responsive" title="Small screens">
             <Typography.Text variant="supporting">
                 Hide the menu below <Typography.InlineCode>md</Typography.InlineCode> and offer the
                 same links in a <Typography.InlineCode>FullscreenNav</Typography.InlineCode>.
@@ -221,6 +210,6 @@
             <ComponentPreview code={ResponsiveSrc}>
                 <Responsive />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

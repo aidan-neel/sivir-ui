@@ -9,7 +9,8 @@
         source?: 'stream' | 'text';
     } = $props();
 
-    const text = 'This is a streaming response that appears word by word as it arrives.';
+    const text =
+        'The guest code moves over when the saved cart has none. If both have one, the merge keeps the code that saves the shopper more, and a tie goes to the guest code because that is the one they typed last.';
 
     function wait(ms: number) {
         return new Promise<void>((resolve) => {
@@ -26,4 +27,6 @@
     }
 </script>
 
-<ResponseStream textStream={source === 'stream' ? streamText() : text} {speed} />
+<div class="w-full max-w-xl">
+    <ResponseStream textStream={source === 'stream' ? streamText() : text} {speed} />
+</div>

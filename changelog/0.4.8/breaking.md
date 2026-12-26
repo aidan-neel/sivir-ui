@@ -1,0 +1,21 @@
+- Menus, popovers, modals, sheets, cards, code blocks and file diffs now render as one surface with a single hairline border in every theme. The tinted gap and second edge inside the border are gone.
+- The theme flags `chrome.menuPaneling` and `chrome.surfacePaneling` no longer do anything, and the Studio switches for them are removed. Themes that set them still load.
+- `menuPanelingOffCss` and `surfacePanelingOffCss` are no longer exported from `@sivir-ui/svelte/themes/theme`.
+- Command opens as a wider palette near the top of the screen in every theme, with roomier rows.
+- `Composer.Input` and `Composer.Toolbar` now go inside a new `Composer.Card`. Without it the composer has no border or background.
+- `Composer.Toolbar` no longer has a `variant` prop. The inset look is removed.
+- Tool is one strip of tiles. `Tool.Strip` and `Tool.Detail` replace `Tool.Trigger` and `Tool.Content`.
+- `Tool.Root` takes `value` and `onValueChange` for the selected call, in place of `open`, `onOpenChange` and `onOpenChangeComplete`.
+- `Tool.Input` and `Tool.Output` show a label only when you pass one.
+- `Message.Root` no longer takes `name`, `timestamp` or `avatar`. They moved to `Message.Signature`.
+- A failed message no longer shows a Failed label by itself. `Message.Signature` says that it stopped early.
+- `Conversation.Empty` has no default icon or description, and its default title changed.
+- `Attachment.List` is a row of square tiles in place of rows with a file icon and size. The file size is no longer shown.
+- `Attachment.Root` no longer covers its content with a dashed overlay while files are dragged over it. The tile in `Attachment.List` shows the drop, and `data-state` on Root lets you style your own target.
+- `Question.Root` no longer has a `variant` prop. There is one look, made to sit where the composer was.
+- `Question.Submit` says Send, or Try again after an error, and `Question.Cancel` says Skip with an Esc hint. Pass your own text to change them.
+- Reasoning no longer opens by itself while the model thinks. Pass `open` to show the trace from the start.
+- The settled Reasoning label says "Thought for 12s" in place of "Worked for 12s", and the live label no longer shimmers.
+- `Source.Count` and the `count` prop are removed. Show an icon for each page and add `Source.Pager` to the card.
+- `Source.Icon` no longer has a `fallback` prop. A missing icon is always a globe.
+- Source is no longer a pill. Without a `Source.Claim` it is an icon and a name.

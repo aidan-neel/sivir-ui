@@ -1,0 +1,12 @@
+- The home page is now a single full-screen index of every component. Small components run beside their names, and hovering or focusing a name shows a preview with its install command.
+- Docs pages have a new layout: a collapsible sidebar grouped by purpose, a page bar with breadcrumbs, Copy Markdown, and previous and next links, and an outline of the current page.
+- The site header on the home, Studio, and Themes pages now lists its links beside the logo.
+- The Introduction, Installation, Theming, Skill, and Components pages are redesigned. Installation shows commands for bun, npm, or pnpm, Theming previews every built-in preset and lists each variable with its default value, and Components previews each component as you move through the list.
+- Component pages are redesigned. Anatomy shows how the parts nest and links each one to its props. The API reference lists the props to look up first, with shared `class` and `children` props summarized below. Installation remembers your package manager between pages and adds yarn.
+- Every docs page now uses the same heading sizes and spacing.
+- Studio and Changelog are in the main list of the docs sidebar, and docs search finds Studio.
+- The Changelog is redesigned around npm releases. Each one shows its publish date and the version numbers it includes, and changes that are not on npm yet are listed under Next release. Filter the page to breaking changes, new features, or fixes.
+- The Composer example has a working + menu for attachments, skills, agents, threads, and files.
+- The Model Selector and Composer examples list current Claude, GPT, and Gemini models with their logos.
+- Composer previews are centered in their cards.
+- Opening an example full screen now grows the card around the example in one smooth motion and returns it the same way. Escape works while it is still opening, closes an open dialog or menu before the preview, and the page behind can no longer be reached with the keyboard.

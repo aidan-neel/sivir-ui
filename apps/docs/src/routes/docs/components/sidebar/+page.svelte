@@ -2,9 +2,10 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewOptions,
         PropGroup,
@@ -157,35 +158,38 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 An app-shell navigation column. It collapses out of view or down to an icon rail on
                 desktop, and becomes a drawer on small screens.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed} fill>
-            <Hero
-                variant={settings.variant}
-                collapsible={settings.collapsible}
-                side={settings.side}
-            />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview
+                code={heroCode}
+                controls={heroControls}
+                props={heroProps}
+                {changed}
+                fill
+            >
+                <Hero
+                    variant={settings.variant}
+                    collapsible={settings.collapsible}
+                    side={settings.side}
+                />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             <Typography.InlineCode>Sidebar.Root</Typography.InlineCode>
             lays out
@@ -215,15 +219,10 @@
             opens, and following a link inside it closes it.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <div>
-            <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-        </div>
-
-        <div id="default" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Default</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="default" title="Default">
             <Typography.Text variant="supporting">
                 The default variant separates the panel from the page with a border. The trigger
                 slides the panel out of view. Hover and keyboard focus share one highlight that
@@ -232,10 +231,9 @@
             <ComponentPreview code={DefaultSrc} fill>
                 <Default />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="icon-rail" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Icon rail</Typography.H3>
+        <DocsSubsection id="icon-rail" title="Icon rail">
             <Typography.Text variant="supporting">
                 With <Typography.InlineCode>collapsible="icon"</Typography.InlineCode>, the
                 collapsed panel keeps its icons. Labels stay available to screen readers, and the
@@ -248,10 +246,9 @@
             <ComponentPreview code={IconRailSrc} fill>
                 <IconRail />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="collapsible-groups" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Collapsible groups</Typography.H3>
+        <DocsSubsection id="collapsible-groups" title="Collapsible groups">
             <Typography.Text variant="supporting">
                 Add <Typography.InlineCode>collapsible</Typography.InlineCode> to
                 <Typography.InlineCode>Sidebar.Group</Typography.InlineCode>
@@ -262,10 +259,9 @@
             <ComponentPreview code={CollapsibleGroupsSrc} fill>
                 <CollapsibleGroups />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="badges-actions" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Badges and actions</Typography.H3>
+        <DocsSubsection id="badges-actions" title="Badges and actions">
             <Typography.Text variant="supporting">
                 <Typography.InlineCode>Sidebar.ItemBadge</Typography.InlineCode>
                 shows a trailing count.
@@ -277,10 +273,9 @@
             <ComponentPreview code={BadgesActionsSrc} fill>
                 <BadgesActions />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="nested" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Nested items</Typography.H3>
+        <DocsSubsection id="nested" title="Nested items">
             <Typography.Text variant="supporting">
                 Place a <Typography.InlineCode>Sidebar.Menu</Typography.InlineCode> inside a
                 <Typography.InlineCode>Sidebar.Item</Typography.InlineCode>
@@ -293,10 +288,9 @@
             <ComponentPreview code={NestedSrc} fill>
                 <Nested />
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="right-side" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Right side</Typography.H3>
+        <DocsSubsection id="right-side" title="Right side">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>side="right"</Typography.InlineCode> on
                 <Typography.InlineCode>Sidebar.Panel</Typography.InlineCode>. The panel moves to the
@@ -305,6 +299,6 @@
             <ComponentPreview code={RightSideSrc} fill>
                 <RightSide />
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

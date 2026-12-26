@@ -25,7 +25,7 @@ import {
     verificationCommands
 } from './commands';
 import { RunEventHub } from './event-hub';
-import { generateShowcase, type RegistryIndex } from './generator';
+import { generateShowcase, publicComponentsOf, type RegistryIndex } from './generator';
 import {
     artifactRoot,
     consumerRoot,
@@ -382,9 +382,7 @@ export class RunManager {
             if (!packageJson.exports?.['./components/*'] || !packageJson.exports?.['./ui.css']) {
                 throw new Error('Staged artifact is missing component or CSS subpath exports');
             }
-            const publicComponents = registry.components.filter(
-                (component) => component.visibility === 'public'
-            );
+            const publicComponents = publicComponentsOf(registry);
             await this.patchSnapshot({
                 version: packageJson.version,
                 componentCount: publicComponents.length

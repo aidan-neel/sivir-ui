@@ -18,7 +18,7 @@
     data-ui="command-results"
     aria-label="Command results"
     use:travelingHighlight
-    class="max-h-full overflow-y-auto overscroll-contain p-1 [scrollbar-gutter:stable]"
+    class="max-h-full overflow-y-auto overscroll-contain px-2 pt-2 pb-1.5"
 >
     {@render children?.()}
     {#if command.searchContent !== '' && command.results.length === 0}

@@ -87,10 +87,14 @@
         }
     }}
     onclick={activate}
-    class={cn(className, 'sivir-menu-item justify-start gap-2')}
+    class={cn(
+        className,
+        'sivir-menu-item h-auto min-h-9.5 justify-start gap-2 px-2.5 text-[length:var(--font-size-body)] [font-weight:var(--font-weight-label)]',
+        '[&_svg:not([class*=text-])]:text-foreground-muted [&_kbd]:border-transparent [&_kbd]:bg-transparent [&_kbd]:text-[length:var(--font-size-body)] [&_kbd]:[font-weight:var(--font-weight-body)]'
+    )}
     unstyled
 >
-    <div class="flex w-full items-center gap-2 text-left">
+    <div class="flex w-full items-center gap-3 text-left">
         {@render children?.()}
     </div>
 </Button>

@@ -6,8 +6,9 @@
     import { getQuestionContext } from './context.svelte';
 
     let {
-        label = 'Submit answer',
-        loadingLabel = 'Submitting...',
+        label = 'Send',
+        retryLabel = 'Try again',
+        loadingLabel = 'Sending',
         children,
         disabled = false,
         class: className,
@@ -19,6 +20,7 @@
 
     const context = getQuestionContext();
     const submitting = $derived(context.status === 'submitting');
+    const text = $derived(context.status === 'error' ? retryLabel : label);
     const faceClass =
         'col-start-1 row-start-1 flex items-center justify-center gap-1.5 transition-[opacity,translate,filter] [transition-duration:var(--motion-duration-swap)] ease-[var(--ease-out)] motion-reduce:transition-none';
     const restingFaceClass = 'translate-y-0 opacity-100 blur-[0]';
@@ -56,7 +58,7 @@
             {#if children}
                 {@render children()}
             {:else}
-                {label}
+                {text}
             {/if}
         </span>
         <span

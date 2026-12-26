@@ -6,8 +6,9 @@
     import { cubicOut } from 'svelte/easing';
     import type { TransitionConfig } from 'svelte/transition';
     import type { AttachmentListProps } from '.';
+    import Drop from './attachment-drop.svelte';
     import Item from './attachment-item.svelte';
-    import { getAttachmentContext } from './context.svelte';
+    import { findAttachmentContext, setAttachmentListContext } from './context.svelte';
 
     type Box = {
         height: number;
@@ -30,6 +31,8 @@
     };
 
     let {
+        files,
+        variant,
         label = 'Attachments',
         children,
         class: className,
@@ -37,13 +40,29 @@
         ...rest
     }: AttachmentListProps = $props();
 
-    const context = getAttachmentContext();
+    const MAX_DROP_CARDS = 3;
+    const context = findAttachmentContext();
+    const shown = $derived(files ?? context?.files ?? []);
+    const look = $derived(variant ?? context?.variant ?? 'tiles');
+    const dropCards = $derived.by(() => {
+        const drag = files === undefined ? context?.drag : undefined;
+
+        if (!drag) {
+            return 0;
+        }
+        if (look === 'tiles' || drag.rejection !== undefined) {
+            return 1;
+        }
+
+        return Math.min(Math.max(drag.count, 1), MAX_DROP_CARDS);
+    });
     const layoutEasing = 'cubic-bezier(0.33, 1, 0.68, 1)';
 
     let list = $state<HTMLUListElement>();
     let resize: Animation | undefined;
-    let empty = $state(untrack(() => context.files.length === 0));
-    let previous = untrack(() => context.files);
+    let empty = $state(untrack(() => shown.length === 0));
+    let previous = untrack(() => shown);
+    let previousDropCards = 0;
     let origin: DOMRect | undefined;
     let layoutDuration = 0;
     let placements = new WeakMap<Element, Placement>();
@@ -135,37 +154,10 @@
         node.style.overflow = '';
         node.style.overflowClipMargin = '';
         resize = undefined;
-        if (context.files.length === 0) {
+        if (shown.length === 0 && dropCards === 0) {
             node.hidden = true;
             empty = true;
         }
-    }
-
-    function flowsInline(node: HTMLElement) {
-        const parent = node.parentElement;
-
-        if (!parent?.matches('[data-ui="composer-form"]')) {
-            return false;
-        }
-
-        const style = getComputedStyle(parent);
-
-        return style.display.includes('flex') && style.flexDirection.startsWith('row');
-    }
-
-    function holdUntilEmpty(node: HTMLElement) {
-        const hold = node.animate([], {
-            duration: layoutDuration
-        });
-
-        resize = hold;
-        hold.finished
-            .then(() => {
-                if (resize === hold) {
-                    settle(node);
-                }
-            })
-            .catch(() => undefined);
     }
 
     function animateHeight(node: HTMLElement, from: Box, collapsing: boolean) {
@@ -173,15 +165,6 @@
 
         if (layoutDuration === 0 || typeof node.animate !== 'function') {
             settle(node);
-            return;
-        }
-
-        if (flowsInline(node)) {
-            if (collapsing) {
-                holdUntilEmpty(node);
-            } else {
-                settle(node);
-            }
             return;
         }
 
@@ -231,14 +214,16 @@
     }
 
     $effect.pre(() => {
-        const files = context.files;
-        const collapsing = files.length === 0;
+        const collapsing = shown.length === 0 && dropCards === 0;
         const node = untrack(() => list);
-        const added = files.some((file) => {
-            return !previous.includes(file);
-        });
+        const added =
+            dropCards > previousDropCards ||
+            shown.some((file) => {
+                return !previous.includes(file);
+            });
 
-        previous = files;
+        previous = shown;
+        previousDropCards = dropCards;
 
         if (!node) {
             return;
@@ -277,16 +262,24 @@
         };
     }
 
+    function slide(node: Element): TransitionConfig {
+        return {
+            duration: layoutDuration || getCssDuration(node, '--motion-duration-panel-in', 110),
+            easing: cubicOut,
+            css: (_t, u) => {
+                return `transform:translateY(${u * 100}%)`;
+            }
+        };
+    }
+
+    function enter(node: HTMLElement): TransitionConfig {
+        return look === 'tuck' ? slide(node) : panelIn(node);
+    }
+
     function leave(node: HTMLElement): TransitionConfig {
         const placement = placements.get(node);
-        const list = node.parentElement;
-        const holdsPlace = context.files.length === 0 && list !== null && flowsInline(list);
 
-        if (holdsPlace) {
-            node.dataset.holding = '';
-        }
-
-        if (placement && !holdsPlace) {
+        if (placement) {
             node.style.position = 'absolute';
             node.style.transform = '';
             node.style.left = `${placement.left}px`;
@@ -297,30 +290,53 @@
 
         node.inert = true;
 
-        return panelOut(node);
+        return look === 'tuck' ? slide(node) : panelOut(node);
     }
+
+    setAttachmentListContext({
+        get variant() {
+            return look;
+        }
+    });
+
+    const tiltClass =
+        '[&>li:nth-child(4n+1)]:[--attachment-tilt:-3deg] [&>li:nth-child(4n+2)]:[--attachment-tilt:1.5deg] [&>li:nth-child(4n+3)]:[--attachment-tilt:4deg] [&>li:nth-child(4n+4)]:[--attachment-tilt:-2deg]';
+    const messageTuckClass =
+        'in-data-[ui=message]:-mb-2 in-data-[ui=message]:h-25 in-data-[ui=message]:max-w-96 in-data-[ui=message]:gap-0 in-data-[ui=message]:px-4 in-data-[ui=message]:[&>li+li]:-ms-4 [&+[data-ui=message-content]]:min-w-40 [&:has(>li:nth-child(2))+[data-ui=message-content]]:min-w-68 [&:has(>li:nth-child(3))+[data-ui=message-content]]:min-w-[min(100%,calc(var(--spacing)*96))]';
 </script>
 
 <ul
     {...rest}
     bind:this={list}
     data-ui="attachment-list"
+    data-variant={look}
     data-state={empty ? 'empty' : 'populated'}
     aria-label={ariaLabel ?? label}
     hidden={empty}
     class={cn(
         className,
-        // token-lint-disable-next-line no-literal-length: minimum attachment card width
-        'relative grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] content-start gap-2 [&>li]:min-w-0 in-data-[ui=composer-form]:flex in-data-[ui=composer-form]:flex-none in-data-[ui=composer-form]:flex-wrap in-data-[ui=composer-form]:max-w-full in-data-[ui=composer-form]:gap-1.5 in-data-[ui=composer-form]:ps-3.5 in-data-[ui=composer-form]:pt-3 [&>li[data-holding]]:static!'
+        'relative flex min-w-0 max-w-full',
+        look === 'tuck'
+            ? [
+                  'h-18 items-start gap-2 px-6 pt-2.5 [clip-path:inset(calc(var(--spacing)*-20)_calc(var(--spacing)*-6)_0)] [&>li:hover]:z-1 [&>li:last-child]:shrink-0 [&>li:has([data-ui=attachment-status][data-state=error])]:shrink-0',
+                  tiltClass,
+                  messageTuckClass
+              ]
+            : 'flex-wrap content-start gap-2.5 in-data-[from=user]:justify-end in-data-[ui=composer-card]:px-2.5 in-data-[ui=composer-card]:pt-2.5 in-data-[ui=message]:gap-2'
     )}
 >
-    {#each context.files as file (file)}
-        <li animate:reflow in:panelIn out:leave>
+    {#each shown as file (file)}
+        <li animate:reflow in:enter out:leave class="relative min-w-0">
             {#if children}
                 {@render children(file)}
             {:else}
                 <Item {file} />
             {/if}
+        </li>
+    {/each}
+    {#each { length: dropCards } as _, index (index)}
+        <li aria-hidden="true" in:enter out:leave class="relative min-w-0">
+            <Drop />
         </li>
     {/each}
 </ul>

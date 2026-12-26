@@ -63,6 +63,10 @@ import {
 } from '../routes/docs/components/message/playground/playground';
 import { modalCode, modalDefaults } from '../routes/docs/components/modal/playground/playground';
 import {
+    modelSelectorCode,
+    modelSelectorDefaults
+} from '../routes/docs/components/model-selector/playground/playground';
+import {
     navigationMenuCode,
     navigationMenuDefaults
 } from '../routes/docs/components/navigation-menu/playground/playground';
@@ -169,6 +173,7 @@ export const playgroundHeroCode: Partial<Record<ComponentSlug, () => string>> = 
     input: () => inputCode(inputDefaults),
     message: () => messageCode(messageDefaults),
     modal: () => modalCode(modalDefaults),
+    'model-selector': () => modelSelectorCode(modelSelectorDefaults),
     'navigation-menu': () => navigationMenuCode(navigationMenuDefaults),
     pagination: () => paginationCode(paginationDefaults, PAGINATION_START_PAGE),
     popover: () => popoverCode(popoverDefaults),

@@ -24,11 +24,10 @@ export const button = tv({
             destructive:
                 'bg-error-soft text-[var(--color-error)] hover:bg-[color-mix(in_srgb,var(--color-error)_20%,transparent)] data-[state=open]:bg-[color-mix(in_srgb,var(--color-error)_20%,transparent)]',
             /**
-             * A clickable Panel: the same interaction as `outline` wearing Panel's
-             * concentric frame -- the semantic border outside and the inset surface
-             * ring inside read as Panel's double edge.
+             * A clickable Panel: the same interaction as `outline` with Panel's
+             * bordered surface.
              */
-            panel: 'border-[length:var(--border-size)] border-border bg-card text-[var(--color-button-foreground)] shadow-[var(--elevation-1)] ring-1 ring-inset ring-[color-mix(in_oklab,var(--color-border)_50%,transparent)] hover:bg-secondary data-[state=open]:bg-secondary focus-visible:shadow-[var(--focus-ring),var(--elevation-1)]'
+            panel: 'border-[length:var(--border-size)] border-border bg-card text-[var(--color-button-foreground)] shadow-[var(--elevation-1)] hover:bg-secondary data-[state=open]:bg-secondary focus-visible:shadow-[var(--focus-ring),var(--elevation-1)]'
         },
         size: {
             sm: 'h-[calc(var(--size-button-sm,var(--size-control-sm))-var(--size-hairline))] px-[calc(var(--padding-button-x,calc(var(--spacing)*3+var(--size-hairline)))-var(--size-hairline)*3/4)]',

@@ -3,26 +3,32 @@
 
     let {
         running = false,
-        open = false,
+        value = $bindable(),
+        onValueChange,
         callState = 'complete',
-        withDetails = false
+        count,
+        withDetail = false,
+        duration = 6
     }: {
         running?: boolean;
-        open?: boolean;
+        value?: string;
+        onValueChange?: (value: string | undefined) => void;
         callState?: Tool.ToolState;
-        withDetails?: boolean;
+        count?: number;
+        withDetail?: boolean;
+        duration?: number;
     } = $props();
 </script>
 
-<Tool.Root {running} {open} duration={6}>
-    <Tool.Trigger status="Checking the deployment" summary="Checked the deployment" />
-    <Tool.Content>
-        {#if withDetails}
-            <Tool.Call action="Ran" target="vercel inspect" state={callState}>
-                <Tool.Output>Ready</Tool.Output>
-            </Tool.Call>
-        {:else}
-            <Tool.Call action="Ran" target="vercel inspect" state={callState} />
-        {/if}
-    </Tool.Content>
+<Tool.Root {running} {duration} bind:value {onValueChange}>
+    <Tool.Strip>
+        <Tool.Call value="inspect" action="Ran" target="vercel inspect" state={callState} {count} />
+        <Tool.Call value="read" action="Read" target="vercel.json" />
+        <Tool.Time />
+    </Tool.Strip>
+    {#if withDetail}
+        <Tool.Detail value="inspect">
+            <Tool.Output>Ready</Tool.Output>
+        </Tool.Detail>
+    {/if}
 </Tool.Root>

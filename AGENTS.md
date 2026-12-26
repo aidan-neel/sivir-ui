@@ -95,11 +95,6 @@ absolutely required for the implementation.
 
 # Component Architecture
 
-Before creating or changing a component's exported names, confirm the proposed
-public API with the user. This includes component names, exported prop types,
-variants, subcomponents, hooks, and utility exports. Do not add or change an
-exported component API without that confirmation.
-
 Components must meet a high quality bar:
 
 - Define precise prop types that model the supported API, required and optional
@@ -111,7 +106,7 @@ Components must meet a high quality bar:
   when a non-obvious public contract or constraint cannot be expressed through
   naming and types.
 - Use semantic HTML, preserve native element behavior, and forward props and
-  refs only when the approved API requires them.
+  refs only when the public API requires them.
 - Favor clear, focused components with explicit state and predictable behavior
   over clever abstractions or convenience exports.
 - Sketch the composition before building: list the exported subparts and show

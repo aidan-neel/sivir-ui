@@ -1,10 +1,4 @@
-import {
-    menuPanelingOffCss,
-    parseTheme,
-    surfacePanelingOffCss,
-    THEME_VERSION,
-    type Theme
-} from './theme';
+import { parseTheme, THEME_VERSION, type Theme } from './theme';
 
 const isBrowser = typeof window !== 'undefined';
 const STORAGE_KEY = 'sivir-live-theme-css';
@@ -29,18 +23,6 @@ function getStyleTag() {
     return tag;
 }
 
-function revertPanelingCss(offCss: string) {
-    return offCss.replace(/^(\t[^:\n]+): .*;$/gm, '$1: revert-layer;');
-}
-
-function withPanelingRestored(css: string) {
-    const restored = [menuPanelingOffCss(), surfacePanelingOffCss()]
-        .filter((offCss) => !css.includes(offCss))
-        .map(revertPanelingCss);
-
-    return css + restored.join('');
-}
-
 export function applyLiveThemeCss(css: string) {
     if (!isBrowser) {
         return;
@@ -49,10 +31,8 @@ export function applyLiveThemeCss(css: string) {
     if (!tag) {
         return;
     }
-    const liveCss = withPanelingRestored(css);
-
-    tag.textContent = liveCss;
-    localStorage.setItem(STORAGE_KEY, liveCss);
+    tag.textContent = css;
+    localStorage.setItem(STORAGE_KEY, css);
 }
 
 export function hydrateLiveThemeCss() {

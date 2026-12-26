@@ -2,9 +2,10 @@
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
-    import DocsPager from '#lib/components/docs/docs-pager.svelte';
     import {
         ComponentPreview,
+        DocsSection,
+        DocsSubsection,
         InstallCommand,
         PreviewOptions,
         PropGroup,
@@ -64,40 +65,33 @@
     <meta name="description" content={meta.summary} />
 </svelte:head>
 
-<div data-docs-page class="flex flex-col gap-10">
-    <!-- ─── Header ────────────────────────────────────────────────── -->
-    <header class="flex items-start justify-between gap-4">
-        <div>
+<div data-docs-page class="flex flex-col gap-16">
+    <div class="flex flex-col gap-8">
+        <header>
             <Typography.H1>{meta.title}</Typography.H1>
-            <Typography.Text variant="lead" class="mt-2 max-w-2xl">
+            <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
                 The native checkbox sits inside a label, so clicking the text toggles it. The
                 primary variant draws a bordered row that tints when checked.
             </Typography.Text>
-        </div>
-        <DocsPager />
-    </header>
+        </header>
 
-    <!-- ─── Hero Example ──────────────────────────────────────────── -->
-    <section id="hero" class="scroll-mt-20 flex flex-col gap-4">
-        <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
-            <Hero
-                variant={settings.variant}
-                bind:checked={settings.checked}
-                description={settings.description}
-                disabled={settings.disabled}
-            />
-        </ComponentPreview>
-    </section>
+        <section id="hero" class="scroll-mt-20">
+            <ComponentPreview code={heroCode} controls={heroControls} props={heroProps} {changed}>
+                <Hero
+                    variant={settings.variant}
+                    bind:checked={settings.checked}
+                    description={settings.description}
+                    disabled={settings.disabled}
+                />
+            </ComponentPreview>
+        </section>
+    </div>
 
-    <!-- ─── Installation ──────────────────────────────────────────── -->
-    <section id="installation" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Installation</Typography.H2>
-        <InstallCommand command={meta.install.cli} />
-    </section>
+    <DocsSection id="installation" title="Installation">
+        <InstallCommand slug={meta.slug} />
+    </DocsSection>
 
-    <!-- ─── Usage ─────────────────────────────────────────────────── -->
-    <section id="usage" class="scroll-mt-20 flex flex-col gap-4">
-        <Typography.H2 class="docs-section-heading">Usage</Typography.H2>
+    <DocsSection id="usage" title="Usage">
         <Typography.Text variant="supporting">
             Bind <Typography.InlineCode>checked</Typography.InlineCode>, or pass
             <Typography.InlineCode>onCheckedChange</Typography.InlineCode>
@@ -106,14 +100,10 @@
             renders only when <Typography.InlineCode>label</Typography.InlineCode> is set.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
-    </section>
+    </DocsSection>
 
-    <!-- ─── Examples ──────────────────────────────────────────────── -->
-    <section id="examples" class="scroll-mt-20 flex flex-col gap-10">
-        <Typography.H2 class="docs-section-heading">Examples</Typography.H2>
-
-        <div id="preferences" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Notification preferences</Typography.H3>
+    <DocsSection id="examples" title="Examples">
+        <DocsSubsection id="preferences" title="Notification preferences">
             <Typography.Text variant="supporting">
                 Add a <Typography.InlineCode>description</Typography.InlineCode> under each label
                 for extra context.
@@ -123,10 +113,9 @@
                     <WithDescription />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="permissions" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Disabled by policy</Typography.H3>
+        <DocsSubsection id="permissions" title="Disabled by policy">
             <Typography.Text variant="supporting">
                 Set <Typography.InlineCode>disabled</Typography.InlineCode> to lock a choice while
                 keeping its state visible.
@@ -136,10 +125,9 @@
                     <Disabled />
                 </div>
             </ComponentPreview>
-        </div>
+        </DocsSubsection>
 
-        <div id="controlled" class="scroll-mt-20 flex flex-col gap-3">
-            <Typography.H3 class="docs-subsection-heading">Controlled state</Typography.H3>
+        <DocsSubsection id="controlled" title="Controlled state">
             <Typography.Text variant="supporting">
                 Bind <Typography.InlineCode>checked</Typography.InlineCode> to reflect the state
                 elsewhere in your interface.
@@ -149,6 +137,6 @@
                     <Checked />
                 </div>
             </ComponentPreview>
-        </div>
-    </section>
+        </DocsSubsection>
+    </DocsSection>
 </div>

@@ -1,0 +1,40 @@
+- Studio is redesigned around a dock at the bottom of the screen, and it works on phones. Theme, Color, Type, Shape and Motion each open a drawer above it, and clicking the page closes it.
+- The Studio preview fills the full width of the screen. Cards grew from 14 to 31 examples.
+- Studio previews a theme on a sample CRM, which replaces Ledger. It has a sales overview with a chart, a deals table with filters and bulk actions, and a record panel with notes.
+- Studio shows every preset as a live thumbnail. Switching presets, resetting, and loading a theme apply straight away, and Undo brings your edits back.
+- Search in Studio finds any theme token by name or by the component that uses it. Press ⇧⌘K to open it.
+- Motion in Studio plays menus, modals and controls with your timing as you change it.
+- Composer is redesigned. The input is a single bordered card with a square send button, and settings such as the model and branch sit in a quiet row under it.
+- `Composer.Shelf` shows queued messages on top of the input, with controls on each row.
+- `Composer.Menu` suggests files, skills, or anything else as you type `@`, `/`, or your own trigger, with full keyboard support.
+- `Composer.Input` takes a `mentions` list and shows matching text as tinted chips.
+- Tool is redesigned. Each finished step is an icon tile that names itself on hover and widens when selected, with its diff or output opening below.
+- `Tool.Call` has an `approval` state and a `count` for repeated steps. `Tool.Actions` holds the Allow and Deny buttons, and `Tool.Time` shows the elapsed time.
+- `DropdownMenu.Root` takes a `placement`, so a menu can open upward or align to either edge of its trigger.
+- Model Selector is a new component for choosing an AI model. It has search, provider filters, and favorites, and a card beside the list shows the highlighted model's details and sets its effort.
+- `Composer.Voice` shows dictation in the composer: a live waveform, a timer, and the words as they are heard. Enter finishes and Escape cancels.
+- `Composer.Context` shows how full the model's context is and can compact it. It is a ring by default, and `variant="edge"` fills the card's bottom border instead.
+- Response Stream now reveals whole words and fades the newest ones in, with a soft bar before the first word. Its weight now follows the theme's body text, and `onComplete` fires as soon as the last word appears.
+- `Conversation.Rail` marks each of your prompts beside the transcript. Point at a mark to preview the prompt and its reply, and click to go there.
+- `Conversation.ScrollButton` now has a visible label, and its `reply` snippet can announce a reply that finishes while you are scrolled up.
+- The Conversation transcript fades at its top and bottom edges, and `Conversation.Empty` can hold a Composer.
+- `Message.Signature` ends the latest reply with who wrote it, when, and its actions. While the reply streams it shows the current step, and after an error it can offer a way to continue.
+- `Message.Editor` edits a sent message in place, and `Message.Icon` adds an icon to a system note.
+- Attachment shows each file as a tile with its real content: the image, the first lines of a text file, or the rows of a CSV. While a file uploads, a cover lifts off the tile and the percentage takes the place of the name.
+- `variant="tuck"` on `Attachment.Root` or `Attachment.List` slides the files behind the top edge of the composer or the sent message, like papers in a folder.
+- `Attachment.Item` takes `onRetry`, which adds a retry button to a failed file. Dragging files over the page shows a tile where they will land.
+- `Attachment.List` takes `files` directly, so a sent message can show its files without an `Attachment.Root`.
+- Question is redesigned to take the composer's place while the agent waits. Options are full-width rows with number keys, and the question, its answers and its buttons share one card.
+- `Question.Other` adds a row for typing a different answer, and `Question.Progress` shows how many questions are left.
+- `Question.Answers` lists what was chosen, for the message that replaces the question.
+- Escape presses `Question.Cancel`, and focus follows to the next question when the step changes.
+- Reasoning is one line. While the model thinks, each new thought rolls up into place beside its name, with the elapsed time at the end of the row.
+- `Reasoning.Trigger` takes `name` and `avatar` for who is thinking, and an `action` snippet for a button at the end of the row.
+- `stopped` on `Reasoning.Root` marks thinking that was cut short. The label then says how long it ran.
+- Source underlines the words a page supports with `Source.Claim`, followed by the site's icon. Pointing at the claim opens a card with the page and the passages it came from.
+- `Source.Quote` highlights a passage in the card, and `Source.Pager` steps through several pages for one claim. The arrow keys do the same from the keyboard.
+- New Blocks section in the docs: screens and sections you add with the CLI and edit as source, each with a live preview at desktop and mobile widths.
+- New Login block: `sivir add login` copies a sign-in page with Google and GitHub, email and password, field errors, and a pending state.
+- New Thread block: `sivir add thread` copies a question and answer with a live reasoning trace, sources, streamed text whose claims link to the quoted passages, and an error state.
+- New Agent block: `sivir add agent` copies a coding agent's run, with its plan, each search, read, edit and command, diffs and output, a streamed report, and the changed files.
+- `sivir list` shows blocks in their own section.

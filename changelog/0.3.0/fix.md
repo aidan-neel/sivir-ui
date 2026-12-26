@@ -11,7 +11,6 @@
 - Give Code Block and File Diff the GitHub syntax palette (light in light mode, dark in dark mode) instead of monochrome gray, so highlighted code reads against the card in both themes. The docs code previews follow the same palette.
 - Fix the Code Block docs examples rendering bare and width-capped outside the preview card: they render inside the standard preview box again and stretch full width.
 - Let Code Block and File Diff skip the built-in token colors with `theme="custom"`, so any `highlight.js/styles/*` theme stylesheet can paint the tokens instead.
-- Remove the docs site's dead syntax highlighters: the unreferenced Shiki setup with its custom light/dark themes, the regex `tok-*` highlighter nothing rendered, and the `shiki` dependency.
 - Animate the CopyButton icon morph's rotate and scale instead of snapping them: Tailwind v4 drives those as their own properties, so they now join transform and opacity in the transition. Code Block and File Diff copy buttons pick this up automatically.
 - Document Code Block custom themes with two live examples: a `theme="custom"` block painted by stock-style `hljs-*` rules, and a built-in-palette block recolored through `--code-block-token-*` variables on a wrapper.
 - Render the Code Block header for single-snippet blocks with the default `copy="actionbar"`: the copy button no longer silently disappears when there are no language tabs or custom actions.

@@ -1,12 +1,21 @@
 <script lang="ts">
     import type { Snippet } from 'svelte';
+    import PageOutline from '#lib/components/docs/shell/page-outline.svelte';
 
     const { children }: { children: Snippet } = $props();
+
+    let article = $state<HTMLElement>();
 </script>
 
 <div
-    class="mx-auto flex min-h-[calc(100svh-6.5rem)] w-full max-w-[960px] flex-col px-3 pt-8 sm:px-8 lg:px-10 lg:pt-10"
+    class="mx-auto flex w-full max-w-[760px] gap-[88px] px-3 pt-7 pb-32 sm:px-8 xl:box-content xl:max-w-[1028px]"
 >
-    {@render children?.()}
-    <div class="h-32 shrink-0" aria-hidden="true"></div>
+    <div bind:this={article} class="flex min-w-0 flex-1 flex-col">
+        {@render children?.()}
+    </div>
+    <div
+        class="sticky top-7 hidden max-h-[calc(100dvh-7rem)] w-[180px] shrink-0 self-start overflow-y-auto pt-1.5 xl:block"
+    >
+        <PageOutline {article} />
+    </div>
 </div>

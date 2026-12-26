@@ -1,49 +1,53 @@
 <script lang="ts">
     import FileText from '@lucide/svelte/icons/file-text';
+    import Pencil from '@lucide/svelte/icons/pencil';
     import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
     import Search from '@lucide/svelte/icons/search';
     import Terminal from '@lucide/svelte/icons/terminal';
     import { Button } from '@sivir-ui/svelte/components/button';
-    import { Spinner } from '@sivir-ui/svelte/components/spinner';
     import * as Tool from '@sivir-ui/svelte/components/tool';
     import { onDestroy, onMount } from 'svelte';
 
     type Step = {
         id: string;
-        status: string;
         liveAction: string;
         doneAction: string;
         target: string;
-        kind: 'search' | 'read' | 'run';
+        icon: typeof Search;
         ms: number;
     };
 
     const steps: Step[] = [
         {
             id: 'search',
-            status: 'Searching the codebase',
             liveAction: 'Searching',
             doneAction: 'Searched',
             target: 'refund_status',
-            kind: 'search',
-            ms: 1200
+            icon: Search,
+            ms: 1300
         },
         {
             id: 'read',
-            status: 'Reading 1 file',
             liveAction: 'Reading',
             doneAction: 'Read',
             target: 'src/billing/refunds.ts',
-            kind: 'read',
-            ms: 900
+            icon: FileText,
+            ms: 1100
+        },
+        {
+            id: 'edit',
+            liveAction: 'Editing',
+            doneAction: 'Edited',
+            target: 'src/billing/refunds.ts',
+            icon: Pencil,
+            ms: 1400
         },
         {
             id: 'test',
-            status: 'Running tests',
             liveAction: 'Running',
             doneAction: 'Ran',
             target: 'bun test refunds',
-            kind: 'run',
+            icon: Terminal,
             ms: 2100
         }
     ];
@@ -53,7 +57,6 @@
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const running = $derived(finished < steps.length);
-    const status = $derived(steps[Math.min(started, steps.length) - 1]?.status ?? 'Working');
 
     function next() {
         if (started > finished) {
@@ -83,10 +86,9 @@
     });
 </script>
 
-<div class="flex flex-col items-start gap-4">
-    <Tool.Root {running} class="w-full">
-        <Tool.Trigger {status} summary="Searched once, read 1 file, ran tests" />
-        <Tool.Content>
+<div class="flex w-full max-w-xl flex-col items-start gap-4">
+    <Tool.Root {running} class="min-h-8">
+        <Tool.Strip>
             {#each steps.slice(0, started) as step, index (step.id)}
                 {@const live = index >= finished}
                 <Tool.Call
@@ -95,19 +97,12 @@
                     state={live ? 'running' : 'complete'}
                 >
                     {#snippet icon()}
-                        {#if live}
-                            <Spinner size={14} aria-hidden="true" />
-                        {:else if step.kind === 'search'}
-                            <Search />
-                        {:else if step.kind === 'read'}
-                            <FileText />
-                        {:else}
-                            <Terminal />
-                        {/if}
+                        <step.icon />
                     {/snippet}
                 </Tool.Call>
             {/each}
-        </Tool.Content>
+            <Tool.Time />
+        </Tool.Strip>
     </Tool.Root>
     <Button variant="outline" size="sm" disabled={running} onclick={replay}>
         <RotateCcw aria-hidden="true" />

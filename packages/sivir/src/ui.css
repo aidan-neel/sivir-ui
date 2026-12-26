@@ -358,68 +358,32 @@
         background-color: color-mix(in oklab, var(--color-foreground) 8%, transparent);
     }
 
-    /* Card concentric frame: hairline border + foreground-tinted fill. */
-    .sivir-card-frame {
-        padding: calc(var(--spacing) * 0.5);
-        border: var(--border-size) solid var(--color-border);
-        border-radius: var(--radius-lg);
-        background-color: color-mix(in oklab, var(--color-foreground) 3%, var(--color-card));
-    }
-
-    .sivir-card-frame:where(.dark, .dark *) {
-        border-color: color-mix(in oklab, var(--color-border) 40%, transparent);
-    }
-
-    /* Inset surface for the frame above. Radius is the frame radius minus the
-	   2px frame inset so the corners stay concentric. Bring your own padding. */
-    .sivir-card-surface {
-        border-radius: calc(var(--radius-lg) - var(--size-hairline));
-        background-color: var(--color-card);
-        box-shadow:
-            var(--elevation-1),
-            0 0 0 1px color-mix(in oklab, var(--color-border) 50%, transparent);
-    }
-
-    /* Modal/CodeBlock inset frame. Inner radius = outer − border − inset. */
+    /* Every container is one surface with one hairline. Inner surfaces add no edge of their own. */
+    .sivir-card-frame,
     .sivir-modal-frame,
     .sivir-inset-frame {
-        --sivir-modal-inset: var(--spacing);
-        gap: var(--sivir-modal-inset);
-        padding: var(--sivir-modal-inset);
         border: var(--border-size) solid var(--color-border);
         border-radius: var(--radius-xl);
-        background-color: color-mix(in oklab, var(--color-secondary) 97%, white);
-    }
-
-    .sivir-inset-frame:where(.dark, .dark *) {
-        background-color: color-mix(in oklab, var(--color-background) 97%, white);
-    }
-
-    .sivir-modal-frame:where(.dark, .dark *) {
-        background-color: color-mix(in oklab, var(--color-background) 97%, white);
-    }
-
-    .sivir-modal-frame > [data-ui='modal-surface'] {
-        border: 0;
-        border-radius: calc(
-            var(--radius-xl) -
-            var(--border-size) -
-            var(--sivir-modal-inset, var(--spacing))
-        );
         background-color: var(--color-card);
     }
 
+    .sivir-card-frame {
+        border-radius: var(--radius-lg);
+    }
+
+    .sivir-modal-frame > [data-ui='modal-surface'],
+    .sivir-card-surface,
     .sivir-inset-surface {
-        border-radius: calc(
-            var(--radius-xl) -
-            var(--border-size) -
-            var(--sivir-modal-inset, var(--spacing))
-        );
+        border-radius: calc(var(--radius-xl) - var(--border-size));
         background-color: var(--color-card);
     }
 
-    .sivir-modal-frame:where(.dark, .dark *) > [data-ui='modal-surface'] {
-        background-color: var(--color-card);
+    .sivir-card-surface {
+        border-radius: calc(var(--radius-lg) - var(--border-size));
+    }
+
+    .sivir-inset-frame .sivir-inset-surface {
+        border-radius: 0;
     }
 
     /* The single shared tooltip bubble and its off-screen width twin, both built
