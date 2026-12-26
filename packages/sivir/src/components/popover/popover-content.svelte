@@ -165,6 +165,25 @@
         };
     });
 
+    function isOverTrigger(event: PointerEvent) {
+        const rect = popoverState.buttonRef?.getBoundingClientRect();
+        if (!rect) {
+            return false;
+        }
+        return (
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom
+        );
+    }
+
+    /**
+     * A trigger inside an ancestor stacking context sits under the dismiss layer,
+     * so presses on it land on the layer. Closing on `pointerdown` would remove
+     * the layer and let the same gesture's `click` reach the trigger and reopen
+     * the panel, so those presses close on `click` instead.
+     */
     $effect(() => {
         if (!popoverState.open || !allowClickOutside || !popover) {
             return;
@@ -174,7 +193,8 @@
             () => {
                 popoverState.open = false;
             },
-            popoverState.buttonRef ? [popoverState.buttonRef] : []
+            popoverState.buttonRef ? [popoverState.buttonRef] : [],
+            isOverTrigger
         );
         return outside.destroy;
     });
