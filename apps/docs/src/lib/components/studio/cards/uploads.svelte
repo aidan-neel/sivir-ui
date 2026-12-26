@@ -9,7 +9,14 @@
         error?: string;
     };
 
-    const uploads: Record<string, Upload> = {
+    const FORECAST = `region,plan,actual
+North,420,436
+South,310,298
+East,275,301
+West,390,388
+Online,860,912`;
+
+    let uploads = $state<Record<string, Upload>>({
         'brand-guidelines.pdf': {
             status: 'complete'
         },
@@ -18,19 +25,18 @@
             progress: 64
         },
         'site-recording.mp4': {
-            status: 'error',
-            error: 'Connection lost'
+            status: 'error'
         }
-    };
+    });
 
     let files = $state<File[]>([
-        sampleFile('brand-guidelines.pdf', 'application/pdf', 482_000),
-        sampleFile('q3-forecast.csv', 'text/csv', 96_000),
-        sampleFile('site-recording.mp4', 'video/mp4', 1_240_000)
+        new File([], 'brand-guidelines.pdf', { type: 'application/pdf' }),
+        new File([FORECAST], 'q3-forecast.csv', { type: 'text/csv' }),
+        new File([], 'site-recording.mp4', { type: 'video/mp4' })
     ]);
 
-    function sampleFile(name: string, type: string, size: number) {
-        return new File([new Uint8Array(size)], name, { type });
+    function retry(file: File) {
+        uploads[file.name] = { status: 'complete' };
     }
 </script>
 
@@ -40,7 +46,7 @@
     </Card.Header>
     <Card.Content>
         <Attachment.Root bind:files class="flex flex-col gap-3">
-            <Attachment.List class="grid-cols-1">
+            <Attachment.List>
                 {#snippet children(file)}
                     {@const upload = uploads[file.name]}
                     <Attachment.Item
@@ -48,6 +54,7 @@
                         status={upload?.status}
                         progress={upload?.progress}
                         error={upload?.error}
+                        onRetry={retry}
                     />
                 {/snippet}
             </Attachment.List>

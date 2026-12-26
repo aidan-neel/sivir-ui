@@ -3,40 +3,37 @@
 
     const sources = [
         {
-            domain: 'developer.mozilla.org',
-            href: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame',
-            icon: '/favicons/developer.mozilla.org.png',
-            title: 'Window: requestAnimationFrame() method',
-            description:
-                'Schedules work right before the next repaint, the standard way to run smooth, frame-synced animation.'
+            domain: 'nngroup.com',
+            href: 'https://www.nngroup.com/articles/modal-nonmodal-dialog/',
+            icon: '/favicons/nngroup.com.png',
+            title: 'Modal & Nonmodal Dialogs: When (& When Not) to Use Them',
+            quote: 'Modal dialogs interrupt users and demand an action.'
         },
         {
-            domain: 'web.dev',
-            href: 'https://web.dev/articles/optimize-inp',
-            icon: '/favicons/web.dev.png',
-            title: 'Optimize Interaction to Next Paint',
-            description:
-                'Keeping the main thread free so the page answers clicks, taps and typing quickly.'
+            domain: 'w3.org',
+            href: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/',
+            icon: '/favicons/w3.org.png',
+            title: 'Dialog (Modal) Pattern',
+            quote: 'Windows under a modal dialog are inert. That is, users cannot interact with content outside an active dialog window.'
         }
     ];
-
-    const [first] = sources;
 </script>
 
 <p class="m-0 leading-body text-foreground">
-    Drive the motion from the browser’s frame loop so the indicator and the text stay smooth without
-    blocking input.
-    <Source.Root href={first.href} count={sources.length}>
-        <Source.Icon src={first.icon} fallback={first.domain} />
-        <Source.Label>MDN</Source.Label>
-        <Source.Count />
+    <Source.Root href={sources[0].href}>
+        <Source.Claim>A modal dialog takes over until it is closed</Source.Claim>.
+        {#each sources as source (source.href)}
+            <Source.Icon src={source.icon} />
+            {' '}
+        {/each}
         <Source.Content>
+            <Source.Pager />
             {#each sources as source (source.href)}
                 <Source.Item href={source.href}>
-                    <Source.Icon src={source.icon} fallback={source.domain} />
+                    <Source.Icon src={source.icon} />
                     <Source.Label>{source.domain}</Source.Label>
                     <Source.Title>{source.title}</Source.Title>
-                    <Source.Description>{source.description}</Source.Description>
+                    <Source.Quote>{source.quote}</Source.Quote>
                 </Source.Item>
             {/each}
         </Source.Content>

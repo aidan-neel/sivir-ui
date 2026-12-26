@@ -8,23 +8,47 @@
         DocsSubsection,
         InstallCommand,
         PropGroup,
+        PropRow,
+        PropSegmented,
         PropSwitch
     } from '#lib/components/docs/index.js';
 
     import Hero from './examples/hero.svelte';
+    import InMessage from './examples/message.svelte';
+    import InMessageSrc from './examples/message.svelte?raw';
     import Sources from './examples/sources.svelte';
     import SourcesSrc from './examples/sources.svelte?raw';
+    import Stopped from './examples/stopped.svelte';
+    import StoppedSrc from './examples/stopped.svelte?raw';
     import Streaming from './examples/streaming.svelte';
     import StreamingSrc from './examples/streaming.svelte?raw';
     import {
         changedReasoningProps,
         type ReasoningSettings,
+        type ReasoningState,
         reasoningCode,
-        reasoningDefaults,
-        reasoningSummary
+        reasoningDefaults
     } from './playground/playground';
 
     const meta = getComponentDocMeta('reasoning');
+
+    const stateOptions: {
+        value: ReasoningState;
+        label: string;
+    }[] = [
+        {
+            value: 'thinking',
+            label: 'Thinking'
+        },
+        {
+            value: 'done',
+            label: 'Done'
+        },
+        {
+            value: 'stopped',
+            label: 'Stopped'
+        }
+    ];
 
     let settings = $state<ReasoningSettings>({
         ...reasoningDefaults
@@ -38,14 +62,42 @@
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
 
     let streaming = $state(true);
+    let thought = $state('Checking whether codes can stack');
 <\/script>
 
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
 <Reasoning.Root {streaming}>
-    <Reasoning.Trigger status="Reading the release history" />
+    <Reasoning.Trigger name="Ada" {avatar} status={thought} />
     <Reasoning.Content>
-        <p>Compared the incident timestamp with the last five deployments.</p>
+        <p>Checkout accepts one code, so a second one replaces the first.</p>
     </Reasoning.Content>
 </Reasoning.Root>`;
+
+    const messageCode = `<script lang="ts">
+    import * as Message from '@sivir-ui/svelte/components/message';
+    import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
+
+    let thinking = $state(true);
+    let thought = $state('Checking whether codes can stack');
+<\/script>
+
+<Message.Root from="assistant" status={thinking ? 'streaming' : 'idle'}>
+    {#if !thinking}
+        <Message.Content>
+            <Reasoning.Root duration={12}>
+                <Reasoning.Trigger />
+                <Reasoning.Content>
+                    <p>Checkout accepts one code, so a second one replaces the first.</p>
+                </Reasoning.Content>
+            </Reasoning.Root>
+            <p>The merge keeps the code that saves more.</p>
+        </Message.Content>
+    {/if}
+    <Message.Signature name="Ada" status={thinking ? thought : undefined} />
+</Message.Root>`;
 
     const stepsCode = `<script lang="ts">
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
@@ -101,12 +153,19 @@
 </script>
 
 {#snippet heroProps()}
-    <PropGroup title="State">
-        <PropSwitch label="Streaming" bind:checked={settings.streaming} />
+    <PropGroup title="Root">
+        <PropRow label="State">
+            <PropSegmented
+                label="State"
+                size="sm"
+                options={stateOptions}
+                bind:value={settings.state}
+            />
+        </PropRow>
     </PropGroup>
     <PropGroup title="Trigger">
+        <PropSwitch label="Name and avatar" bind:checked={settings.identity} />
         <PropSwitch label="Summary" bind:checked={settings.summary} />
-        <PropSwitch label="Orb" bind:checked={settings.orb} />
     </PropGroup>
 {/snippet}
 
@@ -120,20 +179,15 @@
         <header>
             <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
-                While the model works, the trigger names the current step, counts the seconds, and
-                opens the trace. When it finishes, the label settles into a short summary like
-                Worked for 6s, and the trail stays one tap away.
+                One line shows what the model is thinking right now, and each thought rolls into the
+                next. When it finishes, the line says how long it took and opens to the full trace.
             </Typography.Text>
         </header>
 
         <section id="hero" class="scroll-mt-20">
             <ComponentPreview code={heroCode} props={heroProps} {changed}>
                 <div class="w-full max-w-xl">
-                    <Hero
-                        streaming={settings.streaming}
-                        summary={settings.summary ? reasoningSummary : undefined}
-                        orb={settings.orb}
-                    />
+                    <Hero bind:settings />
                 </div>
             </ComponentPreview>
         </section>
@@ -146,22 +200,29 @@
     <DocsSection id="usage" title="Usage">
         <DocsSubsection id="usage-live-reasoning" title="Live reasoning">
             <Typography.Text variant="supporting">
-                Set <Typography.InlineCode>streaming</Typography.InlineCode> on
+                Turn on <Typography.InlineCode>streaming</Typography.InlineCode> on
                 <Typography.InlineCode>Root</Typography.InlineCode>
-                while the model works. The trace opens and the elapsed seconds count up. Pass the
-                current activity as
+                while the model thinks, and pass each new thought as
                 <Typography.InlineCode>status</Typography.InlineCode>
                 on
-                <Typography.InlineCode>Trigger</Typography.InlineCode>; it defaults to Thinking.
-                When
-                <Typography.InlineCode>streaming</Typography.InlineCode>
-                turns off, the trace stays as it is and the trigger reads Worked for and the elapsed
-                time, or your
-                <Typography.InlineCode>summary</Typography.InlineCode>. Bind
+                <Typography.InlineCode>Trigger</Typography.InlineCode>. The seconds count up at the
+                end of the row. When streaming ends, the line reads Thought for 12s, or your
+                <Typography.InlineCode>summary</Typography.InlineCode>. The trace stays closed until
+                someone opens it. Start with
                 <Typography.InlineCode>open</Typography.InlineCode>
-                to control visibility yourself.
+                to show it as it arrives.
             </Typography.Text>
             <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
+        </DocsSubsection>
+
+        <DocsSubsection id="usage-message" title="In a message">
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>Message.Signature</Typography.InlineCode>
+                already shows who is replying, so let it carry the current thought too. Add
+                <Typography.InlineCode>Reasoning</Typography.InlineCode>
+                without a name above the answer once thinking ends.
+            </Typography.Text>
+            <CodeBlock code={messageCode} lang="svelte" copy="overlay" />
         </DocsSubsection>
 
         <DocsSubsection id="usage-steps" title="Steps">
@@ -185,9 +246,8 @@
 
         <DocsSubsection id="usage-trigger-icon" title="Trigger icon">
             <Typography.Text variant="supporting">
-                The trigger shows no icon by default. Pass an
-                <Typography.InlineCode>icon</Typography.InlineCode>
-                snippet to render one before the label. It receives the trigger state, so
+                Pass an <Typography.InlineCode>icon</Typography.InlineCode> snippet to show
+                something before the label. It receives the trigger state, so
                 <Typography.InlineCode>Orb</Typography.InlineCode>
                 can fill while
                 <Typography.InlineCode>streaming</Typography.InlineCode>
@@ -211,9 +271,34 @@
     </DocsSection>
 
     <DocsSection id="examples" title="Examples">
-        <DocsSubsection id="live-reasoning" title="Live reasoning">
+        <DocsSubsection id="in-a-message" title="In a message">
             <Typography.Text variant="supporting">
-                Add steps as the model works and switch the trigger's status to match each one.
+                The signature shows each thought, then the finished reasoning moves above the
+                answer.
+            </Typography.Text>
+            <ComponentPreview code={InMessageSrc}>
+                <div class="w-full max-w-xl">
+                    <InMessage />
+                </div>
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="stopped" title="Stopped">
+            <Typography.Text variant="supporting">
+                Set <Typography.InlineCode>stopped</Typography.InlineCode> when thinking was cut
+                short, and offer a way to run it again in
+                <Typography.InlineCode>action</Typography.InlineCode>.
+            </Typography.Text>
+            <ComponentPreview code={StoppedSrc}>
+                <div class="w-full max-w-xl">
+                    <Stopped />
+                </div>
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="live-steps" title="Live steps">
+            <Typography.Text variant="supporting">
+                Start open and add a step for each thought when people want to follow along.
             </Typography.Text>
             <ComponentPreview code={StreamingSrc}>
                 <div class="w-full max-w-xl">
@@ -224,7 +309,7 @@
 
         <DocsSubsection id="searched-sources" title="Searched sources">
             <Typography.Text variant="supporting">
-                Put source chips inside a collapsible step so the trail stays short.
+                List the sources inside a collapsible step so the trail stays short.
             </Typography.Text>
             <ComponentPreview code={SourcesSrc}>
                 <div class="w-full max-w-xl">

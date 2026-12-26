@@ -1,14 +1,12 @@
 <script lang="ts">
-    import CircleAlert from '@lucide/svelte/icons/circle-alert';
-    import Paperclip from '@lucide/svelte/icons/paperclip';
-    import { overlayIn, overlayOut, panelIn } from '@sivir-ui/svelte/transition';
     import { cn } from '@sivir-ui/svelte/utils';
     import type { AttachmentProps, AttachmentRejection } from '.';
-    import { setAttachmentContext } from './context.svelte';
+    import { type AttachmentDrag, setAttachmentContext } from './context.svelte';
     import { formatBytes } from './format';
 
     let {
         files = $bindable([]),
+        variant = 'tiles',
         accept,
         multiple = true,
         maxFiles,
@@ -28,8 +26,7 @@
 
     let input: HTMLInputElement | undefined;
     let dragDepth = 0;
-    let dragging = $state(false);
-    let dragRejection = $state<string | undefined>();
+    let drag = $state.raw<AttachmentDrag>();
     let announcement = $state('');
 
     const limit = $derived(Math.max(0, Math.min(multiple ? Infinity : 1, maxFiles ?? Infinity)));
@@ -171,10 +168,20 @@
         return known && !matched ? typeReason() : undefined;
     }
 
+    function startDrag(transfer: DataTransfer | null) {
+        const items = Array.from(transfer?.items ?? []).filter((item) => {
+            return item.kind === 'file';
+        });
+
+        drag = {
+            count: items.length,
+            rejection: previewRejection(transfer)
+        };
+    }
+
     function endDrag() {
         dragDepth = 0;
-        dragging = false;
-        dragRejection = undefined;
+        drag = undefined;
     }
 
     setAttachmentContext({
@@ -186,6 +193,12 @@
         },
         get disabled() {
             return disabled;
+        },
+        get variant() {
+            return variant;
+        },
+        get drag() {
+            return drag;
         },
         open() {
             if (!disabled) {
@@ -201,17 +214,15 @@
             announcement = `${file.name} removed.`;
         }
     });
-    const dropOverlayClass =
-        // token-lint-disable-next-line no-literal-length: drop-zone dashed stroke
-        'pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-[var(--radius-lg)] border-[1.5px] border-dashed border-[color-mix(in_srgb,var(--color-primary)_55%,transparent)] bg-[color-mix(in_srgb,var(--color-primary)_6%,var(--color-card))] px-3 text-primary data-[state=invalid]:border-[color-mix(in_srgb,var(--color-error)_55%,transparent)] data-[state=invalid]:bg-[color-mix(in_srgb,var(--color-error)_6%,var(--color-card))] data-[state=invalid]:text-error';
 </script>
 
 <div
     {...rest}
     data-ui="attachment"
-    data-state={dragging ? 'dragging' : 'idle'}
+    data-variant={variant}
+    data-state={drag ? 'dragging' : 'idle'}
     data-disabled={disabled || undefined}
-    data-invalid={(dragging && dragRejection !== undefined) || undefined}
+    data-invalid={drag?.rejection !== undefined || undefined}
     ondragenter={(event) => {
         ondragenter?.(event);
         if (event.defaultPrevented || !hasDraggedFiles(event)) {
@@ -221,11 +232,10 @@
         if (disabled) {
             return;
         }
-        if (dragDepth === 0) {
-            dragRejection = previewRejection(event.dataTransfer);
+        if (!drag) {
+            startDrag(event.dataTransfer);
         }
         dragDepth += 1;
-        dragging = true;
     }}
     ondragover={(event) => {
         ondragover?.(event);
@@ -239,7 +249,7 @@
     }}
     ondragleave={(event) => {
         ondragleave?.(event);
-        if (disabled || !dragging) {
+        if (disabled || !drag) {
             return;
         }
         dragDepth = Math.max(0, dragDepth - 1);
@@ -289,28 +299,4 @@
     {@render children?.()}
 
     <span role="status" aria-live="polite" class="sr-only">{announcement}</span>
-
-    {#if dragging}
-        <div
-            in:overlayIn
-            out:overlayOut
-            data-ui="attachment-drop-overlay"
-            data-state={dragRejection ? 'invalid' : 'dragging'}
-            aria-hidden="true"
-            class={dropOverlayClass}
-        >
-            <span
-                in:panelIn
-                class="flex min-w-0 max-w-full items-center gap-2 text-sm font-label text-balance"
-            >
-                {#if dragRejection}
-                    <CircleAlert size={16} strokeWidth={2} class="shrink-0" />
-                    {dragRejection}
-                {:else}
-                    <Paperclip size={16} strokeWidth={2} class="shrink-0" />
-                    Drop to attach
-                {/if}
-            </span>
-        </div>
-    {/if}
 </div>

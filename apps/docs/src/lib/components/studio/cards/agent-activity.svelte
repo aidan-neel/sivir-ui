@@ -1,9 +1,19 @@
 <script lang="ts">
+    import Pencil from '@lucide/svelte/icons/pencil';
+    import Terminal from '@lucide/svelte/icons/terminal';
     import * as Card from '@sivir-ui/svelte/components/card';
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
     import * as Tool from '@sivir-ui/svelte/components/tool';
     import * as Typography from '@sivir-ui/svelte/components/typography';
 </script>
+
+{#snippet pencil()}
+    <Pencil />
+{/snippet}
+
+{#snippet terminal()}
+    <Terminal />
+{/snippet}
 
 <Card.Root>
     <Card.Header>
@@ -23,12 +33,12 @@
                 </Reasoning.Steps>
             </Reasoning.Content>
         </Reasoning.Root>
-        <Tool.Root>
-            <Tool.Trigger summary="Edited 1 file, ran tests" />
-            <Tool.Content>
-                <Tool.Call action="Edited" target="checkout.test.ts" />
-                <Tool.Call action="Ran" target="bun test checkout" />
-            </Tool.Content>
+        <Tool.Root duration={32} value="edit">
+            <Tool.Strip>
+                <Tool.Call value="edit" action="Edited" target="checkout.test.ts" icon={pencil} />
+                <Tool.Call action="Ran" target="bun test checkout" icon={terminal} />
+                <Tool.Time />
+            </Tool.Strip>
         </Tool.Root>
         <Typography.Text>
             The test now reads the time once. It passed 50 runs in a row.

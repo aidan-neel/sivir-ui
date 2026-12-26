@@ -1,43 +1,47 @@
 <script lang="ts">
-    import FileText from '@lucide/svelte/icons/file-text';
-    import { Button } from '@sivir-ui/svelte/components/button';
+    import * as Composer from '@sivir-ui/svelte/components/composer';
     import * as Conversation from '@sivir-ui/svelte/components/conversation';
     import * as Message from '@sivir-ui/svelte/components/message';
 
-    let started = $state(false);
+    let draft = $state('');
+    let prompt = $state('');
+
+    function send(value: string) {
+        prompt = value;
+        draft = '';
+    }
 </script>
 
-{#snippet emptyIcon()}
-    <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" class="size-full" />
 {/snippet}
 
-{#snippet startAction()}
-    <Button size="md" onclick={() => (started = true)}>Draft a release plan</Button>
+{#snippet composer()}
+    <div class="w-full max-w-lg">
+        <Composer.Root bind:value={draft} onSubmit={send}>
+            <Composer.Card>
+                <Composer.Input placeholder="Describe the bug" aria-label="Message Ada" />
+                <Composer.Toolbar>
+                    <Composer.Submit class="ms-auto" />
+                </Composer.Toolbar>
+            </Composer.Card>
+        </Composer.Root>
+    </div>
 {/snippet}
 
 <Conversation.Root
-    class="h-[22rem] w-full max-w-2xl rounded-[var(--radius-xl)] border border-border bg-panel"
+    class="h-[24rem] w-full max-w-2xl rounded-[var(--radius-xl)] border border-border bg-panel"
 >
-    <Conversation.Content aria-label="Release planning conversation">
-        {#if started}
+    <Conversation.Content aria-label="Conversation with Ada">
+        {#if prompt}
             <Message.Root from="user">
-                <Message.Content
-                    >Draft a release plan for the checkout reliability fix.</Message.Content
-                >
+                <Message.Content>{prompt}</Message.Content>
             </Message.Root>
-            <Message.Root from="assistant">
-                <Message.Content>
-                    Stage 1 ships the fix to 5% of traffic for 30 minutes. Roll back if checkout
-                    errors pass 0.5%.
-                </Message.Content>
+            <Message.Root from="assistant" status="streaming">
+                <Message.Signature name="Ada" status="Reading the code" {avatar} />
             </Message.Root>
         {:else}
-            <Conversation.Empty
-                icon={emptyIcon}
-                title="Plan the next release"
-                description="Turn an issue or change set into a staged rollout with health checks."
-                action={startAction}
-            />
+            <Conversation.Empty icon={avatar} title="What are we fixing?" action={composer} />
         {/if}
     </Conversation.Content>
 </Conversation.Root>

@@ -1,114 +1,192 @@
 <script lang="ts">
-    import ChevronDown from '@lucide/svelte/icons/chevron-down';
-    import { getCssDuration, themedSlide } from '@sivir-ui/svelte/transition';
+    import { Spinner } from '@sivir-ui/svelte/components/spinner';
+    import { getCssDuration } from '@sivir-ui/svelte/transition';
     import { cn } from '@sivir-ui/svelte/utils';
+    import { onDestroy } from 'svelte';
     import { cubicOut } from 'svelte/easing';
     import type { TransitionConfig } from 'svelte/transition';
+    import { hideTooltip, showTooltip } from '../tooltip/shared-tooltip';
     import type { ToolCallProps } from '.';
-    import ToolLabel from './tool-label.svelte';
-    import Panel from './tool-panel.svelte';
+    import { getToolContext } from './context.svelte';
 
     let {
+        value,
         action,
         target,
-        state = 'complete',
-        open = $bindable(false),
+        state: status = 'complete',
+        count,
         icon,
         children,
         class: className,
         ...rest
     }: ToolCallProps = $props();
 
-    const id = $props.id();
-    const running = $derived(state === 'running');
-    const failed = $derived(state === 'error');
+    const uid = $props.id();
+    const tool = getToolContext();
+    let button = $state<HTMLButtonElement>();
+
+    const key = $derived(value ?? uid);
+    const selected = $derived(tool.value === key);
+    const expandable = $derived(tool.hasDetail(key));
+    const wide = $derived(selected || status !== 'complete');
+    const interactive = $derived(expandable || status === 'complete');
+    const name = $derived(target ? `${action} ${target}` : action);
+
+    const tone = $derived.by(() => {
+        if (status === 'error') {
+            return 'bg-error-soft text-error';
+        }
+        if (selected || status === 'approval') {
+            return 'bg-foreground/[0.1] text-foreground';
+        }
+        if (status === 'running') {
+            return 'bg-foreground/[0.06] text-foreground';
+        }
+
+        return 'bg-foreground/[0.06] text-foreground-muted hover:bg-foreground/[0.1] hover:text-foreground';
+    });
+
+    const stateText = $derived.by(() => {
+        if (status === 'error') {
+            return ', failed';
+        }
+        if (status === 'approval') {
+            return ', needs approval';
+        }
+
+        return '';
+    });
 
     function enter(node: Element): TransitionConfig {
-        const duration = getCssDuration(node, '--motion-duration-panel', 180) * 2;
-        const slide = themedSlide(node, {
-            durationVar: '--motion-duration-panel'
-        });
+        const { width, height } = node.getBoundingClientRect();
 
         return {
-            duration,
+            duration: getCssDuration(node, '--motion-duration-panel', 180),
             easing: cubicOut,
-            css: (t, u) => {
-                const geometry = slide.css?.(t, u) ?? '';
-
-                return `${geometry} opacity: ${t}; filter: blur(${u * 3}px); transform: translateY(${u * 4}px);`;
+            css: (t) => {
+                return `opacity: ${t}; max-width: ${height + (width - height) * t}px;`;
             }
         };
     }
-</script>
 
-{#snippet row()}
-    <ToolLabel text={action} shimmer={running} class={cn('shrink-0', failed && 'text-error')} />
-    {#if target}
-        <span
-            class="min-w-0 truncate font-mono text-xs text-foreground-muted transition-colors [transition-duration:var(--motion-duration-hover)] group-hover/call-row:text-foreground"
-            >{target}</span
-        >
-    {/if}
-    {#if failed}
-        <span class="shrink-0 text-xs text-error">Failed</span>
-    {/if}
-{/snippet}
+    function showName() {
+        if (button && !wide) {
+            showTooltip(button, name, 'bottom');
+        }
+    }
+
+    function showNameOnFocus() {
+        if (button?.matches(':focus-visible')) {
+            showName();
+        }
+    }
+
+    function hideName() {
+        hideTooltip(button ?? null);
+    }
+
+    function toggle() {
+        if (!interactive) {
+            return;
+        }
+        hideTooltip(button ?? null, 0);
+        tool.toggle(key);
+    }
+
+    onDestroy(() => {
+        hideTooltip(button ?? null, 0);
+    });
+</script>
 
 <li
     {...rest}
     in:enter
     data-ui="tool-call"
-    data-state={state}
-    data-open={children ? open : undefined}
-    aria-busy={running}
-    class={cn(
-        className,
-        'group/call relative grid grid-cols-[--spacing(3.5)_minmax(0,1fr)] gap-x-2.5 pb-3 last:pb-0'
-    )}
+    data-state={status}
+    data-selected={selected}
+    aria-busy={status === 'running'}
+    class={cn(className, 'flex min-w-0 max-w-full')}
 >
-    <span
-        aria-hidden="true"
+    <button
+        bind:this={button}
+        type="button"
+        id={tool.callId(key)}
+        aria-expanded={interactive ? selected : undefined}
+        aria-controls={expandable ? tool.detailId(key) : undefined}
+        aria-disabled={!interactive || undefined}
+        onclick={toggle}
+        onmouseenter={showName}
+        onmouseleave={hideName}
+        onfocus={showNameOnFocus}
+        onblur={hideName}
         class={cn(
-            'flex h-[1lh] items-center justify-center [&_svg]:size-3.5',
-            failed ? 'text-error' : 'text-foreground-muted'
+            'flex h-8 min-w-0 max-w-full items-center rounded-[var(--radius-md)] px-2 text-left leading-none whitespace-nowrap outline-none transition-[background-color,color] [transition-duration:var(--motion-duration-hover)] motion-reduce:transition-none focus-visible:shadow-[var(--focus-ring)]',
+            interactive ? 'cursor-pointer' : 'cursor-default',
+            tone
         )}
     >
-        {#if icon}
-            {@render icon()}
-        {:else}
-            <span class="size-1.5 rounded-full bg-current opacity-60"></span>
-        {/if}
-    </span>
-    <span
-        aria-hidden="true"
-        class="absolute top-[1lh] bottom-0 left-[calc(--spacing(1.75)-var(--border-size)/2)] w-[length:var(--border-size)] bg-border group-last/call:hidden"
-    ></span>
-
-    {#if children}
-        <button
-            type="button"
-            aria-expanded={open}
-            aria-controls={`tool-call-${id}`}
-            onclick={() => (open = !open)}
-            class="group/call-row flex max-w-full min-w-0 cursor-pointer items-center gap-2 justify-self-start rounded-sm text-left text-foreground-muted transition-colors [transition-duration:var(--motion-duration-hover)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ring)]"
+        <span
+            aria-hidden="true"
+            class="grid size-4 shrink-0 place-items-center [&>*]:[grid-area:1/1] [&_svg]:size-4"
         >
-            {@render row()}
-            <ChevronDown
-                aria-hidden="true"
-                class={cn(
-                    '-ml-0.5 size-3.5 shrink-0 opacity-70 transition-transform [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)]',
-                    open && 'rotate-180'
-                )}
-            />
-        </button>
-        <div class="col-start-2 min-w-0">
-            <Panel id={`tool-call-${id}`} {open} class="flex flex-col gap-2 pt-1.5">
-                {@render children()}
-            </Panel>
-        </div>
-    {:else}
-        <span class="flex max-w-full min-w-0 items-center gap-2 text-foreground-muted">
-            {@render row()}
+            {#if status === 'running'}
+                <Spinner size={14} aria-hidden="true" />
+            {:else}
+                <span
+                    class="grid place-items-center transition-[opacity,scale,filter] [transition-duration:var(--motion-duration-swap)] ease-[var(--ease-out)] starting:scale-[var(--motion-swap-scale)] starting:opacity-0 starting:blur-[var(--motion-swap-blur)] motion-reduce:transition-none"
+                >
+                    {#if icon}
+                        {@render icon()}
+                    {:else}
+                        <span class="size-1.5 rounded-full bg-current"></span>
+                    {/if}
+                </span>
+            {/if}
         </span>
-    {/if}
+        {#if count && count > 1}
+            <span
+                aria-hidden="true"
+                data-ui="tool-call-count"
+                data-open={!wide}
+                class="grid shrink-0 grid-cols-[0fr] opacity-0 transition-[grid-template-columns,opacity] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] motion-reduce:transition-none data-[open=true]:grid-cols-[1fr] data-[open=true]:opacity-100"
+            >
+                <span class="min-w-0 overflow-hidden">
+                    <span class="block ps-1.5 text-label leading-label tabular-nums">{count}</span>
+                </span>
+            </span>
+        {/if}
+        <span
+            data-ui="tool-call-label"
+            data-open={wide}
+            class="grid min-w-0 grid-cols-[minmax(0,0fr)] opacity-0 transition-[grid-template-columns,opacity] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] motion-reduce:transition-none data-[open=true]:grid-cols-[minmax(0,1fr)] data-[open=true]:opacity-100"
+        >
+            <span class="min-w-0 overflow-hidden">
+                <span
+                    class="flex min-w-0 items-baseline gap-2 ps-1.5 pe-1 text-label leading-label"
+                >
+                    <span class="shrink-0 [font-weight:var(--font-weight-label)]">{action}</span>
+                    {#if target}
+                        <span
+                            class={cn(
+                                'min-w-0 overflow-hidden font-mono text-xs leading-label whitespace-nowrap transition-[text-overflow] duration-0 [transition-behavior:allow-discrete]',
+                                wide
+                                    ? 'text-ellipsis starting:text-clip [transition-delay:var(--motion-duration-panel)]'
+                                    : 'text-clip',
+                                status !== 'error' && 'text-foreground-muted'
+                            )}
+                            >{target}</span
+                        >
+                    {/if}
+                    {#if children}
+                        <span class="flex shrink-0 items-center gap-1 text-xs tabular-nums">
+                            {@render children()}
+                        </span>
+                    {/if}
+                    {#if stateText}
+                        <span class="sr-only">{stateText}</span>
+                    {/if}
+                </span>
+            </span>
+        </span>
+    </button>
 </li>

@@ -83,7 +83,8 @@ export class ResolveError extends Error {}
 /**
  * Resolves requested component names into a full install plan, walking
  * transitive `components` dependencies. Requested names must be public;
- * internal components are reachable only as dependencies.
+ * internal components are reachable only as dependencies. `*` means every public
+ * component; blocks are screens and sections, so each one has to be asked for by name.
  */
 export function resolveInstallPlan(index: RegistryIndex, names: string[]): InstallPlan {
     const byName = new Map(index.components.map((c) => [c.name, c]));
@@ -92,7 +93,10 @@ export function resolveInstallPlan(index: RegistryIndex, names: string[]): Insta
               ...new Set([
                   ...names.filter((name) => name !== '*'),
                   ...index.components
-                      .filter((component) => component.visibility === 'public')
+                      .filter(
+                          (component) =>
+                              component.kind === 'component' && component.visibility === 'public'
+                      )
                       .map((component) => component.name)
               ])
           ]

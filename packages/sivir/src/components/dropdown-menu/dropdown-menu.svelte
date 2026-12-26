@@ -3,7 +3,12 @@
     import type { DropdownMenuProps } from '.';
     import { setDropdownMenuContext } from './context.svelte';
 
-    let { children, open = $bindable(false), onOpenChange }: DropdownMenuProps = $props();
+    let {
+        children,
+        open = $bindable(false),
+        onOpenChange,
+        placement = 'bottom-start'
+    }: DropdownMenuProps = $props();
 
     /**
      * Must run during init: Content reads this via `getContext()` while it
@@ -12,6 +17,4 @@
     setDropdownMenuContext({ ancestors: [], submenus: [] });
 </script>
 
-<Popover.Root placement="bottom-start" bind:open {onOpenChange}>
-    {@render children?.()}
-</Popover.Root>
+<Popover.Root bind:open {onOpenChange} {placement}> {@render children?.()} </Popover.Root>

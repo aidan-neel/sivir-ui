@@ -1,13 +1,11 @@
 <script lang="ts">
-    import CircleAlert from '@lucide/svelte/icons/circle-alert';
-    import * as Card from '@sivir-ui/svelte/components/card';
     import { cn } from '@sivir-ui/svelte/utils';
     import { untrack } from 'svelte';
+    import { SvelteSet } from 'svelte/reactivity';
     import type { QuestionAnswer, QuestionProps, QuestionStatus, QuestionType } from '.';
     import { setQuestionContext } from './context.svelte';
 
     let {
-        variant = 'default',
         type = 'single',
         value = $bindable(),
         status = 'idle',
@@ -15,7 +13,7 @@
         required = true,
         autofocus = false,
         name = 'answer',
-        errorMessage = 'Answer could not be submitted.',
+        errorMessage = 'Your answer didn’t send.',
         onSubmit,
         onCancel,
         onkeydown,
@@ -31,13 +29,37 @@
     let pending = $state(false);
     let validationAttempt = $state<{ type: QuestionType; revision: number }>();
     let focused = false;
+    let errorPlaced = false;
+    let pressCancel: (() => void) | undefined;
+    const optionValues = new SvelteSet<() => string>();
     let previousType = initialType;
+    let previousValue = untrack(() => value);
     let modeRevision = 0;
 
     const effectiveStatus = $derived<QuestionStatus>(
         status === 'submitting' || pending ? 'submitting' : status
     );
     const answer = $derived.by<QuestionAnswer>(() => normalizeAnswer(type, value));
+    const known = $derived(
+        new Set(
+            Array.from(optionValues, (read) => {
+                return read();
+            })
+        )
+    );
+    const other = $derived.by(() => {
+        if (type === 'text') {
+            return '';
+        }
+
+        const answers = Array.isArray(answer) ? answer : [answer];
+
+        return (
+            answers.find((item) => {
+                return !known.has(item);
+            }) ?? ''
+        );
+    });
     const hasAnswer = $derived(
         Array.isArray(answer) ? answer.length > 0 : answer.trim().length > 0
     );
@@ -54,12 +76,8 @@
     );
     const displayErrorMessage = $derived(validationMessage || errorMessage);
     const interactiveDisabled = $derived(disabled || effectiveStatus === 'submitting');
-    const errorNoticeClass = 'sivir-error-notice';
 
     const context = setQuestionContext({
-        get variant() {
-            return variant;
-        },
         get type() {
             return type;
         },
@@ -83,6 +101,32 @@
         },
         get validationMessage() {
             return validationMessage;
+        },
+        get errorMessage() {
+            return displayErrorMessage;
+        },
+        get other() {
+            return other;
+        },
+        get errorPlaced() {
+            return errorPlaced;
+        },
+        set errorPlaced(placed: boolean) {
+            errorPlaced = placed;
+        },
+        register(read: () => string) {
+            optionValues.add(read);
+
+            return () => {
+                optionValues.delete(read);
+            };
+        },
+        registerCancel(press: () => void) {
+            pressCancel = press;
+
+            return () => {
+                pressCancel = undefined;
+            };
         },
         get name() {
             return name;
@@ -113,6 +157,22 @@
                 validationAttempt = undefined;
             }
         },
+        setOther(text: string) {
+            if (disabled || effectiveStatus === 'submitting' || type === 'text') {
+                return;
+            }
+
+            if (Array.isArray(answer)) {
+                const chosen = answer.filter((item) => {
+                    return known.has(item);
+                });
+
+                value = text.trim() === '' ? chosen : [...chosen, text];
+            } else {
+                value = text;
+            }
+            validationAttempt = undefined;
+        },
         submit() {
             if (!disabled && effectiveStatus !== 'submitting') {
                 form?.requestSubmit();
@@ -126,19 +186,21 @@
     });
 
     $effect.pre(() => {
+        const compatible = type === 'multiple' ? Array.isArray(value) : typeof value === 'string';
+
         if (type !== previousType) {
+            const carriedOver = value === previousValue;
+
             previousType = type;
             modeRevision += 1;
-            value = type === 'multiple' ? [] : '';
             focused = false;
-            return;
+            if (carriedOver || !compatible) {
+                value = type === 'multiple' ? [] : '';
+            }
+        } else if (!compatible) {
+            value = type === 'multiple' ? [] : '';
         }
-
-        if (type === 'multiple' && !Array.isArray(value)) {
-            value = [];
-        } else if (type !== 'multiple' && typeof value !== 'string') {
-            value = '';
-        }
+        previousValue = value;
     });
 
     $effect(() => {
@@ -211,6 +273,18 @@
     ) {
         onkeydown?.(event);
 
+        if (
+            event.key === 'Escape' &&
+            pressCancel &&
+            !event.defaultPrevented &&
+            !event.isComposing
+        ) {
+            event.preventDefault();
+            event.stopPropagation();
+            pressCancel();
+            return;
+        }
+
         const index = Number(event.key);
         const typing =
             event.target instanceof HTMLTextAreaElement ||
@@ -230,7 +304,7 @@
         }
 
         const control = event.currentTarget.querySelectorAll<HTMLInputElement>(
-            '[data-ui="question-option-input"]'
+            '[data-ui="question-option-input"], [data-ui="question-other-input"]'
         )[index - 1];
 
         if (!control || control.disabled) {
@@ -239,7 +313,9 @@
 
         event.preventDefault();
         control.focus();
-        control.click();
+        if (control.type !== 'text') {
+            control.click();
+        }
     }
 
     function normalizeAnswer(
@@ -265,28 +341,11 @@
 <div
     data-ui="question"
     data-type={type}
-    data-variant={variant}
     data-state={displayStatus}
     data-disabled={disabled || undefined}
     aria-busy={effectiveStatus === 'submitting'}
     class="w-full"
 >
-    <div
-        data-state={displayStatus}
-        class="max-h-0 overflow-hidden transition-[max-height] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] motion-reduce:transition-none data-[state=error]:max-h-24"
-    >
-        <div
-            data-ui="question-error"
-            role={effectiveStatus === 'error' && !validationMessage ? 'alert' : undefined}
-            aria-hidden={displayStatus !== 'error'}
-            class={errorNoticeClass}
-            data-state={displayStatus}
-        >
-            <CircleAlert size={14} strokeWidth={2} aria-hidden="true" />
-            <span>{displayErrorMessage}</span>
-        </div>
-    </div>
-
     <form
         bind:this={form}
         {...rest}
@@ -298,7 +357,10 @@
         novalidate
         onsubmit={handleSubmit}
         onkeydown={handleKeydown}
-        class={cn(className, 'relative w-full min-w-0 text-foreground')}
+        class={cn(
+            className,
+            'group/question relative w-full min-w-0 rounded-[calc(var(--radius-md)+var(--spacing)*2)] border-[length:var(--border-size)] border-border bg-card text-foreground'
+        )}
     >
         <p
             data-ui="question-validation-announcement"
@@ -308,19 +370,8 @@
         >
             {validationMessage}
         </p>
-        <fieldset {disabled} class="m-0 min-w-0 border-0 p-0">
-            <Card.Root
-                {variant}
-                data-state={displayStatus}
-                class={cn(
-                    variant === 'default' && 'p-0',
-                    'w-full transition-[border-color,box-shadow] [transition-duration:var(--motion-duration-press)] ease-[var(--ease-out)] motion-reduce:transition-none data-[state=error]:border-error data-[state=error]:shadow-[0_0_0_calc(var(--border-size)*2)_color-mix(in_srgb,var(--color-error)_25%,transparent)] [&>[data-ui=card-surface]]:p-0'
-                )}
-            >
-                <fieldset class="m-0 flex min-w-0 flex-col border-0 p-0">
-                    {@render children?.()}
-                </fieldset>
-            </Card.Root>
+        <fieldset {disabled} class="m-0 flex min-w-0 flex-col border-0 p-0">
+            {@render children?.()}
         </fieldset>
     </form>
 </div>

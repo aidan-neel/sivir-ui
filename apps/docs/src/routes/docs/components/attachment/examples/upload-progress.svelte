@@ -1,68 +1,47 @@
 <script lang="ts">
-    import RotateCw from '@lucide/svelte/icons/rotate-cw';
     import type { AttachmentStatus } from '@sivir-ui/svelte/components/attachment';
     import * as Attachment from '@sivir-ui/svelte/components/attachment';
-    import { Button } from '@sivir-ui/svelte/components/button';
-    import { onDestroy } from 'svelte';
+    import * as Composer from '@sivir-ui/svelte/components/composer';
+    import { onDestroy, onMount } from 'svelte';
     import { SvelteMap } from 'svelte/reactivity';
+    import { loadDemoAttachments } from '#lib/demo-attachments.js';
 
     type Upload = {
         status: AttachmentStatus;
         progress?: number;
-        error?: string;
     };
 
     let files = $state<File[]>([]);
+    let value = $state('');
 
     const uploads = new SvelteMap<File, Upload>();
     const timers = new Map<File, ReturnType<typeof setInterval>>();
-    const attempts = new Map<File, number>();
 
     function stop(file: File) {
         clearInterval(timers.get(file));
         timers.delete(file);
     }
 
-    function upload(file: File) {
+    /** Stands in for your upload request. */
+    function upload(file: File, from = 0) {
+        let progress = from;
+
         stop(file);
+        uploads.set(file, { status: 'uploading', progress });
+        timers.set(
+            file,
+            setInterval(() => {
+                progress += 2 + Math.random() * 6;
 
-        const attempt = (attempts.get(file) ?? 0) + 1;
-        const failsOnce = attempt === 1 && files.indexOf(file) === 1;
-        let progress = 0;
+                if (progress >= 100) {
+                    stop(file);
+                    uploads.set(file, { status: 'complete' });
+                    return;
+                }
 
-        attempts.set(file, attempt);
-        uploads.set(file, {
-            status: 'uploading',
-            progress
-        });
-
-        const timer = setInterval(() => {
-            progress = Math.min(100, progress + 6 + Math.random() * 14);
-
-            if (failsOnce && progress >= 45) {
-                stop(file);
-                uploads.set(file, {
-                    status: 'error',
-                    error: 'Connection lost'
-                });
-                return;
-            }
-
-            if (progress >= 100) {
-                stop(file);
-                uploads.set(file, {
-                    status: 'complete'
-                });
-                return;
-            }
-
-            uploads.set(file, {
-                status: 'uploading',
-                progress
-            });
-        }, 200);
-
-        timers.set(file, timer);
+                uploads.set(file, { status: 'uploading', progress });
+            }, 250)
+        );
     }
 
     function setFiles(next: File[]) {
@@ -82,6 +61,24 @@
         }
     }
 
+    function send() {
+        value = '';
+        setFiles([]);
+    }
+
+    onMount(async () => {
+        const [guest, signedIn, log] = await loadDemoAttachments([
+            'Guest.webp',
+            'Signed in.webp',
+            'cart.log'
+        ]);
+
+        uploads.set(guest, { status: 'complete' });
+        upload(signedIn, 40);
+        uploads.set(log, { status: 'error' });
+        files = [guest, signedIn, log];
+    });
+
     onDestroy(() => {
         for (const file of timers.keys()) {
             stop(file);
@@ -89,34 +86,25 @@
     });
 </script>
 
-<Attachment.Root bind:files={() => files, setFiles} class="flex w-full max-w-xl flex-col gap-3">
-    <Attachment.Trigger variant="outline" class="self-start">Upload files</Attachment.Trigger>
-    <Attachment.List class="grid-cols-1">
-        {#snippet children(file)}
-            {@const current = uploads.get(file)}
-            <Attachment.Item
-                {file}
-                status={current?.status}
-                progress={current?.progress}
-                error={current?.error}
-            >
-                <Attachment.Preview />
-                <Attachment.Name />
-                <Attachment.Status />
-                {#if current?.status === 'error'}
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        aria-label={`Retry ${file.name}`}
-                        onclick={() => upload(file)}
-                        class="size-7 min-w-7 rounded-full text-foreground-muted hover:text-foreground"
-                    >
-                        <RotateCw size={14} strokeWidth={2} aria-hidden="true" />
-                    </Button>
-                {/if}
-                <Attachment.Remove />
-            </Attachment.Item>
-        {/snippet}
-    </Attachment.List>
+<Attachment.Root bind:files={() => files, setFiles} class="w-full max-w-2xl">
+    <Composer.Root bind:value onSubmit={send}>
+        <Composer.Card>
+            <Attachment.List>
+                {#snippet children(file)}
+                    <Attachment.Item
+                        {file}
+                        {...uploads.get(file)}
+                        onRetry={(file) => upload(file)}
+                    />
+                {/snippet}
+            </Attachment.List>
+            <Composer.Input aria-label="Prompt" placeholder="Message Ada" />
+            <Composer.Toolbar>
+                <Composer.Actions>
+                    <Attachment.Trigger />
+                </Composer.Actions>
+                <Composer.Submit />
+            </Composer.Toolbar>
+        </Composer.Card>
+    </Composer.Root>
 </Attachment.Root>

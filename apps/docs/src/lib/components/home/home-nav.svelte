@@ -39,6 +39,10 @@
             title: 'Components'
         },
         {
+            href: resolve('/docs/blocks'),
+            title: 'Blocks'
+        },
+        {
             href: resolve('/studio'),
             title: 'Studio'
         },

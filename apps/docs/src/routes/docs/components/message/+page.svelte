@@ -1,5 +1,6 @@
 <script lang="ts">
     import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
+    import type { MessageStatus } from '@sivir-ui/svelte/components/message';
     import * as Typography from '@sivir-ui/svelte/components/typography';
     import { getComponentDocMeta } from '#lib/component-docs.js';
     import {
@@ -13,14 +14,15 @@
         PropSegmented,
         PropSwitch
     } from '#lib/components/docs/index.js';
-    import Actions from './examples/actions.svelte';
-    import ActionsSrc from './examples/actions.svelte?raw';
+    import Edit from './examples/edit.svelte';
+    import EditSrc from './examples/edit.svelte?raw';
     import Failed from './examples/failed.svelte';
     import FailedSrc from './examples/failed.svelte?raw';
     import Hero from './examples/hero.svelte';
+    import Thread from './examples/thread.svelte';
+    import ThreadSrc from './examples/thread.svelte?raw';
     import {
         changedMessageProps,
-        type MessagePlaygroundStatus,
         type MessageSettings,
         messageCode,
         messageDefaults
@@ -29,12 +31,16 @@
     const meta = getComponentDocMeta('message');
 
     const statusOptions: {
-        value: MessagePlaygroundStatus;
+        value: MessageStatus;
         label: string;
     }[] = [
         {
             value: 'idle',
             label: 'Idle'
+        },
+        {
+            value: 'streaming',
+            label: 'Streaming'
         },
         {
             value: 'error',
@@ -48,9 +54,7 @@
 
     const heroCode = $derived(messageCode(settings));
     const changed = $derived(changedMessageProps(settings));
-    const morphKey = $derived(
-        [settings.status, settings.name, settings.timestamp, settings.avatar].join('-')
-    );
+    const morphKey = $derived([settings.status, settings.timestamp, settings.avatar].join('-'));
 
     // biome-ignore-start lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
     const usageCode = `<script lang="ts">
@@ -60,22 +64,23 @@
     const reply = 'I found three sources that agree on the release date.';
 <\/script>
 
-<Message.Root from="assistant" status="idle">
+<Message.Root from="user">
+    <Message.Content>When did version 2 ship?</Message.Content>
+</Message.Root>
+
+<Message.Root from="assistant">
     <Message.Content>{reply}</Message.Content>
-    <Message.Actions aria-label="Assistant response actions">
-        <CopyButton text={reply} label="Copy response" />
-    </Message.Actions>
+    <Message.Signature name="Ada" timestamp="2:31 PM">
+        <Message.Actions>
+            <CopyButton text={reply} label="Copy reply" />
+        </Message.Actions>
+    </Message.Signature>
 </Message.Root>`;
     // biome-ignore-end lint/suspicious/noUselessEscapeInString: an unescaped closing tag would end this script block.
 </script>
 
 {#snippet messageProps()}
-    <PropGroup title="Metadata">
-        <PropSwitch label="Name" bind:checked={settings.name} />
-        <PropSwitch label="Timestamp" bind:checked={settings.timestamp} />
-        <PropSwitch label="Avatar" bind:checked={settings.avatar} />
-    </PropGroup>
-    <PropGroup title="Assistant">
+    <PropGroup title="Root">
         <PropRow label="Status">
             <PropSegmented
                 label="Status"
@@ -84,6 +89,10 @@
                 bind:value={settings.status}
             />
         </PropRow>
+    </PropGroup>
+    <PropGroup title="Signature">
+        <PropSwitch label="Timestamp" bind:checked={settings.timestamp} />
+        <PropSwitch label="Avatar" bind:checked={settings.avatar} />
     </PropGroup>
 {/snippet}
 
@@ -97,8 +106,8 @@
         <header>
             <Typography.H1>{meta.title}</Typography.H1>
             <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
-                User messages sit right-aligned in a tinted bubble, assistant text runs full width,
-                and system notes are centered and muted. Name, timestamp, and avatar are optional.
+                Your messages sit in a bubble on the right. Replies run the full width and end with
+                a signature: who wrote it, when, and what you can do with it.
             </Typography.Text>
         </header>
 
@@ -121,34 +130,60 @@
         <Typography.Text variant="supporting">
             <Typography.InlineCode>from</Typography.InlineCode>
             defaults to
-            <Typography.InlineCode>"assistant"</Typography.InlineCode>.
-            <Typography.InlineCode>status="streaming"</Typography.InlineCode>
-            marks the message busy, and
-            <Typography.InlineCode>status="error"</Typography.InlineCode>
-            adds a Failed label above the content. On devices with a mouse,
+            <Typography.InlineCode>"assistant"</Typography.InlineCode>. Put
             <Typography.InlineCode>Actions</Typography.InlineCode>
-            stays hidden until the message is hovered or focused. Give icon-only actions an
-            <Typography.InlineCode>aria-label</Typography.InlineCode>.
+            inside
+            <Typography.InlineCode>Signature</Typography.InlineCode>
+            for a reply, or directly in
+            <Typography.InlineCode>Root</Typography.InlineCode>
+            for a user message. They appear on hover and focus, and always on touch screens. While
+            <Typography.InlineCode>status</Typography.InlineCode>
+            is
+            <Typography.InlineCode>"streaming"</Typography.InlineCode>
+            the signature says “Writing”. Pass your own
+            <Typography.InlineCode>status</Typography.InlineCode>
+            text to
+            <Typography.InlineCode>Signature</Typography.InlineCode>
+            to name the current step, and it rolls to each new one.
         </Typography.Text>
         <CodeBlock code={usageCode} lang="svelte" copy="overlay" />
     </DocsSection>
 
     <DocsSection id="examples" title="Examples">
-        <DocsSubsection id="actions" title="With actions">
+        <DocsSubsection id="thread" title="In a thread">
             <Typography.Text variant="supporting">
-                Add copy and regenerate buttons that appear when the message is hovered or focused.
+                Give every reply a signature. Only the latest one shows its name. Earlier replies
+                keep their actions, which appear below the text on hover. If your messages are not
+                siblings, set
+                <Typography.InlineCode>latest</Typography.InlineCode>
+                yourself.
             </Typography.Text>
-            <ComponentPreview code={ActionsSrc}>
+            <ComponentPreview code={ThreadSrc}>
                 <div class="w-full max-w-2xl">
-                    <Actions />
+                    <Thread />
                 </div>
             </ComponentPreview>
         </DocsSubsection>
 
-        <DocsSubsection id="failed" title="Failed response">
+        <DocsSubsection id="edit" title="Edit a message">
             <Typography.Text variant="supporting">
-                Set <Typography.InlineCode>status="error"</Typography.InlineCode> to label a failed
-                reply, and use a system message for notes between turns.
+                Swap <Typography.InlineCode>Content</Typography.InlineCode> for
+                <Typography.InlineCode>Editor</Typography.InlineCode>
+                to change a message in place. Enter sends and Escape cancels.
+            </Typography.Text>
+            <ComponentPreview code={EditSrc}>
+                <div class="w-full max-w-2xl">
+                    <Edit />
+                </div>
+            </ComponentPreview>
+        </DocsSubsection>
+
+        <DocsSubsection id="failed" title="Stopped reply">
+            <Typography.Text variant="supporting">
+                <Typography.InlineCode>status="error"</Typography.InlineCode>
+                marks a reply that stopped early. Put the way forward in the signature’s
+                <Typography.InlineCode>action</Typography.InlineCode>. Press Continue to see a
+                system note.
             </Typography.Text>
             <ComponentPreview code={FailedSrc}>
                 <div class="w-full max-w-2xl">

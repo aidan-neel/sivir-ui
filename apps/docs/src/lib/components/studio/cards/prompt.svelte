@@ -2,12 +2,12 @@
     import Plus from '@lucide/svelte/icons/plus';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Composer from '@sivir-ui/svelte/components/composer';
-    import * as Select from '@sivir-ui/svelte/components/select';
-
-    const models = ['Sivir 3.1', 'Sivir Mini'];
+    import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
+    import { demoModels } from '#lib/demo-models.js';
 
     let prompt = $state('Turn the onboarding notes into a checklist.');
-    let model = $state('Sivir 3.1');
+    let model = $state('claude-opus-5.6');
+    let effort = $state('high');
 
     function clearPrompt() {
         prompt = '';
@@ -16,35 +16,32 @@
 
 <div>
     <Composer.Root bind:value={prompt} onSubmit={clearPrompt}>
-        <Composer.Input aria-label="Prompt" placeholder="Ask for anything…" />
-        <Composer.Toolbar>
-            <Composer.Actions>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Add files"
-                    class="rounded-full text-foreground-muted hover:text-foreground"
-                >
-                    <Plus size={16} aria-hidden="true" />
-                </Button>
-            </Composer.Actions>
-            <div class="ml-auto flex min-w-0 items-center gap-1">
-                <Select.Root bind:value={model}>
-                    <Select.Trigger
+        <Composer.Card>
+            <Composer.Input aria-label="Prompt" placeholder="Ask for anything…" />
+            <Composer.Toolbar>
+                <Composer.Actions>
+                    <Button
                         variant="ghost"
-                        class="h-8 w-auto gap-1 rounded-full px-2.5 text-foreground-muted hover:text-foreground"
-                        aria-label="Model"
+                        size="icon"
+                        aria-label="Add files"
+                        class="text-foreground-muted hover:text-foreground"
                     >
-                        {model}
-                    </Select.Trigger>
-                    <Select.Content dynamic>
-                        {#each models as option (option)}
-                            <Select.Item value={option}>{option}</Select.Item>
-                        {/each}
-                    </Select.Content>
-                </Select.Root>
+                        <Plus size={16} aria-hidden="true" />
+                    </Button>
+                </Composer.Actions>
                 <Composer.Submit />
-            </div>
-        </Composer.Toolbar>
+            </Composer.Toolbar>
+        </Composer.Card>
+        <Composer.Footer class="justify-end">
+            <ModelSelector.Root
+                models={demoModels}
+                bind:value={model}
+                bind:effort
+                placement="top-end"
+            >
+                <ModelSelector.Trigger variant="ghost" />
+                <ModelSelector.Content />
+            </ModelSelector.Root>
+        </Composer.Footer>
     </Composer.Root>
 </div>

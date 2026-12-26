@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { blocks } from '#lib/blocks.js';
 import {
     changelogDocsMarkdown,
     changelogLlmMarkdown,
@@ -9,7 +10,13 @@ import {
     changelogVersions
 } from '#lib/changelog.js';
 import { components } from '#lib/components.js';
-import { brandMarkMarkdown, componentMarkdown, componentsMarkdown } from '#lib/llms.js';
+import {
+    blockMarkdown,
+    blocksMarkdown,
+    brandMarkMarkdown,
+    componentMarkdown,
+    componentsMarkdown
+} from '#lib/llms.js';
 import { knownReleases } from '#lib/server/published-releases.js';
 import { sivirGuideMarkdown, skillMarkdown } from '#lib/skill.js';
 import { GET as getChangelog } from '../../../src/routes/changelog/[version].md/+server';
@@ -36,6 +43,40 @@ describe('docs release contracts', () => {
 
         expect(components).toEqual(packageComponents);
         expect(routeComponents).toEqual(packageComponents);
+    });
+
+    it('keeps published blocks, package blocks, and docs routes in sync', () => {
+        const slugs = blocks
+            .map((block) => block.slug)
+            .sort((left, right) => left.localeCompare(right));
+        const routes = directoryNames(resolve(root, 'apps/docs/src/routes/docs/blocks')).filter(
+            (name) => !name.startsWith('[')
+        );
+
+        expect(slugs).toEqual(directoryNames(resolve(root, 'packages/sivir/src/blocks')));
+        expect(slugs).toEqual(routes);
+    });
+
+    it('documents every block for agents', async () => {
+        const url = new URL('https://preview.example/');
+        const index = await (
+            (await getLlms({ url } as Parameters<typeof getLlms>[0])) as Response
+        ).text();
+        const sitemap = await (
+            (await getSitemap({ url } as Parameters<typeof getSitemap>[0])) as Response
+        ).text();
+
+        for (const { slug } of blocks) {
+            const reference = blockMarkdown(slug);
+
+            expect(reference).toContain(`bunx @sivir-ui/svelte add ${slug}`);
+            expect(reference).toContain(`$lib/sivir/blocks/${slug}`);
+            expect(reference).not.toContain("from '@sivir-ui/svelte");
+            expect(blocksMarkdown()).toContain(`/docs/blocks/${slug}.md`);
+            expect(index).toContain(`https://preview.example/docs/blocks/${slug}.md`);
+            expect(sitemap).toContain(`<loc>https://preview.example/docs/blocks/${slug}</loc>`);
+        }
+        expect(sitemap).not.toContain('<loc>https://preview.example/blocks/');
     });
 
     it('uses the live component count in homepage copy', () => {
@@ -70,7 +111,11 @@ describe('docs release contracts', () => {
         }
         expect(body).toContain('<loc>https://preview.example/docs/components</loc>');
         expect(body.match(/<url>/g)).toHaveLength(
-            components.length * 2 + 18 + changelogVersions.length + changelogLlmVersions.length
+            components.length * 2 +
+                blocks.length * 2 +
+                20 +
+                changelogVersions.length +
+                changelogLlmVersions.length
         );
         expect(body).toContain('<loc>https://preview.example/docs/changelog</loc>');
         expect(body).toContain('<loc>https://preview.example/docs/changelog.md</loc>');
@@ -196,8 +241,8 @@ describe('docs release contracts', () => {
 
         expect(buttonReference).toContain('Quiet matches ghost text color without a hover fill.');
         expect(toolReference).toContain('Tool.Call');
-        expect(toolReference).toContain('Tool.Trigger');
-        expect(reasoningReference).toContain('Button quiet variant');
+        expect(toolReference).toContain('Tool.Strip');
+        expect(reasoningReference).toContain('Steps lay out a railed trace');
         expect(buttonReference).toContain('Changes to those source files are reflected here');
     });
 

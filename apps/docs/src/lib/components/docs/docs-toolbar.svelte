@@ -2,6 +2,7 @@
     import ChevronRight from '@lucide/svelte/icons/chevron-right';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as FullscreenNav from '@sivir-ui/svelte/components/fullscreen-nav';
+    import { blocks } from '#lib/blocks.js';
     import { components, sanitizeComponent } from '#lib/components.js';
     import { resolve } from '$app/paths';
     import { page } from '$app/state';
@@ -24,6 +25,7 @@
     const navItems = [
         { href: '/docs/introduction', label: 'Docs' },
         { href: '/docs/components', label: 'Components' },
+        { href: '/docs/blocks', label: 'Blocks' },
         { href: '/studio', label: 'Studio' }
     ];
     const docsPages = [
@@ -140,6 +142,14 @@
             <FullscreenNav.Group heading="Getting started" class="mt-10">
                 {#each docsPages as item (item.href)}
                     <FullscreenNav.Link href={item.href}>{item.title}</FullscreenNav.Link>
+                {/each}
+            </FullscreenNav.Group>
+
+            <FullscreenNav.Group heading="Blocks" class="mt-10">
+                {#each blocks as block (block.slug)}
+                    <FullscreenNav.Link href={`/docs/blocks/${block.slug}`}>
+                        {block.title}
+                    </FullscreenNav.Link>
                 {/each}
             </FullscreenNav.Group>
 

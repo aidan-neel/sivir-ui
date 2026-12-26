@@ -66,7 +66,7 @@
             {...rest}
             class={cn(
                 className,
-                'mt-2 mb-1 text-sm leading-body text-foreground-muted'
+                'flex flex-col gap-2.5 pt-2 pb-1 leading-body text-foreground-muted group-has-[[data-ui=reasoning-avatar]]/reasoning:ps-8.5'
             )}
         >
             {#if mounted}

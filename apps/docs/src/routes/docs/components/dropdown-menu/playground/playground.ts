@@ -1,18 +1,44 @@
+import type { Placement } from '@sivir-ui/svelte/components/popover';
+
 export type DropdownMenuTriggerVariant = 'outline' | 'secondary' | 'ghost';
 
 export type DropdownMenuTriggerSize = 'sm' | 'md' | 'lg';
+
+export type DropdownMenuSide = 'bottom' | 'top';
+
+export type DropdownMenuAlign = 'start' | 'center' | 'end';
 
 export type DropdownMenuSettings = {
     variant: DropdownMenuTriggerVariant;
     size: DropdownMenuTriggerSize;
     disabled: boolean;
+    side: DropdownMenuSide;
+    align: DropdownMenuAlign;
 };
 
 export const dropdownMenuDefaults: DropdownMenuSettings = {
     variant: 'outline',
     size: 'md',
-    disabled: false
+    disabled: false,
+    side: 'bottom',
+    align: 'start'
 };
+
+export function dropdownMenuPlacement(settings: DropdownMenuSettings): Placement {
+    if (settings.align === 'center') {
+        return settings.side;
+    }
+    return `${settings.side}-${settings.align}`;
+}
+
+function rootTag(settings: DropdownMenuSettings) {
+    const placement = dropdownMenuPlacement(settings);
+
+    if (placement === 'bottom-start') {
+        return '<DropdownMenu.Root>';
+    }
+    return `<DropdownMenu.Root placement="${placement}">`;
+}
 
 function triggerTag(settings: DropdownMenuSettings) {
     const disabled = settings.disabled ? ' disabled' : '';
@@ -33,7 +59,7 @@ export function dropdownMenuCode(settings: DropdownMenuSettings) {
     import User from '@lucide/svelte/icons/user';
 </script>
 
-<DropdownMenu.Root>
+${rootTag(settings)}
     ${triggerTag(settings)}
         My account
         <ChevronDown size={16} class="text-foreground-muted" />
@@ -70,7 +96,7 @@ export function dropdownMenuCode(settings: DropdownMenuSettings) {
 }
 
 export function changedDropdownMenuProps(settings: DropdownMenuSettings) {
-    const keys: (keyof DropdownMenuSettings)[] = ['size', 'disabled'];
+    const keys: (keyof DropdownMenuSettings)[] = ['size', 'disabled', 'side', 'align'];
 
     return keys.filter((key) => {
         return settings[key] !== dropdownMenuDefaults[key];

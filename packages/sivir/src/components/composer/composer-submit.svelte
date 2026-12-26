@@ -1,6 +1,7 @@
 <script lang="ts">
     import ArrowUp from '@lucide/svelte/icons/arrow-up';
     import ListPlus from '@lucide/svelte/icons/list-plus';
+    import LoaderCircle from '@lucide/svelte/icons/loader-circle';
     import Square from '@lucide/svelte/icons/square';
     import { Button } from '@sivir-ui/svelte/components/button';
     import { cn } from '@sivir-ui/svelte/utils';
@@ -21,6 +22,11 @@
     }: ComposerSubmitProps = $props();
 
     const context = getComposerContext();
+    const iconClass =
+        'col-start-1 row-start-1 transition-[opacity,filter,scale] [transition-duration:var(--motion-duration-swap)] ease-[var(--ease-out)] motion-reduce:transition-none';
+    const shownIconClass = 'scale-100 opacity-100 blur-[0]';
+    const hiddenIconClass =
+        'scale-[var(--motion-swap-scale)] opacity-0 blur-[var(--motion-swap-blur)]';
     const empty = $derived(context.value.trim() === '');
     const action = $derived.by(() => {
         if (context.pending) {
@@ -36,8 +42,10 @@
     });
     const isPending = $derived(action === 'pending');
     const iconOnly = $derived(!children);
-    const neutral = $derived(action === 'stop');
-    const busy = $derived(action === 'stop' || action === 'queue' || (isPending && iconOnly));
+    const waiting = $derived(
+        action === 'send' && empty && !context.allowEmpty && !context.disabled && !disabled
+    );
+    const neutral = $derived(action === 'stop' || waiting);
     const isDisabled = $derived(
         context.disabled || disabled || (action === 'send' && !context.allowEmpty && empty)
     );
@@ -67,7 +75,6 @@
     variant={neutral ? 'secondary' : 'primary'}
     data-ui="composer-submit"
     data-state={action}
-    data-busy={busy || undefined}
     disabled={isDisabled}
     loading={iconOnly ? undefined : isPending}
     loadingLabel={iconOnly ? undefined : loadingLabel}
@@ -77,27 +84,44 @@
     onclick={handleClick}
     class={cn(
         className,
-        'relative shrink-0 rounded-full after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:border-2 after:opacity-0 after:transition-opacity after:[transition-duration:var(--motion-duration-panel)] after:ease-[var(--ease-out)] data-[busy]:after:opacity-100 motion-safe:data-[busy]:after:animate-spin motion-reduce:after:transition-none',
-        neutral
-            ? 'after:border-foreground/15 after:border-t-foreground'
-            : 'after:border-[color-mix(in_srgb,var(--color-on-primary)_30%,transparent)] after:border-t-[var(--color-on-primary)]'
+        'shrink-0 rounded-[var(--radius-md)]',
+        waiting && 'text-foreground-muted disabled:opacity-100'
     )}
 >
     {#if children}
         {@render children({ action, generating: context.generating ?? false, empty })}
-    {:else if action === 'stop'}
-        <Square size={10} fill="currentColor" aria-hidden="true" />
-    {:else if action === 'queue'}
-        <ListPlus size={16} strokeWidth={2.25} aria-hidden="true" />
     {:else}
-        <ArrowUp
-            size={16}
-            strokeWidth={2.25}
-            aria-hidden="true"
-            class={cn(
-                'transition-opacity [transition-duration:var(--motion-duration-press)] motion-reduce:transition-none',
-                isPending && 'opacity-60'
-            )}
-        />
+        <span class="grid size-4 place-items-center">
+            <ArrowUp
+                size={17}
+                strokeWidth={2}
+                aria-hidden="true"
+                class={cn(iconClass, action === 'send' ? shownIconClass : hiddenIconClass)}
+            />
+            <ListPlus
+                size={16}
+                strokeWidth={2}
+                aria-hidden="true"
+                class={cn(iconClass, action === 'queue' ? shownIconClass : hiddenIconClass)}
+            />
+            <Square
+                size={11}
+                fill="currentColor"
+                aria-hidden="true"
+                class={cn(
+                    iconClass,
+                    'size-3 text-error',
+                    action === 'stop' ? shownIconClass : hiddenIconClass
+                )}
+            />
+            <span class={cn(iconClass, isPending ? shownIconClass : hiddenIconClass)}>
+                <LoaderCircle
+                    size={16}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    class={cn(isPending && 'motion-safe:animate-spin')}
+                />
+            </span>
+        </span>
     {/if}
 </Button>

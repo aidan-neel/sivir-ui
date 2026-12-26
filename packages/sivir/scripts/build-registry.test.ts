@@ -26,6 +26,19 @@ describe('built registry output schema', () => {
         }
     });
 
+    test('marks blocks and keeps each kind in its own folder', async () => {
+        const index = JSON.parse(
+            await readFile(path.join(registryRoot, 'index.json'), 'utf8')
+        ) as RegistryIndex;
+
+        expect(index.components.find((entry) => entry.name === 'login')?.kind).toBe('block');
+        for (const entry of index.components) {
+            for (const file of entry.files) {
+                expect(file.startsWith(`${entry.kind}s/`)).toBe(true);
+            }
+        }
+    });
+
     test('emits every Command search module', async () => {
         const index = JSON.parse(
             await readFile(path.join(registryRoot, 'index.json'), 'utf8')

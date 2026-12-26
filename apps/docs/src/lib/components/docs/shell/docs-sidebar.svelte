@@ -12,13 +12,7 @@
     import * as Sidebar from '@sivir-ui/svelte/components/sidebar';
     import { onMount, tick, untrack } from 'svelte';
     import Logo from '#lib/components/logo.svelte';
-    import {
-        blockLinkGroup,
-        componentLinkGroups,
-        findLinkGroup,
-        mainLinks
-    } from '#lib/docs-nav.js';
-    import { dev } from '$app/env';
+    import { findLinkGroup, linkGroups, mainLinks } from '#lib/docs-nav.js';
     import { page } from '$app/state';
 
     let {
@@ -40,14 +34,13 @@
         '/studio': SlidersHorizontal,
         '/docs/changelog': History
     };
-    const groups = dev ? [...componentLinkGroups, blockLinkGroup] : componentLinkGroups;
     const rowClass =
         'h-10 rounded-[var(--radius-md)] px-2.5 text-sm leading-none data-[active]:bg-foreground/[0.07] data-[active]:[font-weight:500] data-[active]:text-foreground md:h-[30px]';
 
     let content = $state<HTMLElement>();
     let appleKeyboard = $state(true);
     const openGroups = $state<Record<string, boolean>>(
-        Object.fromEntries(groups.map((group) => [group.id, isActiveGroup(group.id)]))
+        Object.fromEntries(linkGroups.map((group) => [group.id, isActiveGroup(group.id)]))
     );
 
     onMount(() => {
@@ -150,7 +143,7 @@
             </Sidebar.Group>
 
             <div class="flex flex-col pt-2 pb-4">
-                {#each groups as group (group.id)}
+                {#each linkGroups as group (group.id)}
                     <Sidebar.Group collapsible bind:open={openGroups[group.id]} class="px-3 py-0">
                         <Sidebar.GroupLabel
                             class="h-10 overflow-visible px-0 [font-size:0.875rem] [font-weight:500] [letter-spacing:normal] text-foreground md:h-[30px] [&>button]:h-full [&>button]:w-full [&>button]:justify-between [&>button]:rounded-[var(--radius-md)] [&>button]:px-2.5 [&>button]:hover:bg-foreground/[0.06] [&_svg]:text-foreground-muted"

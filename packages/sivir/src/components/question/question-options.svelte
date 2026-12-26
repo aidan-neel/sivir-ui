@@ -11,7 +11,7 @@
     {...rest}
     data-ui="question-options"
     data-type={context.type}
-    class={cn(className, 'grid gap-1 px-3 pt-3 pb-3 [counter-reset:question-option]')}
+    class={cn(className, '@container grid gap-px px-2 pt-2.5 pb-2 [counter-reset:question-option]')}
 >
     {@render children?.()}
 </div>

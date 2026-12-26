@@ -59,7 +59,7 @@ export async function add(names: string[], options: AddOptions) {
     }
 
     const spinner = clack.spinner();
-    spinner.start(`Installing ${plan.components.length} component(s) into ${config.dir}`);
+    spinner.start(`Installing ${plan.components.length} item(s) into ${config.dir}`);
 
     const groups = plan.components.map((component) => {
         config.components[component.name] = component.version;
@@ -107,7 +107,5 @@ export async function add(names: string[], options: AddOptions) {
 
     await installMissingDependencies(cwd, plan.peerDependencies, yes);
 
-    clack.outro(
-        `Done -- ${plan.components.length} component(s) ready under ${pc.cyan(config.alias)}.`
-    );
+    clack.outro(`Done -- ${plan.components.length} item(s) ready under ${pc.cyan(config.alias)}.`);
 }

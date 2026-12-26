@@ -10,7 +10,7 @@
     data-ui="source-title"
     class={cn(
         className,
-        'col-span-full block text-sm leading-snug font-[var(--font-weight-label)] text-foreground decoration-foreground-muted underline-offset-2 group-hover/source-item:underline'
+        'col-span-full block text-[length:var(--font-size-body)] leading-snug [font-weight:var(--font-weight-label)] text-foreground decoration-foreground-muted underline-offset-2 group-hover/source-item:underline'
     )}
 >
     {@render children?.()}

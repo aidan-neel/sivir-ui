@@ -74,6 +74,33 @@ describe('DropdownMenu -- open and close', () => {
     });
 });
 
+describe('DropdownMenu -- placement', () => {
+    function edges() {
+        const trigger = page.getByTestId('dropdown-trigger').element().closest('button');
+        const menu = document.querySelector('[role="menu"]');
+
+        if (!trigger || !menu) {
+            throw new Error('The menu is not open');
+        }
+        return { trigger: trigger.getBoundingClientRect(), menu: menu.getBoundingClientRect() };
+    }
+
+    it('opens below the trigger by default', async () => {
+        render(DropdownMenuFixture, {});
+        await flush();
+        await openMenu();
+        await expect.poll(() => edges().menu.top >= edges().trigger.bottom).toBe(true);
+    });
+
+    it('opens above the trigger with placement="top-start"', async () => {
+        render(DropdownMenuFixture, { placement: 'top-start' });
+        await flush();
+        await openMenu();
+        await expect.poll(() => edges().menu.bottom <= edges().trigger.top).toBe(true);
+        expect(document.querySelector('[data-placement="top-start"]')).not.toBeNull();
+    });
+});
+
 describe('DropdownMenu -- item activation', () => {
     it('fires the item callback on click', async () => {
         const onItem1 = vi.fn();

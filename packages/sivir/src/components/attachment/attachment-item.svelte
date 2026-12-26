@@ -4,8 +4,13 @@
     import Name from './attachment-name.svelte';
     import Preview from './attachment-preview.svelte';
     import Remove from './attachment-remove.svelte';
+    import Retry from './attachment-retry.svelte';
     import Status from './attachment-status.svelte';
-    import { findAttachmentContext, setAttachmentItemContext } from './context.svelte';
+    import {
+        findAttachmentContext,
+        findAttachmentListContext,
+        setAttachmentItemContext
+    } from './context.svelte';
 
     let {
         file,
@@ -13,17 +18,28 @@
         progress,
         error,
         onRemove,
+        onRetry,
         removable = true,
         children,
         class: className,
+        style,
         ...rest
     }: AttachmentItemProps = $props();
 
     const root = findAttachmentContext();
+    const list = findAttachmentListContext();
+    const variant = $derived(list?.variant ?? 'tiles');
+    const percent = $derived(
+        progress === undefined ? undefined : Math.min(100, Math.max(0, progress))
+    );
+    const sink = $derived(status === 'uploading' ? 1 - (percent ?? 0) / 100 : 0);
     const handleRemove = $derived(onRemove ?? root?.remove);
     const canRemove = $derived(removable && !root?.disabled && handleRemove !== undefined);
 
     setAttachmentItemContext({
+        get variant() {
+            return variant;
+        },
         get file() {
             return file;
         },
@@ -31,7 +47,7 @@
             return status;
         },
         get progress() {
-            return progress === undefined ? undefined : Math.min(100, Math.max(0, progress));
+            return percent;
         },
         get error() {
             return error;
@@ -39,21 +55,33 @@
         get removable() {
             return canRemove;
         },
+        get retryable() {
+            return status === 'error' && onRetry !== undefined;
+        },
         remove() {
             if (canRemove) {
                 handleRemove?.(file);
             }
+        },
+        retry() {
+            onRetry?.(file);
         }
     });
 </script>
 
 <div
+    title={file.name}
     {...rest}
     data-ui="attachment-item"
+    data-variant={variant}
     data-state={status}
+    style="{style ?? ''};--attachment-sink:{sink}"
     class={cn(
         className,
-        'grid min-w-0 grid-flow-col grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_auto] items-center rounded-[var(--radius-lg)] border-[length:var(--border-size)] border-border bg-card p-1.5 pe-1 text-foreground shadow-[var(--elevation-1)] transition-[border-color,background-color] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] motion-reduce:transition-none data-[state=error]:border-[color-mix(in_srgb,var(--color-error)_40%,var(--color-border))] data-[state=error]:bg-[color-mix(in_srgb,var(--color-error)_5%,var(--color-card))] not-has-[>[data-ui=attachment-status]]:[&>[data-ui=attachment-name]]:row-span-2 [&>:not([data-ui=attachment-preview],[data-ui=attachment-name],[data-ui=attachment-status])]:row-span-2 in-data-[ui=composer-form]:flex in-data-[ui=composer-form]:h-7 in-data-[ui=composer-form]:gap-1.5 in-data-[ui=composer-form]:rounded-[var(--radius-md)] in-data-[ui=composer-form]:bg-secondary in-data-[ui=composer-form]:p-1 in-data-[ui=composer-form]:pe-0.5 in-data-[ui=composer-form]:shadow-none'
+        'group/attachment relative grid content-start text-foreground',
+        variant === 'tuck'
+            ? 'w-max grid-cols-[auto_auto] translate-y-[calc(var(--spacing)*14*var(--attachment-sink,0))] transition-[translate] [transition-duration:var(--motion-duration-panel)] ease-[var(--ease-out)] motion-reduce:transition-none data-[state=error]:translate-y-3 data-[state=ready]:hover:-translate-y-1.5 data-[state=complete]:hover:-translate-y-1.5'
+            : 'w-24 grid-cols-[minmax(0,1fr)] gap-y-1.5 in-data-[ui=message]:w-auto'
     )}
 >
     {#if children}
@@ -62,6 +90,7 @@
         <Preview />
         <Name />
         <Status />
+        <Retry />
         <Remove />
     {/if}
 </div>

@@ -1,7 +1,11 @@
 <script lang="ts">
+    import FilePlus from '@lucide/svelte/icons/file-plus';
+    import FileText from '@lucide/svelte/icons/file-text';
     import Plus from '@lucide/svelte/icons/plus';
+    import Search from '@lucide/svelte/icons/search';
     import Settings from '@lucide/svelte/icons/settings';
     import SquarePen from '@lucide/svelte/icons/square-pen';
+    import Terminal from '@lucide/svelte/icons/terminal';
     import * as Avatar from '@sivir-ui/svelte/components/avatar';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Composer from '@sivir-ui/svelte/components/composer';
@@ -11,6 +15,7 @@
     import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
     import { Markdown } from '@sivir-ui/svelte/components/markdown';
     import * as Message from '@sivir-ui/svelte/components/message';
+    import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
     import * as Select from '@sivir-ui/svelte/components/select';
     import { Spinner } from '@sivir-ui/svelte/components/spinner';
     import { Switch } from '@sivir-ui/svelte/components/switch';
@@ -26,6 +31,7 @@
     } from '@sivir-ui/svelte/themes/live';
     import { themeToCss } from '@sivir-ui/svelte/themes/theme';
     import { onDestroy, onMount } from 'svelte';
+    import { demoModels } from '#lib/demo-models.js';
 
     type Thread = {
         id: string;
@@ -189,7 +195,6 @@
         }
     ];
 
-    const models = ['Sivir 3.1', 'Sivir Mini'];
     const branches = ['main', 'release/2.4'];
 
     let {
@@ -206,7 +211,8 @@
     let appliedSlug: string | undefined = 'sivir';
     let activeId = $state('rate-limit');
     let prompt = $state('');
-    let model = $state(models[0]);
+    let model = $state('claude-opus-5.6');
+    let effort = $state('high');
     let baseBranch = $state(branches[0]);
     let autoMerge = $state(true);
     let checksDone = $state(0);
@@ -316,6 +322,26 @@
         }
     }
 </script>
+
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
+{#snippet searchIcon()}
+    <Search />
+{/snippet}
+
+{#snippet fileIcon()}
+    <FileText />
+{/snippet}
+
+{#snippet createIcon()}
+    <FilePlus />
+{/snippet}
+
+{#snippet terminalIcon()}
+    <Terminal />
+{/snippet}
 
 <div class="flex flex-col gap-3">
     {#if themePicker}
@@ -441,54 +467,61 @@
 
                             <Message.Root from="assistant">
                                 <Message.Content class="space-y-4">
-                                    <Tool.Root>
-                                        <Tool.Trigger summary="Searched twice, read 3 files" />
-                                        <Tool.Content>
-                                            <Tool.Call action="Searched" target="authenticate(" />
+                                    <Tool.Root duration={14}>
+                                        <Tool.Strip>
                                             <Tool.Call
                                                 action="Searched"
-                                                target="redis.createClient"
+                                                target="authenticate(, redis.createClient"
+                                                count={2}
+                                                icon={searchIcon}
                                             />
-                                            <Tool.Call action="Read" target="src/app.ts" />
                                             <Tool.Call
                                                 action="Read"
-                                                target="src/middleware/auth.ts"
+                                                target="app.ts, auth.ts, redis.ts"
+                                                count={3}
+                                                icon={fileIcon}
                                             />
-                                            <Tool.Call action="Read" target="src/lib/redis.ts" />
-                                        </Tool.Content>
+                                            <Tool.Time />
+                                        </Tool.Strip>
                                     </Tool.Root>
                                     <Markdown content={findings} />
                                     <FileDiff.Root file="src/app.ts" lang="ts" {diff} />
-                                    <Tool.Root>
-                                        <Tool.Trigger summary="Created 2 files, ran 1 command" />
-                                        <Tool.Content>
+                                    <Tool.Root duration={41} value="test">
+                                        <Tool.Strip>
                                             <Tool.Call
                                                 action="Created"
-                                                target="src/middleware/rate-limit.ts"
+                                                target="rate-limit.ts, rate-limit.test.ts"
+                                                count={2}
+                                                icon={createIcon}
                                             />
                                             <Tool.Call
-                                                action="Created"
-                                                target="test/rate-limit.test.ts"
+                                                value="test"
+                                                action="Ran"
+                                                target="bun test api"
+                                                icon={terminalIcon}
                                             />
-                                            <Tool.Call action="Ran" target="bun test api">
-                                                <Tool.Output>
-                                                    <pre
-                                                        class="font-mono text-xs leading-5"
-                                                    >{testOutput}</pre>
-                                                </Tool.Output>
-                                            </Tool.Call>
-                                        </Tool.Content>
+                                            <Tool.Time />
+                                        </Tool.Strip>
+                                        <Tool.Detail value="test">
+                                            <Tool.Output>
+                                                <pre
+                                                    class="font-mono text-xs leading-5"
+                                                >{testOutput}</pre>
+                                            </Tool.Output>
+                                        </Tool.Detail>
                                     </Tool.Root>
                                     <Markdown content={summary} />
                                 </Message.Content>
-                                <Message.Actions aria-label="Assistant response actions">
-                                    <CopyButton
-                                        text={summary}
-                                        label="Copy"
-                                        copiedLabel="Copied"
-                                        tooltipDelay={500}
-                                    />
-                                </Message.Actions>
+                                <Message.Signature name="Ada" timestamp="2:31 PM" {avatar}>
+                                    <Message.Actions aria-label="Assistant response actions">
+                                        <CopyButton
+                                            text={summary}
+                                            label="Copy"
+                                            copiedLabel="Copied"
+                                            tooltipDelay={500}
+                                        />
+                                    </Message.Actions>
+                                </Message.Signature>
                             </Message.Root>
                         {:else}
                             <Message.Root from="user">
@@ -499,6 +532,7 @@
                                 <Message.Content>
                                     <Markdown content={active.reply} />
                                 </Message.Content>
+                                <Message.Signature name="Ada" timestamp="2:31 PM" {avatar} />
                             </Message.Root>
                         {/if}
 
@@ -513,17 +547,15 @@
                             >
                                 <Message.Content class="space-y-4">
                                     <Tool.Root running={!followUp.done}>
-                                        <Tool.Trigger
-                                            status="Running tests"
-                                            summary="Edited 1 file, ran 1 command"
-                                        />
-                                        <Tool.Content>
+                                        <Tool.Strip>
                                             <Tool.Call
                                                 action={followUp.done ? 'Ran' : 'Running'}
                                                 target={`bun test ${active.repo.split('/')[1]}`}
                                                 state={followUp.done ? 'complete' : 'running'}
+                                                icon={terminalIcon}
                                             />
-                                        </Tool.Content>
+                                            <Tool.Time />
+                                        </Tool.Strip>
                                     </Tool.Root>
                                     {#if followUp.done}
                                         <p class="m-0">
@@ -533,6 +565,7 @@
                                         </p>
                                     {/if}
                                 </Message.Content>
+                                <Message.Signature name="Ada" {avatar} />
                             </Message.Root>
                         {/each}
                     </Conversation.Content>
@@ -546,36 +579,33 @@
                         onSubmit={submitPrompt}
                         onStop={stopResponse}
                     >
-                        <Composer.Input aria-label="Prompt" placeholder="Ask for a follow-up" />
-                        <Composer.Toolbar>
-                            <Composer.Actions>
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    aria-label="Add files"
-                                    class="rounded-full text-foreground-muted hover:text-foreground"
-                                >
-                                    <Plus size={16} aria-hidden="true" />
-                                </Button>
-                            </Composer.Actions>
-                            <div class="ml-auto flex min-w-0 items-center gap-1">
-                                <Select.Root bind:value={model}>
-                                    <Select.Trigger
+                        <Composer.Card>
+                            <Composer.Input aria-label="Prompt" placeholder="Ask for a follow-up" />
+                            <Composer.Toolbar>
+                                <Composer.Actions>
+                                    <Button
                                         variant="ghost"
-                                        class="h-8 w-auto gap-1 rounded-full px-2.5 text-foreground-muted hover:text-foreground"
-                                        aria-label="Model"
+                                        size="icon"
+                                        aria-label="Add files"
+                                        class="text-foreground-muted hover:text-foreground"
                                     >
-                                        {model}
-                                    </Select.Trigger>
-                                    <Select.Content dynamic>
-                                        {#each models as option (option)}
-                                            <Select.Item value={option}>{option}</Select.Item>
-                                        {/each}
-                                    </Select.Content>
-                                </Select.Root>
+                                        <Plus size={16} aria-hidden="true" />
+                                    </Button>
+                                </Composer.Actions>
                                 <Composer.Submit />
-                            </div>
-                        </Composer.Toolbar>
+                            </Composer.Toolbar>
+                        </Composer.Card>
+                        <Composer.Footer class="justify-end">
+                            <ModelSelector.Root
+                                models={demoModels}
+                                bind:value={model}
+                                bind:effort
+                                placement="top-end"
+                            >
+                                <ModelSelector.Trigger variant="ghost" />
+                                <ModelSelector.Content />
+                            </ModelSelector.Root>
+                        </Composer.Footer>
                     </Composer.Root>
                 </div>
             </div>

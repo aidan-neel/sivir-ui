@@ -16,10 +16,10 @@
         className,
         'min-w-0 max-w-full select-text [overflow-wrap:anywhere]',
         message.from === 'user'
-            ? 'rounded-[var(--radius-lg)] bg-secondary/70 px-3 py-1.5 text-sm leading-body font-label text-foreground'
+            ? 'max-w-[min(90%,var(--container-lg,32rem))] rounded-[var(--radius-xl)] bg-secondary px-3.5 py-2.5 leading-relaxed text-foreground'
             : message.from === 'system'
-              ? 'max-w-[65ch] px-3 py-1.5 text-sm leading-body text-foreground-muted'
-              : 'w-full max-w-[65ch] leading-body text-foreground'
+              ? 'leading-body text-foreground-muted'
+              : 'w-full leading-relaxed text-foreground'
     )}
 >
     {@render children?.()}

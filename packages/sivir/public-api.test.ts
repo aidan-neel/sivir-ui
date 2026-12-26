@@ -1,7 +1,7 @@
 /**
  * Phase 2 §1 — lock the public API.
  *
- * Frozen catalog: 60 components. Named exports hang off the package root as
+ * Frozen catalog: 61 components. Named exports hang off the package root as
  * identifiers; namespace exports hang off a PascalCase object (AlertDialog.Root).
  * Every public component is also reachable at @sivir-ui/svelte/components/<slug>.
  */
@@ -58,7 +58,7 @@ const NAMESPACED = {
         'Footer',
         'Confirm'
     ],
-    attachment: ['Root', 'Trigger', 'List', 'Item'],
+    attachment: ['Root', 'Trigger', 'List', 'Item', 'Drop', 'Retry'],
     avatar: ['Root', 'Image', 'Fallback'],
     breadcrumb: ['Root', 'Item', 'Separator'],
     card: ['Root', 'Title', 'Header', 'Footer', 'Description', 'Content'],
@@ -102,7 +102,7 @@ const NAMESPACED = {
         'Header',
         'Footer'
     ],
-    conversation: ['Root', 'Content', 'Empty', 'ScrollButton'],
+    conversation: ['Root', 'Content', 'Empty', 'Rail', 'ScrollButton'],
     'context-menu': [
         'Root',
         'Content',
@@ -129,7 +129,7 @@ const NAMESPACED = {
     'file-diff': ['Root', 'TopBar', 'Content', 'Row', 'LineNumber'],
     gauge: ['Root', 'Track', 'Indicator', 'Value'],
     'hover-card': ['Root', 'Trigger', 'Content', 'Title', 'Description'],
-    message: ['Root', 'Content', 'Actions'],
+    message: ['Root', 'Content', 'Actions', 'Editor', 'Icon', 'Signature'],
     modal: [
         'Root',
         'Trigger',
@@ -142,15 +142,50 @@ const NAMESPACED = {
         'Footer',
         'Confirm'
     ],
+    'model-selector': [
+        'Root',
+        'Trigger',
+        'Value',
+        'Content',
+        'Panel',
+        'Search',
+        'Providers',
+        'List',
+        'Group',
+        'Item',
+        'Empty',
+        'Detail',
+        'Title',
+        'Facts',
+        'Effort',
+        'Favorite'
+    ],
     popover: ['Root', 'Trigger', 'Content', 'Title'],
-    composer: ['Root', 'Input', 'Toolbar', 'Actions', 'Submit'],
+    composer: [
+        'Root',
+        'Shelf',
+        'ShelfHeader',
+        'ShelfItem',
+        'Menu',
+        'MenuItem',
+        'Card',
+        'Input',
+        'Toolbar',
+        'Actions',
+        'Submit',
+        'Footer'
+    ],
     question: [
         'Root',
         'Title',
         'Description',
         'Options',
         'Option',
+        'Other',
         'Input',
+        'Progress',
+        'Error',
+        'Answers',
         'Actions',
         'Cancel',
         'Submit'
@@ -169,7 +204,18 @@ const NAMESPACED = {
     'radio-group': ['Root', 'Item'],
     reasoning: ['Root', 'Trigger', 'Orb', 'Content', 'Steps', 'Step'],
     select: ['Root', 'Trigger', 'Value', 'Label', 'Item', 'Content'],
-    source: ['Root', 'Icon', 'Label', 'Count', 'Content', 'Item', 'Title', 'Description'],
+    source: [
+        'Root',
+        'Claim',
+        'Icon',
+        'Label',
+        'Content',
+        'Pager',
+        'Item',
+        'Title',
+        'Quote',
+        'Description'
+    ],
     sheet: ['Root', 'Trigger', 'Title', 'Header', 'Footer', 'Description', 'Content', 'Close'],
     sidebar: [
         'Root',
@@ -191,7 +237,7 @@ const NAMESPACED = {
     ],
     tabs: ['Root', 'List', 'Trigger', 'Content'],
     'tag-input': ['Root', 'List', 'Tag', 'Input'],
-    tool: ['Root', 'Trigger', 'Content', 'Call', 'Input', 'Output'],
+    tool: ['Root', 'Strip', 'Call', 'Actions', 'Time', 'Detail', 'Input', 'Output'],
     'toggle-group': ['Root', 'Item'],
     tooltip: ['Root', 'Content', 'Trigger'],
     typography: [
@@ -259,9 +305,9 @@ function parseExportedNames(source: string): string[] {
 }
 
 describe('public API contract (v1 freeze)', () => {
-    test('frozen catalog is exactly 60 components with no overlap', () => {
-        expect(FROZEN).toHaveLength(60);
-        expect(new Set(FROZEN).size).toBe(60);
+    test('frozen catalog is exactly 61 components with no overlap', () => {
+        expect(FROZEN).toHaveLength(61);
+        expect(new Set(FROZEN).size).toBe(61);
         for (const slug of Object.keys(NAMED)) {
             expect(NAMESPACED).not.toHaveProperty(slug);
         }
@@ -342,7 +388,7 @@ describe('public API contract (v1 freeze)', () => {
     test('CLI registry public list matches the frozen catalog', async () => {
         const snapshot = await loadRegistryIndex();
         const publicNames = snapshot.components
-            .filter((component) => component.visibility === 'public')
+            .filter((entry) => entry.kind === 'component' && entry.visibility === 'public')
             .map((component) => component.name)
             .sort((a, b) => a.localeCompare(b));
 
@@ -355,6 +401,15 @@ describe('public API contract (v1 freeze)', () => {
             const plan = resolveInstallable(snapshot, slug);
             expect(plan).toBe(slug);
         }
+    });
+
+    test('CLI registry lists the published blocks', async () => {
+        const snapshot = await loadRegistryIndex();
+        const blockNames = snapshot.components
+            .filter((entry) => entry.kind === 'block' && entry.visibility === 'public')
+            .map((entry) => entry.name);
+
+        expect(blockNames).toEqual(['agent', 'login', 'thread']);
     });
 
     test('the panel surface is a stylesheet contract, not a shared class string', async () => {

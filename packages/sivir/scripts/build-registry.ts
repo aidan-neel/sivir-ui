@@ -2,11 +2,11 @@
  * Snapshots the sivir component registry into `registry/`.
  *
  * Run with bun from packages/sivir (`bun run build:registry`). Imports every
- * `manifest.ts` under packages/sivir/src/components, validates that the
+ * `manifest.ts` under src/components and src/blocks, validates that the
  * files each manifest references exist, then writes:
  *
  *   registry/index.json   -- RegistryIndex consumed by the CLI at runtime
- *   registry/files/**     -- raw component/shared sources, paths preserved
+ *   registry/files/**     -- raw component/block/shared sources, paths preserved
  *   registry/themes.json  -- built-in theme presets pre-rendered to CSS
  */
 
@@ -14,7 +14,7 @@ import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { RegistryIndex, RegistryTheme } from '../cli/types';
+import type { RegistryComponent, RegistryIndex, RegistryTheme } from '../cli/types';
 import pkg from '../package.json';
 import type { Manifest } from '../src/_manifest/types';
 import { builtInThemePresets } from '../src/themes/builtin-presets';
@@ -23,6 +23,21 @@ import { themeToCss } from '../src/themes/theme';
 const pkgRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sivirSrc = path.resolve(pkgRoot, 'src');
 const outDir = path.join(pkgRoot, 'registry');
+
+type ManifestEntry = {
+    kind: RegistryComponent['kind'];
+    manifest: Manifest;
+};
+
+async function collectBlockManifestPaths() {
+    const blocksDir = path.join(sivirSrc, 'blocks');
+    const entries = await readdir(blocksDir, { withFileTypes: true });
+
+    return entries
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => path.join(blocksDir, entry.name, 'manifest.ts'))
+        .sort();
+}
 
 async function collectManifestPaths() {
     const componentsDir = path.join(sivirSrc, 'components');
@@ -63,15 +78,30 @@ async function buildThemes(): Promise<RegistryTheme[]> {
     }));
 }
 
-const manifests: Manifest[] = [];
-for (const manifestPath of await collectManifestPaths()) {
-    const module = (await import(manifestPath)) as { manifest: Manifest };
-    if (!module.manifest?.name) throw new Error(`${manifestPath} exports no manifest`);
-    manifests.push(module.manifest);
+async function loadManifests(kind: ManifestEntry['kind'], manifestPaths: string[]) {
+    const loaded: ManifestEntry[] = [];
+    for (const manifestPath of manifestPaths) {
+        const module = (await import(manifestPath)) as { manifest: Manifest };
+        if (!module.manifest?.name) throw new Error(`${manifestPath} exports no manifest`);
+        loaded.push({ kind, manifest: module.manifest });
+    }
+    return loaded;
 }
 
+const entries = [
+    ...(await loadManifests('component', await collectManifestPaths())),
+    ...(await loadManifests('block', await collectBlockManifestPaths()))
+];
+const manifests = entries.map((entry) => entry.manifest);
+
 const fileSet = new Set<string>(['ui.css']);
-const known = new Set(manifests.map((m) => m.name));
+const known = new Set<string>();
+for (const { name } of manifests) {
+    if (known.has(name)) {
+        throw new Error(`"${name}" is claimed by more than one component or block`);
+    }
+    known.add(name);
+}
 for (const manifest of manifests) {
     for (const dep of manifest.components) {
         if (!known.has(dep)) {
@@ -102,18 +132,22 @@ for (const file of fileSet) {
 const index: RegistryIndex = {
     cliVersion: pkg.version,
     builtAt: new Date().toISOString(),
-    components: manifests.map(
+    components: entries.map(
         ({
-            name,
-            version,
-            visibility,
-            description,
-            files,
-            components,
-            shared,
-            peerDependencies
+            kind,
+            manifest: {
+                name,
+                version,
+                visibility,
+                description,
+                files,
+                components,
+                shared,
+                peerDependencies
+            }
         }) => ({
             name,
+            kind,
             version,
             visibility,
             description,
@@ -132,4 +166,8 @@ await writeFile(
     `${JSON.stringify(await buildThemes(), null, '\t')}\n`
 );
 
-console.log(`registry: ${index.components.length} components, ${fileSet.size} files, themes built`);
+const blockCount = entries.filter((entry) => entry.kind === 'block').length;
+
+console.log(
+    `registry: ${index.components.length - blockCount} components, ${blockCount} block(s), ${fileSet.size} files, themes built`
+);

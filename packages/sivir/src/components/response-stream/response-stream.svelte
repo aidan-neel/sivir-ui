@@ -8,6 +8,7 @@
         start: number;
         end: number;
         born: number;
+        fade: number;
     };
 
     type Piece =
@@ -17,14 +18,21 @@
           }
         | {
               key: string;
-              kind: 'settled' | 'fresh';
+              kind: 'settled';
               text: string;
+          }
+        | {
+              key: string;
+              kind: 'fresh';
+              text: string;
+              fade: number;
           };
 
-    const fadeWindow = 240;
+    const tailLength = 54;
+    const shortestFade = 240;
+    const longestFade = 900;
     const maxFrameGap = 64;
     const catchUpFactor = 3;
-    const dotDelays = [0, 1, 2, 1, 2, 3, 2, 3, 4];
 
     let {
         textStream,
@@ -71,7 +79,8 @@
             return {
                 key: `fresh-${segment.id}`,
                 kind: 'fresh',
-                text: shown.slice(segment.start, segment.end)
+                text: shown.slice(segment.start, segment.end),
+                fade: segment.fade
             };
         });
 
@@ -137,17 +146,59 @@
         segments = [];
     }
 
-    function nextStep(elapsed: number, backlog: number) {
-        const rate = kind === 'static' ? baseRate() : Math.max(baseRate(), backlog * catchUpFactor);
+    function currentRate(backlog: number) {
+        return kind === 'static' ? baseRate() : Math.max(baseRate(), backlog * catchUpFactor);
+    }
+
+    function wordEnd(from: number) {
+        const word = /\s*\S{1,16}/uy;
+        word.lastIndex = from;
+
+        return word.test(target) ? word.lastIndex : target.length;
+    }
+
+    function nextEnd(elapsed: number, rate: number) {
+        const start = shown.length;
         budget += (elapsed / 1000) * rate;
 
         const whole = Math.floor(budget);
         if (whole < 1) {
-            return 0;
+            return start;
         }
-        budget -= whole;
 
-        return Math.min(backlog, Math.max(whole, characterChunkSize ?? 1));
+        const limit = start + Math.max(whole, characterChunkSize ?? 1);
+        let end = start;
+        let next = wordEnd(start);
+
+        if (characterChunkSize !== undefined) {
+            end = next;
+            next = wordEnd(end);
+        }
+        while (end < target.length && next <= limit) {
+            end = next;
+            next = wordEnd(end);
+        }
+        budget = Math.max(0, budget - (end - start));
+
+        return end;
+    }
+
+    function reveal(now: number, elapsed: number) {
+        const start = shown.length;
+        const rate = currentRate(target.length - start);
+        const end = nextEnd(elapsed, rate);
+
+        if (end === start) {
+            return;
+        }
+        shown = target.slice(0, end);
+        segments.push({
+            id: nextSegmentId++,
+            start,
+            end,
+            born: now,
+            fade: Math.min(longestFade, Math.max(shortestFade, (tailLength / rate) * 1000))
+        });
     }
 
     function tick(now: number) {
@@ -155,26 +206,14 @@
         const elapsed = lastFrame ? Math.min(maxFrameGap, now - lastFrame) : 16;
         lastFrame = now;
 
-        const backlog = target.length - shown.length;
-        if (backlog > 0) {
-            const step = nextStep(elapsed, backlog);
-            if (step > 0) {
-                const start = shown.length;
-                const end = start + step;
-                shown = target.slice(0, end);
-                segments.push({
-                    id: nextSegmentId++,
-                    start,
-                    end,
-                    born: now
-                });
-            }
+        if (target.length > shown.length) {
+            reveal(now, elapsed);
         } else {
             budget = 0;
         }
 
         const firstLive = segments.findIndex((segment) => {
-            return now - segment.born < fadeWindow;
+            return now - segment.born < segment.fade;
         });
         if (firstLive === -1) {
             segments = [];
@@ -184,9 +223,9 @@
 
         if (target.length > shown.length || segments.length > 0) {
             frame = requestAnimationFrame(tick);
-            return;
+        } else {
+            lastFrame = 0;
         }
-        lastFrame = 0;
         maybeComplete();
     }
 
@@ -291,12 +330,6 @@
         stopFrame();
         abortController?.abort();
     });
-    const caretClass =
-        // token-lint-disable-next-line no-literal-length: typing-indicator dot geometry
-        'inline-grid -translate-y-px grid-cols-[repeat(3,3px)] gap-[1.5px] align-middle';
-    const caretDotClass =
-        // token-lint-disable-next-line no-literal-length: typing-indicator dot geometry
-        'sivir-response-stream-dot size-[3px] rounded-full bg-foreground opacity-20';
 </script>
 
 <svelte:element
@@ -308,31 +341,33 @@
     aria-busy={!isComplete}
     class={cn(
         className,
-        'block font-medium whitespace-pre-wrap text-[length:var(--font-size-body)] leading-body text-foreground'
+        'block font-[var(--font-weight-body)] whitespace-pre-wrap text-[length:var(--font-size-body)] leading-body text-foreground'
     )}
 >
     {#each pieces as piece (piece.key)}
         {#if piece.kind === 'caret'}
-            <span aria-hidden="true" data-ui="response-stream-caret" class={caretClass}>
-                {#each dotDelays as delay, index (index)}
-                    <span class={caretDotClass} style:animation-delay={`${delay * 110}ms`}></span>
-                {/each}
-            </span>
-        {:else}
-            <span class={piece.kind === 'fresh' ? 'sivir-response-stream-fresh' : undefined}
+            <span
+                aria-hidden="true"
+                data-ui="response-stream-caret"
+                class="sivir-response-stream-caret inline-block h-2.5 w-7 rounded-full bg-linear-to-r from-foreground-muted to-transparent align-middle"
+            ></span>
+        {:else if piece.kind === 'fresh'}
+            <span class="sivir-response-stream-fresh" style:animation-duration={`${piece.fade}ms`}
                 >{piece.text}</span
             >
+        {:else}
+            <span>{piece.text}</span>
         {/if}
     {/each}
 </svelte:element>
 
 <style>
     .sivir-response-stream-fresh {
-        animation: sivir-response-stream-fresh 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+        animation: sivir-response-stream-fresh 900ms linear both;
     }
 
-    .sivir-response-stream-dot {
-        animation: sivir-response-stream-dot 1.1s ease-in-out infinite;
+    .sivir-response-stream-caret {
+        animation: sivir-response-stream-caret 1.6s ease-in-out infinite;
     }
 
     @keyframes sivir-response-stream-fresh {
@@ -341,13 +376,13 @@
         }
     }
 
-    @keyframes sivir-response-stream-dot {
+    @keyframes sivir-response-stream-caret {
         0%,
         100% {
-            opacity: 0.2;
+            opacity: 0.35;
         }
-        40% {
-            opacity: 1;
+        50% {
+            opacity: 0.8;
         }
     }
 
@@ -356,7 +391,7 @@
             animation: none;
         }
 
-        .sivir-response-stream-dot {
+        .sivir-response-stream-caret {
             animation: none;
             opacity: 0.6;
         }

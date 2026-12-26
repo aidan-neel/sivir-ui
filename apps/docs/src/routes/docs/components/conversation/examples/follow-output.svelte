@@ -1,65 +1,117 @@
 <script lang="ts">
-    import Plus from '@lucide/svelte/icons/plus';
-    import { Button } from '@sivir-ui/svelte/components/button';
+    import * as Composer from '@sivir-ui/svelte/components/composer';
     import * as Conversation from '@sivir-ui/svelte/components/conversation';
     import * as Message from '@sivir-ui/svelte/components/message';
+    import { onDestroy } from 'svelte';
 
-    let follow = $state(true);
-    let output = $state([
-        { id: 1, label: 'Queued release web-2419' },
-        { id: 2, label: 'Built application bundle in 18.2s' },
-        { id: 3, label: 'Uploaded 42 immutable assets' },
-        { id: 4, label: 'Deployed canary to iad1' },
-        { id: 5, label: 'Passed checkout smoke tests' },
-        { id: 6, label: 'Shifted 10% of production traffic' },
-        { id: 7, label: 'Observed p95 latency at 612 ms' }
+    type Entry = {
+        id: number;
+        from: 'user' | 'assistant';
+        text: string;
+        writing?: boolean;
+    };
+
+    const reply =
+        'All 42 checks passed on the canary, so I moved it to half of the traffic. Errors are flat and p95 is 584 ms.';
+
+    let draft = $state('Move it to half of the traffic');
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let entries = $state<Entry[]>([
+        {
+            id: 1,
+            from: 'user',
+            text: 'What is in web-2419?'
+        },
+        {
+            id: 2,
+            from: 'assistant',
+            text: 'Three changes: address checks run after payment, the cart keeps its discount code, and receipts load in one request.'
+        },
+        {
+            id: 3,
+            from: 'user',
+            text: 'Deploy web-2419 to the canary.'
+        },
+        {
+            id: 4,
+            from: 'assistant',
+            text: 'The canary is live in one region with 10% of traffic. I am comparing it with the last release for the next five minutes.'
+        },
+        {
+            id: 5,
+            from: 'user',
+            text: 'How does it look?'
+        },
+        {
+            id: 6,
+            from: 'assistant',
+            text: 'Healthy. The error rate is 0.02%, the same as before, and p95 is 28 ms lower.'
+        }
     ]);
 
-    const updates = [
-        'Shifted 25% of production traffic',
-        'Observed p95 latency at 584 ms',
-        'Passed payment-provider health check',
-        'Shifted 50% of production traffic'
-    ];
-    const followLabel = $derived(follow ? 'Following latest output' : 'Follow paused');
+    function send(text: string) {
+        const id = entries.length + 1;
 
-    function appendOutput() {
-        const index = output.length - 7;
-        output.push({
-            id: output.length + 1,
-            label: updates[index % updates.length]
-        });
+        entries.push(
+            {
+                id,
+                from: 'user',
+                text
+            },
+            {
+                id: id + 1,
+                from: 'assistant',
+                text: '',
+                writing: true
+            }
+        );
+        draft = '';
+        timer = setTimeout(() => finish(id + 1), 4000);
     }
+
+    function finish(id: number) {
+        const entry = entries.find((candidate) => candidate.id === id);
+
+        if (entry) {
+            entry.text = reply;
+            entry.writing = false;
+        }
+    }
+
+    onDestroy(() => clearTimeout(timer));
 </script>
 
-<div class="space-y-3">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-        <p class="flex items-center gap-2 text-sm text-foreground-muted" role="status">
-            <span class="size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
-            {followLabel}
-        </p>
-        <Button variant="ghost" size="md" onclick={appendOutput}>
-            <Plus size={14} aria-hidden="true" />
-            Append output
-        </Button>
-    </div>
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
 
-    <Conversation.Root
-        bind:follow
-        class="h-[22rem] rounded-[var(--radius-xl)] border border-border bg-panel"
-    >
-        <Conversation.Content aria-label="Live deployment output">
-            {#each output as entry (entry.id)}
-                <Message.Root from="assistant">
-                    <Message.Content>{entry.label}</Message.Content>
+<div class="flex h-[26rem] flex-col rounded-[var(--radius-xl)] border border-border bg-panel">
+    <Conversation.Root class="flex-1">
+        <Conversation.Content aria-label="Release conversation">
+            {#each entries as entry (entry.id)}
+                <Message.Root from={entry.from} status={entry.writing ? 'streaming' : 'idle'}>
+                    {#if entry.text}
+                        <Message.Content>{entry.text}</Message.Content>
+                    {/if}
+                    {#if entry.from === 'assistant'}
+                        <Message.Signature name="Ada" {avatar} />
+                    {/if}
                 </Message.Root>
             {/each}
         </Conversation.Content>
-        <Conversation.ScrollButton />
+        <Conversation.ScrollButton>
+            {#snippet reply()}
+                <img src="/avatars/ada.svg" alt="" class="size-4.5" />
+                Ada replied
+            {/snippet}
+        </Conversation.ScrollButton>
     </Conversation.Root>
-
-    <p class="text-xs leading-5 text-foreground-muted">
-        Scroll up to pause following. Append more output, then use the arrow to return to the latest
-        step.
-    </p>
+    <Composer.Root class="px-3 pb-3" bind:value={draft} onSubmit={send}>
+        <Composer.Card>
+            <Composer.Input aria-label="Message Ada" />
+            <Composer.Toolbar>
+                <Composer.Submit class="ms-auto" />
+            </Composer.Toolbar>
+        </Composer.Card>
+    </Composer.Root>
 </div>

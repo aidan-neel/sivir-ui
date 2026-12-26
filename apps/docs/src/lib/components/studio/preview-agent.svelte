@@ -1,6 +1,11 @@
 <script lang="ts">
+    import FileText from '@lucide/svelte/icons/file-text';
+    import Globe from '@lucide/svelte/icons/globe';
+    import Pencil from '@lucide/svelte/icons/pencil';
     import Plus from '@lucide/svelte/icons/plus';
     import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
+    import Search from '@lucide/svelte/icons/search';
+    import Terminal from '@lucide/svelte/icons/terminal';
     import { Button } from '@sivir-ui/svelte/components/button';
     import * as Composer from '@sivir-ui/svelte/components/composer';
     import * as Conversation from '@sivir-ui/svelte/components/conversation';
@@ -8,13 +13,14 @@
     import * as FileDiff from '@sivir-ui/svelte/components/file-diff';
     import { Markdown } from '@sivir-ui/svelte/components/markdown';
     import * as Message from '@sivir-ui/svelte/components/message';
+    import * as ModelSelector from '@sivir-ui/svelte/components/model-selector';
     import type { QuestionAnswer } from '@sivir-ui/svelte/components/question';
     import * as Question from '@sivir-ui/svelte/components/question';
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
-    import * as Select from '@sivir-ui/svelte/components/select';
     import { type TaskStep, TaskSteps } from '@sivir-ui/svelte/components/task-steps';
     import * as Tool from '@sivir-ui/svelte/components/tool';
     import { onDestroy } from 'svelte';
+    import { demoModels } from '#lib/demo-models.js';
 
     type ShipOption = {
         value: string;
@@ -113,13 +119,13 @@
             result: 'Committed to fix/defer-address-check. Nothing was pushed.'
         }
     ];
-    const models = ['Sivir 3.1', 'Sivir Mini'];
 
     let shipAnswer = $state<QuestionAnswer>('');
     let shipChoice = $state<ShipOption | null>(null);
     let shipping = $state(false);
     let prompt = $state('');
-    let model = $state(models[0]);
+    let model = $state('claude-opus-5.6');
+    let effort = $state('high');
     let generating = $state(false);
     let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -175,6 +181,30 @@
     onDestroy(clearTimer);
 </script>
 
+{#snippet globeIcon()}
+    <Globe />
+{/snippet}
+
+{#snippet searchIcon()}
+    <Search />
+{/snippet}
+
+{#snippet fileIcon()}
+    <FileText />
+{/snippet}
+
+{#snippet pencilIcon()}
+    <Pencil />
+{/snippet}
+
+{#snippet terminalIcon()}
+    <Terminal />
+{/snippet}
+
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
 <div class="flex h-full min-h-0 flex-col gap-4">
     <Conversation.Root class="min-h-0 flex-1">
         <Conversation.Content aria-label="Agent conversation">
@@ -196,25 +226,43 @@
                             </p>
                         </Reasoning.Content>
                     </Reasoning.Root>
-                    <Tool.Root>
-                        <Tool.Trigger
-                            summary="Queried traces, searched once, read 2 files, ran 1 command"
-                        />
-                        <Tool.Content>
-                            <Tool.Call action="Queried traces" target="service:checkout last 6h">
-                                <Tool.Output>
-                                    <pre class="font-mono text-xs leading-5">{traceOutput}</pre>
-                                </Tool.Output>
-                            </Tool.Call>
-                            <Tool.Call action="Searched" target="verifyAddress(" />
-                            <Tool.Call action="Read" target="src/checkout/place-order.ts" />
-                            <Tool.Call action="Read" target="src/queue/review.ts" />
-                            <Tool.Call action="Ran" target="git log --oneline web-2417..web-2418">
-                                <Tool.Output>
-                                    <pre class="font-mono text-xs leading-5">{gitOutput}</pre>
-                                </Tool.Output>
-                            </Tool.Call>
-                        </Tool.Content>
+                    <Tool.Root duration={23} value="traces">
+                        <Tool.Strip>
+                            <Tool.Call
+                                value="traces"
+                                action="Queried"
+                                target="service:checkout last 6h"
+                                icon={globeIcon}
+                            />
+                            <Tool.Call
+                                action="Searched"
+                                target="verifyAddress("
+                                icon={searchIcon}
+                            />
+                            <Tool.Call
+                                action="Read"
+                                target="place-order.ts, review.ts"
+                                count={2}
+                                icon={fileIcon}
+                            />
+                            <Tool.Call
+                                value="log"
+                                action="Ran"
+                                target="git log --oneline web-2417..web-2418"
+                                icon={terminalIcon}
+                            />
+                            <Tool.Time />
+                        </Tool.Strip>
+                        <Tool.Detail value="traces">
+                            <Tool.Output>
+                                <pre class="font-mono text-xs leading-5">{traceOutput}</pre>
+                            </Tool.Output>
+                        </Tool.Detail>
+                        <Tool.Detail value="log">
+                            <Tool.Output>
+                                <pre class="font-mono text-xs leading-5">{gitOutput}</pre>
+                            </Tool.Output>
+                        </Tool.Detail>
                     </Tool.Root>
                     <Markdown content={finding} />
                 </Message.Content>
@@ -229,23 +277,40 @@
             <Message.Root from="assistant">
                 <Message.Content class="space-y-4">
                     <TaskSteps steps={patchSteps} current={patchSteps.length} label="Patch plan" />
-                    <Tool.Root>
-                        <Tool.Trigger summary="Edited 2 files, ran tests twice" />
-                        <Tool.Content>
-                            <Tool.Call action="Edited" target="src/checkout/place-order.ts" />
-                            <Tool.Call action="Edited" target="src/queue/review.ts" />
-                            <Tool.Call action="Ran" target="bun test checkout" state="error">
-                                <Tool.Output>
-                                    <pre class="font-mono text-xs leading-5">{failedTest}</pre>
-                                </Tool.Output>
-                            </Tool.Call>
-                            <Tool.Call action="Edited" target="src/queue/review.ts" />
-                            <Tool.Call action="Ran" target="bun test checkout">
-                                <Tool.Output>
-                                    <pre class="font-mono text-xs leading-5">{passedTest}</pre>
-                                </Tool.Output>
-                            </Tool.Call>
-                        </Tool.Content>
+                    <Tool.Root duration={64}>
+                        <Tool.Strip>
+                            <Tool.Call
+                                action="Edited"
+                                target="place-order.ts, review.ts"
+                                count={2}
+                                icon={pencilIcon}
+                            />
+                            <Tool.Call
+                                value="failed"
+                                action="Ran"
+                                target="bun test checkout"
+                                state="error"
+                                icon={terminalIcon}
+                            />
+                            <Tool.Call action="Edited" target="review.ts" icon={pencilIcon} />
+                            <Tool.Call
+                                value="passed"
+                                action="Ran"
+                                target="bun test checkout"
+                                icon={terminalIcon}
+                            />
+                            <Tool.Time />
+                        </Tool.Strip>
+                        <Tool.Detail value="failed">
+                            <Tool.Output>
+                                <pre class="font-mono text-xs leading-5">{failedTest}</pre>
+                            </Tool.Output>
+                        </Tool.Detail>
+                        <Tool.Detail value="passed">
+                            <Tool.Output>
+                                <pre class="font-mono text-xs leading-5">{passedTest}</pre>
+                            </Tool.Output>
+                        </Tool.Detail>
                     </Tool.Root>
                     <FileDiff.Root
                         file="src/checkout/place-order.ts"
@@ -322,9 +387,11 @@
                     </FileDiff.Root>
                     <Markdown content={summary} />
                 </Message.Content>
-                <Message.Actions aria-label="Assistant response actions">
-                    <CopyButton text={summary} label="Copy" copiedLabel="Copied" />
-                </Message.Actions>
+                <Message.Signature name="Ada" timestamp="2:31 PM" {avatar}>
+                    <Message.Actions aria-label="Assistant response actions">
+                        <CopyButton text={summary} label="Copy" copiedLabel="Copied" />
+                    </Message.Actions>
+                </Message.Signature>
             </Message.Root>
 
             {#if shipChoice}
@@ -332,25 +399,28 @@
                     <Message.Content>{shipChoice.reply}</Message.Content>
                 </Message.Root>
 
-                <Message.Root from="assistant">
+                <Message.Root from="assistant" status={shipping ? 'streaming' : 'idle'}>
                     <Message.Content class="space-y-4">
                         <Tool.Root running={shipping}>
-                            <Tool.Trigger status="Running 1 command" summary="Ran 1 command" />
-                            <Tool.Content>
+                            <Tool.Strip>
                                 <Tool.Call
                                     action={shipping ? 'Running' : 'Ran'}
                                     target={shipChoice.target}
                                     state={shipping ? 'running' : 'complete'}
+                                    icon={terminalIcon}
                                 />
-                            </Tool.Content>
+                                <Tool.Time />
+                            </Tool.Strip>
                         </Tool.Root>
                         {#if !shipping}
                             <p>{shipChoice.result}</p>
                         {/if}
                     </Message.Content>
+                    <Message.Signature name="Ada" {avatar} />
                 </Message.Root>
             {/if}
         </Conversation.Content>
+        <Conversation.Rail />
         <Conversation.ScrollButton />
     </Conversation.Root>
 
@@ -362,48 +432,45 @@
                 onSubmit={submitPrompt}
                 onStop={stopResponse}
             >
-                <Composer.Input aria-label="Prompt" placeholder="Ask a follow-up…" />
-                <Composer.Toolbar>
-                    <Composer.Actions>
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label="Add files"
-                            class="rounded-full text-foreground-muted hover:text-foreground"
-                        >
-                            <Plus size={16} aria-hidden="true" />
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label="Restart the session"
-                            class="rounded-full text-foreground-muted hover:text-foreground"
-                            onclick={restart}
-                        >
-                            <RotateCcw size={15} aria-hidden="true" />
-                        </Button>
-                    </Composer.Actions>
-                    <div class="ml-auto flex min-w-0 items-center gap-1">
-                        <Select.Root bind:value={model}>
-                            <Select.Trigger
+                <Composer.Card>
+                    <Composer.Input aria-label="Prompt" placeholder="Ask a follow-up…" />
+                    <Composer.Toolbar>
+                        <Composer.Actions>
+                            <Button
                                 variant="ghost"
-                                class="h-8 w-auto gap-1 rounded-full px-2.5 text-foreground-muted hover:text-foreground"
-                                aria-label="Model"
+                                size="icon"
+                                aria-label="Add files"
+                                class="text-foreground-muted hover:text-foreground"
                             >
-                                {model}
-                            </Select.Trigger>
-                            <Select.Content dynamic>
-                                {#each models as option (option)}
-                                    <Select.Item value={option}>{option}</Select.Item>
-                                {/each}
-                            </Select.Content>
-                        </Select.Root>
+                                <Plus size={16} aria-hidden="true" />
+                            </Button>
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label="Restart the session"
+                                class="text-foreground-muted hover:text-foreground"
+                                onclick={restart}
+                            >
+                                <RotateCcw size={15} aria-hidden="true" />
+                            </Button>
+                        </Composer.Actions>
                         <Composer.Submit />
-                    </div>
-                </Composer.Toolbar>
+                    </Composer.Toolbar>
+                </Composer.Card>
+                <Composer.Footer class="justify-end">
+                    <ModelSelector.Root
+                        models={demoModels}
+                        bind:value={model}
+                        bind:effort
+                        placement="top-end"
+                    >
+                        <ModelSelector.Trigger variant="ghost" />
+                        <ModelSelector.Content />
+                    </ModelSelector.Root>
+                </Composer.Footer>
             </Composer.Root>
         {:else}
-            <Question.Root variant="inset" bind:value={shipAnswer} required onSubmit={ship}>
+            <Question.Root bind:value={shipAnswer} required onSubmit={ship}>
                 <Question.Content>
                     <Question.Title>The fix is ready. How should I ship it?</Question.Title>
                     <Question.Description>

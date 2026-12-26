@@ -1,39 +1,85 @@
 <script lang="ts">
+    import { Button } from '@sivir-ui/svelte/components/button';
     import * as Reasoning from '@sivir-ui/svelte/components/reasoning';
+    import {
+        type ReasoningSettings,
+        reasoningSummary,
+        reasoningThoughts
+    } from '../playground/playground';
 
     let {
-        streaming = false,
-        summary,
-        orb = false
+        settings = $bindable()
     }: {
-        streaming?: boolean;
-        summary?: string;
-        orb?: boolean;
+        settings: ReasoningSettings;
     } = $props();
+
+    let thought = $state(0);
+    let open = $state(false);
+    const thinking = $derived(settings.state === 'thinking');
+    const durations = {
+        thinking: undefined,
+        done: 12,
+        stopped: 6
+    };
+
+    $effect(() => {
+        if (!thinking) {
+            return;
+        }
+
+        thought = 0;
+        const timer = setInterval(() => {
+            thought = (thought + 1) % reasoningThoughts.length;
+        }, 2400);
+
+        return () => {
+            clearInterval(timer);
+        };
+    });
 </script>
 
-<Reasoning.Root {streaming} duration={streaming ? undefined : 6} open>
-    <Reasoning.Trigger status="Matching the first failing request" {summary}>
-        {#snippet icon(state)}
-            {#if orb}
-                <Reasoning.Orb active={state.streaming} />
+{#snippet avatar()}
+    <img src="/avatars/ada.svg" alt="" />
+{/snippet}
+
+<Reasoning.Root
+    streaming={thinking}
+    stopped={settings.state === 'stopped'}
+    duration={durations[settings.state]}
+    bind:open
+>
+    <Reasoning.Trigger
+        name={settings.identity ? 'Ada' : undefined}
+        avatar={settings.identity ? avatar : undefined}
+        status={reasoningThoughts[thought]}
+        summary={settings.summary ? reasoningSummary : undefined}
+    >
+        {#snippet action({ stopped })}
+            {#if stopped}
+                <Button
+                    variant="secondary"
+                    size="sm"
+                    onclick={() => {
+                        settings.state = 'thinking';
+                    }}
+                >
+                    Try again
+                </Button>
             {/if}
         {/snippet}
     </Reasoning.Trigger>
     <Reasoning.Content>
-        <Reasoning.Steps>
-            <Reasoning.Step title="Compared the incident with recent deployments">
-                The errors start two minutes after the last production deploy.
-            </Reasoning.Step>
-            <Reasoning.Step title="Filtered payment errors by issuer country">
-                Only non-US cards fail, so the regression sits in address verification.
-            </Reasoning.Step>
-            <Reasoning.Step
-                title="Matching the first failing request"
-                status={streaming ? 'active' : 'complete'}
-            >
-                The first failure lines up with the provider’s new verification rule.
-            </Reasoning.Step>
-        </Reasoning.Steps>
+        <p>
+            The guest cart and the saved cart are both live for a moment during sign-in. Items are
+            copied across, then the guest cart is dropped with everything else on it.
+        </p>
+        <p>
+            Codes can’t stack at checkout, so moving the guest code over has to replace the saved
+            one or lose to it.
+        </p>
+        <p>
+            Savings decide it. On a tie, the guest code is the one they typed most recently, so it
+            wins.
+        </p>
     </Reasoning.Content>
 </Reasoning.Root>

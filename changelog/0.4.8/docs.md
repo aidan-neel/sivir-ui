@@ -6,3 +6,7 @@
 - Every docs page now uses the same heading sizes and spacing.
 - Studio and Changelog are in the main list of the docs sidebar, and docs search finds Studio.
 - The Changelog is redesigned around npm releases. Each one shows its publish date and the version numbers it includes, and changes that are not on npm yet are listed under Next release. Filter the page to breaking changes, new features, or fixes.
+- The Composer example has a working + menu for attachments, skills, agents, threads, and files.
+- The Model Selector and Composer examples list current Claude, GPT, and Gemini models with their logos.
+- Composer previews are centered in their cards.
+- Opening an example full screen now grows the card around the example in one smooth motion and returns it the same way. Escape works while it is still opening, closes an open dialog or menu before the preview, and the page behind can no longer be reached with the keyboard.

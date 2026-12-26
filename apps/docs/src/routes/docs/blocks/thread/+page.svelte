@@ -1,93 +1,86 @@
 <script lang="ts">
-    import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
-    import { Button } from '@sivir-ui/svelte/components/button';
+    import { CodeBlock } from '@sivir-ui/svelte/components/code-block';
     import * as Typography from '@sivir-ui/svelte/components/typography';
-    import DocsSection from '#lib/components/docs/docs-section.svelte';
-    import { resolve } from '$app/paths';
-    import Thread from './block/thread.svelte';
+    import { blockUsage } from '#lib/block-usage.js';
+    import BlockPage from '#lib/components/docs/block-page.svelte';
+    import type { PageProps } from './$types';
 
-    const builtWith = [
+    const { data }: PageProps = $props();
+</script>
+
+<BlockPage
+    block={data.block}
+    files={data.files}
+    builtWith={[
         {
             slug: 'message',
-            title: 'Message',
-            role: 'The question and the answer turn.'
+            role: 'The question, the answer, and the signature under it.'
         },
         {
             slug: 'reasoning',
-            title: 'Reasoning',
-            role: 'The live label, the elapsed time, and the step trail.'
+            role: 'The live label, the timer, and the trace of searches and thoughts.'
         },
         {
             slug: 'source',
-            title: 'Source',
-            role: 'The pages the search step read, and the inline chips with their reference cards.'
+            role: 'The pages under each search, and the claims with the passages behind them.'
         },
         {
             slug: 'response-stream',
-            title: 'Response Stream',
-            role: 'The paced reveal of each thought and the answer.'
+            role: 'The paced reveal of thoughts and answer text.'
+        },
+        {
+            slug: 'spinner',
+            role: 'The search in progress.'
+        },
+        {
+            slug: 'button',
+            role: 'Try again, after an error.'
         }
-    ] as const;
+    ]}
+>
+    {#snippet hint()}
+        The preview plays a scripted answer. Point at an underlined claim to see its source.
+    {/snippet}
 
-    let run = $state(0);
-</script>
-
-<svelte:head>
-    <title>Sivir · Thread</title>
-    <meta
-        name="description"
-        content="A question, a live reasoning trace that searches and reads sources, and a streamed answer with inline citations."
-    />
-</svelte:head>
-
-<div data-docs-page class="flex flex-col gap-16">
-    <div class="flex flex-col gap-8">
-        <header class="flex items-start justify-between gap-4">
-            <div>
-                <Typography.H1>Thread</Typography.H1>
-                <Typography.Text variant="lead" class="mt-2 max-w-[60ch]">
-                    A question, a live reasoning trace that searches and reads sources, and a
-                    streamed answer with inline citations.
-                </Typography.Text>
-            </div>
-            <Button
-                variant="outline"
-                size="sm"
-                class="shrink-0"
-                onclick={() => {
-                run += 1;
-            }}
-            >
-                <RotateCcw aria-hidden="true" />
-                Replay
-            </Button>
-        </header>
-
-        <section
-            aria-label="Thread demo"
-            class="flex min-h-[44rem] justify-center rounded-[var(--radius-xl)] border border-border bg-panel px-4 py-8 sm:px-8 sm:py-10"
-        >
-            <div class="w-full max-w-[40rem]">
-                {#key run}
-                    <Thread />
-                {/key}
-            </div>
-        </section>
-    </div>
-
-    <DocsSection id="built-with" title="Built with">
-        <ul class="m-0 flex list-none flex-col gap-3 p-0">
-            {#each builtWith as item (item.slug)}
-                <li class="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
-                    <a
-                        href={resolve(`/docs/components/${item.slug}`)}
-                        class="w-40 shrink-0 text-sm font-label text-foreground underline-offset-4 hover:underline"
-                    >
-                        {item.title}
-                    </a>
-                    <Typography.Text variant="supporting">{item.role}</Typography.Text>
-                </li>
-            {/each}
-        </ul>
-    </DocsSection>
-</div>
+    {#snippet usage()}
+        <Typography.Text variant="supporting">
+            Render one <Typography.InlineCode>Thread</Typography.InlineCode> for each question,
+            inside your own scroll area or
+            <Typography.InlineCode>Conversation</Typography.InlineCode>. Keep the turn in state and
+            update it as your server streams: append to
+            <Typography.InlineCode>steps</Typography.InlineCode>
+            and
+            <Typography.InlineCode>answer</Typography.InlineCode>, and move
+            <Typography.InlineCode>status</Typography.InlineCode>
+            from
+            <Typography.InlineCode>thinking</Typography.InlineCode>
+            to
+            <Typography.InlineCode>answering</Typography.InlineCode>
+            to
+            <Typography.InlineCode>complete</Typography.InlineCode>. The labels, timer, and text
+            pacing follow from that.
+        </Typography.Text>
+        <CodeBlock code={blockUsage.thread} lang="svelte" copy="overlay" />
+        <Typography.Text variant="supporting">
+            Split the answer so each part with
+            <Typography.InlineCode>sources</Typography.InlineCode>
+            holds only what those pages support, and pass the sources when you add the part. Put a
+            page’s exact words in
+            <Typography.InlineCode>quotes</Typography.InlineCode>, or your own summary in
+            <Typography.InlineCode>description</Typography.InlineCode>.
+        </Typography.Text>
+        <Typography.Text variant="supporting">
+            Set <Typography.InlineCode>status</Typography.InlineCode> to
+            <Typography.InlineCode>error</Typography.InlineCode>
+            when the stream fails. What has arrived stays on screen, with
+            <Typography.InlineCode>errorMessage</Typography.InlineCode>
+            above the signature and a Try again button beside it. Earlier turns take
+            <Typography.InlineCode>{'latest={false}'}</Typography.InlineCode>, so only the last
+            reply is signed. A thread that starts out
+            <Typography.InlineCode>complete</Typography.InlineCode>
+            shows its text straight away; pass
+            <Typography.InlineCode>duration</Typography.InlineCode>
+            to keep its thinking time.
+        </Typography.Text>
+    {/snippet}
+</BlockPage>

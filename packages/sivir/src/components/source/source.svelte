@@ -1,25 +1,20 @@
 <script lang="ts">
     import * as HoverCard from '@sivir-ui/svelte/components/hover-card';
     import type { SourceRootProps } from '.';
-    import { setSourceContext } from './context.svelte';
-    import SourceChip from './source-chip.svelte';
+    import { SourceState, setSourceContext } from './context.svelte';
+    import SourceLink from './source-link.svelte';
 
     let {
         open = $bindable(false),
-        count = 1,
         openDelay = 150,
         closeDelay = 150,
         children,
         ...rest
     }: SourceRootProps = $props();
 
-    setSourceContext({
-        get count() {
-            return count;
-        }
-    });
+    setSourceContext(new SourceState());
 </script>
 
 <HoverCard.Root bind:open {openDelay} {closeDelay}>
-    <SourceChip {...rest}> {@render children?.()} </SourceChip>
+    <SourceLink {...rest}>{@render children?.()}</SourceLink>
 </HoverCard.Root>

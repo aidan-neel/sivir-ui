@@ -425,6 +425,21 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
     ],
     "attachment": [
         {
+            "name": "Attachment.Drop",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
             "name": "Attachment.Item",
             "aliases": [],
             "props": [
@@ -460,6 +475,13 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "bindable": false
                 },
                 {
+                    "name": "onRetry",
+                    "type": "(file: File) => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Shows a retry button when the upload fails."
+                },
+                {
                     "name": "removable",
                     "type": "boolean",
                     "required": false,
@@ -487,6 +509,20 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "name": "Attachment.List",
             "aliases": [],
             "props": [
+                {
+                    "name": "files",
+                    "type": "File[]",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Shows these files instead of the Root's. Needs no Root, and nothing can be removed."
+                },
+                {
+                    "name": "variant",
+                    "type": "'tiles' | 'tuck'",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Defaults to the Root's variant."
+                },
                 {
                     "name": "label",
                     "type": "string",
@@ -535,6 +571,13 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the image, text, or icon taken from the file."
                 }
             ],
             "accepts": [
@@ -543,6 +586,27 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
         },
         {
             "name": "Attachment.Remove",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "onclick",
+                    "type": "(event: MouseEvent) => void",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLButtonAttributes"
+            ]
+        },
+        {
+            "name": "Attachment.Retry",
             "aliases": [],
             "props": [
                 {
@@ -572,6 +636,14 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": true,
                     "default": "[]"
+                },
+                {
+                    "name": "variant",
+                    "type": "'tiles' | 'tuck'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'tiles'",
+                    "description": "Tiles sit inside the composer card. Tuck slides the files behind the edge below them."
                 },
                 {
                     "name": "accept",
@@ -2690,6 +2762,249 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Composer.Card",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.Context",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "segments",
+                    "type": "readonly ComposerContextSegment[]",
+                    "required": true,
+                    "bindable": false,
+                    "description": "What fills the context window, largest first."
+                },
+                {
+                    "name": "limit",
+                    "type": "number",
+                    "required": true,
+                    "bindable": false,
+                    "description": "How many tokens the model can hold."
+                },
+                {
+                    "name": "variant",
+                    "type": "'ring' | 'edge'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'ring'",
+                    "description": "`ring` opens a card from the footer. `edge` fills the card's bottom border."
+                },
+                {
+                    "name": "compactAt",
+                    "type": "number",
+                    "required": false,
+                    "bindable": false,
+                    "description": "The token count at which the conversation compacts itself. The meter turns to a warning there."
+                },
+                {
+                    "name": "compacting",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false"
+                },
+                {
+                    "name": "onCompact",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Shows a compact button."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the trigger and card of a ring, or the footer details of an edge."
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Composer.ContextBar",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.ContextCompact",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLButtonAttributes"
+            ]
+        },
+        {
+            "name": "Composer.ContextContent",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Composer.ContextLegend",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "orientation",
+                    "type": "'horizontal' | 'vertical'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'vertical'"
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLUListElement>"
+            ]
+        },
+        {
+            "name": "Composer.ContextStatus",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
+            "name": "Composer.ContextTotal",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
+            "name": "Composer.ContextTrigger",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "Composer.Footer",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
             "name": "Composer.Input",
             "aliases": [],
             "props": [
@@ -2699,6 +3014,14 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": false,
                     "default": "true"
+                },
+                {
+                    "name": "mentions",
+                    "type": "readonly ComposerMention[]",
+                    "required": false,
+                    "bindable": false,
+                    "default": "[]",
+                    "description": "Text shown as tinted chips wherever it appears as a whole word. The value stays plain text."
                 },
                 {
                     "name": "element",
@@ -2716,6 +3039,105 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "accepts": [
                 "HTMLTextareaAttributes"
             ]
+        },
+        {
+            "name": "Composer.Menu",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "trigger",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'@'",
+                    "description": "The text that opens the menu at the start of a word."
+                },
+                {
+                    "name": "filter",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "true",
+                    "description": "Whether items are matched against the typed text. Turn off when you filter them yourself."
+                },
+                {
+                    "name": "onQueryChange",
+                    "type": "(query: string) => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Runs with the text typed after the trigger while the menu is open."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.MenuItem",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "Inserted after the trigger, and matched against the typed text."
+                },
+                {
+                    "name": "keywords",
+                    "type": "readonly string[]",
+                    "required": false,
+                    "bindable": false,
+                    "default": "[]",
+                    "description": "Extra text to match, such as a folder."
+                },
+                {
+                    "name": "insert",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "true",
+                    "description": "Whether choosing the item writes it into the prompt. When false, the typed text is removed."
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false"
+                },
+                {
+                    "name": "onSelect",
+                    "type": "(value: string) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
         },
         {
             "name": "Composer.Root",
@@ -2786,6 +3208,76 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Composer.Shelf",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.ShelfHeader",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.ShelfItem",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "actions",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Controls shown at the end of the row on hover, on focus, and always on touch screens."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
             "name": "Composer.Submit",
             "aliases": [],
             "props": [
@@ -2851,11 +3343,118 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "aliases": [],
             "props": [
                 {
-                    "name": "variant",
-                    "type": "'chrome' | 'inset'",
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.Voice",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "status",
+                    "type": "'idle' | 'starting' | 'listening' | 'finishing' | 'error'",
                     "required": false,
                     "bindable": false,
-                    "default": "'chrome'"
+                    "default": "'idle'",
+                    "description": "Anything but `idle` replaces the toolbar with the dictation row."
+                },
+                {
+                    "name": "level",
+                    "type": "number",
+                    "required": false,
+                    "bindable": false,
+                    "default": "0",
+                    "description": "How loud the microphone is right now, from 0 to 1."
+                },
+                {
+                    "name": "interim",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "''",
+                    "description": "Words that may still change. The input shows them muted, after the value."
+                },
+                {
+                    "name": "error",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Dictation is not available.'",
+                    "description": "Why dictation failed, shown while `status` is `error`."
+                },
+                {
+                    "name": "onFinish",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "onCancel",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "onRetry",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Shows a Try again button while `status` is `error`."
+                },
+                {
+                    "name": "startingLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Starting microphone'"
+                },
+                {
+                    "name": "listeningLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Listening'"
+                },
+                {
+                    "name": "finishingLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Finishing'"
+                },
+                {
+                    "name": "finishLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Finish dictation'"
+                },
+                {
+                    "name": "cancelLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Cancel dictation'"
+                },
+                {
+                    "name": "retryLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Try again'"
                 },
                 {
                     "name": "class",
@@ -2866,6 +3465,85 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 {
                     "name": "children",
                     "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Composer.VoiceCancel",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLButtonAttributes"
+            ]
+        },
+        {
+            "name": "Composer.VoiceFinish",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLButtonAttributes"
+            ]
+        },
+        {
+            "name": "Composer.VoiceTime",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet<[number]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Receives the seconds spent listening."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
+            "name": "Composer.VoiceWave",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
                     "required": false,
                     "bindable": false
                 }
@@ -3099,27 +3777,28 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "name": "icon",
                     "type": "Snippet",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "An avatar or icon above the title."
                 },
                 {
                     "name": "title",
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Start a conversation'"
+                    "default": "'What are we working on?'"
                 },
                 {
                     "name": "description",
                     "type": "string",
                     "required": false,
-                    "bindable": false,
-                    "default": "'Ask a question or share what you are working on.'"
+                    "bindable": false
                 },
                 {
                     "name": "action",
                     "type": "Snippet",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "Sits under the title and fills the width, so it can hold a Composer."
                 },
                 {
                     "name": "children",
@@ -3136,6 +3815,28 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ],
             "accepts": [
                 "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Conversation.Rail",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "children",
+                    "type": "Snippet<[ConversationPrompt]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the text in the card beside the pointed tick."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLElement>"
             ]
         },
         {
@@ -3184,7 +3885,15 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Scroll to latest message'"
+                    "default": "'Scroll to end'",
+                    "description": "Visible text of the button."
+                },
+                {
+                    "name": "reply",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the label when a reply finishes while the reader is scrolled up."
                 },
                 {
                     "name": "class",
@@ -3461,6 +4170,14 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "(open: boolean) => void",
                     "required": false,
                     "bindable": false
+                },
+                {
+                    "name": "placement",
+                    "type": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'bottom-start'",
+                    "description": "The side and alignment to open on. Flips when there is no room."
                 },
                 {
                     "name": "children",
@@ -4358,38 +5075,12 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
     ],
     "message": [
         {
-            "name": "Message.Root",
+            "name": "Message.Actions",
             "aliases": [],
             "props": [
                 {
-                    "name": "from",
-                    "type": "'assistant' | 'user' | 'system'",
-                    "required": false,
-                    "bindable": false,
-                    "default": "'assistant'"
-                },
-                {
-                    "name": "status",
-                    "type": "'idle' | 'streaming' | 'error'",
-                    "required": false,
-                    "bindable": false,
-                    "default": "'idle'"
-                },
-                {
-                    "name": "name",
+                    "name": "class",
                     "type": "string",
-                    "required": false,
-                    "bindable": false
-                },
-                {
-                    "name": "timestamp",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false
-                },
-                {
-                    "name": "avatar",
-                    "type": "Snippet",
                     "required": false,
                     "bindable": false
                 },
@@ -4398,16 +5089,10 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "Snippet",
                     "required": false,
                     "bindable": false
-                },
-                {
-                    "name": "class",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false
                 }
             ],
             "accepts": [
-                "HTMLAttributes<HTMLElement>"
+                "HTMLAttributes<HTMLDivElement>"
             ]
         },
         {
@@ -4432,7 +5117,64 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
-            "name": "Message.Actions",
+            "name": "Message.Editor",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": false,
+                    "bindable": true,
+                    "default": "''"
+                },
+                {
+                    "name": "onSubmit",
+                    "type": "(value: string) => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Receives the trimmed text. Enter and the submit button both call it."
+                },
+                {
+                    "name": "onCancel",
+                    "type": "() => void",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Escape and the cancel button both call it."
+                },
+                {
+                    "name": "submitLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Send'"
+                },
+                {
+                    "name": "cancelLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Cancel'"
+                },
+                {
+                    "name": "actions",
+                    "type": "Snippet<[MessageEditorActions]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the Cancel and Send buttons."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLFormAttributes"
+            ]
+        },
+        {
+            "name": "Message.Icon",
             "aliases": [],
             "props": [
                 {
@@ -4449,7 +5191,103 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 }
             ],
             "accepts": [
-                "HTMLAttributes<HTMLDivElement>"
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
+            "name": "Message.Root",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "from",
+                    "type": "'assistant' | 'user' | 'system'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'assistant'"
+                },
+                {
+                    "name": "status",
+                    "type": "'idle' | 'streaming' | 'error'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'idle'"
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLElement>"
+            ]
+        },
+        {
+            "name": "Message.Signature",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "name",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "timestamp",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "avatar",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "status",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Defaults to \"Writing\" while streaming and \"Stopped early\" after an error."
+                },
+                {
+                    "name": "latest",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Set this when messages are not siblings. By default only the last reply shows its signature."
+                },
+                {
+                    "name": "action",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Sits at the end of the row, for example a Continue button."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Message.Actions. They stay available on older replies."
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLElement>"
             ]
         }
     ],
@@ -4695,6 +5533,377 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "props": [],
             "accepts": [
                 "ButtonProps"
+            ]
+        }
+    ],
+    "model-selector": [
+        {
+            "name": "ModelSelector.Content",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Choose a model'"
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Detail",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "children",
+                    "type": "Snippet< [ { model: ModelSelectorOption; } ] >",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Effort",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Effort'"
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Empty",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Facts",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "providerLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Provider'",
+                    "description": "Label of the row that names the provider."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDListElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Favorite",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Favorite'"
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Group",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "heading",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Visible heading. Without it, set `aria-label`."
+                },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Item",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "The `value` of a model passed to Root."
+                },
+                {
+                    "name": "showProvider",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false",
+                    "description": "Names the provider beside the model."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet< [ { model: ModelSelectorOption; selected: boolean; } ] >",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.List",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "favoritesLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Favorites'",
+                    "description": "Heading of the group that holds favorite models."
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet< [ { groups: ModelSelectorGroup[]; } ] >",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Panel",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Providers",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "allLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'All'",
+                    "description": "Label of the filter that shows every provider."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "ModelSelector.Root",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "models",
+                    "type": "ModelSelectorOption[]",
+                    "required": true,
+                    "bindable": false
+                },
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": false,
+                    "bindable": true
+                },
+                {
+                    "name": "onValueChange",
+                    "type": "(value: string) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "effort",
+                    "type": "string",
+                    "required": false,
+                    "bindable": true,
+                    "description": "The effort level in use. A model that lacks it falls back to its middle level."
+                },
+                {
+                    "name": "onEffortChange",
+                    "type": "(effort: string) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "favorites",
+                    "type": "string[]",
+                    "required": false,
+                    "bindable": true,
+                    "default": "[]",
+                    "description": "Values of the models listed first."
+                },
+                {
+                    "name": "onFavoritesChange",
+                    "type": "(favorites: string[]) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "open",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": true,
+                    "default": "false"
+                },
+                {
+                    "name": "onOpenChange",
+                    "type": "(open: boolean) => void",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "placement",
+                    "type": "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'bottom-start'"
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Search",
+            "aliases": [],
+            "props": [],
+            "accepts": [
+                "HTMLInputAttributes"
+            ]
+        },
+        {
+            "name": "ModelSelector.Title",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": []
+        },
+        {
+            "name": "ModelSelector.Trigger",
+            "aliases": [],
+            "props": [],
+            "accepts": [
+                "PopoverTriggerProps"
+            ]
+        },
+        {
+            "name": "ModelSelector.Value",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "placeholder",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Select a model'"
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet< [ { model: ModelSelectorOption; effort: ModelSelectorEffort; } ] >",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
             ]
         }
     ],
@@ -5290,6 +6499,34 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Question.Answers",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "items",
+                    "type": "QuestionAnswersItem[]",
+                    "required": true,
+                    "bindable": false
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet<[item: QuestionAnswersItem]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces how each answer is shown."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDListElement>"
+            ]
+        },
+        {
             "name": "Question.Cancel",
             "aliases": [],
             "props": [
@@ -5360,6 +6597,28 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Question.Error",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet<[message: string]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Replaces the text and receives the current message."
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
             "name": "Question.Input",
             "aliases": [],
             "props": [
@@ -5382,7 +6641,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Type your answer...'"
+                    "default": "'Type your answer'"
                 },
                 {
                     "name": "aria-label",
@@ -5497,16 +6756,85 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
-            "name": "Question.Root",
+            "name": "Question.Other",
             "aliases": [],
             "props": [
                 {
-                    "name": "variant",
-                    "type": "'default' | 'inset'",
+                    "name": "placeholder",
+                    "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'default'"
+                    "default": "'Something else'"
                 },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "disabled",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false"
+                },
+                {
+                    "name": "element",
+                    "type": "HTMLInputElement",
+                    "required": false,
+                    "bindable": true
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLInputAttributes"
+            ]
+        },
+        {
+            "name": "Question.Progress",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "value",
+                    "type": "number",
+                    "required": true,
+                    "bindable": false,
+                    "description": "The current question, counted from 1."
+                },
+                {
+                    "name": "max",
+                    "type": "number",
+                    "required": true,
+                    "bindable": false
+                },
+                {
+                    "name": "aria-label",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Questions'"
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Question.Root",
+            "aliases": [],
+            "props": [
                 {
                     "name": "type",
                     "type": "'single' | 'multiple' | 'text'",
@@ -5560,7 +6888,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Answer could not be submitted.'"
+                    "default": "'Your answer didn’t send.'"
                 },
                 {
                     "name": "onSubmit",
@@ -5600,14 +6928,22 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Submit answer'"
+                    "default": "'Send'"
+                },
+                {
+                    "name": "retryLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Try again'",
+                    "description": "Replaces the label after the answer failed to send."
                 },
                 {
                     "name": "loadingLabel",
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Submitting...'",
+                    "default": "'Sending'",
                     "description": "Accessible name while submitting. The button shows only a spinner."
                 },
                 {
@@ -5801,7 +7137,15 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": false,
                     "default": "false",
-                    "description": "While true, the orb fills and elapsed time counts up. Turning it on opens the trace; turning it off leaves the trace as it is and settles the trigger label."
+                    "description": "While true, the trigger shows the current thought and elapsed time counts up."
+                },
+                {
+                    "name": "stopped",
+                    "type": "boolean",
+                    "required": false,
+                    "bindable": false,
+                    "default": "false",
+                    "description": "Set this when thinking was cut short. The settled label then reads Stopped after and the elapsed time."
                 },
                 {
                     "name": "open",
@@ -5809,7 +7153,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": true,
                     "default": "false",
-                    "description": "Whether the reasoning content is visible. Defaults to `false`, and opens when `streaming` turns on."
+                    "description": "Whether the reasoning content is visible. Defaults to `false`; thinking never opens it."
                 },
                 {
                     "name": "duration",
@@ -5930,31 +7274,52 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             "aliases": [],
             "props": [
                 {
+                    "name": "name",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Who is thinking. Leave it out inside a message that already has a signature."
+                },
+                {
+                    "name": "avatar",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                },
+                {
                     "name": "status",
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "description": "The live activity label while streaming, such as Searching the web. Defaults to Thinking."
+                    "description": "The current thought while streaming. Each new text rolls up into place. Defaults to Thinking."
                 },
                 {
                     "name": "summary",
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "description": "The settled label once streaming ends. Defaults to Worked for and the elapsed time."
+                    "description": "The settled label once streaming ends. Defaults to Thought for and the elapsed time."
                 },
                 {
                     "name": "icon",
                     "type": "Snippet<[ReasoningTriggerState]>",
                     "required": false,
                     "bindable": false,
-                    "description": "Rendered before the label, such as `Reasoning.Orb`. The trigger shows no icon by default."
+                    "description": "Rendered before the label, such as `Reasoning.Orb`."
+                },
+                {
+                    "name": "action",
+                    "type": "Snippet<[ReasoningTriggerState]>",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Sits at the end of the row once streaming ends, for example a Try again button."
                 },
                 {
                     "name": "children",
                     "type": "Snippet<[ReasoningTriggerState]>",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "Replaces everything inside the button."
                 },
                 {
                     "name": "class",
@@ -6067,7 +7432,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "number",
                     "required": false,
                     "bindable": false,
-                    "description": "Minimum characters revealed per step."
+                    "description": "Minimum characters revealed per step, rounded up to a whole word."
                 },
                 {
                     "name": "onComplete",
@@ -7257,6 +8622,27 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
     ],
     "source": [
         {
+            "name": "Source.Claim",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
             "name": "Source.Content",
             "aliases": [],
             "props": [
@@ -7274,21 +8660,6 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 }
             ],
             "accepts": []
-        },
-        {
-            "name": "Source.Count",
-            "aliases": [],
-            "props": [
-                {
-                    "name": "class",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false
-                }
-            ],
-            "accepts": [
-                "HTMLAttributes<HTMLSpanElement>"
-            ]
         },
         {
             "name": "Source.Description",
@@ -7320,14 +8691,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "description": "Favicon or logo URL. Falls back when missing or when it fails to load."
-                },
-                {
-                    "name": "fallback",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false,
-                    "description": "Text whose first character stands in for a missing icon, such as the site name. Without it, a globe shows."
+                    "description": "Favicon or logo URL. A globe shows when it is missing or fails to load."
                 },
                 {
                     "name": "class",
@@ -7389,6 +8753,56 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
+            "name": "Source.Pager",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "previousLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Previous source'"
+                },
+                {
+                    "name": "nextLabel",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "default": "'Next source'"
+                },
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLDivElement>"
+            ]
+        },
+        {
+            "name": "Source.Quote",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLAttributes<HTMLSpanElement>"
+            ]
+        },
+        {
             "name": "Source.Root",
             "aliases": [],
             "props": [
@@ -7397,15 +8811,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": true,
                     "bindable": false,
-                    "description": "The cited page. Absolute http and https links open in a new tab unless `target` is set."
-                },
-                {
-                    "name": "count",
-                    "type": "number",
-                    "required": false,
-                    "bindable": false,
-                    "default": "1",
-                    "description": "How many pages back this chip. `Count` shows the ones beyond the first. Defaults to 1."
+                    "description": "The cited page, or the first of several. Absolute http and https links open in a new tab unless `target` is set."
                 },
                 {
                     "name": "open",
@@ -7413,7 +8819,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": true,
                     "default": "false",
-                    "description": "Whether the `Content` card is showing. Only has an effect when the chip holds a `Content`."
+                    "description": "Whether the `Content` card is showing. Only has an effect when Root holds a `Content`."
                 },
                 {
                     "name": "openDelay",
@@ -8243,9 +9649,37 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
     ],
     "tool": [
         {
+            "name": "Tool.Actions",
+            "aliases": [],
+            "props": [
+                {
+                    "name": "class",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false
+                },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLLiAttributes"
+            ]
+        },
+        {
             "name": "Tool.Call",
             "aliases": [],
             "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": false,
+                    "bindable": false,
+                    "description": "Links the call to the `Tool.Detail` with the same value. Defaults to a generated id."
+                },
                 {
                     "name": "action",
                     "type": "string",
@@ -8262,32 +9696,32 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 },
                 {
                     "name": "state",
-                    "type": "'running' | 'complete' | 'error'",
+                    "type": "'running' | 'approval' | 'complete' | 'error'",
                     "required": false,
                     "bindable": false,
                     "default": "'complete'",
-                    "description": "A running call shimmers its action. Defaults to `complete`."
+                    "description": "A complete call is an icon until it is selected. Every other state shows its label. Defaults to `complete`."
                 },
                 {
-                    "name": "open",
-                    "type": "boolean",
+                    "name": "count",
+                    "type": "number",
                     "required": false,
-                    "bindable": true,
-                    "default": "false",
-                    "description": "Whether the call details are visible. Only applies when the call has children."
+                    "bindable": false,
+                    "description": "How many repeated calls this one stands for. Shown beside the icon when above 1."
                 },
                 {
                     "name": "icon",
                     "type": "Snippet",
                     "required": false,
                     "bindable": false,
-                    "description": "Rendered on the rail before the action. Defaults to a dot."
+                    "description": "Defaults to a dot. A spinner replaces it while the call runs."
                 },
                 {
                     "name": "children",
                     "type": "Snippet",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "A short result shown after the target, such as lines changed."
                 },
                 {
                     "name": "class",
@@ -8301,9 +9735,16 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
-            "name": "Tool.Content",
+            "name": "Tool.Detail",
             "aliases": [],
             "props": [
+                {
+                    "name": "value",
+                    "type": "string",
+                    "required": true,
+                    "bindable": false,
+                    "description": "The `value` of the call this belongs to."
+                },
                 {
                     "name": "class",
                     "type": "string",
@@ -8318,7 +9759,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 }
             ],
             "accepts": [
-                "HTMLOlAttributes"
+                "HTMLAttributes<HTMLDivElement>"
             ]
         },
         {
@@ -8330,7 +9771,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Input'"
+                    "description": "A caption above the box, for when input and output appear together."
                 },
                 {
                     "name": "children",
@@ -8358,7 +9799,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "type": "string",
                     "required": false,
                     "bindable": false,
-                    "default": "'Output'"
+                    "description": "A caption above the box, for when input and output appear together."
                 },
                 {
                     "name": "children",
@@ -8387,15 +9828,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "required": false,
                     "bindable": false,
                     "default": "false",
-                    "description": "While true, elapsed time counts up and the trigger label shimmers. Turning it on opens the calls; turning it off leaves them as they are and settles the trigger label."
-                },
-                {
-                    "name": "open",
-                    "type": "boolean",
-                    "required": false,
-                    "bindable": true,
-                    "default": "false",
-                    "description": "Whether the tool calls are visible. Defaults to `false`, and opens when `running` turns on."
+                    "description": "While true, elapsed time counts up for `Tool.Time`."
                 },
                 {
                     "name": "duration",
@@ -8405,16 +9838,18 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                     "description": "Elapsed seconds to show instead of the measured time, such as for a restored transcript."
                 },
                 {
-                    "name": "onOpenChange",
-                    "type": "(open: boolean) => void",
+                    "name": "value",
+                    "type": "string",
                     "required": false,
-                    "bindable": false
+                    "bindable": true,
+                    "description": "The `value` of the selected call. That call widens to show its label, and its `Tool.Detail` opens."
                 },
                 {
-                    "name": "onOpenChangeComplete",
-                    "type": "(open: boolean) => void",
+                    "name": "onValueChange",
+                    "type": "(value: string) => void",
                     "required": false,
-                    "bindable": false
+                    "bindable": false,
+                    "description": "Runs when the user selects a call, or `undefined` when they close it."
                 },
                 {
                     "name": "children",
@@ -8434,36 +9869,30 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
             ]
         },
         {
-            "name": "Tool.Trigger",
+            "name": "Tool.Strip",
             "aliases": [],
             "props": [
                 {
-                    "name": "status",
+                    "name": "class",
                     "type": "string",
-                    "required": false,
-                    "bindable": false,
-                    "description": "The live label while running, such as Running tests. Defaults to Working."
-                },
-                {
-                    "name": "summary",
-                    "type": "string",
-                    "required": false,
-                    "bindable": false,
-                    "description": "The settled label once running ends, such as Edited 2 files, ran tests. Defaults to Worked for and the elapsed time."
-                },
-                {
-                    "name": "icon",
-                    "type": "Snippet<[ToolTriggerState]>",
-                    "required": false,
-                    "bindable": false,
-                    "description": "Rendered before the label. The trigger shows no icon by default."
-                },
-                {
-                    "name": "children",
-                    "type": "Snippet<[ToolTriggerState]>",
                     "required": false,
                     "bindable": false
                 },
+                {
+                    "name": "children",
+                    "type": "Snippet",
+                    "required": false,
+                    "bindable": false
+                }
+            ],
+            "accepts": [
+                "HTMLOlAttributes"
+            ]
+        },
+        {
+            "name": "Tool.Time",
+            "aliases": [],
+            "props": [
                 {
                     "name": "class",
                     "type": "string",
@@ -8472,7 +9901,7 @@ export const componentApi: Record<ComponentSlug, ComponentApiPart[]> = {
                 }
             ],
             "accepts": [
-                "HTMLButtonAttributes"
+                "HTMLLiAttributes"
             ]
         }
     ],

@@ -19,7 +19,10 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
     },
     attachment: {
         Root: {
-            List: { Item: { Preview: {}, Name: {}, Status: {}, Remove: {} } },
+            List: {
+                Item: { Preview: {}, Name: {}, Status: {}, Retry: {}, Remove: {} },
+                Drop: {}
+            },
             Trigger: {}
         }
     },
@@ -73,7 +76,29 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
             }
         }
     },
-    composer: { Root: { Input: {}, Toolbar: { Actions: {}, Submit: {} } } },
+    composer: {
+        Root: {
+            Shelf: { ShelfHeader: {}, ShelfItem: {} },
+            Menu: { MenuItem: {} },
+            Card: {
+                Input: {},
+                Toolbar: { Actions: {}, Submit: {} },
+                Voice: { VoiceCancel: {}, VoiceWave: {}, VoiceTime: {}, VoiceFinish: {} }
+            },
+            Footer: {
+                Context: {
+                    ContextTrigger: {},
+                    ContextContent: {
+                        ContextTotal: {},
+                        ContextBar: {},
+                        ContextLegend: {},
+                        ContextStatus: {},
+                        ContextCompact: {}
+                    }
+                }
+            }
+        }
+    },
     'context-menu': {
         Root: {
             Trigger: {},
@@ -85,7 +110,7 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
             }
         }
     },
-    conversation: { Root: { Content: { Empty: {} }, ScrollButton: {} } },
+    conversation: { Root: { Rail: {}, Content: { Empty: {} }, ScrollButton: {} } },
     'dropdown-menu': {
         Root: {
             Trigger: {},
@@ -108,7 +133,20 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
     'fullscreen-nav': { Root: { Trigger: {}, Content: { Close: {}, Group: { Link: {} } } } },
     gauge: { Root: { Track: {}, Indicator: {}, Value: {} } },
     'hover-card': { Root: { Trigger: {}, Content: { Title: {}, Description: {} } } },
-    message: { Root: { Content: {}, Actions: {} } },
+    message: { Root: { Icon: {}, Content: {}, Editor: {}, Signature: { Actions: {} } } },
+    'model-selector': {
+        Root: {
+            Trigger: { Value: {} },
+            Content: {
+                Panel: {
+                    Search: {},
+                    Providers: {},
+                    List: { Group: { Item: {} }, Empty: {} }
+                },
+                Detail: { Title: { Favorite: {} }, Facts: {}, Effort: {} }
+            }
+        }
+    },
     modal: {
         Root: {
             Trigger: {},
@@ -136,11 +174,14 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
             Content: {
                 Title: {},
                 Description: {},
-                Options: { Option: {} },
+                Options: { Option: {}, Other: {} },
                 Input: {}
             },
+            Progress: {},
+            Error: {},
             Actions: { Cancel: {}, Submit: {} }
-        }
+        },
+        Answers: {}
     },
     'radio-group': { Root: { Item: {} } },
     reasoning: { Root: { Trigger: { Orb: {} }, Content: { Steps: { Step: {} } } } },
@@ -180,15 +221,19 @@ export const componentNesting: Partial<Record<ComponentSlug, PartNesting>> = {
     slider: { Root: { Range: {}, Thumb: {}, Label: {}, Value: {} } },
     source: {
         Root: {
+            Claim: {},
             Icon: {},
-            Label: {},
-            Count: {},
-            Content: { Item: { Title: {}, Description: {} } }
+            Content: { Pager: {}, Item: { Label: {}, Title: {}, Quote: {}, Description: {} } }
         }
     },
     tabs: { Root: { List: { Trigger: {} }, Content: {} } },
     'tag-input': { Root: { List: { Tag: {} }, Input: {} } },
     'toggle-group': { Root: { Item: {} } },
-    tool: { Root: { Trigger: {}, Content: { Call: { Input: {}, Output: {} } } } },
+    tool: {
+        Root: {
+            Strip: { Call: {}, Actions: {}, Time: {} },
+            Detail: { Input: {}, Output: {} }
+        }
+    },
     tooltip: { Root: { Trigger: {}, Content: {} } }
 };
