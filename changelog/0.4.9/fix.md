@@ -1,0 +1,1 @@
+- Clicking or tapping the trigger of an open Popover now closes it. Triggers inside a layered container, such as a toolbar or the Composer, could close and immediately reopen. Select, Combobox and Dropdown Menu triggers had the same problem.

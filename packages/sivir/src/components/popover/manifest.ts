@@ -32,10 +32,12 @@ import type { Manifest } from '@sivir-ui/svelte/_manifest/types';
  * 3.2.0 -- Content registers its Escape layer one rank above the enclosing
  *          overlay, so menus opened inside a modal or sheet peel before
  *          their host instead of closing it.
+ * 3.2.1 -- Pressing the trigger closes an open popover when an ancestor
+ *          stacking context keeps the trigger under the dismiss layer.
  */
 export const manifest: Manifest = {
     name: 'popover',
-    version: '3.2.0',
+    version: '3.2.1',
     visibility: 'public',
     description:
         'Floating content positioned by @floating-ui. Click or hover triggers, Title/Content subparts, inert outside content, click-outside + Escape dismiss, optional portal.',

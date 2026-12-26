@@ -6,14 +6,17 @@
         placement = 'bottom' as 'top' | 'bottom' | 'left' | 'right',
         hoverable = false,
         delay = 0,
-        closeDelay = 150
+        closeDelay = 150,
+        layered = false
     } = $props();
 </script>
 
 <Popover.Root bind:open {placement} {hoverable} {delay} {closeDelay}>
-    <Popover.Trigger>
-        <span data-testid="popover-trigger-label">Open popover</span>
-    </Popover.Trigger>
+    <div class={layered ? 'relative z-10' : undefined}>
+        <Popover.Trigger>
+            <span data-testid="popover-trigger-label">Open popover</span>
+        </Popover.Trigger>
+    </div>
     <Popover.Content>
         <Popover.Title>Popover Title</Popover.Title>
         <p data-testid="popover-body">Popover body content</p>

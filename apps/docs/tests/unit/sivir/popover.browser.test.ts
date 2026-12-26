@@ -39,6 +39,22 @@ function isInertTree(element: HTMLElement | null) {
     return false;
 }
 
+/** Hit-tests each event separately, the way browsers retarget a tap's click. */
+async function tapAt(x: number, y: number) {
+    const init = {
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+        clientX: x,
+        clientY: y
+    };
+    document.elementFromPoint(x, y)?.dispatchEvent(new PointerEvent('pointerdown', init));
+    await flush();
+    document.elementFromPoint(x, y)?.dispatchEvent(new PointerEvent('pointerup', init));
+    document.elementFromPoint(x, y)?.dispatchEvent(new MouseEvent('click', init));
+    await flush();
+}
+
 describe('Popover -- mount and unmount', () => {
     it('does not render content when open=false', async () => {
         render(PopoverFixture, { open: false });
@@ -84,6 +100,45 @@ describe('Popover -- close paths', () => {
         await page.getByTestId('popover-trigger-label').click();
         await flush();
         expect(document.body.style.overflow).not.toBe('hidden');
+    });
+
+    it.each([false, true])(
+        'toggles from its trigger when an ancestor stacking context is %s',
+        async (layered) => {
+            render(PopoverFixture, { open: false, layered });
+            await flush();
+
+            const trigger = document.querySelector('[aria-haspopup="dialog"]') as HTMLElement;
+            const rect = trigger.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            for (const expanded of ['true', 'false', 'true', 'false']) {
+                await tapAt(x, y);
+                expect(trigger.getAttribute('aria-expanded')).toBe(expanded);
+            }
+        }
+    );
+
+    it('stays open for a press inside after an abandoned press on the trigger', async () => {
+        render(PopoverFixture, { open: false, layered: true });
+        await flush();
+        await openViaTrigger();
+
+        const trigger = document.querySelector('[aria-haspopup="dialog"]') as HTMLElement;
+        const rect = trigger.getBoundingClientRect();
+        document.querySelector('[data-ui="popover-dismiss"]')?.dispatchEvent(
+            new PointerEvent('pointerdown', {
+                bubbles: true,
+                clientX: rect.left + 4,
+                clientY: rect.top + 4
+            })
+        );
+        await flush();
+
+        await page.getByTestId('inside-popover').click();
+        await flush();
+        expect(trigger.getAttribute('aria-expanded')).toBe('true');
     });
 
     it('closes on Escape', async () => {

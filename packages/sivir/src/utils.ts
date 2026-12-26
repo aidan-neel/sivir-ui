@@ -1231,8 +1231,16 @@ function overlayRootFromEvent(event: Event, path: EventTarget[]) {
  * Select, Combobox, and Dropdown Menu dismiss on pointerdown. That unmounts
  * their dismiss scrim before the following `click`, which would otherwise hit
  * the parent Modal overlay and close it. One pointer gesture peels one layer.
+ *
+ * `deferToClick` returns true for presses that must dismiss on `click` instead,
+ * leaving the layer in place to receive the rest of the gesture.
  */
-export function clickOutside(node: Node, callback: () => void, exclude: Node[] = []) {
+export function clickOutside(
+    node: Node,
+    callback: () => void,
+    exclude: Node[] = [],
+    deferToClick?: (event: PointerEvent) => boolean
+) {
     let destroyed = false;
     let dismissedByPointer = false;
 
@@ -1262,11 +1270,17 @@ export function clickOutside(node: Node, callback: () => void, exclude: Node[] =
     }
 
     const handlePointerDown = (event: PointerEvent) => {
-        if (isOutside(event)) {
-            dismissedByPointer = true;
-            markOverlayPointerGesture();
-            dismiss(event);
+        if (!isOutside(event)) {
+            return;
         }
+        if (deferToClick?.(event)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            return;
+        }
+        dismissedByPointer = true;
+        markOverlayPointerGesture();
+        dismiss(event);
     };
 
     const handleClick = (event: MouseEvent) => {
